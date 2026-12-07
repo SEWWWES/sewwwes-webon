@@ -2,9 +2,9 @@
   "nomo_manifest_version": "1.2.0",
   "webon_id": "sewwwes.net",
   "webon_name": "👑 ©️SeWWWeS.NET MyDePIN",
-  "webon_version": "1.3.1056",
+  "webon_version": "1.3.1057",
   "webon_url": "https://sewwwes.net",
-  "webon_description": "MyQR ©️ ScanMe.NFT – Souveränes Web3-Portal der SmartEarthFamily mit unbestechlicher 3D-Biometrie (SeBDR.Proof), 14-Element Breitwand-Cockpit, SeREF & SeTrustShield™ Corporate Gateway (BMW & Enterprise Zero-Phishing Layer), 3-Säulen Desktop-Bühne (Realgüter • TV • Voice/Controls), SeDNS Dual-Studio (Bürger-Domain .sbt vs SeROOT-Wurzel), interaktivem On-Chain Frequenz-Register aller 20 Token & Adressen, Eigenspende & Re-Eigenspende ($WWW zu $RWA Realgütern) und DePIN-Telefon (SeCall P2P).",
+  "webon_description": "MyQR ©️ ScanMe.NFT – Souveränes Web3-Portal der SmartEarthFamily mit unbestechlicher 3D-Biometrie (SeBDR.Proof), 14-Element Breitwand-Cockpit, SeREF & SeTrustShield™ Corporate Gateway (BMW & Enterprise Zero-Phishing Layer), 3-Säulen Desktop-Bühne (Realgüter • TV • Voice/Controls), SeDNS Dual-Studio (Bürger-Domain .sbt vs SeROOT-Wurzel), 🎴 ©️MyQR.NFT SOVEREIGN SEAL (Hoheitliches Eigensiegel), On-Chain Frequenz-Register aller 20 Token & Adressen, Eigenspende & Re-Eigenspende ($WWW zu $RWA Realgütern) und DePIN-Telefon (SeCall P2P).",
   "tar_gz_url": "https://sewwwes.net/nomo.tar.gz",
   "webon_icon": "assets/images/sewwwes-logo.png",
   "webon_card": "assets/images/sewwwes-logo.png",
@@ -23,5 +23,6 @@
     "nomo.permission.SIGN_EVM_TRANSACTION",
     "nomo.permission.SIGN_EVM_MESSAGE",
     "nomo.permission.GET_INSTALLED_WEBONS"
-  ]
+  ],
+  "version": "1.3.1057"
 }
