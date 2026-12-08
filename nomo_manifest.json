@@ -2,9 +2,9 @@
   "nomo_manifest_version": "1.2.0",
   "webon_id": "sewwwes.net",
   "webon_name": "👑 ©️SeWWWeS.NET MyDePIN",
-  "webon_version": "1.3.1062",
+  "webon_version": "1.3.1063",
   "webon_url": "https://sewwwes.net",
-  "webon_description": "MyQR ©️ ScanMe.NFT – Souveränes Web3-Portal der SmartEarthFamily mit echter, flächentreuer 3D-Erde im 1:1 Real-Maßstab (orthografische Projektion) & zart-transparenter Equal-Earth-Weltkarte im kosmischen Hintergrund, 13-Felder Astrologisches Dharma Mandala Koordinaten System, SeWWWeS TV-KINO Großbild- & Vollbild-Theater, SeDNS Dual-Studio (Souveräne Eigendomain .sbt vs SeROOT-Wurzel), ©️MyQR.NFT SOVEREIGN SEAL auf voller 100% QR-Breite, 3D-Biometrie (SeBDR.Proof) und DePIN-Telefon (SeCall P2P).",
+  "webon_description": "MyQR ©️ ScanMe.NFT – Souveränes Web3-Portal der SmartEarthFamily mit flächentreuer 3D-Erde & Equal-Earth Hintergrund, SmartEarthPhone (?call=1) Direktstart & klassischer tel:-Rufnummern-Übergabe, 3D-Biometrie (SeBDR.Proof), SeWWWeS TV-KINO, SeDNS Dual-Studio & 100:10:1:0.1 Quintiga Realgut-Norm.",
   "tar_gz_url": "https://sewwwes.net/nomo.tar.gz",
   "webon_icon": "assets/images/sewwwes-logo.png",
   "webon_card": "assets/images/sewwwes-logo.png",
@@ -24,5 +24,5 @@
     "nomo.permission.SIGN_EVM_MESSAGE",
     "nomo.permission.GET_INSTALLED_WEBONS"
   ],
-  "version": "1.3.1062"
+  "version": "1.3.1063"
 }
