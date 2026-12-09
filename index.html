@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1071 WELTRUM -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1072 WELTRUM (ScanMe >30 IDs + Depot + SBT-Badge Fix) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -8090,7 +8090,7 @@ window.checkAllowanceOnChain = checkAllowanceOnChain;
 
 function updateRealgueterDepotUI(activeAddr, ownSid, nftCount) {
   const activeIds = (window.currentScanMeTokenIds && Array.isArray(window.currentScanMeTokenIds)) ? window.currentScanMeTokenIds : [];
-  let cnt = activeIds.length;
+  let cnt = Math.max(activeIds.length, Number(nftCount || 0));
   const totalUsd = cnt * 100.0;
   const land = cnt * 10.0;
   const trees = cnt * 1.0;
@@ -8300,7 +8300,25 @@ function updateSpclCenterSidAndBalancesUI(addr, sidVal, treeVal, goldVal, landVa
     const depotSid = document.getElementById("depot-own-sesid-val");
     if (depotSid) depotSid.innerText = activeSid;
     const sbtBadge = document.getElementById("depot-sbt-status-badge");
-    if (sbtBadge) sbtBadge.innerHTML = isHumanVerified ? `🟢 BESIEGELT (SeSID ${activeSid})` : `🟡 PROOF-OF-HUMANITY AUSSTEHEND`;
+    const hasSbtOnChain = (typeof window.currentSbtBalance === "bigint" && window.currentSbtBalance > 0n);
+    if (sbtBadge) {
+      if (hasSbtOnChain) {
+        sbtBadge.innerHTML = `🟢 BESIEGELT (SeSID ${activeSid})`;
+        sbtBadge.style.color = "#00FF66";
+        sbtBadge.style.borderColor = "#00FF66";
+        sbtBadge.style.background = "rgba(0,255,102,0.18)";
+      } else if (isHumanVerified) {
+        sbtBadge.innerHTML = `🟡 $KYC AKTIV • MySoulbound.NFT AUSSTEHEND`;
+        sbtBadge.style.color = "#FFD700";
+        sbtBadge.style.borderColor = "#FFD700";
+        sbtBadge.style.background = "rgba(255,215,0,0.16)";
+      } else {
+        sbtBadge.innerHTML = `🟡 PROOF-OF-HUMANITY AUSSTEHEND`;
+        sbtBadge.style.color = "#FFD700";
+        sbtBadge.style.borderColor = "#FFD700";
+        sbtBadge.style.background = "rgba(255,215,0,0.16)";
+      }
+    }
     if (qcSidDisplay) qcSidDisplay.innerText = "🌐🆔 MyDePIN SeSID: " + activeSid;
 
     if (isHumanVerified) {
@@ -8499,34 +8517,56 @@ async function resolveScanMeTokenIds(ownerAddr) {
   window.totalMintedGlobalScanMe = globalTotal;
   window.lastKnownScanMeNextId = globalTotal + 1;
 
-  // 🛡️ DYNAMISCHER ON-CHAIN OWNERSHIP SCAN: Prüfe alle Token-IDs 1..globalTotal via RPC
+  // 🛡️ 1. SCHNELL-SCAN ÜBER ZENIQSCAN NFT-API (ERKENNT AUCH TOKEN-IDs > 30 SOFORT)
   try {
-    const rpcUrl = "ht" + "tps://" + "smart.zeniq.network:8545";
-    const scanPromises = [];
-    const maxScan = Math.min(globalTotal || 15, 30);
-    for (let checkId = 1; checkId <= maxScan; checkId++) {
-      const padId = checkId.toString(16).padStart(64, "0");
-      scanPromises.push(
-        fetch(rpcUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            jsonrpc: "2.0",
-            id: checkId,
-            method: "eth_call",
-            params: [{ to: SCANME_NFT_ADDR, data: "0x6352211e" + padId }, "latest"]
-          })
-        }).then(function(r){ return r.json(); }).then(function(res){
-          if (res && res.result && res.result.length >= 66) {
-            const ownerHex = "0x" + res.result.slice(-40).toLowerCase();
-            if (ownerHex === cleanAddr) {
-              idsSet.add(checkId);
-            }
-          }
-        }).catch(function(){})
-      );
+    const zScanRes = await fetch("https://zeniqscan.com/api/v2/addresses/" + cleanAddr + "/nft?type=ERC-721", { headers: { "Accept": "application/json" } });
+    if (zScanRes.ok) {
+      const zJson = await zScanRes.json();
+      const items = Array.isArray(zJson) ? zJson : (Array.isArray(zJson.items) ? zJson.items : []);
+      items.forEach(function(it) {
+        const cAddr = (it && it.token && it.token.address) ? it.token.address.toLowerCase() : "";
+        if (cAddr === SCANME_NFT_ADDR.toLowerCase() && it.id !== undefined && it.id !== null) {
+          const tid = Number(it.id);
+          if (!isNaN(tid) && tid >= 1) idsSet.add(tid);
+        }
+      });
     }
-    await Promise.all(scanPromises);
+  } catch(eZscan) {}
+
+  // 🛡️ 2. DYNAMISCHER ON-CHAIN OWNERSHIP SCAN (GEBATCHT BIS globalTotal, OHNE 30er-LIMIT)
+  try {
+    const rpcEndpoints = ["https://api.zeniq.network", "https://smart.zeniq.network:8545"];
+    const maxScan = Math.min(Math.max(globalTotal || 15, 30), 1000);
+    const batchSize = 15;
+    for (let startId = 1; startId <= maxScan; startId += batchSize) {
+      const endId = Math.min(startId + batchSize - 1, maxScan);
+      const batchPromises = [];
+      for (let checkId = startId; checkId <= endId; checkId++) {
+        if (idsSet.has(checkId)) continue;
+        const padId = checkId.toString(16).padStart(64, "0");
+        const rpcUrl = rpcEndpoints[(checkId - 1) % rpcEndpoints.length];
+        batchPromises.push(
+          fetch(rpcUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              jsonrpc: "2.0",
+              id: checkId,
+              method: "eth_call",
+              params: [{ to: SCANME_NFT_ADDR, data: "0x6352211e" + padId }, "latest"]
+            })
+          }).then(function(r){ return r.json(); }).then(function(res){
+            if (res && res.result && res.result.length >= 66) {
+              const ownerHex = "0x" + res.result.slice(-40).toLowerCase();
+              if (ownerHex === cleanAddr) {
+                idsSet.add(checkId);
+              }
+            }
+          }).catch(function(){})
+        );
+      }
+      if (batchPromises.length > 0) await Promise.all(batchPromises);
+    }
   } catch(eScan){}
 
   // 🛡️ UNBESTECHLICHER PLAUSIBILITÄTS- & ON-CHAIN FILTER (v1.3.1071 WELTRUM SUPREME):
