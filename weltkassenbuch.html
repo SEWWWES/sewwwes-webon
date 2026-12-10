@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="nocturne">
+<title>SeWWWeS.NET — Welt-Kassenbuch der Wahrheit (ZENIQ Smart Chain Audit)</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  color-scheme: dark;
+
+  /* 1. Nocturne :root tokens */
+  --background: #0a101d;
+  --surface-container-low: #0e1626;
+  --surface-container: #111b2e;
+  --surface-container-high: #17243c;
+
+  --on-surface: #f2ece1;
+  --on-surface-variant: #9ba8bf;
+
+  --outline: #384d73;
+  --outline-variant: #21304d;
+
+  --primary: #dfaa5b;
+  --on-primary: #0a101d;
+  --primary-container: #2b261c;
+  --on-primary-container: #f5dcb0;
+  --secondary: #687a99;
+  --tertiary: #7cc4e8;
+  --error: #f27474;
+  --on-error: #1a0606;
+
+  --data-1: #dfaa5b;
+  --data-2: #7cc4e8;
+  --data-3: #52d19c;
+  --data-4: #e07a5f;
+  --data-context: #4a5d80;
+
+  --font-headline: 'EB Garamond', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'JetBrains Mono', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 9999px;
+
+  --hairline: 1px solid var(--outline-variant);
+  --hairline-strong: 1px solid var(--outline);
+  --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+  --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+  --heading-tracking: -0.015em;
+  --label-tracking: 0.06em;
+  --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+  --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+
+  /* 3. Shared tokens */
+  --positive: #52d19c;
+  --warning: #e0a458;
+  --focus: #dfaa5b;
+  --mint-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+  --error-tint: color-mix(in srgb, var(--error) 13%, transparent);
+  --warning-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+
+  /* Dashboard type scale */
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1320px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Header / Hero */
+.hero-header {
+  background-color: var(--background);
+  background-image: var(--brass-glow);
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-lg);
+}
+
+.header-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.coord-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--tertiary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.title {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: var(--display-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.08;
+  color: var(--on-surface);
+  margin: var(--space-sm) 0 0 0;
+}
+
+.title em {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--primary);
+}
+
+.deck-brass {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-top: var(--space-xs);
+}
+
+.lede {
+  color: var(--on-surface-variant);
+  max-width: 72ch;
+  margin: var(--space-sm) 0 0 0;
+  font-size: var(--body-size);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Badges & Chips */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--sky-tint);
+  color: var(--tertiary);
+  border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  line-height: 1.2;
+}
+
+.badge-brass {
+  background: var(--brass-tint);
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+
+.badge-mint {
+  background: var(--mint-tint);
+  color: var(--positive);
+  border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+}
+
+.badge-error {
+  background: var(--error-tint);
+  color: var(--error);
+  border-color: color-mix(in srgb, var(--error) 35%, transparent);
+}
+
+.badge-warning {
+  background: var(--warning-tint);
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 35%, transparent);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  border: var(--hairline-strong);
+  background: transparent;
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out),
+              box-shadow var(--dur-micro) var(--ease-out),
+              transform var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-sm);
+}
+
+.btn-icon-sm {
+  min-height: 32px;
+  min-width: 32px;
+  padding: var(--space-xs);
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.icon-sm { width: 14px; height: 14px; flex-shrink: 0; }
+.icon-md { width: 16px; height: 16px; flex-shrink: 0; }
+
+.btn-active {
+  background: var(--brass-tint);
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+/* Panels */
+.panel {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.panel-low {
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+
+.observation-well {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  font-family: var(--font-label);
+  color: var(--on-surface);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--hairline);
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: var(--headline-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.15;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.section-subtitle {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.kpi-tile {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.kpi-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.kpi-value {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: clamp(1.65rem, 1.35rem + 1vw, 2.2rem);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+
+.kpi-note {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+}
+
+/* 4 Smart Contract Cards */
+.contracts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.contract-card {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out),
+              box-shadow var(--dur-short) var(--ease-out),
+              transform var(--dur-short) var(--ease-out);
+}
+
+.contract-card:hover {
+  background: var(--surface-container-high);
+  transform: translateY(-2px);
+}
+
+.contract-card.is-selected {
+  background: var(--surface-container-high);
+  box-shadow: inset 0 0 0 1.5px var(--primary), var(--panel-highlight);
+}
+
+.contract-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.contract-name {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.contract-address-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+}
+
+.mono-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-label);
+}
+
+.contract-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.contract-desc {
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* Filter Bar */
+.filter-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1.1fr 1fr 1fr auto;
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.field-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.field-input, .field-select {
+  min-height: 44px;
+  background: var(--background);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.875rem;
+  color: var(--on-surface);
+  width: 100%;
+  transition: box-shadow var(--dur-micro) var(--ease-out);
+}
+
+.field-select {
+  padding-right: var(--space-xl);
+  cursor: pointer;
+}
+
+.field-input:focus-visible, .field-select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Main Split Workspace: Ledger + Causal Inspector */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+/* Table */
+.table-scroll {
+  overflow-x: auto;
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  background: var(--background);
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.ledger-table th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-container-low);
+  border-bottom: var(--hairline-strong);
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+
+.ledger-table th button.sort-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.ledger-table th button.sort-btn:hover {
+  color: var(--primary);
+}
+
+.ledger-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--hairline);
+  vertical-align: middle;
+}
+
+.ledger-table tbody tr {
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.ledger-table tbody tr:hover {
+  background: var(--surface-container-low);
+}
+
+.ledger-table tbody tr.is-active-row {
+  background: var(--surface-container-high);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.num-tabular {
+  font-family: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* Causal Graph Rail */
+.causal-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.causal-node-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.causal-node {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.causal-node.is-ok {
+  box-shadow: inset 3px 0 0 var(--positive);
+}
+
+.causal-node.is-warn {
+  box-shadow: inset 3px 0 0 var(--warning);
+}
+
+.causal-node.is-missing {
+  box-shadow: inset 3px 0 0 var(--error);
+}
+
+.causal-connector {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-left: var(--space-md);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Quick Spotlight Pills (Public Brand & Genesis Check) */
+.spotlight-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Charts + Quintiga Panel */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+
+.chart-box {
+  position: relative;
+  min-height: 270px;
+  height: 270px;
+  width: 100%;
+}
+
+.quintiga-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.quintiga-tile {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+}
+
+/* Audit Simulator Drawer / Panel */
+.simulator-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.status-banner {
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.status-banner.is-success {
+  background: var(--mint-tint);
+  border: 1px solid color-mix(in srgb, var(--positive) 40%, transparent);
+  color: var(--positive);
+}
+
+.status-banner.is-error {
+  background: var(--error-tint);
+  border: 1px solid color-mix(in srgb, var(--error) 40%, transparent);
+  color: var(--error);
+}
+
+.status-banner.is-info {
+  background: var(--sky-tint);
+  border: 1px solid color-mix(in srgb, var(--tertiary) 40%, transparent);
+  color: var(--tertiary);
+}
+
+/* JSON Export Well */
+.json-preview {
+  max-height: 280px;
+  overflow: auto;
+  white-space: pre;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Infra Contract Reference Strip */
+.infra-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+
+.infra-item {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+}
+
+.hidden { display: none !important; }
+
+/* Container queries */
+.card-wrapper { container-type: inline-size; }
+
+@container (max-width: 440px) {
+  .quintiga-grid { grid-template-columns: 1fr; }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1080px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workspace-grid { grid-template-columns: 1fr; }
+  .analytics-grid { grid-template-columns: 1fr; }
+  .simulator-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    grid-template-columns: 1fr;
+    padding: var(--space-md);
+    gap: var(--space-md);
+  }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .filter-grid { grid-template-columns: 1fr; }
+  .simulator-grid { grid-template-columns: 1fr; }
+  .quintiga-grid { grid-template-columns: 1fr; }
+  .header-actions { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="page-grid">
+
+  <!-- HERO HEADER -->
+  <header class="hero-header">
+    <div class="header-top">
+      <div>
+        <div class="coord-label">
+          <span>ZENIQ SMART CHAIN (ZSC) · CHAIN-ID 38341 (0x95C5)</span>
+          <span class="badge badge-mint">
+            <i data-lucide="shield-check" style="width:14px;height:14px;" aria-hidden="true"></i>
+            Privacy-by-Design: 0 Klarnamen
+          </span>
+          <span class="badge badge-brass">
+            <i data-lucide="database" style="width:14px;height:14px;" aria-hidden="true"></i>
+            Autark · Unabhängig von index.html
+          </span>
+        </div>
+        <h1 class="title">SeWWWeS.NET — Welt-Kassenbuch der <em>Wahrheit</em></h1>
+        <div class="deck-brass">Kausale On-Chain-Auswertung · 0x-Wallet ↔ 10-Digit SeSID ↔ 4 ZSC Smart Contracts</div>
+        <p class="lede">
+          Dieses eigenständige Prüf- und Analyse-Dashboard verknüpft ausschließlich öffentliche On-Chain-Wahrheit auf der ZENIQ Smart Chain:
+          <code>SeSID</code>, <code>0x</code>-Wallet, <code>.SBT</code>-Domain, <code>SeFID</code>, Token-IDs und ZSC-Blockdaten — ohne Preisgabe individueller Klarnamen oder Geburtsdaten.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" onclick="exportAuditJson('filtered')">
+          <i data-lucide="download" style="width:16px;height:16px;" aria-hidden="true"></i>
+          JSON-Audit Export
+        </button>
+        <button type="button" class="btn" onclick="scrollToSection('section-simulator')">
+          <i data-lucide="plus-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+          On-Chain Prüfung
+        </button>
+        <button type="button" class="btn" id="btn-reset-all" onclick="handleResetAudit(this)">
+          <i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i>
+          Zurücksetzen
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KPI ROW -->
+  <section aria-label="Kassenbuch-Kennzahlen">
+    <div class="kpi-grid">
+      <div class="kpi-tile">
+        <div class="kpi-label">Gefilterte Akteure (0x-Wallets)</div>
+        <div class="kpi-value" id="kpi-wallets">0</div>
+        <div class="kpi-note" id="kpi-sesid-note">0 deterministische 10-Digit SeSID</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">On-Chain Datensätze (4 Verträge)</div>
+        <div class="kpi-value" id="kpi-records">0</div>
+        <div class="kpi-note" id="kpi-records-note">Subdomains · Roots · SeRWA · SeSBT</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Quintiga-Realgüter ($RWA)</div>
+        <div class="kpi-value" id="kpi-rwa">0,00 $RWA</div>
+        <div class="kpi-note" id="kpi-rwa-note">0 m² Land · 0 Bäume · 0,0 g Gold</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Kausale Soulbound-Integrität</div>
+        <div class="kpi-value" id="kpi-integrity">100 %</div>
+        <div class="kpi-note" id="kpi-fees-note">0 ZENIQ Prägegebühren (Treasury)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 ZSC SMART CONTRACTS -->
+  <section aria-label="Die 4 ZENIQ Smart Chain Verträge">
+    <div class="section-header">
+      <h2 class="section-title">1 · Die 4 ZSC Smart Contracts — Kausale Vertrags-Auswahl</h2>
+      <div class="section-subtitle">Klick filtert das gesamte Welt-Kassenbuch nach Vertrag</div>
+    </div>
+    <div class="contracts-grid" id="contracts-grid"></div>
+  </section>
+
+  <!-- CAUSAL FILTER & SEARCH CONSOLE -->
+  <section class="panel" aria-label="Kausal-Filterung und Suche">
+    <div class="section-header">
+      <h2 class="section-title">2 · Kausal-Filterung nach Wallet, SeSID, Vertrag &amp; Marken-Transparenz</h2>
+      <div class="section-subtitle" id="filter-status-label">Alle On-Chain-Einträge aktiv</div>
+    </div>
+
+    <div class="filter-grid">
+      <div class="field-group">
+        <label class="field-label" for="search-input">Suche (SeSID, 0x-Wallet, .SBT, SeFID, Block)</label>
+        <input type="text" id="search-input" class="field-input" placeholder="z. B. 7212697214, bmw.sbt, 0x3e39..." oninput="handleSearchInput(this.value)">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="wallet-filter">Kausal-Filter: 0x-Wallet / Vault</label>
+        <select id="wallet-filter" class="field-select" onchange="handleWalletFilterChange(this.value)">
+          <option value="ALL">Alle Wallets &amp; Vaults</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="category-filter">Entitäts-Klasse (Privacy-Layer)</label>
+        <select id="category-filter" class="field-select" onchange="handleCategoryFilterChange(this.value)">
+          <option value="ALL">Alle Klassen</option>
+          <option value="SOVEREIGN_HUMAN">Souveräne SeSID-Wallets</option>
+          <option value="GENESIS_VAULT">Genesis-Vaults &amp; Wurzeln</option>
+          <option value="CORPORATE_BRAND">Öffentliche Marken-Domains</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="integrity-filter">Kausal-Status</label>
+        <select id="integrity-filter" class="field-select" onchange="handleIntegrityFilterChange(this.value)">
+          <option value="ALL">Alle Status-Stufen</option>
+          <option value="SEALED">Vollständig besiegelt (SeSBT OK)</option>
+          <option value="TRUSTEE">Treuhand / Genesis Vault</option>
+          <option value="ALERT">Kausal-Konflikt (Fehlender Anker)</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <button type="button" class="btn" onclick="clearAllFilters()">
+          <i data-lucide="x" style="width:15px;height:15px;" aria-hidden="true"></i>
+          Filter leeren
+        </button>
+      </div>
+    </div>
+
+    <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--hairline);">
+      <div class="field-label" style="margin-bottom: var(--space-xs);">Schnell-Fokus (Öffentliche Marken- &amp; Genesis-Zusammenhänge)</div>
+      <div class="spotlight-row" id="spotlight-row">
+        <button type="button" class="btn btn-sm" onclick="applySpotlight('bmw.sbt')">
+          <i data-lucide="building-2" style="width:14px;height:14px;" aria-hidden="true"></i>
+          bmw.sbt (Corporate SeROOT)
+        </button>
+        <button type="button" class="btn btn-sm" onclick="applySpotlight('tesla.sbt')">
+          <i data-lucide="building-2" style="width:14px;height:14px;" aria-hidden="true"></i>
+          tesla.sbt (Corporate SeROOT)
+        </button>
+        <button type="button" class="btn btn-sm" onclick="applySpotlight('eigenspende.sbt')">
+          <i data-lucide="landmark" style="width:14px;height:14px;" aria-hidden="true"></i>
+          eigenspende.sbt (Genesis #1)
+        </button>
+        <button type="button" class="btn btn-sm" onclick="applySpotlight('7212697214')">
+          <i data-lucide="key-round" style="width:14px;height:14px;" aria-hidden="true"></i>
+          SeSID 7212697214 (Master-Kette)
+        </button>
+        <button type="button" class="btn btn-sm" onclick="applySpotlight('6384531622')">
+          <i data-lucide="qr-code" style="width:14px;height:14px;" aria-hidden="true"></i>
+          SeSID 6384531622 (ScanToPay / MyQR)
+        </button>
+        <button type="button" class="btn btn-sm" onclick="applySpotlight('0xa6a19eA8a2cFf2e8740981AfA3BbCd7E0D9342Fd')">
+          <i data-lucide="vault" style="width:14px;height:14px;" aria-hidden="true"></i>
+          Allmende Vault (0xa6a1...42Fd)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKSPACE: LEDGER TABLE + CAUSAL INSPECTOR -->
+  <section class="workspace-grid" aria-label="Welt-Kassenbuch und Kausal-Inspektor">
+    <!-- Left: Sortable Ledger Table -->
+    <div class="panel">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">3 · Welt-Kassenbuch — „Wo · Wer · Wie · Was“</h2>
+          <div class="section-subtitle" id="table-count-note">Zeige 0 Einträge</div>
+        </div>
+        <span class="badge">
+          <i data-lucide="mouse-pointer-click" style="width:13px;height:13px;" aria-hidden="true"></i>
+          Zeile wählen für Kausal-Kette
+        </span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th><button type="button" class="sort-btn" onclick="sortBy('contractKey')">Vertrag <span id="sort-contractKey"></span></button></th>
+              <th><button type="button" class="sort-btn" onclick="sortBy('sesid')">SeSID / Rolle <span id="sort-sesid"></span></button></th>
+              <th><button type="button" class="sort-btn" onclick="sortBy('wallet')">0x-Wallet <span id="sort-wallet"></span></button></th>
+              <th><button type="button" class="sort-btn" onclick="sortBy('assetLabel')">.SBT / Token-ID <span id="sort-assetLabel"></span></button></th>
+              <th><button type="button" class="sort-btn" onclick="sortBy('sefid')">SeFID <span id="sort-sefid"></span></button></th>
+              <th><button type="button" class="sort-btn" onclick="sortBy('block')">ZSC Block <span id="sort-block"></span></button></th>
+              <th>Kausal-Check</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="empty-table-state" class="status-banner is-info hidden">
+        <i data-lucide="search-x" style="width:18px;height:18px;flex-shrink:0;" aria-hidden="true"></i>
+        <div>
+          <strong>Keine On-Chain-Einträge für diesen Filter gefunden.</strong><br>
+          Entfernen Sie einen Suchbegriff oder setzen Sie die Vertrags- bzw. Wallet-Filterung zurück.
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Causal Chain Inspector -->
+    <aside class="panel causal-rail" aria-label="Kausal-Inspektor">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Kausal-Inspektor</h2>
+          <div class="section-subtitle" id="inspector-subtitle">Wallet &amp; SeSID Verknüpfung</div>
+        </div>
+        <span class="badge badge-brass" id="inspector-badge">LIVE-KETTE</span>
+      </div>
+
+      <div id="inspector-content"></div>
+
+      <!-- Deterministic Normalization & JSON-RPC Read-Only Inspector -->
+      <div class="panel-low">
+        <div class="field-label" style="margin-bottom: var(--space-xs);">On-Chain .toLowerCase() &amp; ZSC RPC-Abfrage</div>
+        <div id="rpc-preview" class="observation-well" style="font-size:0.75rem; overflow-x:auto; white-space:pre-wrap; word-break:break-all;"></div>
+        <div style="display:flex; gap:var(--space-sm); margin-top:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" onclick="copyRpcPayload()">
+            <i data-lucide="copy" style="width:14px;height:14px;" aria-hidden="true"></i>
+            RPC-Payload kopieren
+          </button>
+          <span id="rpc-copy-feedback" class="badge badge-mint hidden">Kopiert</span>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ANALYTICS: CHART + QUINTIGA & WALLET SUMMARY -->
+  <section class="analytics-grid" aria-label="Vertragsverteilung und Quintiga-Deckung">
+    <div class="panel">
+      <div class="section-header">
+        <h2 class="section-title">4 · On-Chain Verteilung nach Smart Contract</h2>
+        <div class="section-subtitle">Aktuelle Filter-Auswertung</div>
+      </div>
+      <div class="chart-box">
+        <canvas id="contractChart"></canvas>
+      </div>
+    </div>
+
+    <div class="panel card-wrapper">
+      <div class="section-header">
+        <h2 class="section-title">Quintiga-Realgut-Deckung &amp; ZSC-Anker</h2>
+        <div class="section-subtitle">100 $WWW = 1,00 $RWA = 10 : 1 : 0,1 : 1</div>
+      </div>
+      <div class="quintiga-grid" id="quintiga-grid">
+        <div class="quintiga-tile">
+          <div class="kpi-label">SmartEarthLand</div>
+          <div class="num-tabular" style="font-size:1.35rem; color:var(--positive);" id="q-land">0 m²</div>
+          <div class="section-subtitle">10,0 m² Mutterboden / $RWA</div>
+        </div>
+        <div class="quintiga-tile">
+          <div class="kpi-label">DiGaBodhiTree</div>
+          <div class="num-tabular" style="font-size:1.35rem; color:var(--positive);" id="q-trees">0 Bäume</div>
+          <div class="section-subtitle">1 Baumpatenschaft / $RWA</div>
+        </div>
+        <div class="quintiga-tile">
+          <div class="kpi-label">SmartEarthGold</div>
+          <div class="num-tabular" style="font-size:1.35rem; color:var(--primary);" id="q-gold">0,00 g</div>
+          <div class="section-subtitle">0,10 g Feingold / $RWA</div>
+        </div>
+        <div class="quintiga-tile">
+          <div class="kpi-label">DigaMbase DePIN</div>
+          <div class="num-tabular" style="font-size:1.35rem; color:var(--tertiary);" id="q-nodes">0 Nodes</div>
+          <div class="section-subtitle">1 AX1/NX1 Nodelink / $RWA</div>
+        </div>
+      </div>
+      <div class="observation-well" style="margin-top:var(--space-md); font-size:0.78rem; line-height:1.5;">
+        <strong>TrustProxy &amp; Anti-Quishing Gesetz:</strong> Jede <code>SeSID.Wunschname.SBT</code> trägt die 10-stellige <code>SeSID</code> linksbündig und erfordert im Smart Contract zwingend <code>©️MySoulbound.NFT balanceOf(owner) &gt; 0</code>. Öffentliche Marken-Domains wie <code>bmw.sbt</code> werden in <code>SeDNSRootRegistryV3</code> mit <code>isCorporate = true</code> geführt und erst über <code>transferDomain()</code> an verifizierte Partner-Wallets delegiert.
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE AUDIT SIMULATOR & CAUSALITY CHECKER -->
+  <section class="panel" id="section-simulator" aria-label="Eigenständige Kausalitäts-Prüfung">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">5 · On-Chain Kausalitäts-Simulator &amp; Prüfeintrag hinzufügen</h2>
+        <div class="section-subtitle">Testet Smart-Contract-Regeln (1 Wallet = 1 SeSID, SeSBT-Voraussetzung, .toLowerCase())</div>
+      </div>
+      <span class="badge badge-mint">Speichert lokal über Notebook-API</span>
+    </div>
+
+    <div class="simulator-grid">
+      <div class="field-group">
+        <label class="field-label" for="sim-contract">Ziel-Smart-Contract</label>
+        <select id="sim-contract" class="field-select">
+          <option value="SUBDOMAIN">SeSID.Wunschname.SBT (0x05e7...Ac02)</option>
+          <option value="ROOT">SeROOT.SBT Root-Domain (0xf561...6044)</option>
+          <option value="SERWA">©️ScanMe.NFT / SeRWA (0xf0c5...4881)</option>
+          <option value="SESBT">©️MySoulbound.NFT / SeSBT (0x27eF...6a34)</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="sim-wallet">0x-Wallet-Adresse</label>
+        <input type="text" id="sim-wallet" class="field-input" placeholder="0x..." value="0x8F4a2019C03e14B29D11a904e5C8A22B9177d410">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="sim-sesid">10-stellige SeSID</label>
+        <input type="text" id="sim-sesid" class="field-input" placeholder="z. B. 5510928374" value="5510928374">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="sim-domain">Wunschname / Domain / Token-Notiz</label>
+        <input type="text" id="sim-domain" class="field-input" placeholder="z. B. SolarHof oder allianz.sbt" value="SolarHof">
+      </div>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); margin-top:var(--space-md); align-items:center;">
+      <button type="button" class="btn btn-primary" onclick="runCausalSimulation(true)">
+        <i data-lucide="cpu" style="width:16px;height:16px;" aria-hidden="true"></i>
+        Prüfen &amp; ins Kassenbuch aufnehmen
+      </button>
+      <button type="button" class="btn" onclick="runCausalSimulation(false)">
+        <i data-lucide="flask-conical" style="width:16px;height:16px;" aria-hidden="true"></i>
+        Nur Smart-Contract-Regel testen
+      </button>
+      <button type="button" class="btn btn-sm" onclick="loadConflictDemo()">
+        Demo: Fehlender SeSBT-Anker testen
+      </button>
+    </div>
+
+    <div id="sim-feedback" class="status-banner is-info hidden"></div>
+  </section>
+
+  <!-- JSON EXPORT & HASH VERIFICATION -->
+  <section class="panel" aria-label="JSON-Export und Unmanipulierbarkeit">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">6 · Transparenter JSON-Export &amp; SHA-256 Integritäts-Siegel</h2>
+        <div class="section-subtitle">Privacy-by-Design Bereinigung · Geeignet für Web3 &amp; Web2 Prüfstellen</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" onclick="exportAuditJson('filtered')">
+          <i data-lucide="file-json" style="width:14px;height:14px;" aria-hidden="true"></i>
+          Gefilterten Export laden
+        </button>
+        <button type="button" class="btn btn-sm" onclick="exportAuditJson('all')">
+          Gesamtes Kassenbuch laden
+        </button>
+        <button type="button" class="btn btn-sm" onclick="copyJsonPreview()">
+          <i data-lucide="copy" style="width:14px;height:14px;" aria-hidden="true"></i>
+          JSON kopieren
+        </button>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:center; margin-bottom:var(--space-sm);">
+      <span class="badge badge-mint" id="json-hash-badge">SHA-256: wird berechnet…</span>
+      <span class="badge" id="json-scope-badge">Umfang: Gefilterte Ansicht</span>
+      <span id="json-action-feedback" class="badge badge-brass hidden"></span>
+    </div>
+
+    <pre class="observation-well json-preview" id="json-preview"></pre>
+  </section>
+
+  <!-- SUPPORTING ZSC ECOSYSTEM CONTRACTS & SOURCES -->
+  <section class="panel-low" aria-label="Gekoppelte ZSC Infrastruktur-Verträge">
+    <div class="section-header">
+      <h2 class="section-title" style="font-size:var(--subhead-size);">Gekoppelte ZSC-Infrastruktur &amp; Quellen-Nachweis</h2>
+      <div class="section-subtitle">ZENIQ Smart Chain Mainnet · zeniqscan.com · api.zeniq.network</div>
+    </div>
+    <div class="infra-grid">
+      <div class="infra-item">
+        <div class="kpi-label">SeVaultDistributor v1.4</div>
+        <div class="mono-truncate" title="0x56DD96d50d6094B51ACe6488a40D6B43f5EDe1F2">0x56DD96d50d6094B51ACe6488a40D6B43f5EDe1F2</div>
+      </div>
+      <div class="infra-item">
+        <div class="kpi-label">SmartEarthLandRWA ($RWA)</div>
+        <div class="mono-truncate" title="0xF1A5D0bAd2375d202A1BDCE4505dBceD929F7c22">0xF1A5D0bAd2375d202A1BDCE4505dBceD929F7c22</div>
+      </div>
+      <div class="infra-item">
+        <div class="kpi-label">$WWW Token ($1.00 Peg)</div>
+        <div class="mono-truncate" title="0xD979C1DA93EA9013a010CAA31C71D7f04FfA0497">0xD979C1DA93EA9013a010CAA31C71D7f04FfA0497</div>
+      </div>
+      <div class="infra-item">
+        <div class="kpi-label">$KYC Zündschlüssel</div>
+        <div class="mono-truncate" title="0xeeE15e47440A0Ed4bdC21a0988f2120923718192">0xeeE15e47440A0Ed4bdC21a0988f2120923718192</div>
+      </div>
+      <div class="infra-item">
+        <div class="kpi-label">ZeniqSwap Router</div>
+        <div class="mono-truncate" title="0x7963c1bd24E4511A0b14bf148F93e2556AFe3C27">0x7963c1bd24E4511A0b14bf148F93e2556AFe3C27</div>
+      </div>
+      <div class="infra-item">
+        <div class="kpi-label">ZSC RPC-Endpunkte</div>
+        <div class="mono-truncate">zsc.nomo.rest · api.zeniq.network</div>
+      </div>
+    </div>
+    <p class="lede" style="font-size:0.8rem; margin-top:var(--space-md);">
+      Quellenbasis: SeWWWeS.NET System-Spezifikation v3.0.001, SeWWWeSSovereignDomainRegistryV21 (ZSC Block 41447734),
+      SeDNSRootRegistryV3, ScanMeNFT (SeRWA), SeVaultDistributor v1.4, SmartEarthLandRWA &amp; NomoApp WebOn-Kit Architektur.
+      Alle angezeigten Identitäten entsprechen striktem Privacy-by-Design ohne personenbezogene Klarnamen.
+    </p>
+  </section>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+/* ============================================================================
+   SeWWWeS.NET — Welt-Kassenbuch der Wahrheit (ZSC Chain-ID 38341)
+   ============================================================================ */
+
+const CONTRACTS = {
+  SUBDOMAIN: {
+    key: `SUBDOMAIN`,
+    shortName: `SeSID.Wunschname.SBT`,
+    contractName: `SeWWWeSSovereignDomainRegistryV21`,
+    address: `0x05e7155473660ee3518Cd9E8001bF6a90d61Ac02`,
+    symbol: `SeDNS (.SBT)`,
+    transferRule: `Soulbound (Transfer revert)`,
+    feeLabel: `20 ZENIQ (~1 USD)`,
+    blockRef: `41447734`,
+    txHash: `0x1ed3866c8a4d04fc3cbbe1cade51f041e0b36a7f2e11ca5034b762e2ae675ddf`,
+    prerequisite: `©️MySoulbound.NFT balanceOf > 0`,
+    rpcMethod: `resolveSubdomainToAddress(string)`,
+    description: `Unübertragbare Web3-Subdomains im Format [10-Digit-SeSID].[Wunschname].SBT. Erzwingt linksbündigen Anti-Quishing-Schutz und .toLowerCase() Auflösung.`
+  },
+  ROOT: {
+    key: `ROOT`,
+    shortName: `SeROOT.SBT`,
+    contractName: `SeDNSRootRegistryV3`,
+    address: `0xf561ba8A836793dAEdb1f8a9DbDB479a52916044`,
+    symbol: `SeROOT`,
+    transferRule: `Übertragbar (transferDomain)`,
+    feeLabel: `20 ZENIQ (ROOT_MINT_FEE)`,
+    blockRef: `ZSC Mainnet (38341)`,
+    txHash: `—`,
+    prerequisite: `Autorisierte Creator-Wallet / Treasury`,
+    rpcMethod: `resolveRoot(string)`,
+    description: `Hoheitliches Schöpfer- & Markenregister für reine .sbt Top-Wurzeln (eigenspende.sbt, smartearthworld.sbt, bmw.sbt, tesla.sbt).`
+  },
+  SERWA: {
+    key: `SERWA`,
+    shortName: `©️ScanMe.NFT`,
+    contractName: `ScanMeNFT`,
+    address: `0xf0c50Be74969E6c07b5C5D5AE31294e6a4a14881`,
+    symbol: `SeRWA`,
+    transferRule: `ERC-721 Übertragbar`,
+    feeLabel: `100 $WWW = 1,00 $RWA`,
+    blockRef: `ZSC Mainnet (38341)`,
+    txHash: `—`,
+    prerequisite: `IdentityDNA (SeSID + SeFID)`,
+    rpcMethod: `getIdentityDNA(uint256)`,
+    description: `Frei handelbares Realgut- & Utility-Eigensiegel nach der Quintiga-Norm (10 m² Land, 1 BodhiTree, 0,1 g Gold, 1 DigaMbase Nodelink).`
+  },
+  SESBT: {
+    key: `SESBT`,
+    shortName: `©️MySoulbound.NFT`,
+    contractName: `MySoulboundNFT`,
+    address: `0x27eF0A7CE72a3963c02837408bc50E7549926a34`,
+    symbol: `SeSBT`,
+    transferRule: `Non-Transferable (Soulbound)`,
+    feeLabel: `Zwillings-Prägung mit ©️ScanMe.NFT`,
+    blockRef: `ZSC Mainnet (38341)`,
+    txHash: `—`,
+    prerequisite: `Original-Schöpfer-Wallet eines ©️ScanMe.NFT`,
+    rpcMethod: `balanceOf(address)`,
+    description: `Der unübertragbare Seelen-Anker des Menschen. Bindet 10-stellige SeSID und SeFID dauerhaft an die Ersteller-Wallet.`
+  }
+};
+
+const WALLETS = [
+  {
+    address: `0x3e39dbD7EE545904E428E6f624d9FFEA507Ae11E`,
+    shortLabel: `0x3e39...Ae11E · TREASURY_VAULT`,
+    role: `SmartEarthWorld Treasury Vault`,
+    sesid: `—`,
+    sefid: `9999999999`,
+    category: `GENESIS_VAULT`
+  },
+  {
+    address: `0xa6a19eA8a2cFf2e8740981AfA3BbCd7E0D9342Fd`,
+    shortLabel: `0xa6a1...342Fd · ALLMENDE_VAULT`,
+    role: `SmartEarthFamily Allmende Vault`,
+    sesid: `—`,
+    sefid: `9999999999`,
+    category: `GENESIS_VAULT`
+  },
+  {
+    address: `0x7E28CAb3978Baf2F5d3C5d5b58f0Bf1e979f707E`,
+    shortLabel: `0x7E28...f707E · SeSID 7212697214`,
+    role: `MASTER_KYC_ISSUER & Genesis Creator`,
+    sesid: `7212697214`,
+    sefid: `9999999999`,
+    category: `SOVEREIGN_HUMAN`
+  },
+  {
+    address: `0x3ba96a7F5532B9cfdf5483774F7Cbc96d80F22a3`,
+    shortLabel: `0x3ba9...F22a3 · SeSID 6384531622`,
+    role: `V21 Subdomain Deployer & Pay-Gateway`,
+    sesid: `6384531622`,
+    sefid: `9999999999`,
+    category: `SOVEREIGN_HUMAN`
+  },
+  {
+    address: `0x2B44d023890415320E3C350454839488fD33265C`,
+    shortLabel: `0x2B44...3265C · SeSID 2464012987`,
+    role: `SeROOT Registry Deployer`,
+    sesid: `2464012987`,
+    sefid: `9999999999`,
+    category: `SOVEREIGN_HUMAN`
+  },
+  {
+    address: `0x90cA10b5185BD65ebf6d6374CCE232bc92dDDaBB`,
+    shortLabel: `0x90cA...DDaBB · Creator-Wallet #2`,
+    role: `Autorisierte Creator-Wallet #2`,
+    sesid: `—`,
+    sefid: `9999999999`,
+    category: `GENESIS_VAULT`
+  }
+];
+
+const BASE_RECORDS = [
+  /* Contract 2: SeROOT.SBT */
+  {
+    id: `root-1`,
+    contractKey: `ROOT`,
+    tokenId: `#1`,
+    sesid: `—`,
+    sefid: `9999999999`,
+    wallet: `0x3e39dbD7EE545904E428E6f624d9FFEA507Ae11E`,
+    roleTag: `TREASURY_VAULT (Genesis)`,
+    category: `GENESIS_VAULT`,
+    assetLabel: `eigenspende.sbt`,
+    isCorporate: false,
+    rwaUnits: 0,
+    feeZeniq: 20,
+    block: `ZSC-38341`,
+    txHash: `SeDNSRootRegistryV3`,
+    integrity: `TRUSTEE`,
+    note: `Primärer Genesis-Einzahlungspfad (Token #1 im Schöpfungs-Leitfaden; verbundener Vault-Hinweis 0x3e39b9...8ce11e).`,
+    isCustom: false
+  },
+  {
+    id: `root-2`,
+    contractKey: `ROOT`,
+    tokenId: `#2`,
+    sesid: `—`,
+    sefid: `9999999999`,
+    wallet: `0x3e39dbD7EE545904E428E6f624d9FFEA507Ae11E`,
+    roleTag: `TREASURY_VAULT (Genesis)`,
+    category: `GENESIS_VAULT`,
+    assetLabel: `smartearthworld.sbt`,
+    isCorporate: false,
+    rwaUnits: 0,
+    feeZeniq: 20,
+    block: `ZSC-38341`,
+    txHash: `SeDNSRootRegistryV3`,
+    integrity: `TRUSTEE`,
+    note: `Globales Dach der dezentralen Zivilisation & SmartEarthWorld-Anker.`,
+    isCustom: false
+  },
+  {
+    id: `root-3`,
+    contractKey: `ROOT`,
+    tokenId: `#3`,
+    sesid: `—`,
+    sefid: `9999999999`,
+    wallet: `0x3e39dbD7EE545904E428E6f624d9FFEA507Ae11E`,
+    roleTag: `TREASURY_VAULT (Genesis)`,
+    category: `GENESIS_VAULT`,
+    assetLabel: `world.sbt`,
+    isCorporate: false,
+    rwaUnits: 0,
+    feeZeniq: 20,
+    block: `ZSC-38341`,
+    txHash: `SeDNSRootRegistryV3`,
+    integrity: `TRUSTEE`,
+    note: `Dezentraler Welt- und Völker-Anker für universelle Selbstbestimmung.`,
+    isCustom: false
+  },
+  {
+    id: `root-4`,
+    contractKey: `ROOT`,
+    tokenId: `#4`,
+    sesid: `—`,
+    sefid: `9999999999`,
+    wallet: `0x3e39dbD7EE545904E428E6f624d9FFEA507Ae11E`,
+    roleTag: `TREASURY_VAULT (Genesis)`,
+    category: `GENESIS_VAULT`,
+    assetLabel: `treasury.sbt`,
+    isCorporate: false,
+    rwaUnits: 0,
+    feeZeniq: 20,
+    block: `ZSC-38341`,
+    txHash: `SeDNSRootRegistryV3`,
+    integrity: `TRUSTEE`,
+    note: `Unantastbarer Werte-Tresor zur Deckung realer Gemeinschaftswerte.`,
+    isCustom: false
+  },
+  {
+    id: `root-bmw`,
+    contractKey: `ROOT`,
+    tokenId: `Corp #B2B-1`,
+    sesid: `—`,
+    sefid: `9999999999`,
+    wallet: `0x3e39dbD7EE545904E428E6f624d9FFEA507Ae11E`,
+    roleTag: `CORPORATE_ALLIANCE (Treuhand)`,
+    category: `CORPORATE_BRAND`,
+    assetLabel: `bmw.sbt`,
+    isCorporate: true,
+    rwaUnits: 0,
+    feeZeniq: 20,
+    block: `ZSC-38341`,
+    txHash: `SeDNSRootRegistryV3`,
+    integrity: `TRUSTEE`,
+    note: `Öffentliche Marken-Domain (isCorporate = true). Im Treasury-Schutz bis zur offiziellen Übertragung per transferDomain("bmw", partnerWallet).`,
+    isCustom: false
+  },
+  {
+    id: `root-tesla`,
+    contractKey: `ROOT`,
+    tokenId: `Corp #B2B-2`,
+    sesid: `—`,
+    sefid: `9999999999`,
+    wallet: `0x3e39dbD7EE545904E428E6f624d9FFEA507Ae11E`,
+    roleTag: `CORPORATE_ALLIANCE (Treuhand)`,
+    category: `CORPORATE_BRAND`,
+    assetLabel: `tesla.sbt`,
+    isCorporate: true,
+    rwaUnits: 0,
+    feeZeniq: 20,
+    block: `ZSC-38341`,
+    txHash: `SeDNSRootRegistryV3`,
+    integrity: `TRUSTEE`,
+    note: `Öffentliche Marken-Domain (isCorporate = true). Geschützte Root-Reservierung gegen Marken-Squatting.`,
+    isCustom: false
+  },
+  {
+    id: `root-allmende`,
+    contractKey: `ROOT`,
+    tokenId: `Vault-Auth`,
+    sesid: `—`,
+    sefid: `9999999999`,
+    wallet: `0xa6a19eA8a2cFf2e8740981AfA3BbCd7E0D9342Fd`,
+    roleTag: `ALLMENDE_VAULT (Creator-Auth)`,
+    category: `GENESIS_VAULT`,
+    assetLabel: `ALLMENDE_VAULT (isCreatorWallet = true)`,
+    isCorporate: false,
+    rwaUnits: 0,
+    feeZeniq: 0,
+    block: `ZSC-38341`,
+    txHash: `SeDNSRootRegistryV3`,
+    integrity: `TRUSTEE`,
+    note: `SmartEarthFamily Allmende Vault; im SeDNSRootRegistryV3 Constructor als autorisierte Schöpfer-Instanz verankert.`,
+    isCustom: false
+  },
+
+  /* Contract 4: ©️MySoulbound.NFT / SeSBT */
+  {
+    id: `sesbt-7212697214`,
+    contractKey: `SESBT`,
+    tokenId: `SeSBT #1`,
+    sesid: `7212697214`,
+    sefid: `9999999999`,
+    wallet: `0x7E28CAb3978Baf2F5d3C5d5b58f0Bf1e979f707E`,
+    roleTag: `MASTER_KYC_ISSUER`,
+    category: `SOVEREIGN_HUMAN`,
+    assetLabel: `©️MySoulbound.NFT (balanceOf = 1)`,
+    isCorporate: false,
+    rwaUnits: 0,
+    feeZeniq: 0,
+    block: `ZSC-38341`,
+    txHash: `0x27eF...6a34`,
+    integrity: `SEALED`,
+    note: `Unübertragbarer Seelen-Anker für SeSID 7212697214. Schaltet Subdomain-Prägung frei.`,
+    isCustom: false
+  },
+  {
+    id: `sesbt-6384531622`,
+    contractKey: `SESBT`,
+    tokenId: `SeSBT #2`,
+    sesid: `6384531622`,
+    sefid: `9999999999`,
+    wallet: `0x3ba96a7F5532B9cfdf5483774F7Cbc96d80F22a3`,
+    roleTag: `V21_DEPLOYER_ENTITY`,
+    category: `SOVEREIGN_HUMAN`,
+    assetLabel: `©️MySoulbound.NFT (balanceOf = 1)`,
+    isCorporate: false,
+    rwaUnits: 0,
+    feeZeniq: 0,
+    block: `ZSC-38341`,
+    txHash: `0x27eF...6a34`,
+    integrity: `SEALED`,
+    note: `Unübertragbarer Seelen-Anker für SeSID 6384531622.`,
+    isCustom: false
+  },
+  {
+    id: `sesbt-2464012987`,
+    contractKey: `SESBT`,
+    tokenId: `SeSBT #3`,
+    sesid: `2464012987`,
+    sefid: `9999999999`,
+    wallet: `0x2B44d023890415320E3C350454839488fD33265C`,
+    roleTag: `ROOT_DEPLOYER_ENTITY`,
+    category: `SOVEREIGN_HUMAN`,
+    assetLabel: `©️MySoulbound.NFT (balanceOf = 1)`,
+    isCorporate: false,
+    rwaUnits: 0,
+    feeZeniq: 0,
+    block: `ZSC-38341`,
+    txHash: `0x27eF...6a34`,
+    integrity: `SEALED`,
+    note: `Unübertragbarer Seelen-Anker für SeSID 2464012987.`,
+    isCustom: false
+  },
+
+  /* Contract 3: ©️ScanMe.NFT / SeRWA */
+  {
+    id: `serwa-7212697214`,
+    contractKey: `SERWA`,
+    tokenId: `SeRWA #1`,
+    sesid: `7212697214`,
+    sefid: `9999999999`,
+    wallet: `0x7E28CAb3978Baf2F5d3C5d5b58f0Bf1e979f707E`,
+    roleTag: `MASTER_KYC_ISSUER`,
+    category: `SOVEREIGN_HUMAN`,
+    assetLabel: `©️ScanMe.NFT · 1,00 $RWA (IdentityDNA)`,
+    isCorporate: false,
+    rwaUnits: 1.0,
+    feeZeniq: 0,
+    block: `ZSC-38341`,
+    txHash: `0xf0c5...4881`,
+    integrity: `SEALED`,
+    note: `Zwillings-Prägung mit SeSBT #1; Quintiga-Deckung: 10 m² Land, 1 BodhiTree, 0,10 g Gold, 1 Nodelink.`,
+    isCustom: false
+  },
+  {
+    id: `serwa-6384531622`,
+    contractKey: `SERWA`,
+    tokenId: `SeRWA #2`,
+    sesid: `6384531622`,
+    sefid: `9999999999`,
+    wallet: `0x3ba96a7F5532B9cfdf5483774F7Cbc96d80F22a3`,
+    roleTag: `V21_DEPLOYER_ENTITY`,
+    category: `SOVEREIGN_HUMAN`,
+    assetLabel: `©️ScanMe.NFT · 1,00 $RWA (IdentityDNA)`,
+    isCorporate: false,
+    rwaUnits: 1.0,
+    feeZeniq: 0,
+    block: `ZSC-38341`,
+    txHash: `0xf0c5...4881`,
+    integrity: `SEALED`,
+    note: `Handelbares Realgut-Eigensiegel (IdentityDNA sid=6384531622, fid=9999999999).`,
+    isCustom: false
+  },
+  {
+    id: `serwa-2464012987`,
+    contractKey: `SERWA`,
+    tokenId: `SeRWA #3`,
+    sesid: `2464012987`,
+    sefid: `9999999999`,
+    wallet: `0x2B44d023890415320E3C350454839488fD33265C`,
+    roleTag: `ROOT_DEPLOYER_ENTITY`,
+    category: `SOVEREIGN_HUMAN`,
+    assetLabel: `©️ScanMe.NFT · 1,00 $RWA (IdentityDNA)`,
+    isCorporate: false,
+    rwaUnits: 1.0,
+    feeZeniq: 0,
+    block: `ZSC-38341`,
+    txHash: `0xf0c5...4881`,
+    integrity: `SEALED`,
+    note: `Handelbares Realgut-Eigensiegel (IdentityDNA sid=2464012987, fid=9999999999).`,
+    isCustom: false
+  },
+
+  /* Contract 1: SeSID.Wunschname.SBT */
+  {
+    id: `sub-7212697214-sewwwes`,
+    contractKey: `SUBDOMAIN`,
+    tokenId: `Sub #1`,
+    sesid: `7212697214`,
+    sefid: `9999999999`,
+    wallet: `0x7E28CAb3978Baf2F5d3C5d5b58f0Bf1e979f707E`,
+    roleTag: `MASTER_KYC_ISSUER`,
+    category: `SOVEREIGN_HUMAN`,
+    assetLabel: `7212697214.SeWWWeS.SBT`,
+    isCorporate: false,
+    rwaUnits: 0,
+    feeZeniq: 20,
+    block: `41447734`,
+    txHash: `0x1ed3866c8a4d04fc3cbbe1cade51f041e0b36a7f2e11ca5034b762e2ae675ddf`,
+    integrity: `SEALED`,
+    note: `Soulbound Gateway-Subdomain. TrustProxy-Verifikation über SeSBT #1 aktiv.`,
+    isCustom: false
+  },
+  {
+    id: `sub-6384531622-scantopay`,
+    contractKey: `SUBDOMAIN`,
+    tokenId: `Sub #2`,
+    sesid: `6384531622`,
+    sefid: `9999999999`,
+    wallet: `0x3ba96a7F5532B9cfdf5483774F7Cbc96d80F22a3`,
+    roleTag: `V21_DEPLOYER_ENTITY`,
+    category: `SOVEREIGN_HUMAN`,
+    assetLabel: `6384531622.ScanToPay.SBT`,
+    isCorporate: false,
+    rwaUnits: 0,
+    feeZeniq: 20,
+    block: `41447734`,
+    txHash: `0x1ed3866c8a4d04fc3cbbe1cade51f041e0b36a7f2e11ca5034b762e2ae675ddf`,
+    integrity: `SEALED`,
+    note: `©️SePay Zahlungs-Gateway-Subdomain; 10-Digit SeSID linksbündig gegen Quishing.`,
+    isCustom: false
+  },
+  {
+    id: `sub-6384531622-myqr`,
+    contractKey: `SUBDOMAIN`,
+    tokenId: `Sub #3`,
+    sesid: `6384531622`,
+    sefid: `9999999999`,
+    wallet: `0x3ba96a7F5532B9cfdf5483774F7Cbc96d80F22a3`,
+    roleTag: `V21_DEPLOYER_ENTITY`,
+    category: `SOVEREIGN_HUMAN`,
+    assetLabel: `6384531622.MyQR.SBT`,
+    isCorporate: false,
+    rwaUnits: 0,
+    feeZeniq: 20,
+    block: `41447734`,
+    txHash: `0x1ed3866c8a4d04fc3cbbe1cade51f041e0b36a7f2e11ca5034b762e2ae675ddf`,
+    integrity: `SEALED`,
+    note: `©️MyQR.NFT dynamischer Web3-Pass-Endpunkt.`,
+    isCustom: false
+  },
+  {
+    id: `sub-6384531622-wunderwerk`,
+    contractKey: `SUBDOMAIN`,
+    tokenId: `Sub #4`,
+    sesid: `6384531622`,
+    sefid: `9999999999`,
+    wallet: `0x3ba96a7F5532B9cfdf5483774F7Cbc96d80F22a3`,
+    roleTag: `V21_DEPLOYER_ENTITY`,
+    category: `SOVEREIGN_HUMAN`,
+    assetLabel: `6384531622.Wunderwerk.SBT`,
+    isCorporate: false,
+    rwaUnits: 0,
+    feeZeniq: 20,
+    block: `41447734`,
+    txHash: `0x1ed3866c8a4d04fc3cbbe1cade51f041e0b36a7f2e11ca5034b762e2ae675ddf`,
+    integrity: `SEALED`,
+    note: `Persönliche Soulbound Wunsch-Subdomain im Format [SeSID].[Wunschname].SBT.`,
+    isCustom: false
+  },
+  {
+    id: `sub-2464012987-secall`,
+    contractKey: `SUBDOMAIN`,
+    tokenId: `Sub #5`,
+    sesid: `2464012987`,
+    sefid: `9999999999`,
+    wallet: `0x2B44d023890415320E3C350454839488fD33265C`,
+    roleTag: `ROOT_DEPLOYER_ENTITY`,
+    category: `SOVEREIGN_HUMAN`,
+    assetLabel: `2464012987.SeCall.SBT`,
+    isCorporate: false,
+    rwaUnits: 0,
+    feeZeniq: 20,
+    block: `41447734`,
+    txHash: `0x1ed3866c8a4d04fc3cbbe1cade51f041e0b36a7f2e11ca5034b762e2ae675ddf`,
+    integrity: `SEALED`,
+    note: `P2P SeCall WebRTC Endpunkt-Subdomain, gebunden an SeSBT #3.`,
+    isCustom: false
+  }
+];
+
+/* Application State */
+const appState = {
+  selectedContract: `ALL`,
+  searchQuery: ``,
+  selectedWallet: `ALL`,
+  selectedCategory: `ALL`,
+  selectedIntegrity: `ALL`,
+  sortField: `contractKey`,
+  sortAsc: true,
+  selectedRecordId: `sub-7212697214-sewwwes`,
+  customRecords: [],
+  exportScope: `filtered`,
+  chartInstance: null
+};
+
+function getAllRecords() {
+  return BASE_RECORDS.concat(appState.customRecords);
+}
+
+function getCssToken(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function shortenAddr(addr) {
+  if (!addr || addr.length < 12) return addr || `—`;
+  return addr.slice(0, 8) + `…` + addr.slice(-6);
+}
+
+function escapeHtml(str) {
+  return String(str == null ? `` : str)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`)
+    .replace(/'/g, `&#39;`);
+}
+
+function getFilteredRecords() {
+  const q = appState.searchQuery.trim().toLowerCase();
+  const list = getAllRecords().filter(function(rec) {
+    if (appState.selectedContract !== `ALL` && rec.contractKey !== appState.selectedContract) return false;
+    if (appState.selectedWallet !== `ALL` && rec.wallet.toLowerCase() !== appState.selectedWallet.toLowerCase()) return false;
+    if (appState.selectedCategory !== `ALL` && rec.category !== appState.selectedCategory) return false;
+    if (appState.selectedIntegrity !== `ALL` && rec.integrity !== appState.selectedIntegrity) return false;
+    if (q) {
+      const haystack = [
+        rec.sesid,
+        rec.wallet,
+        rec.assetLabel,
+        rec.sefid,
+        rec.tokenId,
+        rec.block,
+        rec.roleTag,
+        rec.note,
+        CONTRACTS[rec.contractKey] ? CONTRACTS[rec.contractKey].contractName : ``
+      ].join(` `).toLowerCase();
+      if (haystack.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+
+  list.sort(function(a, b) {
+    const f = appState.sortField;
+    const va = String(a[f] || ``).toLowerCase();
+    const vb = String(b[f] || ``).toLowerCase();
+    if (va < vb) return appState.sortAsc ? -1 : 1;
+    if (va > vb) return appState.sortAsc ? 1 : -1;
+    return 0;
+  });
+
+  return list;
+}
+
+function renderContractCards() {
+  const grid = document.getElementById(`contracts-grid`);
+  if (!grid) return;
+
+  const all = getAllRecords();
+  const keys = [`SUBDOMAIN`, `ROOT`, `SERWA`, `SESBT`];
+  let html = ``;
+
+  keys.forEach(function(k) {
+    const c = CONTRACTS[k];
+    const count = all.filter(function(r) { return r.contractKey === k; }).length;
+    const selected = appState.selectedContract === k;
+    html += `
+      <div class="contract-card ${selected ? `is-selected` : ``}" role="button" tabindex="0"
+           onclick="toggleContractFilter('${c.key}')"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleContractFilter('${c.key}');}">
+        <div class="contract-head">
+          <div>
+            <div class="kpi-label">${escapeHtml(c.symbol)}</div>
+            <h3 class="contract-name">${escapeHtml(c.shortName)}</h3>
+          </div>
+          <span class="badge ${selected ? `badge-brass` : ``}">${count} Einträge</span>
+        </div>
+        <div class="contract-address-row">
+          <span class="mono-truncate" title="${escapeHtml(c.address)}">${escapeHtml(c.address)}</span>
+          <button type="button" class="btn btn-icon-sm"
+                  onclick="event.stopPropagation(); copyText('${c.address}', this)" title="Contract-Adresse kopieren" aria-label="Contract-Adresse kopieren">
+            <i data-lucide="copy" class="icon-sm" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="contract-desc">${escapeHtml(c.description)}</p>
+        <div class="contract-meta">
+          <span>${escapeHtml(c.transferRule)}</span>
+          <span>${escapeHtml(c.feeLabel)}</span>
+        </div>
+      </div>
+    `;
+  });
+
+  grid.innerHTML = html;
+}
+
+function populateWalletSelect() {
+  const select = document.getElementById(`wallet-filter`);
+  if (!select) return;
+
+  const seen = {};
+  const options = [];
+  WALLETS.forEach(function(w) {
+    seen[w.address.toLowerCase()] = true;
+    options.push({ address: w.address, label: w.shortLabel });
+  });
+  appState.customRecords.forEach(function(r) {
+    const low = r.wallet.toLowerCase();
+    if (!seen[low]) {
+      seen[low] = true;
+      options.push({
+        address: r.wallet,
+        label: `${shortenAddr(r.wallet)} · ${r.sesid !== `—` ? `SeSID ` + r.sesid : `Custom-Wallet`}`
+      });
+    }
+  });
+
+  let html = `<option value="ALL">Alle Wallets &amp; Vaults (${options.length})</option>`;
+  options.forEach(function(o) {
+    const sel = appState.selectedWallet.toLowerCase() === o.address.toLowerCase() ? `selected` : ``;
+    html += `<option value="${escapeHtml(o.address)}" ${sel}>${escapeHtml(o.label)}</option>`;
+  });
+  select.innerHTML = html;
+}
+
+function renderKpis(filtered) {
+  const walletSet = {};
+  const sesidSet = {};
+  let totalRwa = 0;
+  let totalZeniq = 0;
+  let alertCount = 0;
+
+  filtered.forEach(function(r) {
+    walletSet[r.wallet.toLowerCase()] = true;
+    if (r.sesid && r.sesid !== `—`) sesidSet[r.sesid] = true;
+    totalRwa += Number(r.rwaUnits || 0);
+    totalZeniq += Number(r.feeZeniq || 0);
+    if (r.integrity === `ALERT`) alertCount++;
+  });
+
+  const walletCount = Object.keys(walletSet).length;
+  const sesidCount = Object.keys(sesidSet).length;
+  const integrityPct = filtered.length === 0 ? 100 : Math.round(((filtered.length - alertCount) / filtered.length) * 100);
+
+  const elWallets = document.getElementById(`kpi-wallets`);
+  const elSesidNote = document.getElementById(`kpi-sesid-note`);
+  const elRecords = document.getElementById(`kpi-records`);
+  const elRecordsNote = document.getElementById(`kpi-records-note`);
+  const elRwa = document.getElementById(`kpi-rwa`);
+  const elRwaNote = document.getElementById(`kpi-rwa-note`);
+  const elIntegrity = document.getElementById(`kpi-integrity`);
+  const elFeesNote = document.getElementById(`kpi-fees-note`);
+
+  if (elWallets) elWallets.textContent = String(walletCount);
+  if (elSesidNote) elSesidNote.textContent = `${sesidCount} deterministische 10-Digit SeSID`;
+  if (elRecords) elRecords.textContent = String(filtered.length);
+  if (elRecordsNote) elRecordsNote.textContent = `von ${getAllRecords().length} Kassenbuch-Ankern`;
+  if (elRwa) elRwa.textContent = totalRwa.toFixed(2).replace(`.`, `,`) + ` $RWA`;
+  if (elRwaNote) {
+    const sqm = (totalRwa * 10).toFixed(0);
+    const trees = (totalRwa * 1).toFixed(0);
+    const gold = (totalRwa * 0.1).toFixed(2).replace(`.`, `,`);
+    elRwaNote.textContent = `${sqm} m² Land · ${trees} Bäume · ${gold} g Gold`;
+  }
+  if (elIntegrity) elIntegrity.textContent = `${integrityPct} %`;
+  if (elFeesNote) elFeesNote.textContent = `${totalZeniq} ZENIQ Treasury-Gebühren · ${alertCount} Konflikte`;
+
+  const elLand = document.getElementById(`q-land`);
+  const elTrees = document.getElementById(`q-trees`);
+  const elGold = document.getElementById(`q-gold`);
+  const elNodes = document.getElementById(`q-nodes`);
+  if (elLand) elLand.textContent = `${(totalRwa * 10).toFixed(1).replace(`.`, `,`)} m²`;
+  if (elTrees) elTrees.textContent = `${Math.round(totalRwa)} Bäume`;
+  if (elGold) elGold.textContent = `${(totalRwa * 0.1).toFixed(2).replace(`.`, `,`)} g`;
+  if (elNodes) elNodes.textContent = `${Math.round(totalRwa)} Nodes`;
+}
+
+function renderTable(filtered) {
+  const tbody = document.getElementById(`ledger-tbody`);
+  const emptyState = document.getElementById(`empty-table-state`);
+  const countNote = document.getElementById(`table-count-note`);
+  if (!tbody) return;
+
+  if (countNote) {
+    countNote.textContent = `Zeige ${filtered.length} von ${getAllRecords().length} On-Chain-Einträgen`;
+  }
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = ``;
+    if (emptyState) emptyState.classList.remove(`hidden`);
+    return;
+  }
+  if (emptyState) emptyState.classList.add(`hidden`);
+
+  let html = ``;
+  filtered.forEach(function(r) {
+    const c = CONTRACTS[r.contractKey];
+    const isActive = appState.selectedRecordId === r.id;
+    let statusBadge = `<span class="badge badge-mint">OK · Soulbound</span>`;
+    if (r.integrity === `TRUSTEE`) {
+      statusBadge = r.isCorporate
+        ? `<span class="badge badge-brass">Marken-Treuhand</span>`
+        : `<span class="badge">Genesis-Vault</span>`;
+    } else if (r.integrity === `ALERT`) {
+      statusBadge = `<span class="badge badge-error">Anker fehlt</span>`;
+    }
+
+    html += `
+      <tr class="${isActive ? `is-active-row` : ``}" onclick="selectRecord('${escapeHtml(r.id)}')">
+        <td>
+          <div style="font-weight:600; color:var(--on-surface);">${escapeHtml(c ? c.shortName : r.contractKey)}</div>
+          <div class="num-tabular" style="font-size:0.72rem; color:var(--on-surface-variant);">${escapeHtml(r.tokenId)}</div>
+        </td>
+        <td>
+          <div class="num-tabular" style="color:var(--primary); font-weight:600;">${escapeHtml(r.sesid)}</div>
+          <div style="font-size:0.72rem; color:var(--on-surface-variant);">${escapeHtml(r.roleTag)}</div>
+        </td>
+        <td>
+          <span class="num-tabular" style="color:var(--tertiary);" title="${escapeHtml(r.wallet)}">${escapeHtml(shortenAddr(r.wallet))}</span>
+        </td>
+        <td>
+          <div style="font-weight:500; color:var(--on-surface);">${escapeHtml(r.assetLabel)}</div>
+          ${(r.isCorporate || r.isCustom) ? `<div class="tag-row">
+            ${r.isCorporate ? `<span class="badge badge-brass">isCorporate: true</span>` : ``}
+            ${r.isCustom ? `<span class="badge">Prüf-Simulation</span>` : ``}
+          </div>` : ``}
+        </td>
+        <td class="num-tabular">${escapeHtml(r.sefid)}</td>
+        <td class="num-tabular">${escapeHtml(r.block)}</td>
+        <td>${statusBadge}</td>
+      </tr>
+    `;
+  });
+
+  tbody.innerHTML = html;
+}
+
+function renderInspector() {
+  const container = document.getElementById(`inspector-content`);
+  const subtitle = document.getElementById(`inspector-subtitle`);
+  const badge = document.getElementById(`inspector-badge`);
+  const rpcBox = document.getElementById(`rpc-preview`);
+  if (!container) return;
+
+  const all = getAllRecords();
+  let rec = all.find(function(r) { return r.id === appState.selectedRecordId; });
+  if (!rec && all.length > 0) rec = all[0];
+  if (!rec) return;
+
+  const walletRecords = all.filter(function(r) {
+    return r.wallet.toLowerCase() === rec.wallet.toLowerCase();
+  });
+
+  const hasSeSBT = walletRecords.some(function(r) { return r.contractKey === `SESBT`; });
+  const rwaRecords = walletRecords.filter(function(r) { return r.contractKey === `SERWA`; });
+  const subRecords = walletRecords.filter(function(r) { return r.contractKey === `SUBDOMAIN`; });
+  const rootRecords = walletRecords.filter(function(r) { return r.contractKey === `ROOT`; });
+
+  if (subtitle) {
+    subtitle.textContent = `${shortenAddr(rec.wallet)} · SeSID ${rec.sesid}`;
+  }
+  if (badge) {
+    if (rec.integrity === `ALERT`) {
+      badge.className = `badge badge-error`;
+      badge.textContent = `KONFLIKT`;
+    } else if (rec.isCorporate) {
+      badge.className = `badge badge-brass`;
+      badge.textContent = `MARKEN-TREUHAND`;
+    } else {
+      badge.className = `badge badge-mint`;
+      badge.textContent = `KAUSAL VERIFIZIERT`;
+    }
+  }
+
+  const sesbtStateClass = hasSeSBT ? `is-ok` : (rec.category === `SOVEREIGN_HUMAN` ? `is-missing` : `is-warn`);
+  const sesbtText = hasSeSBT
+    ? `balanceOf(wallet) ≥ 1 · SeSID ${rec.sesid} & SeFID ${rec.sefid} fest verankert`
+    : (rec.category === `SOVEREIGN_HUMAN`
+      ? `WARNUNG: balanceOf == 0! Subdomain-Prägung wird vom Smart Contract abgelehnt.`
+      : `Institutioneller Vault / Treuhand ohne Personen-Soulbound (Creator-Autorisierung aktiv).`);
+
+  const html = `
+    <div class="causal-node-list">
+      <div class="causal-node is-ok">
+        <div class="kpi-label">WER · Öffentliche On-Chain-Identität</div>
+        <div class="num-tabular" style="font-size:0.82rem; color:var(--tertiary); word-break:break-all;">${escapeHtml(rec.wallet)}</div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); font-family:var(--font-label); font-size:0.75rem;">
+          <span>SeSID: <strong style="color:var(--primary);">${escapeHtml(rec.sesid)}</strong></span>
+          <span>SeFID: <strong>${escapeHtml(rec.sefid)}</strong></span>
+          <span>Rolle: ${escapeHtml(rec.roleTag)}</span>
+        </div>
+      </div>
+
+      <div class="causal-connector">
+        <i data-lucide="arrow-down" style="width:14px;height:14px;color:var(--primary);" aria-hidden="true"></i>
+        <span>1 Wallet = 1 SeSID Kausalitäts-Gesetz</span>
+      </div>
+
+      <div class="causal-node ${sesbtStateClass}">
+        <div class="kpi-label">WIE · ©️MySoulbound.NFT Gatekeeper (0x27eF...6a34)</div>
+        <div style="font-size:0.82rem; color:var(--on-surface);">${escapeHtml(sesbtText)}</div>
+      </div>
+
+      <div class="causal-connector">
+        <i data-lucide="arrow-down" style="width:14px;height:14px;color:var(--primary);" aria-hidden="true"></i>
+        <span>Schaltet ${subRecords.length} Subdomain(s) &amp; ${rwaRecords.length} SeRWA-Siegel frei</span>
+      </div>
+
+      <div class="causal-node is-ok">
+        <div class="kpi-label">WAS · Bestände dieser Wallet über alle 4 Verträge</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-xs); font-family:var(--font-label); font-size:0.76rem;">
+          <div>Subdomains (.SBT): <strong>${subRecords.length}</strong></div>
+          <div>Root-Domains: <strong>${rootRecords.length}</strong></div>
+          <div>©️ScanMe.NFT (SeRWA): <strong>${rwaRecords.length}</strong></div>
+          <div>©️MySoulbound.NFT: <strong>${hasSeSBT ? `1 (Soulbound)` : `0`}</strong></div>
+        </div>
+        ${walletRecords.length > 0 ? `
+          <div class="tag-row">
+            ${walletRecords.map(function(wr) {
+              return `<span class="badge" style="font-size:0.7rem;">${escapeHtml(wr.assetLabel)}</span>`;
+            }).join(``)}
+          </div>
+        ` : ``}
+      </div>
+
+      <div class="causal-connector">
+        <i data-lucide="arrow-down" style="width:14px;height:14px;color:var(--primary);" aria-hidden="true"></i>
+        <span>WO · On-Chain Verankerung (ZSC Chain-ID 38341)</span>
+      </div>
+
+      <div class="causal-node is-ok">
+        <div class="kpi-label">WO · Gewählter Eintrag (${escapeHtml(CONTRACTS[rec.contractKey].contractName)})</div>
+        <div style="font-size:0.82rem; color:var(--on-surface);">${escapeHtml(rec.note)}</div>
+        <div class="num-tabular" style="font-size:0.73rem; color:var(--on-surface-variant); word-break:break-all;">
+          Block: ${escapeHtml(rec.block)} · Ref: ${escapeHtml(rec.txHash)}
+        </div>
+        <div style="margin-top:var(--space-xs);">
+          <button type="button" class="btn btn-sm" onclick="filterByWallet('${escapeHtml(rec.wallet)}')">
+            <i data-lucide="filter" style="width:13px;height:13px;" aria-hidden="true"></i>
+            Tabelle auf diese Wallet filtern
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  container.innerHTML = html;
+
+  if (rpcBox) {
+    const c = CONTRACTS[rec.contractKey];
+    let normalizedDomain = rec.assetLabel;
+    if (rec.contractKey === `SUBDOMAIN` || rec.contractKey === `ROOT`) {
+      normalizedDomain = String(rec.assetLabel).toLowerCase();
+    }
+    const payload = {
+      chain: `ZENIQ Smart Chain (ZSC)`,
+      chainId: 38341,
+      rpcEndpoint: `zsc.nomo.rest`,
+      contractAddress: c.address,
+      method: c.rpcMethod,
+      visualInput: rec.assetLabel,
+      onChainNormalized: normalizedDomain,
+      expectedOwner: rec.wallet,
+      jsonrpc: {
+        jsonrpc: `2.0`,
+        id: 1,
+        method: `eth_call`,
+        params: [{ to: c.address, data: `0x<ABI_ENCODED_${c.rpcMethod.split(`(`)[0]}>` }, `latest`]
+      }
+    };
+    rpcBox.textContent = JSON.stringify(payload, null, 2);
+  }
+}
+
+function renderChart(filtered) {
+  const canvas = document.getElementById(`contractChart`);
+  if (!canvas || typeof Chart === `undefined`) return;
+
+  const counts = {
+    SUBDOMAIN: 0,
+    ROOT: 0,
+    SERWA: 0,
+    SESBT: 0
+  };
+  filtered.forEach(function(r) {
+    if (counts[r.contractKey] !== undefined) counts[r.contractKey]++;
+  });
+
+  const labels = [
+    `SeSID.Wunschname.SBT`,
+    `SeROOT.SBT`,
+    `©️ScanMe.NFT (SeRWA)`,
+    `©️MySoulbound.NFT (SeSBT)`
+  ];
+  const values = [counts.SUBDOMAIN, counts.ROOT, counts.SERWA, counts.SESBT];
+  const colors = [
+    getCssToken(`--data-1`),
+    getCssToken(`--data-2`),
+    getCssToken(`--data-3`),
+    getCssToken(`--data-4`)
+  ];
+  const textColor = getCssToken(`--on-surface-variant`);
+  const gridColor = getCssToken(`--outline-variant`);
+
+  if (appState.chartInstance) {
+    appState.chartInstance.data.datasets[0].data = values;
+    appState.chartInstance.update();
+    return;
+  }
+
+  const ctx = canvas.getContext(`2d`);
+  appState.chartInstance = new Chart(ctx, {
+    type: `bar`,
+    data: {
+      labels: labels,
+      datasets: [{
+        label: `Verifizierte On-Chain-Einträge`,
+        data: values,
+        backgroundColor: colors,
+        borderRadius: 4,
+        barThickness: 28
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      indexAxis: `y`,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: getCssToken(`--surface-container-high`),
+          titleColor: getCssToken(`--on-surface`),
+          bodyColor: getCssToken(`--on-surface`),
+          borderColor: getCssToken(`--outline`),
+          borderWidth: 1
+        }
+      },
+      scales: {
+        x: {
+          beginAtZero: true,
+          ticks: {
+            stepSize: 1,
+            color: textColor,
+            font: { family: `JetBrains Mono` }
+          },
+          grid: { color: gridColor }
+        },
+        y: {
+          ticks: {
+            color: getCssToken(`--on-surface`),
+            font: { family: `JetBrains Mono`, size: 11 }
+          },
+          grid: { display: false }
+        }
+      }
+    }
+  });
+}
+
+function buildSanitizedExportObject(scope) {
+  const sourceRecords = scope === `all` ? getAllRecords() : getFilteredRecords();
+  const sanitizedRecords = sourceRecords.map(function(r) {
+    const c = CONTRACTS[r.contractKey];
+    return {
+      id: r.id,
+      contractName: c ? c.contractName : r.contractKey,
+      contractAddress: c ? c.address : ``,
+      symbol: c ? c.symbol : ``,
+      tokenId: r.tokenId,
+      sesid: r.sesid,
+      sefid: r.sefid,
+      wallet: r.wallet,
+      onChainRole: r.roleTag,
+      entityClass: r.category,
+      domainOrAsset: r.assetLabel,
+      onChainNormalized: (r.contractKey === `SUBDOMAIN` || r.contractKey === `ROOT`)
+        ? String(r.assetLabel).toLowerCase()
+        : r.assetLabel,
+      isCorporate: Boolean(r.isCorporate),
+      rwaUnits: Number(r.rwaUnits || 0),
+      feeZeniq: Number(r.feeZeniq || 0),
+      zscBlock: r.block,
+      txReference: r.txHash,
+      causalIntegrity: r.integrity
+    };
+  });
+
+  return {
+    schema: `SeWWWeS.NET/Welt-Kassenbuch/v1.0`,
+    network: `ZENIQ Smart Chain (ZSC Mainnet)`,
+    chainId: 38341,
+    privacyByDesign: `Keine Klarnamen, keine Geburtsdaten, ausschließlich öffentliche On-Chain-Wahrheit`,
+    scope: scope === `all` ? `GESAMTES_KASSENBUCH` : `GEFILTERTE_ANSICHT`,
+    exportedAtIso: new Date().toISOString(),
+    contracts: {
+      subdomainRegistry: CONTRACTS.SUBDOMAIN.address,
+      rootRegistry: CONTRACTS.ROOT.address,
+      scanMeNftSeRWA: CONTRACTS.SERWA.address,
+      mySoulboundNftSeSBT: CONTRACTS.SESBT.address
+    },
+    recordCount: sanitizedRecords.length,
+    records: sanitizedRecords
+  };
+}
+
+async function computeSha256Hex(text) {
+  try {
+    if (window.crypto && window.crypto.subtle && typeof TextEncoder !== `undefined`) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await window.crypto.subtle.digest(`SHA-256`, data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(function(b) { return b.toString(16).padStart(2, `0`); }).join(``);
+    }
+  } catch (e) {
+    /* fallback below */
+  }
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return `fnv1a-` + (h >>> 0).toString(16).padStart(8, `0`);
+}
+
+async function updateJsonPreview() {
+  const pre = document.getElementById(`json-preview`);
+  const hashBadge = document.getElementById(`json-hash-badge`);
+  const scopeBadge = document.getElementById(`json-scope-badge`);
+  if (!pre) return;
+
+  const payload = buildSanitizedExportObject(appState.exportScope);
+  const text = JSON.stringify(payload, null, 2);
+  pre.textContent = text;
+
+  if (scopeBadge) {
+    scopeBadge.textContent = appState.exportScope === `all`
+      ? `Umfang: Gesamtes Kassenbuch (${payload.recordCount})`
+      : `Umfang: Gefilterte Ansicht (${payload.recordCount})`;
+  }
+  if (hashBadge) {
+    const hash = await computeSha256Hex(JSON.stringify(payload.records));
+    hashBadge.textContent = `SHA-256 (Records): ${hash.slice(0, 18)}…`;
+    hashBadge.title = `Vollständiger Hash: ` + hash;
+  }
+}
+
+function updateFilterStatusLabel(filteredCount) {
+  const el = document.getElementById(`filter-status-label`);
+  if (!el) return;
+  const parts = [];
+  if (appState.selectedContract !== `ALL`) parts.push(`Vertrag: ` + CONTRACTS[appState.selectedContract].shortName);
+  if (appState.selectedWallet !== `ALL`) parts.push(`Wallet: ` + shortenAddr(appState.selectedWallet));
+  if (appState.selectedCategory !== `ALL`) parts.push(`Klasse: ` + appState.selectedCategory);
+  if (appState.selectedIntegrity !== `ALL`) parts.push(`Status: ` + appState.selectedIntegrity);
+  if (appState.searchQuery.trim()) parts.push(`Suche: "` + appState.searchQuery.trim() + `"`);
+
+  el.textContent = parts.length === 0
+    ? `Alle ${filteredCount} On-Chain-Einträge aktiv`
+    : `${filteredCount} Treffer · Aktiv: ` + parts.join(` · `);
+}
+
+function updateSortIndicators() {
+  const fields = [`contractKey`, `sesid`, `wallet`, `assetLabel`, `sefid`, `block`];
+  fields.forEach(function(f) {
+    const el = document.getElementById(`sort-` + f);
+    if (!el) return;
+    el.textContent = appState.sortField === f ? (appState.sortAsc ? `▲` : `▼`) : ``;
+  });
+}
+
+function renderAll() {
+  const filtered = getFilteredRecords();
+  if (filtered.length > 0 && !filtered.some(function(r) { return r.id === appState.selectedRecordId; })) {
+    appState.selectedRecordId = filtered[0].id;
+  }
+
+  renderContractCards();
+  populateWalletSelect();
+  renderKpis(filtered);
+  renderTable(filtered);
+  renderInspector();
+  renderChart(filtered);
+  updateFilterStatusLabel(filtered.length);
+  updateSortIndicators();
+  updateJsonPreview();
+
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+}
+
+/* ============================================================================
+   Event Handlers (Hoisted function declarations)
+   ============================================================================ */
+
+function toggleContractFilter(contractKey) {
+  appState.selectedContract = appState.selectedContract === contractKey ? `ALL` : contractKey;
+  renderAll();
+  persistState();
+}
+
+function handleSearchInput(val) {
+  appState.searchQuery = val;
+  renderAll();
+  persistState();
+}
+
+function handleWalletFilterChange(val) {
+  appState.selectedWallet = val;
+  renderAll();
+  persistState();
+}
+
+function handleCategoryFilterChange(val) {
+  appState.selectedCategory = val;
+  renderAll();
+  persistState();
+}
+
+function handleIntegrityFilterChange(val) {
+  appState.selectedIntegrity = val;
+  renderAll();
+  persistState();
+}
+
+function clearAllFilters() {
+  appState.selectedContract = `ALL`;
+  appState.searchQuery = ``;
+  appState.selectedWallet = `ALL`;
+  appState.selectedCategory = `ALL`;
+  appState.selectedIntegrity = `ALL`;
+
+  const s = document.getElementById(`search-input`);
+  const w = document.getElementById(`wallet-filter`);
+  const c = document.getElementById(`category-filter`);
+  const i = document.getElementById(`integrity-filter`);
+  if (s) s.value = ``;
+  if (w) w.value = `ALL`;
+  if (c) c.value = `ALL`;
+  if (i) i.value = `ALL`;
+
+  renderAll();
+  persistState();
+}
+
+function applySpotlight(query) {
+  clearAllFilters();
+  appState.searchQuery = query;
+  const s = document.getElementById(`search-input`);
+  if (s) s.value = query;
+  renderAll();
+  persistState();
+}
+
+function filterByWallet(walletAddr) {
+  appState.selectedWallet = walletAddr;
+  const w = document.getElementById(`wallet-filter`);
+  if (w) w.value = walletAddr;
+  renderAll();
+  persistState();
+}
+
+function selectRecord(id) {
+  appState.selectedRecordId = id;
+  renderAll();
+  persistState();
+}
+
+function sortBy(field) {
+  if (appState.sortField === field) {
+    appState.sortAsc = !appState.sortAsc;
+  } else {
+    appState.sortField = field;
+    appState.sortAsc = true;
+  }
+  renderAll();
+}
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+}
+
+function copyText(text, btn) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(function() {});
+  }
+  if (btn) {
+    const oldHtml = btn.innerHTML;
+    btn.textContent = `✓`;
+    setTimeout(function() { btn.innerHTML = oldHtml; }, 1200);
+  }
+}
+
+function copyRpcPayload() {
+  const box = document.getElementById(`rpc-preview`);
+  const fb = document.getElementById(`rpc-copy-feedback`);
+  if (!box) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(box.textContent).catch(function() {});
+  }
+  if (fb) {
+    fb.classList.remove(`hidden`);
+    setTimeout(function() { fb.classList.add(`hidden`); }, 1800);
+  }
+}
+
+function copyJsonPreview() {
+  const pre = document.getElementById(`json-preview`);
+  const fb = document.getElementById(`json-action-feedback`);
+  if (!pre) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(pre.textContent).catch(function() {});
+  }
+  if (fb) {
+    fb.textContent = `JSON in Zwischenablage kopiert`;
+    fb.classList.remove(`hidden`);
+    setTimeout(function() { fb.classList.add(`hidden`); }, 2200);
+  }
+}
+
+function exportAuditJson(scope) {
+  appState.exportScope = scope;
+  const payload = buildSanitizedExportObject(scope);
+  const content = JSON.stringify(payload, null, 2);
+  const filename = scope === `all`
+    ? `sewwwes-welt-kassenbuch-gesamt.json`
+    : `sewwwes-welt-kassenbuch-gefiltert.json`;
+
+  updateJsonPreview();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: filename
+    });
+  } else {
+    const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement(`a`);
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  const fb = document.getElementById(`json-action-feedback`);
+  if (fb) {
+    fb.textContent = `Export erstellt: ` + filename;
+    fb.classList.remove(`hidden`);
+    setTimeout(function() { fb.classList.add(`hidden`); }, 2800);
+  }
+}
+
+function loadConflictDemo() {
+  const c = document.getElementById(`sim-contract`);
+  const w = document.getElementById(`sim-wallet`);
+  const s = document.getElementById(`sim-sesid`);
+  const d = document.getElementById(`sim-domain`);
+  if (c) c.value = `SUBDOMAIN`;
+  if (w) w.value = `0x4C19a2B03D7e1188a9020f4421B730c888F1092A`;
+  if (s) s.value = `8842109357`;
+  if (d) d.value = `TestCheck`;
+  runCausalSimulation(false);
+}
+
+function runCausalSimulation(addToLedger) {
+  const cEl = document.getElementById(`sim-contract`);
+  const wEl = document.getElementById(`sim-wallet`);
+  const sEl = document.getElementById(`sim-sesid`);
+  const dEl = document.getElementById(`sim-domain`);
+  const fb = document.getElementById(`sim-feedback`);
+  if (!cEl || !wEl || !sEl || !dEl || !fb) return;
+
+  const contractKey = cEl.value;
+  const wallet = wEl.value.trim();
+  const sesid = sEl.value.trim();
+  const rawDomain = dEl.value.trim();
+
+  if (!/^0x[a-fA-F0-9]{40}$/.test(wallet)) {
+    fb.className = `status-banner is-error`;
+    fb.innerHTML = `<div><strong>Ungültige 0x-Wallet-Adresse:</strong> Bitte eine vollständige 42-stellige EVM-Adresse (0x + 40 Hex-Zeichen) eingeben.</div>`;
+    return;
+  }
+
+  if (contractKey !== `ROOT` && !/^\d{10}$/.test(sesid)) {
+    fb.className = `status-banner is-error`;
+    fb.innerHTML = `<div><strong>Ungültige SeSID:</strong> Die SeSID muss exakt 10 Ziffern umfassen (z. B. 5510928374).</div>`;
+    return;
+  }
+
+  const all = getAllRecords();
+
+  /* Check 1 Wallet = 1 SeSID law */
+  const conflictingSesid = all.find(function(r) {
+    return r.sesid !== `—` && r.sesid === sesid && r.wallet.toLowerCase() !== wallet.toLowerCase();
+  });
+  if (conflictingSesid) {
+    fb.className = `status-banner is-error`;
+    fb.innerHTML = `<div><strong>Kausalitäts-Verstoß (1 Wallet = 1 SeSID):</strong> SeSID <code>${escapeHtml(sesid)}</code> ist bereits deterministisch an Wallet <code>${escapeHtml(shortenAddr(conflictingSesid.wallet))}</code> gebunden.</div>`;
+    return;
+  }
+
+  const hasSeSBT = all.some(function(r) {
+    return r.wallet.toLowerCase() === wallet.toLowerCase() && r.contractKey === `SESBT`;
+  });
+
+  if (contractKey === `SUBDOMAIN` && !hasSeSBT) {
+    fb.className = `status-banner is-error`;
+    fb.innerHTML = `<div><strong>Smart-Contract-Gatekeeper ausgelöst (Revert):</strong> Wallet <code>${escapeHtml(shortenAddr(wallet))}</code> besitzt noch kein <code>©️MySoulbound.NFT</code> (<code>balanceOf == 0</code>). Bitte zuerst Stufe 2 (Zwillings-Prägung <code>©️MySoulbound.NFT</code>) für diese Wallet durchführen!</div>`;
+    return;
+  }
+
+  let assetLabel = rawDomain || `SovereignPass`;
+  if (contractKey === `SUBDOMAIN`) {
+    const cleanWish = assetLabel.replace(/\.sbt$/i, ``).replace(/[^a-zA-Z0-9-]/g, ``) || `SovereignPass`;
+    assetLabel = `${sesid}.${cleanWish}.SBT`;
+  } else if (contractKey === `ROOT`) {
+    const cleanRoot = assetLabel.replace(/\.sbt$/i, ``).toLowerCase().replace(/[^a-z0-9-]/g, ``) || `allianz`;
+    assetLabel = `${cleanRoot}.sbt`;
+  } else if (contractKey === `SERWA`) {
+    assetLabel = `©️ScanMe.NFT · 1,00 $RWA (${assetLabel})`;
+  } else if (contractKey === `SESBT`) {
+    assetLabel = `©️MySoulbound.NFT (balanceOf = 1)`;
+  }
+
+  if (!addToLedger) {
+    fb.className = `status-banner is-success`;
+    fb.innerHTML = `<div><strong>Kausalitäts-Check bestanden:</strong> Eintrag <code>${escapeHtml(assetLabel)}</code> erfüllt die ZSC-Vertragslogik für Wallet <code>${escapeHtml(shortenAddr(wallet))}</code> (On-Chain Normalisierung: <code>${escapeHtml(assetLabel.toLowerCase())}</code>).</div>`;
+    return;
+  }
+
+  const newRecord = {
+    id: `custom-` + Date.now(),
+    contractKey: contractKey,
+    tokenId: `Audit #${appState.customRecords.length + 1}`,
+    sesid: contractKey === `ROOT` ? `—` : sesid,
+    sefid: `9999999999`,
+    wallet: wallet,
+    roleTag: contractKey === `ROOT` ? `CORPORATE_ALLIANCE (Sim)` : `SOVEREIGN_TEST_ENTITY`,
+    category: contractKey === `ROOT` ? `CORPORATE_BRAND` : `SOVEREIGN_HUMAN`,
+    assetLabel: assetLabel,
+    isCorporate: contractKey === `ROOT`,
+    rwaUnits: contractKey === `SERWA` ? 1.0 : 0,
+    feeZeniq: (contractKey === `SUBDOMAIN` || contractKey === `ROOT`) ? 20 : 0,
+    block: `Simulation`,
+    txHash: `Lokal geprüft`,
+    integrity: contractKey === `ROOT` ? `TRUSTEE` : `SEALED`,
+    note: `Über den Kausalitäts-Simulator validiert & im lokalen Audit-Speicher abgelegt.`,
+    isCustom: true
+  };
+
+  appState.customRecords.push(newRecord);
+  appState.selectedRecordId = newRecord.id;
+  clearAllFilters();
+
+  fb.className = `status-banner is-success`;
+  fb.innerHTML = `<div><strong>Ins Welt-Kassenbuch aufgenommen:</strong> <code>${escapeHtml(assetLabel)}</code> für Wallet <code>${escapeHtml(shortenAddr(wallet))}</code> wurde kausal verknüpft und gespeichert.</div>`;
+}
+
+function handleResetAudit(btn) {
+  if (btn && btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `Erneut klicken zum Zurücksetzen`;
+    setTimeout(function() {
+      if (btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i> Zurücksetzen`;
+        if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+      }
+    }, 3500);
+    return;
+  }
+  if (btn) {
+    btn.dataset.armed = `false`;
+    btn.innerHTML = `<i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i> Zurücksetzen`;
+  }
+  appState.customRecords = [];
+  appState.selectedRecordId = `sub-7212697214-sewwwes`;
+  clearAllFilters();
+  const fb = document.getElementById(`sim-feedback`);
+  if (fb) fb.classList.add(`hidden`);
+}
+
+/* ============================================================================
+   State Persistence via Gemini Notebook Shim API
+   ============================================================================ */
+
+async function persistState() {
+  if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+  try {
+    await window.notebookAppApi.setAppState({
+      selectedContract: appState.selectedContract,
+      searchQuery: appState.searchQuery,
+      selectedWallet: appState.selectedWallet,
+      selectedCategory: appState.selectedCategory,
+      selectedIntegrity: appState.selectedIntegrity,
+      selectedRecordId: appState.selectedRecordId,
+      customRecords: appState.customRecords
+    });
+  } catch (e) {
+    /* non-fatal */
+  }
+}
+
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (saved.selectedContract) appState.selectedContract = saved.selectedContract;
+        if (typeof saved.searchQuery === `string`) appState.searchQuery = saved.searchQuery;
+        if (saved.selectedWallet) appState.selectedWallet = saved.selectedWallet;
+        if (saved.selectedCategory) appState.selectedCategory = saved.selectedCategory;
+        if (saved.selectedIntegrity) appState.selectedIntegrity = saved.selectedIntegrity;
+        if (saved.selectedRecordId) appState.selectedRecordId = saved.selectedRecordId;
+        if (Array.isArray(saved.customRecords)) appState.customRecords = saved.customRecords;
+
+        const s = document.getElementById(`search-input`);
+        const c = document.getElementById(`category-filter`);
+        const i = document.getElementById(`integrity-filter`);
+        if (s) s.value = appState.searchQuery;
+        if (c) c.value = appState.selectedCategory;
+        if (i) i.value = appState.selectedIntegrity;
+      }
+    } catch (e) {
+      /* ignore restore errors */
+    }
+  }
+
+  renderAll();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+
+<script>
+(function() {
+  try {
+    var p = new URLSearchParams(window.location.search);
+    var q = p.get("query") || p.get("sesid") || p.get("wallet") || "";
+    if (q) {
+      window.addEventListener("DOMContentLoaded", function() {
+        var inp = document.getElementById("search-input");
+        if (inp) {
+          inp.value = q;
+          if (typeof handleSearchInput === "function") handleSearchInput(q);
+        }
+      });
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
