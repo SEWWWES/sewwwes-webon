@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1076 WELTRUM (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1078 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -4789,6 +4789,7 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
         <button type="button" class="sesid-micro-chip" id="chip-freq-seroot" onclick="switchCrownFrequency('seroot')"><span>🏛️</span><span>SeROOT</span></button>
         <button type="button" class="sesid-micro-chip" id="chip-freq-sespcl" onclick="switchCrownFrequency('sespcl')"><span>🛡️</span><span>SeSPCL</span></button>
         <button type="button" class="sesid-micro-chip" id="chip-freq-mandala13" onclick="switchCrownFrequency('mandala13')"><span>☸️</span><span>Mandala 13</span></button>
+        <button type="button" class="sesid-micro-chip" id="chip-freq-kassenbuch" onclick="switchCrownFrequency('kassenbuch')"><span>📖</span><span>Kassenbuch</span></button>
       </div>
 
       <!-- 🏛️🛡️☸️ SeSelect AKTIONS-BAR FÜR DIMENSION 11-13 (v1.3.1071) -->
@@ -9143,7 +9144,10 @@ window.ZENIQ_ZSC_PARAMS = ZENIQ_ZSC_PARAMS;
 var safeZscParams = { chainId: "0x59454e4951", chainName: "Zeniq Smart Chain", nativeCurrency: { name: "ZENIQ", symbol: "ZENIQ", decimals: 18 }, rpcUrls: ["https://smart.zeniq.network:8545", "https://smart2.zeniq.network:8545", "https://zsc.nomo.rest", "https://zsc.nomo.app", "https://api.zeniq.network"], blockExplorerUrls: ["https://zeniqscan.com"] }; window.ZENIQ_ZSC_PARAMS = safeZscParams;
 
 async function ensureZSCMetaMask(forceUpdate = false) {
-  if (!window.ethereum) return false;
+  if (!window.ethereum) {
+    if (typeof sysLog === "function") sysLog("⚠️ Keine Web3-Schnittstelle (window.ethereum) erkannt — auf Mobilgeräten bitte den MetaMask-Browser oder NomoApp nutzen.");
+    return false;
+  }
   if (window.zscEnsuringPending && !forceUpdate) return true;
   window.zscEnsuringPending = true;
   try {
@@ -9152,32 +9156,75 @@ async function ensureZSCMetaMask(forceUpdate = false) {
     const decChainId = cleanHex.startsWith("0x") ? parseInt(cleanHex, 16) : parseInt(cleanHex, 10);
     const isZscAlready = (cleanHex === "0x59454e4951" || decChainId === 383414847825 || cleanHex === "0x95c5" || decChainId === 38341);
 
-    if (isZscAlready) {
+    if (isZscAlready && !forceUpdate) {
       window.zscEnsuringPending = false;
       return true;
     }
 
-    if (typeof sysLog === "function") sysLog("🔄 Synchronisiere ZENIQ Smart Chain (383414847825 / 0x59454e4951) in MetaMask...");
-    try {
-      await window.ethereum.request({
-        method: 'wallet_switchEthereumChain',
-        params: [{ chainId: '0x59454e4951' }]
-      });
-      window.zscEnsuringPending = false;
-      return true;
-    } catch (switchError) {
+    if (typeof sysLog === "function") sysLog("🔄 Synchronisiere ZENIQ Smart Chain (0x59454e4951 / 383414847825) in MetaMask...");
+    const switchCandidates = ['0x59454e4951', '0x95c5'];
+    for (const cid of switchCandidates) {
+      if (forceUpdate) break;
+      try {
+        await window.ethereum.request({
+          method: 'wallet_switchEthereumChain',
+          params: [{ chainId: cid }]
+        });
+        window.zscEnsuringPending = false;
+        return true;
+      } catch (swErr) {
+        if (swErr && swErr.code === -32002) {
+          if (typeof sysLog === "function") sysLog("⏳ MetaMask-Bestätigung wartet bereits im Hintergrund-Fenster (Code -32002). Bitte MetaMask-Icon öffnen.");
+          window.zscEnsuringPending = false;
+          return false;
+        }
+      }
+    }
+
+    const addCandidates = [
+      {
+        chainId: "0x59454e4951",
+        chainName: "Zeniq Smart Chain",
+        nativeCurrency: { name: "ZENIQ", symbol: "ZENIQ", decimals: 18 },
+        rpcUrls: ["https://smart.zeniq.network:8545", "https://smart2.zeniq.network:8545", "https://api.zeniq.network", "https://zsc.nomo.rest"],
+        blockExplorerUrls: ["https://zeniqscan.com"]
+      },
+      {
+        chainId: "0x59454e4951",
+        chainName: "Zeniq Smart Chain",
+        nativeCurrency: { name: "ZENIQ", symbol: "ZENIQ", decimals: 18 },
+        rpcUrls: ["https://smart.zeniq.network:8545"],
+        blockExplorerUrls: ["https://zeniqscan.com"]
+      },
+      {
+        chainId: "0x95c5",
+        chainName: "Zeniq Smart Chain",
+        nativeCurrency: { name: "ZENIQ", symbol: "ZENIQ", decimals: 18 },
+        rpcUrls: ["https://smart.zeniq.network:8545", "https://api.zeniq.network"],
+        blockExplorerUrls: ["https://zeniqscan.com"]
+      }
+    ];
+
+    for (const params of addCandidates) {
       try {
         await window.ethereum.request({
           method: 'wallet_addEthereumChain',
-          params: [(window.ZENIQ_ZSC_PARAMS || window.ZENIQ_ZSC_FALLBACK_PARAMS || safeZscParams)]
+          params: [params]
         });
         window.zscEnsuringPending = false;
         return true;
       } catch (addError) {
-        if (typeof sysLog === "function") sysLog("Notice (ZSC Add Chain): " + (addError.message || addError));
+        const msg = String(addError && addError.message ? addError.message : addError);
+        if (addError && addError.code === 4001) {
+          if (typeof sysLog === "function") sysLog("⚠️ Nutzer hat das Hinzufügen der ZENIQ Smart Chain in MetaMask abgebrochen.");
+          break;
+        }
+        if (typeof sysLog === "function") sysLog("Notice (ZSC Add Chain " + params.chainId + "): " + msg);
       }
     }
-  } catch(e) {}
+  } catch(e) {
+    if (typeof sysLog === "function") sysLog("Notice (ensureZSCMetaMask): " + (e.message || e));
+  }
   window.zscEnsuringPending = false;
   return false;
 }
@@ -9210,7 +9257,7 @@ const ZENIQ_ZSC_ALT_PARAMS = {
   blockExplorerUrls: ["https://zeniqscan.com"]
 };
 window.ZENIQ_ZSC_ALT_PARAMS = ZENIQ_ZSC_ALT_PARAMS;
-window.ZENIQ_ZSC_PARAMS = ZENIQ_ZSC_PARAMS;
+window.ZENIQ_ZSC_PARAMS = safeZscParams;
 
 // ⚡ HIGHSPEED NONCE PRE-FETCHER TO BYPASS METAMASK RPC ERRORS
 async function getHighspeedZscNonce(address) {
@@ -16992,7 +17039,8 @@ window.CROWN_FREQUENCIES = [
   { key: 'wunsch_sesid', icon: '✍️', title: 'WUNSCH-SeSID', sub: 'Eigene 10-stellige Wunsch-SeSID direkt eintippen & auf ZSC prüfen', badge: 'DIMENSION 10' },
   { key: 'seroot', icon: '🏛️', title: 'SeROOT.SBT', sub: 'Corporate-, Firmen-, Vereins- & Gemeinschafts-Wurzeldomains auf Anfrage', badge: 'DIMENSION 11' },
   { key: 'sespcl', icon: '🛡️', title: 'SeSPCL LIVE-PRÜFER', sub: '10-Digit-Krone als TrustProxy-Radar auf ZSC prüfen & direkt verbinden', badge: 'DIMENSION 12' },
-  { key: 'mandala13', icon: '☸️', title: 'SeSelect MANDALA', sub: '13-Grundstein-Dharma-Mandala: Alle 13 Dimensionen im Lichtkreis wählen', badge: 'DIMENSION 13' }
+  { key: 'mandala13', icon: '☸️', title: 'SeSelect MANDALA', sub: '13-Grundstein-Dharma-Mandala: Alle 13 Dimensionen im Lichtkreis wählen', badge: 'DIMENSION 13' },
+  { key: 'kassenbuch', icon: '📖', title: 'WELT-KASSENBUCH DER WAHRHEIT', sub: 'Kausale On-Chain Auswertung aller 4 ZSC-Verträge (1 Wallet = 1 SeSID)', badge: 'DIMENSION 14' }
 ];
 
 window.rotateCrownFrequency = function(direction) {
@@ -17046,6 +17094,38 @@ window.toggleFrequencyVaultDrawer = function(forceState) {
 };
 window.openFrequencyVaultDrawer = function() {
   window.toggleFrequencyVaultDrawer(true);
+};
+
+window.openWeltKassenbuchInStage = function(filterQuery) {
+  var stage = document.getElementById("sebdr-tv-digit-stage");
+  var content = document.getElementById("sebdr-tv-digit-content");
+  var badge = document.getElementById("sebdr-tv-stage-badge");
+  var placeholder = document.getElementById("bdr-camera-placeholder-box");
+  if (!stage || !content) return;
+
+  if (placeholder) placeholder.style.display = "none";
+  stage.style.display = "block";
+  stage.classList.add("tv-stage-large");
+
+  if (badge) {
+    badge.innerHTML = "<span>📖</span> <span>Dimension 14: Welt-Kassenbuch der Wahrheit</span>";
+  }
+
+  var q = filterQuery ? String(filterQuery).trim() : "";
+  var activeWallet = window.currentActiveWalletAddress || window.userAddress || "";
+  var activeSid = window.currentActiveSesid || window.userSID || "";
+  var params = [];
+  if (q) params.push("query=" + encodeURIComponent(q));
+  if (activeWallet) params.push("wallet=" + encodeURIComponent(activeWallet));
+  if (activeSid) params.push("sesid=" + encodeURIComponent(activeSid));
+
+  var srcUrl = "weltkassenbuch.html" + (params.length ? "?" + params.join("&") : "");
+  content.innerHTML =
+    '<iframe id="weltkassenbuch-frame" src="' + srcUrl + '" ' +
+    'style="width:100%; height:72vh; min-height:540px; border:1.5px solid rgba(255,215,0,0.45); border-radius:12px; background:#0A0E17;" ' +
+    'loading="lazy" allow="clipboard-write"></iframe>';
+
+  try { stage.scrollIntoView({ behavior: "smooth", block: "center" }); } catch(e) {}
 };
 
 window.switchCrownFrequency = function(k) {
@@ -17115,6 +17195,11 @@ window.switchCrownFrequency = function(k) {
 
   if (k === "mandala13" && typeof window.toggleSeSelectMandalaView === "function") {
     window.toggleSeSelectMandalaView(true);
+  }
+
+  if (k === "kassenbuch" && typeof window.openWeltKassenbuchInStage === "function") {
+    var activeQuery = window.currentActiveInspectedSid || window.userSID || window.currentActiveWalletAddress || "";
+    window.openWeltKassenbuchInStage(activeQuery);
   }
 
   if (typeof render12DigitSesidCrown === "function") render12DigitSesidCrown();
@@ -23731,6 +23816,7 @@ window.showSespcl2KlickMatrix = function(type, clean, rawVal, extra) {
 
     buttonsHtml += `<button type="button" onclick="openDonationModalWithTab('donate');" style="background:linear-gradient(135deg, #00FF66, #00B359); color:#000; border:none; padding:8px 10px; border-radius:10px; font-weight:950; font-size:0.75rem; font-family:monospace; cursor:pointer; box-shadow:0 0 14px rgba(0,255,102,0.45);" title="Sichere 1-Klick Eigenspende">🌾 2. Zur Eigenspende (Sicher)</button>`;
     buttonsHtml += `<button type="button" onclick="openSbtDomainMintModal();" style="background:linear-gradient(135deg, #FFD700, #FFA500); color:#000; border:none; padding:8px 10px; border-radius:10px; font-weight:950; font-size:0.75rem; font-family:monospace; cursor:pointer; box-shadow:0 0 14px rgba(255,215,0,0.45);" title="Sichere SeDNS .SBT Prägung">👑 2. Zur .SBT Prägung (Sicher)</button>`;
+    buttonsHtml += `<button type="button" onclick="openWeltKassenbuchInStage('${clean}');" style="background:linear-gradient(135deg, #0A0E17, #162238); color:#FFD700; border:1.5px solid #FFD700; padding:8px 10px; border-radius:10px; font-weight:950; font-size:0.75rem; font-family:monospace; cursor:pointer; box-shadow:0 0 12px rgba(255,215,0,0.35);" title="Kausale ZSC-Prüfung im Welt-Kassenbuch">📖 2. Im Welt-Kassenbuch prüfen</button>`;
     if (grid) grid.innerHTML = buttonsHtml;
     return;
   }
@@ -23746,6 +23832,7 @@ window.showSespcl2KlickMatrix = function(type, clean, rawVal, extra) {
     buttonsHtml += `<button type="button" onclick="openSeMailCompose('7212697214', 'B2B Allianz Anfrage: ' + '${fullDomain}')" style="background:linear-gradient(135deg, #00BFFF, #0088CC); color:#FFF; border:none; padding:8px 10px; border-radius:10px; font-weight:950; font-size:0.75rem; font-family:monospace; cursor:pointer; box-shadow:0 0 14px rgba(0,191,255,0.4);" title="Offizielle B2B-Allianz & Übergabe anfragen">🏢 2. B2B Allianz anfragen</button>`;
     buttonsHtml += `<button type="button" onclick="startDirectCallToSid('${sid}', 'audio')" style="background:linear-gradient(135deg, #00FF66, #00B359); color:#000; border:none; padding:8px 10px; border-radius:10px; font-weight:950; font-size:0.75rem; font-family:monospace; cursor:pointer; box-shadow:0 0 14px rgba(0,255,102,0.45);" title="Treuhänder anrufen">📞 2. SeCall Treuhänder</button>`;
     buttonsHtml += `<button type="button" onclick="triggerDirectSePayPayment('${sid}', '${name}')" style="background:linear-gradient(135deg, #FFD700, #FFA500); color:#000; border:none; padding:8px 10px; border-radius:10px; font-weight:950; font-size:0.75rem; font-family:monospace; cursor:pointer; box-shadow:0 0 14px rgba(255,215,0,0.45);" title="Treuhand-Eigenspende">💸 2. SePay Eigenspende</button>`;
+    buttonsHtml += `<button type="button" onclick="openWeltKassenbuchInStage('${clean}');" style="background:linear-gradient(135deg, #0A0E17, #162238); color:#FFD700; border:1.5px solid #FFD700; padding:8px 10px; border-radius:10px; font-weight:950; font-size:0.75rem; font-family:monospace; cursor:pointer; box-shadow:0 0 12px rgba(255,215,0,0.35);" title="Kausale ZSC-Prüfung im Welt-Kassenbuch">📖 2. Im Welt-Kassenbuch prüfen</button>`;
     if (grid) grid.innerHTML = buttonsHtml;
     return;
   }
@@ -23764,6 +23851,7 @@ window.showSespcl2KlickMatrix = function(type, clean, rawVal, extra) {
     buttonsHtml += `<button type="button" onclick="executeCrownSeDnsQuickLogin(); if(typeof lookupAndResolveSesid==='function') lookupAndResolveSesid('${sid}');" style="background:rgba(180,0,255,0.22); border:1.5px solid #D044FF; color:#E088FF; padding:8px 10px; border-radius:10px; font-weight:950; font-size:0.75rem; font-family:monospace; cursor:pointer; box-shadow:0 0 12px rgba(200,50,255,0.3);" title="2. Klick: Sitzung im Cockpit koppeln">🔗 2. KOPPELN</button>`;
     buttonsHtml += `<button type="button" onclick="saveContactToSeSidBook('${sid}', '${name}', '${fullDomain}', 'SeSPCL Radar');" style="background:rgba(255,255,255,0.12); border:1.2px solid #FFF; color:#FFF; padding:8px 10px; border-radius:10px; font-weight:950; font-size:0.75rem; font-family:monospace; cursor:pointer;" title="2. Klick: Als Kontakt im SeSID.Book speichern">➕ 2. Ins Adressbuch</button>`;
     buttonsHtml += `<button type="button" onclick="executeSespclGoogleWebSearch();" style="background:rgba(0,191,255,0.15); border:1.2px solid #00BFFF; color:#00BFFF; padding:8px 10px; border-radius:10px; font-weight:900; font-size:0.75rem; font-family:monospace; cursor:pointer;" title="2. Klick: Web-Prüfung via TrustProxy">🔍 2. TrustProxy Check</button>`;
+    buttonsHtml += `<button type="button" onclick="openWeltKassenbuchInStage('${clean}');" style="background:linear-gradient(135deg, #0A0E17, #162238); color:#FFD700; border:1.5px solid #FFD700; padding:8px 10px; border-radius:10px; font-weight:950; font-size:0.75rem; font-family:monospace; cursor:pointer; box-shadow:0 0 12px rgba(255,215,0,0.35);" title="Kausale ZSC-Prüfung im Welt-Kassenbuch">📖 2. Im Welt-Kassenbuch prüfen</button>`;
   } else {
     var reg = (typeof window.getRegisteredDomainInfo === 'function') ? window.getRegisteredDomainInfo(clean, rawVal) : { isRegistered: false };
     if (reg && reg.isRegistered) {
