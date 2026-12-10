@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1075 WELTRUM (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1076 WELTRUM (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -2558,21 +2558,32 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
   flex-direction: column !important;
   align-items: center !important;
 }
+.bdr-camera-main-stage.tv-stage-large {
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  gap: 14px !important;
+}
 .bdr-camera-view.tv-stage-large {
+  order: -1 !important;
   flex: 1 1 100% !important;
   width: 100% !important;
   max-width: 1540px !important;
-  height: clamp(520px, 78vh, 760px) !important;
+  height: clamp(540px, 78vh, 800px) !important;
+  margin-top: 28px !important;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
   box-shadow: 0 0 55px rgba(255, 215, 0, 0.65), 0 0 85px rgba(0, 255, 102, 0.3) !important;
 }
+.bdr-camera-view.has-digit-stage-active {
+  overflow: hidden !important;
+}
 .bdr-camera-main-stage.tv-stage-large .bdr-flank-col {
+  order: 2 !important;
   width: 100% !important;
-  max-width: 1150px !important;
-  flex-direction: row !important;
-  flex-wrap: wrap !important;
-  justify-content: center !important;
-  gap: 12px !important;
+  max-width: 1540px !important;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+  gap: 10px !important;
 }
 .bdr-camera-view.tv-stage-large #sebdr-tv-digit-stage {
   height: 100% !important;
@@ -2581,7 +2592,8 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
 }
 .bdr-camera-view.tv-stage-large #bdr-promo-placeholder-video {
   height: 100% !important;
-  object-fit: cover !important;
+  object-fit: contain !important;
+  background: #000 !important;
 }
 
 /* ⛶ NATIVES VOLLBILD (100% DES DISPLAYS / MONITORS) */
@@ -2597,15 +2609,38 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
   top: 0 !important;
   left: 0 !important;
   z-index: 99999999 !important;
-  background: #000 !important;
+  background: #020610 !important;
   overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
 }
 .bdr-camera-view:fullscreen #sebdr-tv-digit-stage,
 .bdr-camera-view:-webkit-full-screen #sebdr-tv-digit-stage {
   border-radius: 0 !important;
-  padding: 24px 30px 60px 30px !important;
+  padding: 18px 28px 60px 28px !important;
   height: 100vh !important;
   width: 100vw !important;
+  z-index: 40 !important;
+  box-sizing: border-box !important;
+}
+.bdr-camera-view:fullscreen #sebdr-tv-call-hud,
+.bdr-camera-view:-webkit-full-screen #sebdr-tv-call-hud {
+  z-index: 50 !important;
+}
+
+/* 👑 SeLogin 98% x 96vh Cockpit Grid */
+.scantologin-cockpit-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: start;
+  text-align: left;
+}
+@media (min-width: 920px) {
+  .scantologin-cockpit-grid {
+    grid-template-columns: minmax(340px, 1.05fr) minmax(340px, 1fr);
+    gap: 16px;
+  }
 }
 .bdr-camera-view:fullscreen #bdr-camera-placeholder-box,
 .bdr-camera-view:-webkit-full-screen #bdr-camera-placeholder-box {
@@ -5226,7 +5261,7 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
       </div>
 
       <!-- CENTER: CAMERA VIEWFINDER / PROMO VIDEO -->
-      <div id="bdr-camera-view" class="bdr-camera-view" onclick="if(window.currentScanTab==='biometric' && (!videoStream || !videoStream.active)){ triggerNativeFrontCameraSelfie(); }" style="position:relative; flex:1 1 540px; min-width:320px; max-width:780px; height:350px; margin:32px 0 0 0; background:#000; border-radius:18px; overflow:visible; border:2px solid var(--sewwwes-gold, #D4AF37); cursor:pointer; box-shadow:0 0 35px rgba(212,175,55,0.4);" title="Klick / Berührung öffnet Frontkamera für SeBDR.Proof">
+      <div id="bdr-camera-view" class="bdr-camera-view" onclick="if(window.currentScanTab==='biometric' && (!videoStream || !videoStream.active) && !this.classList.contains('has-digit-stage-active') && !document.fullscreenElement && !document.webkitFullscreenElement && !event.target.closest('button,a,input,select')){ triggerNativeFrontCameraSelfie(); }" style="position:relative; flex:1 1 540px; min-width:320px; max-width:780px; height:350px; margin:32px 0 0 0; background:#000; border-radius:18px; overflow:visible; border:2px solid var(--sewwwes-gold, #D4AF37); cursor:pointer; box-shadow:0 0 35px rgba(212,175,55,0.4);" title="Klick / Berührung öffnet Frontkamera für SeBDR.Proof">
         <!-- 🌟 50/50 FLOATING SADDLE DOCK REITER (6 SOUVERÄNE KERN-BUTTONS: 50% IM SCREEN, 50% DRÜBER) -->
         <div class="bdr-floating-saddle-dock" style="position:absolute; top:-26px; left:8px; right:8px; z-index:50; display:flex; align-items:center; justify-content:center; gap:5px; pointer-events:auto;">
           
@@ -5299,7 +5334,7 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
 
         <div id="bdr-camera-placeholder-box" style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:5; background:#000; border-radius:16px; overflow:hidden; display:block;">
           <!-- 🎬 FLOATING TOP TV KINO-CONTROLS & SPRACH-PLAYLIST BAR -->
-          <div id="bdr-tv-cinema-bar" style="position:absolute; top:32px; left:8px; right:8px; z-index:12; display:flex; justify-content:space-between; align-items:center; background:rgba(3,10,24,0.90); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1.5px solid #FFD700; border-radius:10px; padding:4px 8px; box-shadow:0 0 15px rgba(255,215,0,0.35); flex-wrap:wrap; gap:4px; pointer-events:auto;">
+          <div id="bdr-tv-cinema-bar" onclick="event.stopPropagation();" style="position:absolute; top:32px; left:8px; right:8px; z-index:15; display:flex; justify-content:space-between; align-items:center; background:rgba(3,10,24,0.90); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1.5px solid #FFD700; border-radius:10px; padding:4px 8px; box-shadow:0 0 15px rgba(255,215,0,0.35); flex-wrap:wrap; gap:4px; pointer-events:auto;">
             <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
               <span style="color:#FFD700; font-family:'Roboto Mono',monospace; font-size:0.68rem; font-weight:950; display:flex; align-items:center; gap:4px;">
                 <span>🎬</span> <span>SeBDR-TV KINO:</span>
@@ -5341,7 +5376,7 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
 
         
               <!-- 🌟 👑 SeBDR-TV 2-WEGE KINO-PROJEKTOR FUER ALLE 12 DIGITS (v1.3.1071 WELTRUM) -->
-        <div id="sebdr-tv-digit-stage" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; z-index:28; background:radial-gradient(circle at center, rgba(10,22,44,0.98), rgba(4,10,20,0.99)); border:2px solid #FFD700; border-radius:16px; overflow-y:auto; scrollbar-width:thin; padding:10px 12px 35px 12px; box-sizing:border-box; font-family:'Roboto Mono',monospace; color:#FFF; box-shadow:inset 0 0 35px rgba(0,0,0,0.8), 0 0 25px rgba(255,215,0,0.35);">
+        <div id="sebdr-tv-digit-stage" onclick="event.stopPropagation();" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; z-index:40; background:radial-gradient(circle at center, rgba(10,22,44,0.98), rgba(4,10,20,0.99)); border:2px solid #FFD700; border-radius:16px; overflow-y:auto; scrollbar-width:thin; padding:10px 12px 35px 12px; box-sizing:border-box; font-family:'Roboto Mono',monospace; color:#FFF; box-shadow:inset 0 0 35px rgba(0,0,0,0.8), 0 0 25px rgba(255,215,0,0.35);">
           <!-- TOP KINO CONTROLS & NAVIGATOR -->
           <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(3,8,20,0.92); border:1.5px solid #FFD700; border-radius:10px; padding:4px 8px; margin-bottom:10px; flex-wrap:wrap; gap:5px; box-shadow:0 0 15px rgba(255,215,0,0.25); position:sticky; top:0; z-index:15; backdrop-filter:blur(10px);">
             <div style="display:flex; align-items:center; gap:5px;">
@@ -17651,9 +17686,9 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
 
 <!-- ☸️ 13-FIELD ASTROLOGICAL DHARMA MANDALA COORDINATES SYSTEM MODAL (SCREEN-FILLING MyQR.NFT VEC-CODE & 12 MODULE SECTORS) -->
 
-<!-- 👑 🌟 ScanToLogin (NomoAuth / MyQR.NFT Login) VOLLBILD MODAL (v1.3.1071 WELTRUM SUPREME) -->
-<div id="scantologin-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(2,6,16,0.96); backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px); z-index:9999999; justify-content:center; align-items:center; padding:15px; box-sizing:border-box;">
-  <div style="background:radial-gradient(circle at center, rgba(16,28,48,0.99), rgba(5,8,16,1.0)); border:2.5px solid #FFD700; border-radius:28px; padding:24px; width:100%; max-width:660px; max-height:94vh; overflow-y:auto; scrollbar-width:thin; box-shadow:0 0 70px rgba(212,175,55,0.6); position:relative; font-family:'Roboto Mono',monospace; text-align:center; box-sizing:border-box;">
+<!-- 👑 🌟 ScanToLogin (NomoAuth / MyQR.NFT Login) 98% COCKPIT MODAL (v1.3.1076) -->
+<div id="scantologin-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(2,6,16,0.96); backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px); z-index:9999999; justify-content:center; align-items:center; padding:8px; box-sizing:border-box;">
+  <div style="background:radial-gradient(circle at center, rgba(16,28,48,0.99), rgba(5,8,16,1.0)); border:2.5px solid #FFD700; border-radius:22px; padding:14px 18px; width:98vw; max-width:1520px; max-height:96vh; overflow-y:auto; scrollbar-width:thin; box-shadow:0 0 70px rgba(212,175,55,0.6); position:relative; font-family:'Roboto Mono',monospace; text-align:center; box-sizing:border-box;">
     
     <button type="button" onclick="closeScanToLoginModal()" style="position:absolute; top:16px; right:16px; background:rgba(255,255,255,0.1); border:1px solid #FFD700; color:#FFD700; width:36px; height:36px; border-radius:50%; font-weight:900; cursor:pointer; font-size:1.1rem; z-index:10; transition:all 0.2s;" onmouseover="this.style.background='rgba(255,68,68,0.4)';" onmouseout="this.style.background='rgba(255,255,255,0.1)';">✕</button>
     
@@ -17814,8 +17849,10 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
       </div>
     </div>
 
+    <div class="scantologin-cockpit-grid">
+    <div style="display:flex; flex-direction:column; align-items:center;">
     <!-- CENTER QR DISPLAY (CANVAS HIGH-CONTRAST KAZUHIKO ARASE ISO-4) -->
-    <div id="scantologin-desktop-qr-container" style="background:#FFF; border:3px solid #00FF66; border-radius:20px; padding:16px; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 0 40px rgba(0,255,102,0.5); margin-bottom:14px;">
+    <div id="scantologin-desktop-qr-container" style="background:#FFF; border:3px solid #00FF66; border-radius:20px; padding:14px; width:100%; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 0 40px rgba(0,255,102,0.5); margin-bottom:0;">
       <!-- SCANNER-TYP & PAYLOAD SELECTOR TOGGLE -->
       <div style="margin-bottom:10px; text-align:center;">
         <div style="color:#555; font-size:0.65rem; font-weight:950; font-family:monospace; margin-bottom:6px;">👑 WÄHLEN SIE IHREN ANMELDE-PFAD:</div>
@@ -17837,7 +17874,6 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
           🌐 <strong>Google Lens / Foto-Kamera:</strong> Mit jedem Smartphone scannen – verbindet sofort barrierefrei im mobilen Browser mit P2P-Rückkanal!
         </div>
       </div>
-      <div 
       <!-- 🌐 👑 SeDNS .SBT & SeSID INSTANT-LOGIN AUCH AM DESKTOP -->
       <div style="background:rgba(4,10,24,0.92); border:1.8px solid #00BFFF; border-radius:14px; padding:10px 14px; margin-bottom:12px; width:100%; max-width:440px; box-sizing:border-box; text-align:center;">
         <div style="color:#00BFFF; font-size:0.72rem; font-weight:950; margin-bottom:4px; letter-spacing:0.5px;">
@@ -17896,7 +17932,9 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
       <div style="color:#008844; font-size:0.64rem; font-weight:950; margin-top:4px; font-family:monospace;">🟢 100% Nativ von NomoApp Scanner &amp; SeScan erkannt</div>
     </div>
 
-    <!-- ⚡ WEBRTC & P2P-RÜCKKANAL LIVE TELEMETRIE BOX (v1.3.1071 WELTRUM SUPREME) -->
+    </div><!-- /left col -->
+    <div style="display:flex; flex-direction:column; gap:10px;">
+    <!-- ⚡ WEBRTC & P2P-RÜCKKANAL LIVE TELEMETRIE BOX (v1.3.1076) -->
     <div style="background:radial-gradient(circle at center, rgba(10,24,40,0.92), rgba(2,8,18,0.98)); border:2px solid #00FF66; border-radius:16px; padding:12px 16px; margin-bottom:12px; text-align:center; box-shadow:0 0 25px rgba(0,255,102,0.35);">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px; flex-wrap:wrap; gap:4px;">
         <div style="color:#FFD700; font-weight:950; font-size:0.80rem; display:flex; align-items:center; gap:6px;">
@@ -17972,6 +18010,8 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
         🦊 Option A: MetaMask am PC
       </button>
     </div>
+    </div><!-- /right col -->
+    </div><!-- /scantologin-cockpit-grid -->
 
   </div>
 </div>
@@ -22022,6 +22062,13 @@ window.secallStartCall = async function(mode) {
   };
 
   window.secallToggleDockToSebdr = function() {
+    if (!window.secallIsDockedToSebdr && !window.secallRemoteMediaStream && !window.secallLocalMediaStream) {
+      window.runSebdrTvAction(function() {
+        if (typeof openSeSidBookModal === 'function') openSeSidBookModal('call');
+      });
+      if (typeof sysLog === 'function') sysLog('📞 Bitte zuerst einen SeCall Anruf starten – danach kannst du das Video direkt ins SeBDR-TV andocken.');
+      return;
+    }
     if (window.secallIsDockedToSebdr) {
       window.deactivateSebdrTvCallMode();
     } else {
@@ -22128,15 +22175,49 @@ window.toggleSebdrTvStageSize = function(forceState) {
   }
 };
 
-// ⛶ NATIVES VOLLBILD: 100% MONITOR / SCREEN (v1.3.1071 WELTRUM)
+// ⛶ NATIVES VOLLBILD: 100% MONITOR / SCREEN (v1.3.1076)
+window.runSebdrTvAction = function(actionFn) {
+  var fsEl = document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement;
+  if (fsEl) {
+    try {
+      var exitP = document.exitFullscreen ? document.exitFullscreen() :
+                  (document.webkitExitFullscreen ? document.webkitExitFullscreen() : null);
+      if (exitP && typeof exitP.then === 'function') {
+        exitP.then(function() { setTimeout(actionFn, 40); }).catch(function() { setTimeout(actionFn, 80); });
+        return;
+      }
+    } catch(e) {}
+    setTimeout(actionFn, 120);
+    return;
+  }
+  actionFn();
+};
+
+function syncSebdrFullscreenButtons() {
+  var active = !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
+  var btns = document.querySelectorAll('.bdr-tv-fullscreen-btn, [onclick*="toggleSebdrTvFullscreen"]');
+  btns.forEach(function(b) {
+    if (active) {
+      b.innerHTML = '✕ Normal';
+      b.style.borderColor = '#FF4444';
+      b.style.color = '#FF8888';
+    } else {
+      b.innerHTML = '⛶ Vollbild';
+      b.style.borderColor = '#FFD700';
+      b.style.color = '#FFD700';
+    }
+  });
+}
+document.addEventListener('fullscreenchange', syncSebdrFullscreenButtons);
+document.addEventListener('webkitfullscreenchange', syncSebdrFullscreenButtons);
+
 window.toggleSebdrTvFullscreen = function() {
   var view = document.getElementById('bdr-camera-view');
   var promoVid = document.getElementById('bdr-promo-placeholder-video');
   var digitStage = document.getElementById('sebdr-tv-digit-stage');
-  var isDigitActive = digitStage && digitStage.style.display !== 'none';
 
-  // Target element: digitStage if active, otherwise video or camera-view
-  var target = isDigitActive ? (view || digitStage) : (promoVid || view);
+  // Always fullscreen the unified TV container so cinema bar, controls & digit stage remain interactive
+  var target = view || digitStage || promoVid;
   if (!target) return;
 
   var isNativeFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
@@ -22245,7 +22326,8 @@ window.openCurrentDigitAsModal = function() {
   var meta = (window.SEBDR_TV_DIGITS_META && window.SEBDR_TV_DIGITS_META[idx]) ? window.SEBDR_TV_DIGITS_META[idx] : null;
   if (!meta) return;
 
-  window.closeSebdrTvDigitStage(true);
+  window.runSebdrTvAction(function() {
+    window.closeSebdrTvDigitStage(true);
 
   if (meta.action_type === 'call') {
     if (typeof openSeSidBookModal === 'function') openSeSidBookModal('call');
@@ -22260,9 +22342,10 @@ window.openCurrentDigitAsModal = function() {
   } else {
     if (typeof open13FieldMandalaModal === 'function') open13FieldMandalaModal();
   }
-  if (typeof sysLog === 'function') {
-    sysLog('🗗 2-Wege-Kino: Detail-Modal fuer ' + meta.tag + ' geoeffnet.');
-  }
+    if (typeof sysLog === 'function') {
+      sysLog('🗗 2-Wege-Kino: Detail-Modal fuer ' + meta.tag + ' geoeffnet.');
+    }
+  });
 };
 
 window.navigateSebdrTvDigit = function(delta) {
@@ -22473,7 +22556,11 @@ window.projectDigitToSebdrTv = function(digitIndex) {
   }).join('');
 
   var btnsHtml = card.btns.map(function(b) {
-    return '<button type="button" onclick="' + b.fn + '" style="background:' + b.bg + '; border:1.5px solid ' + b.border + '; color:' + b.color + '; font-weight:950; padding:8px 14px; border-radius:10px; font-size:0.75rem; font-family:monospace; cursor:pointer; box-shadow:0 0 12px rgba(0,0,0,0.35);">' + b.label + '</button>';
+    var safeFn = b.fn.replace(/"/g, '&quot;');
+    var clickCall = (b.fn.indexOf('secallToggleDockToSebdr') !== -1 || b.fn.indexOf('cycleIdentityTypeRole') !== -1)
+      ? safeFn
+      : ('runSebdrTvAction(function(){ ' + safeFn + ' })');
+    return '<button type="button" onclick="event.stopPropagation(); ' + clickCall + '" style="background:' + b.bg + '; border:1.5px solid ' + b.border + '; color:' + b.color + '; font-weight:950; padding:8px 14px; border-radius:10px; font-size:0.75rem; font-family:monospace; cursor:pointer; box-shadow:0 0 12px rgba(0,0,0,0.35);">' + b.label + '</button>';
   }).join('');
 
   var innerHtml = '<div style="text-align:center; padding:8px 6px;">' +
