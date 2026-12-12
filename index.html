@@ -4346,6 +4346,79 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
     gap: 16px !important;
   }
 }
+
+/* 📱 HUAWEI / SMARTPHONE FIX (v1.3.1080): FLAGGEN-LEISTE KOMPAKT & HORIZONTAL IN 1 ZEILE */
+@media (max-width: 768px) {
+  #sesid-single-top-header-line {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    padding: 4px 6px !important;
+    margin-bottom: 4px !important;
+  }
+  #sesid-single-top-header-line > div:first-child {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    padding: 2px 2px !important;
+    width: 100% !important;
+    scrollbar-width: none;
+  }
+  #sesid-single-top-header-line > div:first-child::-webkit-scrollbar {
+    display: none;
+  }
+  .glob-lang-btn {
+    padding: 2px 6px !important;
+    font-size: 0.60rem !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+  #sesid-single-top-header-line > div:last-child {
+    margin-left: 0 !important;
+    justify-content: center !important;
+    width: 100% !important;
+    gap: 6px !important;
+  }
+  .sechat-target-selector-row {
+    flex-wrap: wrap !important;
+  }
+  .sechat-target-selector-row input {
+    min-width: 100% !important;
+    margin-bottom: 4px !important;
+  }
+  #sepay-terminal-modal > div {
+    padding: 14px 12px !important;
+    border-radius: 18px !important;
+  }
+  .origin-target-banner {
+    flex-direction: column !important;
+    gap: 4px !important;
+    padding: 6px 10px !important;
+  }
+  .origin-target-arrow {
+    transform: rotate(90deg);
+    display: inline-block;
+    font-size: 0.8rem !important;
+  }
+}
+
+/* 🎴 SeREF BREITWAND-GROSSFLÄCHEN-MODAL (v1.3.1080) */
+.seref-modal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .seref-modal-grid {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 26px;
+    text-align: left;
+  }
+}
 </style>
 <style>
 
@@ -4598,9 +4671,16 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
         <button type="button" id="btn-glob-lang-pt" onclick="setGlobalWebsiteLanguage('pt')" class="glob-lang-btn" title="🇵🇹 Português" style="background:rgba(255,255,255,0.06); color:#BBB; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:2px 7px; font-size:0.65rem; font-weight:900; cursor:pointer; display:inline-flex; align-items:center;"><svg width="14" height="10" viewBox="0 0 3 2" style="border-radius:2px; vertical-align:middle; display:inline-block; margin-right:3px;"><rect width="1.2" height="2" x="0" fill="#046A38"/><rect width="1.8" height="2" x="1.2" fill="#DA291C"/><circle cx="1.2" cy="1" r="0.4" fill="#FFCE00"/></svg> PT</button>
       </div>
       <div style="margin-left:8px; display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
-        <!-- 🤝 SeREF WEITERGEBEN & STAMMBAUM -->
-        <button type="button" id="btn-hdr-seref" onclick="event.stopPropagation(); if(typeof openSeRefQrModal==='function') openSeRefQrModal(); else if(typeof openSeRefTreeModal==='function') openSeRefTreeModal();" title="🤝 SeREF Empfehlungs-Netzwerk: 1-Klick Weitergeben &amp; Stammbaum-Verbindung" style="background:linear-gradient(135deg, rgba(0,255,102,0.22), rgba(0,191,255,0.22)); color:#00FF66; border:1.4px solid #00FF66; border-radius:8px; padding:3px 10px; font-size:0.68rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 10px rgba(0,255,102,0.25); white-space:nowrap; transition:all 0.2s; display:inline-flex; align-items:center; gap:4px;" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 18px rgba(0,255,102,0.5)';" onmouseout="this.style.transform='scale(1.0)'; this.style.boxShadow='0 0 10px rgba(0,255,102,0.25)';">
-          <span>🤝</span> <span id="hdr-seref-text">SeREF: 2464012987</span>
+        <!-- 🤝 SeREF WEITERGEBEN & STAMMBAUM (AUFGEWERTET MIT TEILEN-ICON • v1.3.1080) -->
+        <button type="button" id="btn-hdr-seref" onclick="event.stopPropagation(); if(typeof openSeRefQrModal==='function') openSeRefQrModal(); else if(typeof openSeRefTreeModal==='function') openSeRefTreeModal();" title="🤝 SeREF Empfehlungs-Netzwerk: 1-Klick Weitergeben &amp; Stammbaum-Verbindung" style="background:linear-gradient(135deg, rgba(0,255,102,0.28), rgba(0,191,255,0.28)); color:#00FF66; border:1.8px solid #00FF66; border-radius:10px; padding:4px 14px; font-size:0.74rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 14px rgba(0,255,102,0.40); white-space:nowrap; transition:all 0.2s; display:inline-flex; align-items:center; gap:6px;" onmouseover="this.style.transform='scale(1.06)'; this.style.boxShadow='0 0 22px rgba(0,255,102,0.65)';" onmouseout="this.style.transform='scale(1.0)'; this.style.boxShadow='0 0 14px rgba(0,255,102,0.40)';">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00FF66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0; filter:drop-shadow(0 0 4px rgba(0,255,102,0.7));">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span id="hdr-seref-text">SeREF: 2464012987</span>
         </button>
         <!-- 🏢 SeTrustShield™ CORPORATE GATEWAY -->
         <button type="button" id="btn-hdr-trustshield" onclick="event.stopPropagation(); openTrustShieldModal();" title="🏢 SeTrustShield™ Corporate Gateway: Zero-Phishing, Zero-Bot &amp; Zero-Passwort Schutzschild für Unternehmen (BMW, Banken &amp; Web2)" style="background:linear-gradient(135deg, rgba(255,215,0,0.25), rgba(212,175,55,0.4)); color:#FFD700; border:1.4px solid #FFD700; border-radius:8px; padding:3px 10px; font-size:0.68rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 10px rgba(255,215,0,0.3); white-space:nowrap; transition:all 0.2s; display:inline-flex; align-items:center; gap:4px;" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 18px rgba(255,215,0,0.6)';" onmouseout="this.style.transform='scale(1.0)'; this.style.boxShadow='0 0 10px rgba(255,215,0,0.3)';">
@@ -4938,6 +5018,15 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
           </div>
           <div class="smartearth-globe-brand-sub" style="margin-top:4px; font-size:clamp(0.48rem, 1.0vh, 0.58rem); opacity:0.92;">
             <span>📸 SeBDR • 3D-SCAN &amp; TV COCKPIT</span>
+          </div>
+          <!-- 🔑 URSPRUNG (EIGENE WALLET-SeSID & .SBT) ➔ 🎯 ZIEL IN DER ERDE (v1.3.1080) -->
+          <div id="globe-origin-target-box" style="margin-top:6px; background:rgba(3,10,22,0.88); border:1.5px solid rgba(255,215,0,0.55); border-radius:12px; padding:5px 12px; text-align:center; box-shadow:0 0 18px rgba(0,0,0,0.85); pointer-events:auto;">
+            <div style="font-size:clamp(0.46rem, 0.95vh, 0.56rem); color:#FFD700; letter-spacing:0.8px; font-weight:900;">🔑 MEIN KONTO (URSPRUNG)</div>
+            <div id="globe-origin-sesid" style="font-size:clamp(0.88rem, 1.9vh, 1.18rem); font-weight:950; color:#00FF66; letter-spacing:1.4px; text-shadow:0 0 10px rgba(0,255,102,0.7);">GAST-MODUS</div>
+            <div id="globe-origin-sbt" style="display:none; font-size:clamp(0.54rem, 1.1vh, 0.68rem); font-weight:900; color:#FFD700; letter-spacing:0.4px;"></div>
+            <div id="globe-target-row" style="display:none; margin-top:3px; padding-top:3px; border-top:1px solid rgba(0,191,255,0.35); font-size:clamp(0.54rem, 1.1vh, 0.68rem); font-weight:950; color:#00BFFF; letter-spacing:0.5px;">
+              ➔ 🎯 <span id="globe-target-label"></span>
+            </div>
           </div>
         </div>
       </div>
@@ -6999,6 +7088,7 @@ window.closeDharmaMandalaModal = function() {
             <div id="depot-sbt-retro-mint-box" style="margin-top:8px; display:none;">
               <button onclick="executeSoulboundRetroMint()" style="background:linear-gradient(135deg, #FFD700, #B8860B); color:#000; border:none; padding:8px 14px; border-radius:10px; font-weight:950; font-size:0.75rem; cursor:pointer; text-transform:none; box-shadow:0 0 15px rgba(255,215,0,0.5);">💎 JETZT ©️MySoulbound.NFT SEELEN-ANKER BESIEGELN</button>
             </div>
+            <div id="depot-sedns-sesid-lock-box" style="margin-top:8px; display:none; padding:10px 12px; border-radius:12px; font-size:0.74rem; line-height:1.45;"></div>
             • <strong>IdentityDNA Rechte:</strong> Unzerstörbarer Nachweis, P2P-Messenger Stimmrecht & Identitäts-Schutz.
           </div>
         </div>
@@ -8774,6 +8864,7 @@ async function verifyOnChainPrerequisites(targetAddr) {
 
     const sbtBadge = document.getElementById("depot-sbt-status-badge");
     const sbtRetroBox = document.getElementById("depot-sbt-retro-mint-box");
+    const sednsLockBox = document.getElementById("depot-sedns-sesid-lock-box");
     if (sbtWei > 0n) {
       if (sbtBadge) {
         sbtBadge.innerText = "🟢 BESIEGELT (1x pro Mensch)";
@@ -8782,7 +8873,34 @@ async function verifyOnChainPrerequisites(targetAddr) {
         sbtBadge.style.border = "1.5px solid #00FF66";
       }
       if (sbtRetroBox) sbtRetroBox.style.display = "none";
+      if (sednsLockBox && typeof window.checkWunschSesidOnZsc === "function" && /^\d{10}$/.test(String(ownSid || ""))) {
+        try {
+          const zscRes = await window.checkWunschSesidOnZsc(ownSid);
+          sednsLockBox.style.display = "block";
+          if (zscRes && zscRes.status === "owned") {
+            sednsLockBox.style.background = "rgba(0,255,102,0.12)";
+            sednsLockBox.style.border = "1.5px solid #00FF66";
+            sednsLockBox.style.color = "#C8FFE0";
+            sednsLockBox.innerHTML = `✅ <strong>SeSID ${ownSid} im SeDNS (0x05e7...Ac02) für immer festgeschrieben!</strong><br>Weltweiter Werte-Empfang über deine SeSID & .SBT-Domain ist aktiv.`;
+          } else if (zscRes && zscRes.status === "free") {
+            sednsLockBox.style.background = "rgba(255,215,0,0.14)";
+            sednsLockBox.style.border = "1.5px solid #FFD700";
+            sednsLockBox.style.color = "#FFF3C4";
+            sednsLockBox.innerHTML = `⚠️ <strong>Nächster Schritt für Werte-Empfang:</strong> Dein ©️MySoulbound.NFT ist geprägt, aber deine SeSID <strong>${ownSid}</strong> ist noch <strong>nicht</strong> im SeDNS-Register (<code>0x05e7...Ac02</code>) festgeschrieben. Erst mit deiner ersten <strong>.SBT-Domain (20 ZENIQ)</strong> können andere sicher Werte an diese SeSID senden.<br><button type="button" onclick="if(typeof switchDonationTab==='function'){switchDonationTab('sbtdomain');} var el=document.getElementById('tab-btn-sbtdomain'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'});" style="margin-top:8px; background:linear-gradient(135deg,#00BFFF,#0080FF); color:#000; border:none; padding:7px 12px; border-radius:9px; font-weight:950; font-size:0.74rem; cursor:pointer;">🌐 Jetzt .SBT-Domain prägen &amp; SeSID festschreiben</button>`;
+          } else if (zscRes && zscRes.status === "taken") {
+            sednsLockBox.style.background = "rgba(255,68,68,0.15)";
+            sednsLockBox.style.border = "1.5px solid #FF5555";
+            sednsLockBox.style.color = "#FFD6D6";
+            sednsLockBox.innerHTML = `🔴 <strong>Achtung:</strong> Die SeSID <strong>${ownSid}</strong> ist im SeDNS-Register (<code>0x05e7...Ac02</code>) bereits auf eine andere Wallet festgeschrieben. Bitte wähle vor der .SBT-Prägung eine freie Wunsch-SeSID.`;
+          } else {
+            sednsLockBox.style.display = "none";
+          }
+        } catch (eSednsCheck) {
+          sednsLockBox.style.display = "none";
+        }
+      }
     } else {
+      if (sednsLockBox) sednsLockBox.style.display = "none";
       if (scanmeCount > 0) {
         if (sbtBadge) {
           sbtBadge.innerText = "🟡 SEELEN-ANKER AUSSTEHEND";
@@ -13542,8 +13660,8 @@ function openSeRefQrModal() {
         wrapper.innerHTML = svgStr;
         var svgEl = wrapper.querySelector("svg");
         if (svgEl) {
-          svgEl.style.width = "200px";
-          svgEl.style.height = "200px";
+          svgEl.style.width = "100%";
+          svgEl.style.height = "100%";
           svgEl.style.display = "block";
         }
       }
@@ -14285,16 +14403,29 @@ document.addEventListener("DOMContentLoaded", function() {
     <div id="sesid-book-tab-view-direct" style="display:none; text-align:left;">
       <div style="background:rgba(4,9,20,0.95); border:1.8px solid #00BFFF; border-radius:18px; padding:14px; box-shadow:inset 0 0 25px rgba(0,191,255,0.18); margin-bottom:12px;">
         
+        <!-- 🔑 EINHEITLICHE URSPRUNG ➔ ZIEL KOPFZEILE IN SeChat (v1.3.1080) -->
+        <div id="sechat-origin-target-banner" class="origin-target-banner" style="display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; background:rgba(0,15,32,0.88); border:1.4px solid rgba(0,191,255,0.45); border-radius:12px; padding:6px 12px; margin-bottom:10px; font-size:0.76rem; font-weight:900;">
+          <div style="display:inline-flex; align-items:center; gap:5px; color:#FFD700;">
+            <span>Von 🔑</span>
+            <span id="sechat-origin-display" style="color:#FFD700; font-weight:950;">GAST-MODUS</span>
+          </div>
+          <span class="origin-target-arrow" style="color:#00BFFF; font-size:0.95rem; font-weight:950;">➔</span>
+          <div style="display:inline-flex; align-items:center; gap:5px; color:#00FF66;">
+            <span>An 🎯</span>
+            <span id="sechat-target-display" style="color:#00FF66; font-weight:950;">Mutter Sa (8001002026)</span>
+          </div>
+        </div>
+
         <!-- Partner Status Header -->
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px; border-bottom:1px solid rgba(0,191,255,0.25); padding-bottom:8px;">
           <div>
-            <div style="display:flex; align-items:center; gap:6px;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
               <span style="font-size:1.1rem;">💬</span>
               <span style="color:#00BFFF; font-weight:950; font-size:0.88rem; letter-spacing:0.5px;">SeChat P2P MESSENGER</span>
               <span id="sechat-target-status-badge" style="background:rgba(0,255,102,0.18); border:1px solid #00FF66; color:#00FF66; font-size:0.65rem; font-weight:950; padding:2px 8px; border-radius:8px;">🟢 P2P RUFKANAL BEREIT</span>
             </div>
             <div id="sechat-partner-display-row" style="color:#DDD; font-size:0.72rem; margin-top:3px;">
-              Aktiver Chat-Partner: <strong id="sechat-active-partner-name" style="color:#FFD700; font-size:0.82rem;">Mentor Dirk (2464012987)</strong>
+              Aktiver Chat-Partner: <strong id="sechat-active-partner-name" style="color:#FFD700; font-size:0.82rem;">Mutter Sa (8001002026)</strong>
             </div>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
@@ -14308,7 +14439,7 @@ document.addEventListener("DOMContentLoaded", function() {
           <label style="font-size:0.68rem; color:#88DFFF; display:block; margin-bottom:4px; font-weight:bold;">
             🎯 EMPFÄNGER SELEKTOR (10-Digit SeSID oder Nomo.ID Handle):
           </label>
-          <div style="display:flex; gap:6px; align-items:center;">
+          <div class="sechat-target-selector-row" style="display:flex; gap:6px; align-items:center;">
             <input type="text" id="sechat-direct-target-inp" value="8001002026" placeholder="z. B. 8001002026, 2464012987 oder @name" oninput="onSeChatTargetInputChange(this.value)" style="flex:1; background:#000; color:#00FF66; border:1px solid #00FF66; border-radius:8px; padding:7px 10px; font-size:0.85rem; font-family:'Roboto Mono',monospace; font-weight:bold; outline:none; box-shadow:inset 0 0 8px rgba(0,255,102,0.2);">
             <button type="button" onclick="setSeChatTargetPartner('2464012987', 'Mentor Dirk')" style="background:rgba(0,191,255,0.18); border:1px solid #00BFFF; color:#00BFFF; padding:6px 8px; border-radius:6px; font-size:0.68rem; cursor:pointer; font-weight:bold;">👑 Dirk</button>
             <button type="button" onclick="setSeChatTargetPartner('8001002026', 'Mutter Sa')" style="background:rgba(255,105,180,0.18); border:1px solid #FF69B4; color:#FF69B4; padding:6px 8px; border-radius:6px; font-size:0.68rem; cursor:pointer; font-weight:bold;">🌸 Sa</button>
@@ -16248,49 +16379,60 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
   </div>
 </div>
 
-<!-- 🎴 SeREF.QR SOVEREIGN SEAL MODAL (v1.3.1071 WELTRUM SUPREME) -->
+<!-- 🎴 SeREF.QR SOVEREIGN SEAL MODAL (v1.3.1080 BREITWAND-GROSSFLÄCHE) -->
 <div id="seref-qr-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:2147483647; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
-  <div style="position:relative; width:100%; max-width:460px; max-height:92vh; overflow-y:auto; background:linear-gradient(145deg, rgba(12,22,40,0.99), rgba(6,14,28,0.99)); border:2.8px solid var(--sewwwes-gold, #D4AF37); border-radius:24px; padding:22px; box-shadow:0 0 60px rgba(212,175,55,0.6), 0 0 25px rgba(0,255,102,0.35); text-align:center; font-family:'Roboto Mono',monospace; box-sizing:border-box;">
-    <button type="button" onclick="closeSeRefQrModal()" style="position:absolute; top:12px; right:12px; background:rgba(255,255,255,0.12); border:1.5px solid #FFD700; color:#FFD700; width:34px; height:34px; border-radius:50%; font-weight:bold; cursor:pointer; font-size:1.1rem; z-index:10; display:flex; align-items:center; justify-content:center;">✕</button>
-    <div style="font-size:1.8rem; margin-bottom:2px; filter:drop-shadow(0 0 12px rgba(255,215,0,0.8));">🏛️ 🎴 👑</div>
-    <div style="color:#00BFFF; font-size:0.75rem; font-weight:950; letter-spacing:1px; margin-bottom:2px;">SmartEarthFamily • SeWWWeS.NET</div>
-    <div style="color:var(--sewwwes-gold, #D4AF37); font-size:1.05rem; font-weight:950; letter-spacing:0.8px; text-transform:uppercase; margin-bottom:2px; text-shadow:0 0 15px rgba(212,175,55,0.7);">🎴 ©️MyQR.NFT SOVEREIGN SEAL</div>
-    <div style="color:#00FF66; font-size:0.68rem; font-weight:900; letter-spacing:0.4px; margin-bottom:8px;">👑 Hoheitliches Eigensiegel • SeREF Weitergabe</div>
-    <div style="color:#00FF66; font-size:0.75rem; font-weight:900; margin-bottom:10px; letter-spacing:0.4px;">🤝 DEIN PERSÖNLICHES SeREF EMPFEHLUNGS-SIEGEL</div>
-    <div style="color:#CCC; font-size:0.68rem; line-height:1.45; margin-bottom:12px; background:rgba(0,0,0,0.5); padding:8px 12px; border-radius:10px; border:1px solid rgba(212,175,55,0.25);">Lass neue Partner oder Familienmitglieder diesen QR-Code direkt mit dem Smartphone oder der NomoApp scannen, um sie in deinen Stammbaum einzubinden.</div>
-    <div style="background:#FFF; border:3px solid #00FF66; border-radius:18px; padding:12px; display:inline-block; margin-bottom:10px; box-shadow:0 0 35px rgba(0,255,102,0.5);">
-      <div id="seref-qr-svg-wrapper" style="width:220px; height:220px; display:flex; align-items:center; justify-content:center; background:#FFF;"></div>
-    </div>
-    <!-- SOUVERÄNE STAMM-PLAKETTE (VOLLE 100% QR-BREITE • v1.3.1071) -->
-    <div id="seref-qr-digit-plaque" class="sovereign-qr-cockpit-plaque" style="width:100%; max-width:320px; margin:10px auto 12px auto;">
-      <div class="sovereign-qr-cockpit-plaque-hdr">
-        <span class="sovereign-qr-cockpit-plaque-title">👑 STAMM-IDENTITÄT (10-DIGIT SeSID)</span>
-        <span class="sovereign-qr-cockpit-plaque-badge">ZSC MAINNET</span>
-      </div>
-      <div class="sovereign-qr-cockpit-row">
-        <!-- DIE 10 KRÄFTIGEN, SCHNEWEISSEN SeSID ZIFFERN (VOLLE 100% QR-BREITE) -->
-        <div id="seref-qr-digit-boxes" class="sovereign-qr-digits-container">
-          <span class="sovereign-qr-digit-quad">2</span>
-          <span class="sovereign-qr-digit-quad">4</span>
-          <span class="sovereign-qr-digit-quad">6</span>
-          <span class="sovereign-qr-digit-quad">4</span>
-          <span class="sovereign-qr-digit-quad">0</span>
-          <span class="sovereign-qr-digit-quad">1</span>
-          <span class="sovereign-qr-digit-quad">2</span>
-          <span class="sovereign-qr-digit-quad">9</span>
-          <span class="sovereign-qr-digit-quad">8</span>
-          <span class="sovereign-qr-digit-quad">7</span>
+  <div style="position:relative; width:100%; max-width:920px; max-height:92vh; overflow-y:auto; background:linear-gradient(145deg, rgba(12,22,40,0.99), rgba(6,14,28,0.99)); border:2.8px solid var(--sewwwes-gold, #D4AF37); border-radius:24px; padding:26px; box-shadow:0 0 60px rgba(212,175,55,0.6), 0 0 25px rgba(0,255,102,0.35); font-family:'Roboto Mono',monospace; box-sizing:border-box;">
+    <button type="button" onclick="closeSeRefQrModal()" style="position:absolute; top:14px; right:14px; background:rgba(255,255,255,0.12); border:1.5px solid #FFD700; color:#FFD700; width:36px; height:36px; border-radius:50%; font-weight:bold; cursor:pointer; font-size:1.1rem; z-index:10; display:flex; align-items:center; justify-content:center;">✕</button>
+
+    <div class="seref-modal-grid">
+      <!-- LINKE SPALTE: GROSSES QR-SIEGEL + 10-DIGIT PLAKETTE -->
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(0,0,0,0.42); border:1.5px solid rgba(0,255,102,0.28); border-radius:20px; padding:18px;">
+        <div style="background:#FFF; border:3.5px solid #00FF66; border-radius:18px; padding:14px; display:inline-block; margin-bottom:12px; box-shadow:0 0 35px rgba(0,255,102,0.5);">
+          <div id="seref-qr-svg-wrapper" style="width:clamp(200px, 24vw, 270px); height:clamp(200px, 24vw, 270px); display:flex; align-items:center; justify-content:center; background:#FFF;"></div>
+        </div>
+        <div id="seref-qr-digit-plaque" class="sovereign-qr-cockpit-plaque" style="width:100%; max-width:320px; margin:4px auto 0 auto;">
+          <div class="sovereign-qr-cockpit-plaque-hdr">
+            <span class="sovereign-qr-cockpit-plaque-title">👑 STAMM-IDENTITÄT (10-DIGIT SeSID)</span>
+            <span class="sovereign-qr-cockpit-plaque-badge">ZSC MAINNET</span>
+          </div>
+          <div class="sovereign-qr-cockpit-row">
+            <div id="seref-qr-digit-boxes" class="sovereign-qr-digits-container">
+              <span class="sovereign-qr-digit-quad">2</span>
+              <span class="sovereign-qr-digit-quad">4</span>
+              <span class="sovereign-qr-digit-quad">6</span>
+              <span class="sovereign-qr-digit-quad">4</span>
+              <span class="sovereign-qr-digit-quad">0</span>
+              <span class="sovereign-qr-digit-quad">1</span>
+              <span class="sovereign-qr-digit-quad">2</span>
+              <span class="sovereign-qr-digit-quad">9</span>
+              <span class="sovereign-qr-digit-quad">8</span>
+              <span class="sovereign-qr-digit-quad">7</span>
+            </div>
+          </div>
+          <div class="sovereign-qr-cockpit-footer">
+            🟢 100% SCANBAR VIA KAMERA • ON-CHAIN BESIEGELT
+          </div>
         </div>
       </div>
-      <div class="sovereign-qr-cockpit-footer">
-        🟢 100% SCANBAR VIA KAMERA • ON-CHAIN BESIEGELT
+
+      <!-- RECHTE SPALTE: BESCHREIBUNG, MENTOR, LINK & AKTIONEN -->
+      <div style="display:flex; flex-direction:column; justify-content:center; gap:10px;">
+        <div style="font-size:2rem; filter:drop-shadow(0 0 12px rgba(255,215,0,0.8));">🏛️ 🎴 👑</div>
+        <div style="color:#00BFFF; font-size:0.82rem; font-weight:950; letter-spacing:1px;">SmartEarthFamily • SeWWWeS.NET</div>
+        <div style="color:var(--sewwwes-gold, #D4AF37); font-size:1.28rem; font-weight:950; letter-spacing:0.8px; text-transform:uppercase; text-shadow:0 0 15px rgba(212,175,55,0.7);">🎴 ©️MyQR.NFT SOVEREIGN SEAL</div>
+        <div style="color:#00FF66; font-size:0.78rem; font-weight:900; letter-spacing:0.4px;">👑 Hoheitliches Eigensiegel • SeREF Weitergabe</div>
+        <div style="color:#00FF66; font-size:0.85rem; font-weight:950; letter-spacing:0.4px;">🤝 DEIN PERSÖNLICHES SeREF EMPFEHLUNGS-SIEGEL</div>
+        <div style="color:#DDD; font-size:0.78rem; line-height:1.55; background:rgba(0,0,0,0.5); padding:12px 14px; border-radius:12px; border:1px solid rgba(212,175,55,0.28);">
+          Lass neue Partner oder Familienmitglieder diesen QR-Code direkt mit dem Smartphone oder der NomoApp scannen, um sie in deinen Stammbaum einzubinden.
+        </div>
+        <div id="seref-qr-status-badge" style="color:#FFD700; font-size:0.78rem; font-weight:900;">🟢 STAMM-MENTOR: DIRK (DI) • ON-CHAIN VERIFIZIERT</div>
+        <div id="seref-qr-modal-link-text" style="color:#00FF66; font-size:0.82rem; word-break:break-all; background:rgba(0,0,0,0.72); padding:10px 12px; border-radius:10px; border:1px solid #444; font-family:'Roboto Mono',monospace;">https://sewwwes.net/?seref=2464012987</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+          <button type="button" onclick="copySeRefLink();" style="flex:1; min-width:140px; background:linear-gradient(135deg, #FFD700, #B8860B); color:#000; border:none; padding:12px; border-radius:10px; font-weight:950; font-size:0.82rem; cursor:pointer; font-family:'Roboto Mono',monospace; box-shadow:0 0 15px rgba(255,215,0,0.4);">📋 LINK KOPIEREN</button>
+          <button type="button" onclick="if(navigator.share){navigator.share({title:'SeWWWeS.NET Einladung', url:document.getElementById('seref-qr-modal-link-text').innerText}).catch(function(){});}else{copySeRefLink();}" style="flex:1; min-width:140px; background:linear-gradient(135deg, #00FF66, #00BFFF); color:#000; border:none; padding:12px; border-radius:10px; font-weight:950; font-size:0.82rem; cursor:pointer; font-family:'Roboto Mono',monospace;">📤 DIREKT TEILEN</button>
+          <button type="button" onclick="closeSeRefQrModal();" style="background:rgba(255,255,255,0.12); color:#FFF; border:1px solid #777; padding:12px 16px; border-radius:10px; font-weight:900; font-size:0.82rem; cursor:pointer; font-family:'Roboto Mono',monospace;">SCHLIESSEN</button>
+        </div>
       </div>
-    </div>
-    <div id="seref-qr-status-badge" style="color:#FFD700; font-size:0.68rem; font-weight:900; margin-bottom:10px;">🟢 STAMM-MENTOR: DIRK (DI) • ON-CHAIN VERIFIZIERT</div>
-    <div id="seref-qr-modal-link-text" style="color:#00FF66; font-size:0.72rem; word-break:break-all; margin-bottom:12px; background:rgba(0,0,0,0.7); padding:8px 10px; border-radius:10px; border:1px solid #444; font-family:'Roboto Mono',monospace;">https://sewwwes.net/?seref=2464012987</div>
-    <div style="display:flex; gap:8px;">
-      <button type="button" onclick="copySeRefLink();" style="flex:1; background:linear-gradient(135deg, #FFD700, #B8860B); color:#000; border:none; padding:10px; border-radius:10px; font-weight:950; font-size:0.78rem; cursor:pointer; font-family:'Roboto Mono',monospace; box-shadow:0 0 15px rgba(255,215,0,0.4);">📋 LINK KOPIEREN</button>
-      <button type="button" onclick="closeSeRefQrModal();" style="background:rgba(255,255,255,0.12); color:#FFF; border:1px solid #777; padding:10px 14px; border-radius:10px; font-weight:900; font-size:0.78rem; cursor:pointer; font-family:'Roboto Mono',monospace;">SCHLIESSEN</button>
     </div>
   </div>
 </div>
@@ -18134,8 +18276,20 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
     <div id="sepay-terminal-mode-title" style="color:#FFD700; font-size:clamp(1.1rem, 2.2vw, 1.45rem); font-weight:950; letter-spacing:1px; margin-bottom:4px; text-transform:uppercase;">
       💸 ScanToPay (SePay) • ©️MyQR.NFT SOVEREIGN SEAL
     </div>
-    <div style="color:#00FF66; font-size:clamp(0.72rem, 1.2vw, 0.85rem); margin-bottom:12px; font-weight:900;">
-      👑 ZIEL-SeSID: <span id="sepay-active-sid-display" style="color:#FFF; font-weight:950; font-size:0.92rem;">2464012987</span> • <span id="sepay-active-name-display" style="color:#FFD700;">Mentor Dirk (D.I.)</span> • 🟢 ON-CHAIN VERIFIZIERT (ZSC)
+    <!-- 🔑 EINHEITLICHE URSPRUNG ➔ ZIEL KOPFZEILE IN SePay (v1.3.1080) -->
+    <div id="sepay-origin-target-banner" class="origin-target-banner" style="display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; background:rgba(3,10,22,0.85); border:1.5px solid rgba(255,215,0,0.45); border-radius:14px; padding:8px 14px; margin:6px auto 12px auto; max-width:960px; font-size:clamp(0.72rem, 1.2vw, 0.85rem); font-weight:900; box-shadow:0 0 18px rgba(0,0,0,0.5);">
+      <div style="display:inline-flex; align-items:center; gap:5px; color:#FFD700;">
+        <span>Von 🔑</span>
+        <span id="sepay-origin-display" style="color:#FFD700; font-weight:950;">GAST-MODUS</span>
+      </div>
+      <span class="origin-target-arrow" style="color:#00BFFF; font-size:1.0rem; font-weight:950;">➔</span>
+      <div style="display:inline-flex; align-items:center; gap:5px; color:#00FF66; flex-wrap:wrap; justify-content:center;">
+        <span>An 🎯</span>
+        <span id="sepay-active-sid-display" style="color:#FFF; font-weight:950; font-size:0.92rem;">2464012987</span>
+        <span style="color:#555;">•</span>
+        <span id="sepay-active-name-display" style="color:#FFD700;">Mentor Dirk (D.I.)</span>
+        <span style="color:#00FF66; font-size:0.72rem;">🟢 ZSC VERIFIZIERT</span>
+      </div>
     </div>
 
     <!-- TERMINAL TABS: ScanToPay vs. ScanToDonate vs. ScanToMint -->
@@ -27414,6 +27568,84 @@ window.checkCrownDirectSespclRadar = async function() {
     window.showSespclSesidTargetRadar(fullSid, window.userSID || "9999999999");
   }
 };
+
+// 🌍 🔑 URSPRUNG ➔ 🎯 ZIEL: EINHEITLICHE LIVE-SYNC ENGINE (ERDE + SePay + SeChat • v1.3.1080)
+window.updateAllOriginTargetDisplays = function(customTarget, customOwnSbt) {
+  var isConnected = !!(window.currentActiveWalletAddress || window.userAddress || (window.userSID && window.userSID !== "9999999999") || window.currentActiveSesid);
+  var ownSid = window.userSID || window.currentActiveSesid || "";
+  var ownSbt = customOwnSbt || window.userPrimarySbtDomain || window.connectedSbtDomain || "";
+
+  var originText = "GAST-MODUS";
+  if (isConnected && ownSid) {
+    originText = ownSbt ? (ownSid + " (" + ownSbt + ")") : ownSid;
+  } else if (isConnected && window.currentActiveWalletAddress) {
+    var w = String(window.currentActiveWalletAddress);
+    originText = w.slice(0, 6) + "..." + w.slice(-4);
+  }
+
+  // 1) 3D-Erde (Globe)
+  var originSidEl = document.getElementById("globe-origin-sesid");
+  var originSbtEl = document.getElementById("globe-origin-sbt");
+  var targetRowEl = document.getElementById("globe-target-row");
+  var targetLblEl = document.getElementById("globe-target-label");
+  if (originSidEl) {
+    if (isConnected && ownSid) {
+      originSidEl.innerText = ownSid;
+      originSidEl.style.color = "#00FF66";
+    } else if (isConnected && window.currentActiveWalletAddress) {
+      var wAddr = String(window.currentActiveWalletAddress);
+      originSidEl.innerText = wAddr.slice(0, 6) + "..." + wAddr.slice(-4);
+      originSidEl.style.color = "#00FF66";
+    } else {
+      originSidEl.innerText = "GAST-MODUS";
+      originSidEl.style.color = "#FFD700";
+    }
+  }
+  if (originSbtEl) {
+    if (isConnected && ownSbt) {
+      originSbtEl.innerText = ownSbt;
+      originSbtEl.style.display = "block";
+    } else {
+      originSbtEl.style.display = "none";
+    }
+  }
+  var targetVal = customTarget || window.currentSupporterTargetSid || window.currentActiveInspectedSid || window.currentSespclSearchTerm || "";
+  if (targetRowEl && targetLblEl) {
+    if (targetVal && String(targetVal).trim() !== "" && String(targetVal).trim() !== ownSid) {
+      targetLblEl.innerText = String(targetVal).trim();
+      targetRowEl.style.display = "block";
+    } else {
+      targetRowEl.style.display = "none";
+    }
+  }
+
+  // 2) SePay Kopfzeile
+  var sepayOriginEl = document.getElementById("sepay-origin-display");
+  if (sepayOriginEl) {
+    sepayOriginEl.innerText = isConnected ? originText : "GAST-MODUS (Nicht verbunden)";
+    sepayOriginEl.style.color = isConnected ? "#00FF66" : "#FFD700";
+  }
+
+  // 3) SeChat Kopfzeile
+  var sechatOriginEl = document.getElementById("sechat-origin-display");
+  if (sechatOriginEl) {
+    sechatOriginEl.innerText = isConnected ? originText : "GAST-MODUS";
+    sechatOriginEl.style.color = isConnected ? "#00FF66" : "#FFD700";
+  }
+  var sechatTargetEl = document.getElementById("sechat-target-display");
+  var sechatPartnerNameEl = document.getElementById("sechat-active-partner-name");
+  if (sechatTargetEl) {
+    if (sechatPartnerNameEl && sechatPartnerNameEl.innerText) {
+      sechatTargetEl.innerText = sechatPartnerNameEl.innerText;
+    } else if (window.sechatCurrentPartnerSid) {
+      sechatTargetEl.innerText = (window.sechatCurrentPartnerName || "Partner") + " (" + window.sechatCurrentPartnerSid + ")";
+    }
+  }
+};
+
+window.updateGlobeOriginTargetDisplay = window.updateAllOriginTargetDisplays;
+setInterval(window.updateAllOriginTargetDisplays, 1200);
+try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 </script>
 </body>
 </html>
