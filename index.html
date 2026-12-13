@@ -4927,8 +4927,8 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
       <!-- 🎄 🕯️ DIE FREIE KOSMISCHE ADVENT- & WEIHNACHTS-TRIAS (ERDE MIT FLANKIERENDER FESTTAGS-KUNST • REIN IM STERNENFELD OHNE RAHMEN • v1.3.1071 WELTRUM SUPREME) -->
       <div class="smartearth-celestial-trio-stage">
 
-        <!-- 🕯️🕯️ LINKE FLANKE: DER KOSMISCHE ADVENTSKRANZ DER MENSCHHEIT (4 KERZEN • 2 BRENNEN HEUTE) -->
-        <div id="celestial-flank-advent" class="smartearth-celestial-ambient-flank left-ambient" onclick="showAdventBlessingMessage()" title="🕯️🕯️ 2. Advent (Heute): Klick für den kosmischen Friedensgruß">
+        <!-- 🕯️🕯️🕯️ LINKE FLANKE: DER KOSMISCHE ADVENTSKRANZ DER MENSCHHEIT (4 KERZEN • 3 BRENNEN HEUTE) -->
+        <div id="celestial-flank-advent" class="smartearth-celestial-ambient-flank left-ambient" onclick="showAdventBlessingMessage()" title="🕯️🕯️🕯️ 3. Advent (Heute): Klick für den kosmischen Licht- &amp; Friedensgruß">
           <div class="ambient-flank-art-box">
             <svg viewBox="0 0 220 220" width="100%" height="100%" style="overflow:visible;">
               <defs>
@@ -4976,17 +4976,19 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
               <circle cx="60" cy="42" r="2.5" fill="#FFF"/>
               <text x="60" y="110" text-anchor="middle" fill="#FFD700" font-family="'Roboto Mono',monospace" font-size="8" font-weight="900">1. Adv</text>
 
-              <!-- Candle 2 (Center-Left): 2. Advent (BURNING TODAY - HEUTE!) -->
-              <rect x="88" y="42" width="18" height="52" rx="3" fill="url(#candleRed1)" stroke="#00FF66" stroke-width="1.6" style="filter:drop-shadow(0 0 10px rgba(0,255,102,0.6));"/>
-              <line x1="97" y1="42" x2="97" y2="34" stroke="#111" stroke-width="2"/>
-              <path d="M 97 12 Q 105 24 97 34 Q 89 24 97 12 Z" fill="#FFD700" filter="url(#flameGlow1)" class="festive-flame-today"/>
-              <circle cx="97" cy="26" r="3.5" fill="#FFF" class="festive-flame-core"/>
-              <text x="97" y="106" text-anchor="middle" fill="#00FF66" font-family="'Roboto Mono',monospace" font-size="8.5" font-weight="950">2. Adv (HEUTE)</text>
+              <!-- Candle 2 (Center-Left): 2. Advent (BURNING) -->
+              <rect x="88" y="42" width="18" height="52" rx="3" fill="url(#candleRed1)" stroke="#FFD700" stroke-width="1.1"/>
+              <line x1="97" y1="42" x2="97" y2="34" stroke="#111" stroke-width="1.8"/>
+              <path d="M 97 15 Q 103 25 97 34 Q 91 25 97 15 Z" fill="#FFD700" filter="url(#flameGlow1)" class="festive-flame-1"/>
+              <circle cx="97" cy="27" r="2.8" fill="#FFF"/>
+              <text x="97" y="106" text-anchor="middle" fill="#FFD700" font-family="'Roboto Mono',monospace" font-size="8" font-weight="900">2. Adv</text>
 
-              <!-- Candle 3 (Center-Right): 3. Advent (Unlit / Awaiting) -->
-              <rect x="126" y="52" width="16" height="45" rx="3" fill="url(#candleRed1)" stroke="#888" stroke-width="1" opacity="0.85"/>
-              <line x1="134" y1="52" x2="134" y2="45" stroke="#AAA" stroke-width="1.5"/>
-              <text x="134" y="110" text-anchor="middle" fill="#AAA" font-family="'Roboto Mono',monospace" font-size="8" font-weight="bold">3. Adv</text>
+              <!-- Candle 3 (Center-Right): 3. Advent (BURNING TODAY - HEUTE!) -->
+              <rect x="125" y="44" width="18" height="53" rx="3" fill="url(#candleRed1)" stroke="#00FF66" stroke-width="1.6" style="filter:drop-shadow(0 0 10px rgba(0,255,102,0.6));"/>
+              <line x1="134" y1="44" x2="134" y2="36" stroke="#111" stroke-width="2"/>
+              <path d="M 134 14 Q 142 26 134 36 Q 126 26 134 14 Z" fill="#FFD700" filter="url(#flameGlow1)" class="festive-flame-today"/>
+              <circle cx="134" cy="28" r="3.5" fill="#FFF" class="festive-flame-core"/>
+              <text x="134" y="110" text-anchor="middle" fill="#00FF66" font-family="'Roboto Mono',monospace" font-size="8.5" font-weight="950">3. Adv (HEUTE)</text>
 
               <!-- Candle 4 (Right): 4. Advent (Unlit / Awaiting) -->
               <rect x="156" y="60" width="16" height="38" rx="3" fill="url(#candleRed1)" stroke="#888" stroke-width="1" opacity="0.85"/>
@@ -4995,10 +4997,10 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
             </svg>
           </div>
           <div class="ambient-flank-badge gold-badge">
-            <span>🕯️ 2. ADVENT • FRIEDENS-LICHT</span>
+            <span>🕯️🕯️🕯️ 3. ADVENT • LICHT DER LIEBE</span>
           </div>
           <div class="ambient-flank-subtext">
-            <span>🌟 2 von 4 Kerzen brennen hell</span>
+            <span>🌟 3 von 4 Kerzen brennen hell</span>
           </div>
         </div>
 
@@ -17749,7 +17751,7 @@ function render12DigitSesidCrown(sidStr, isHumanVerified) {
     roleBadgeText = '🌍 Seelen-Uhr';
     if (resolvedBox) {
       var sPop = active10Chars.slice(0, 1) + '.' + active10Chars.slice(1, 4) + '.' + active10Chars.slice(4, 7) + '.' + active10Chars.slice(7, 10);
-      resolvedBox.innerHTML = '🌍 <strong style="color:#FFD700;">LEBENDIGE SEELEN-UHR:</strong> <span style="color:#FFFFFF; font-weight:950; text-shadow:0 0 10px #FFD700;">' + sPop + '</span> MENSCHENSEELEN AUF ERDEN • 🪷 LOY KRATHONG &amp; 2. ADVENT';
+      resolvedBox.innerHTML = '🌍 <strong style="color:#FFD700;">LEBENDIGE SEELEN-UHR:</strong> <span style="color:#FFFFFF; font-weight:950; text-shadow:0 0 10px #FFD700;">' + sPop + '</span> MENSCHENSEELEN AUF ERDEN • 🪷 LOY KRATHONG &amp; 3. ADVENT';
     }
   } else if (freq === 'identity') {
     active10Chars = (isConnected ? cleanSid : '9999999999');
@@ -25902,9 +25904,9 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 
-// 🕯️🕯️ 🎄 KOSMISCHE ADVENTS- & WEIHNACHTS-SEGENSFUNKTIONEN (v1.3.1071)
+// 🕯️🕯️🕯️ 🎄 KOSMISCHE ADVENTS- & WEIHNACHTS-SEGENSFUNKTIONEN (v1.3.1084)
 window.showAdventBlessingMessage = function() {
-  alert("🕯️🕯️ Gesegneten 2. Advent von der SmartEarthFamily!\n\nHeute brennen zwei Lichter der Hoffnung und des Friedens für alle 8.248.428.867 Menschenseelen auf Erden im freien SmartEarthInternet SeWWWeS.NET!\n\n👑 Beseelt von Schöpfer Vater Dirk (DI) & Mutter Sa (SA).");
+  alert("🕯️🕯️🕯️ Gesegneten 3. Advent von der SmartEarthFamily!\n\nHeute brennen drei Lichter der Hoffnung, des Friedens und der Liebe für alle Menschenseelen auf Erden im freien SmartEarthInternet SeWWWeS.NET!\n\n👑 Beseelt von Schöpfer Vater Dirk (DI) & Mutter Sa (SA).");
 };
 
 window.showChristmasBlessingMessage = function() {
