@@ -3658,7 +3658,7 @@ function updateWalletUI(addr, logLabel) {
     window.currentActiveWalletAddress = cleanAddr;
     if (typeof window.updateCreatorRootStudioVisibility === "function") window.updateCreatorRootStudioVisibility();
     
-    // Honor & bind Wunsch-SeSID if reserved, UNLESS this is a known Genesis wallet (v1.3.1090)
+    // Honor & bind Wunsch-SeSID if reserved, UNLESS this is a known Genesis wallet (v1.3.1091)
     const isGenesisAddr = (
       cleanAddr === "0x7e28cab3978baf2f5d3c5d5b58f0bf1e979f707e" ||
       cleanAddr === "0x90ca10b5185bd65ebf6d6374cce232bc92dddabb" ||
@@ -4442,7 +4442,7 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
   }
 }
 
-/* 🏛️ STAMM-ANKER BREITWAND-GROSSFLÄCHEN-MODAL (v1.3.1090) */
+/* 🏛️ STAMM-ANKER BREITWAND-GROSSFLÄCHEN-MODAL (v1.3.1091) */
 .stamm-modal-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -4457,7 +4457,7 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
   }
 }
 
-/* 🌍 v1.3.1090: AUTOMATISCHE RTL-AUSRICHTUNG FÜR ARABISCH (dir="rtl") MIT LTR-ISOLATION FÜR ZIFFERN & HEX */
+/* 🌍 v1.3.1091: AUTOMATISCHE RTL-AUSRICHTUNG FÜR ARABISCH (dir="rtl") MIT LTR-ISOLATION FÜR ZIFFERN & HEX */
 html[dir="rtl"] body {
   direction: rtl;
   text-align: right;
@@ -4749,6 +4749,7 @@ html[dir="rtl"] .ltr-tech-value {
     <div id="sesid-single-top-header-line" style="display:flex; align-items:center; justify-content:space-between; margin:2px auto 8px auto; width:100%; max-width:1640px; font-family:'Roboto Mono',monospace; padding:4px 8px; box-sizing:border-box; position:relative; z-index:40; pointer-events:auto;">
       <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; justify-content:center; flex:1;">
         <span style="color:#FFD700; font-size:0.75rem; margin-right:4px;" title="🌐 Sprache / Weltsprachen">🌐</span>
+        <span id="hdr-active-country-pill" style="display:none; align-items:center; gap:4px; background:rgba(0,255,102,0.22); color:#00FF66; border:1.2px solid #00FF66; border-radius:6px; padding:2px 8px; font-size:0.65rem; font-weight:950; box-shadow:0 0 10px rgba(0,255,102,0.28); white-space:nowrap;"></span>
         <button type="button" id="btn-glob-lang-de" onclick="setGlobalWebsiteLanguage('de')" class="glob-lang-btn active" title="🇩🇪 Deutsch" style="background:rgba(0,255,102,0.25); color:#00FF66; border:1px solid #00FF66; border-radius:6px; padding:2px 7px; font-size:0.65rem; font-weight:900; cursor:pointer; display:inline-flex; align-items:center;"><svg width="14" height="10" viewBox="0 0 5 3" style="border-radius:2px; vertical-align:middle; display:inline-block; margin-right:3px;"><rect width="5" height="1" y="0" fill="#000"/><rect width="5" height="1" y="1" fill="#D00"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg> DE</button>
         <button type="button" id="btn-glob-lang-th" onclick="setGlobalWebsiteLanguage('th')" class="glob-lang-btn" title="🇹🇭 ไทย" style="background:rgba(255,255,255,0.06); color:#BBB; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:2px 7px; font-size:0.65rem; font-weight:900; cursor:pointer; display:inline-flex; align-items:center;"><svg width="14" height="10" viewBox="0 0 6 6" style="border-radius:2px; vertical-align:middle; display:inline-block; margin-right:3px;"><rect width="6" height="1" y="0" fill="#A51931"/><rect width="6" height="1" y="1" fill="#F4F5F8"/><rect width="6" height="2" y="2" fill="#2D2A4A"/><rect width="6" height="1" y="4" fill="#F4F5F8"/><rect width="6" height="1" y="5" fill="#A51931"/></svg> TH</button>
         <button type="button" id="btn-glob-lang-en" onclick="setGlobalWebsiteLanguage('en')" class="glob-lang-btn" title="🇬🇧 English" style="background:rgba(255,255,255,0.06); color:#BBB; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:2px 7px; font-size:0.65rem; font-weight:900; cursor:pointer; display:inline-flex; align-items:center;"><svg width="14" height="10" viewBox="0 0 60 30" style="border-radius:2px; vertical-align:middle; display:inline-block; margin-right:3px;"><clipPath id="cg"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ct"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#cg)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ct)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg> EN</button>
@@ -5362,8 +5363,8 @@ html[dir="rtl"] .ltr-tech-value {
       <div style="margin-top:4px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:5px;">
         <span id="globe-caption-hint-text" style="color:#FFD700; font-size:0.68rem; font-family:'Roboto Mono',monospace; font-weight:900; letter-spacing:0.5px; cursor:pointer;" onclick="triggerBdrProofFromGlobe()" title="Klick startet freiwillig SeBDR.Proof (3D-Biometrie Front-Kamera)">🌍 SMARTEARTH 3D • KLICK ÖFFNET SeBDR 3D-SCAN &amp; TV COCKPIT • 100% SERVERLOS</span>
         <div style="display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;">
-          <button type="button" onclick="openSeWWWeSGeoFullscreen(\'earth\')" style="background:rgba(0,255,102,0.14); border:1.4px solid #00FF66; color:#00FF66; border-radius:10px; padding:4px 12px; font-size:0.68rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(0,255,102,0.28); transition:all 0.2s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">🌍 ERDE (VOLLBILD)</button>
-          <button type="button" onclick="openSeWWWeSGeoFullscreen(\'map\')" style="background:rgba(0,191,255,0.14); border:1.4px solid #00BFFF; color:#00E5FF; border-radius:10px; padding:4px 12px; font-size:0.68rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(0,191,255,0.28); transition:all 0.2s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">🗺️ WELTKARTE (GANZES BILD)</button>
+          <button type="button" onclick="openSeWWWeSGeoFullscreen('earth')" style="background:rgba(0,255,102,0.14); border:1.4px solid #00FF66; color:#00FF66; border-radius:10px; padding:4px 12px; font-size:0.68rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(0,255,102,0.28); transition:all 0.2s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">🌍 ERDE (VOLLBILD)</button>
+          <button type="button" onclick="openSeWWWeSGeoFullscreen('map')" style="background:rgba(0,191,255,0.14); border:1.4px solid #00BFFF; color:#00E5FF; border-radius:10px; padding:4px 12px; font-size:0.68rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(0,191,255,0.28); transition:all 0.2s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">🗺️ WELTKARTE (GANZES BILD)</button>
         </div>
       </div>
 
@@ -12984,8 +12985,9 @@ function setGlobalWebsiteLanguage(lang, isUserClick) {
   document.documentElement.lang = (targetLang === 'jp') ? 'ja' : targetLang;
   document.documentElement.dir = (targetLang === 'ar') ? 'rtl' : 'ltr';
 
-  // 1. Flaggen-Buttons (inkl. ja/jp-Brücke) markieren
+  // 1. Flaggen-Buttons (inkl. ja/jp-Brücke) markieren & aktive Flagge nach vorne/oben setzen
   var langBtns = document.querySelectorAll('.glob-lang-btn, .bdr-lang-btn');
+  var activeGlobBtn = null;
   langBtns.forEach(function (btn) {
     var match =
       btn.id === 'btn-glob-lang-' + targetLang ||
@@ -12996,6 +12998,7 @@ function setGlobalWebsiteLanguage(lang, isUserClick) {
       btn.style.color = '#00FF66';
       btn.style.border = '1px solid #00FF66';
       btn.classList.add('active');
+      if (btn.classList.contains('glob-lang-btn')) activeGlobBtn = btn;
       if (manual) {
         try { btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (e) {}
       }
@@ -13006,6 +13009,16 @@ function setGlobalWebsiteLanguage(lang, isUserClick) {
       btn.classList.remove('active');
     }
   });
+  if (activeGlobBtn && activeGlobBtn.parentNode) {
+    var pillEl = document.getElementById('hdr-active-country-pill');
+    var anchorNode = (pillEl && pillEl.parentNode === activeGlobBtn.parentNode) ? pillEl.nextSibling : activeGlobBtn.parentNode.querySelector('.glob-lang-btn');
+    if (anchorNode && anchorNode !== activeGlobBtn) {
+      try { activeGlobBtn.parentNode.insertBefore(activeGlobBtn, anchorNode); } catch (e) {}
+    }
+  }
+  if (manual && !window._suppressCountrySyncFromLang && typeof window.syncCountryFromLanguage === 'function') {
+    window.syncCountryFromLanguage(targetLang);
+  }
 
   // 2. SeBDR Scanner Sprach-Anzeige
   var activeLangEl = document.getElementById('bdr-active-lang-display');
@@ -13118,7 +13131,8 @@ function setGlobalWebsiteLanguage(lang, isUserClick) {
     ar: { seref: "SeREF الخاص بي", full: "⛶ ملء الشاشة", globeSub: "📸 SeBDR • مسح ثلاثي الأبعاد", originKicker: "🔑 من SeSID (حسابي / الموقّع)", guest: "وضع الضيف • ربط", targetKicker: "🎯 إلى / هدف SeSID:", globeHint: "🌍 SMARTEARTH 3D • انقر لفتح SeBDR 3D • بدون خادم 100%", s1: "1. النظرة والختم", s2: "2. قفل المفتاح", s3: "3. الكون الحر", scroll: "مرر للأسفل لعرض الأصول الحقيقية ولوحات التحكم", soulTitle: "ساعة أرواح العالم" },
     hi: { seref: "मेरा SeREF (SeLogin)", full: "⛶ फुलस्क्रीन", globeSub: "📸 SeBDR • 3D-स्कैन और टीवी", originKicker: "🔑 SeSID से (मेरा खाता)", guest: "अतिथि मोड • कनेक्ट करें", targetKicker: "🎯 लक्ष्य SeSID:", globeHint: "🌍 SMARTEARTH 3D • SeBDR 3D-स्कैन और टीवी खोलने के लिए क्लिक करें", s1: "1. दृष्टि और मुहर", s2: "2. कुंजी लॉक करें", s3: "3. मुक्त ब्रह्मांड", scroll: "वास्तविक संपत्तियों और डैशबोर्ड के लिए नीचे स्क्रॉल करें", soulTitle: "विश्व आत्मा घड़ी" },
     it: { seref: "Il mio SeREF (SeLogin)", full: "⛶ SCHERMO INTERO", globeSub: "📸 SeBDR • SCANSIONE 3D & TV", originKicker: "🔑 DA SeSID (MIO ACCOUNT)", guest: "MODALITÀ OSPITE • COLLEGA", targetKicker: "🎯 A / SeSID DESTINAZIONE:", globeHint: "🌍 SMARTEARTH 3D • CLICCA PER APRIRE SeBDR 3D & TV • 100% SERVERLESS", s1: "1. SGUARDO E SIGILLO", s2: "2. BLOCCA CHIAVE", s3: "3. UNIVERSO LIBERO", scroll: "Scorri verso il basso per Asset Reali e Dashboard", soulTitle: "OROLOGIO ANIME DEL MONDO" },
-    pt: { seref: "Meu SeREF (SeLogin)", full: "⛶ TELA CHEIA", globeSub: "📸 SeBDR • SCAN 3D E TV", originKicker: "🔑 DE SeSID (MINHA CONTA)", guest: "MODO VISITANTE • CONECTAR", targetKicker: "🎯 PARA / SeSID DESTINO:", globeHint: "🌍 SMARTEARTH 3D • CLIQUE PARA ABRIR SeBDR 3D E TV • 100% SEM SERVIDOR", s1: "1. OLHAR E SELO", s2: "2. TRAVAR CHAVE", s3: "3. UNIVERSO LIVRE", scroll: "Role para baixo para Ativos Reais e Painéis", soulTitle: "RELÓGIO DAS ALMAS" }
+    pt: { seref: "Meu SeREF (SeLogin)", full: "⛶ TELA CHEIA", globeSub: "📸 SeBDR • SCAN 3D E TV", originKicker: "🔑 DE SeSID (MINHA CONTA)", guest: "MODO VISITANTE • CONECTAR", targetKicker: "🎯 PARA / SeSID DESTINO:", globeHint: "🌍 SMARTEARTH 3D • CLIQUE PARA ABRIR SeBDR 3D E TV • 100% SEM SERVIDOR", s1: "1. OLHAR E SELO", s2: "2. TRAVAR CHAVE", s3: "3. UNIVERSO LIVRE", scroll: "Role para baixo para Ativos Reais e Painéis", soulTitle: "RELÓGIO DAS ALMAS" },
+    tr: { seref: "Benim SeREF (SeLogin)", full: "⛶ TAM EKRAN", globeSub: "📸 SeBDR • 3D TARAMA VE TV", originKicker: "🔑 SeSID'DEN (HESABIM / İMZACI)", guest: "MİSAFİR MODU • BAĞLAN", targetKicker: "🎯 HEDEF SeSID:", globeHint: "🌍 SMARTEARTH 3D • SeBDR 3D & TV İÇİN TIKLAYIN • %100 SUNUCUSUZ", s1: "1. BAKIŞ VE MÜHÜR", s2: "2. ANAHTARI KİLİTLE", s3: "3. ÖZGÜR EVREN", scroll: "Gerçek Varlıklar ve Paneller için aşağı kaydırın", soulTitle: "DÜNYA RUH SAATİ" }
   };
   var hDict = HERO_I18N[targetLang] || HERO_I18N.en;
   var hMap = {
@@ -16966,7 +16980,7 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
   </div>
 </div>
 
-<!-- 🏛️ STAMM-ANKER DER SICHERHEIT MODAL (MUTTER SA & VATER DI + NOMOAPP HUB • v1.3.1090) -->
+<!-- 🏛️ STAMM-ANKER DER SICHERHEIT MODAL (MUTTER SA & VATER DI + NOMOAPP HUB • v1.3.1091) -->
 <div id="stamm-anchor-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:2147483647; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
   <div style="position:relative; width:100%; max-width:940px; max-height:92vh; overflow-y:auto; background:linear-gradient(145deg, rgba(14,22,38,0.99), rgba(6,12,24,0.99)); border:2.5px solid #FFD700; border-radius:22px; padding:22px; box-shadow:0 0 55px rgba(255,215,0,0.45); font-family:'Roboto Mono',monospace; color:#FFF; box-sizing:border-box;">
     <button type="button" onclick="closeStammAnchorModal()" style="position:absolute; top:14px; right:14px; background:rgba(255,255,255,0.12); border:1.5px solid #FFD700; color:#FFD700; width:34px; height:34px; border-radius:50%; font-weight:bold; cursor:pointer; font-size:1rem; z-index:10;">✕</button>
@@ -27442,6 +27456,18 @@ window.projectCurrentMandalaGateToTv = function() {
   var cosLat0 = Math.cos(lat0Rad);
   var lastTime = 0;
 
+  window.focusSmartEarthGlobeOn = function(lat, lon) {
+    if (typeof lon === 'number' && isFinite(lon)) {
+      lon0Deg = ((lon % 360) + 360) % 360;
+    }
+    if (typeof lat === 'number' && isFinite(lat)) {
+      var clampedLat = Math.max(-55, Math.min(55, lat));
+      lat0Rad = clampedLat * DEG2RAD;
+      sinLat0 = Math.sin(lat0Rad);
+      cosLat0 = Math.cos(lat0Rad);
+    }
+  };
+
   function drawGlobeFrame(ts) {
     requestAnimationFrame(drawGlobeFrame);
     if (document.hidden) return;
@@ -27575,7 +27601,7 @@ window.projectCurrentMandalaGateToTv = function() {
     ctx.arc(cx, cy, R * 0.48, ((cloudShift + 140) * DEG2RAD), ((cloudShift + 195) * DEG2RAD));
     ctx.stroke();
 
-    // 5. 🌍 SeSID & Ziel-SeSID Standort-Marker + Animierter P2P-Verbindungsbogen (v1.3.1090)
+    // 5. 🌍 SeSID & Ziel-SeSID Standort-Marker + Animierter P2P-Verbindungsbogen (v1.3.1091)
     try {
       var geoState = (typeof window.getSeWWWeSGeoMarkers === 'function') ? window.getSeWWWeSGeoMarkers() : null;
       if (geoState && geoState.own) {
@@ -28530,7 +28556,7 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 </script>
 
 <script>
-// 🌍🛰️ v1.3.1090: SeSID & ZIEL-SeSID STANDORT-RADAR (3D-GLOBUS + EQUAL-EARTH HINTERGRUND)
+// 🌍🛰️ v1.3.1091: SeSID & ZIEL-SeSID STANDORT-RADAR (3D-GLOBUS + EQUAL-EARTH HINTERGRUND)
 (function initSeWWWeSGeoRadar() {
   var TZ_COORDS = {
     'Europe/Berlin': [52.52, 13.40, 'Berlin'],
@@ -28633,42 +28659,86 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
     g.innerHTML = html;
   };
 
-  // Country DB for Länderauswahl (Language + Timezone + Coordinates)
+  // Country DB for Länderauswahl (Flag + Language + Timezone + Coordinates)
   var COUNTRY_DB = {
-    'DE': { lang: 'de', tz: 'Europe/Berlin', utcOffsetMin: 60, lat: 52.52, lon: 13.40, city: 'Berlin' },
-    'AT': { lang: 'de', tz: 'Europe/Vienna', utcOffsetMin: 60, lat: 48.21, lon: 16.37, city: 'Wien' },
-    'CH': { lang: 'de', tz: 'Europe/Zurich', utcOffsetMin: 60, lat: 47.37, lon: 8.54, city: 'Zürich' },
-    'TH': { lang: 'th', tz: 'Asia/Bangkok', utcOffsetMin: 420, lat: 13.75, lon: 100.50, city: 'Bangkok' },
-    'US': { lang: 'en', tz: 'America/New_York', utcOffsetMin: -300, lat: 40.71, lon: -74.01, city: 'New York' },
-    'GB': { lang: 'en', tz: 'Europe/London', utcOffsetMin: 0, lat: 51.51, lon: -0.13, city: 'London' },
-    'FR': { lang: 'fr', tz: 'Europe/Paris', utcOffsetMin: 60, lat: 48.86, lon: 2.35, city: 'Paris' },
-    'ES': { lang: 'es', tz: 'Europe/Madrid', utcOffsetMin: 60, lat: 40.42, lon: -3.70, city: 'Madrid' },
-    'IT': { lang: 'it', tz: 'Europe/Rome', utcOffsetMin: 60, lat: 41.90, lon: 12.50, city: 'Rom' },
-    'PT': { lang: 'pt', tz: 'Europe/Lisbon', utcOffsetMin: 0, lat: 38.72, lon: -9.14, city: 'Lissabon' },
-    'RU': { lang: 'ru', tz: 'Europe/Moscow', utcOffsetMin: 180, lat: 55.75, lon: 37.62, city: 'Moskau' },
-    'CN': { lang: 'zh', tz: 'Asia/Shanghai', utcOffsetMin: 480, lat: 31.23, lon: 121.47, city: 'Shanghai' },
-    'JP': { lang: 'jp', tz: 'Asia/Tokyo', utcOffsetMin: 540, lat: 35.68, lon: 139.69, city: 'Tokyo' },
-    'IN': { lang: 'hi', tz: 'Asia/Kolkata', utcOffsetMin: 330, lat: 28.61, lon: 77.21, city: 'Delhi' },
-    'AE': { lang: 'ar', tz: 'Asia/Dubai', utcOffsetMin: 240, lat: 25.20, lon: 55.27, city: 'Dubai' },
-    'SG': { lang: 'en', tz: 'Asia/Singapore', utcOffsetMin: 480, lat: 1.35, lon: 103.82, city: 'Singapur' },
-    'BR': { lang: 'pt', tz: 'America/Sao_Paulo', utcOffsetMin: -180, lat: -23.55, lon: -46.63, city: 'São Paulo' },
-    'AU': { lang: 'en', tz: 'Australia/Sydney', utcOffsetMin: 600, lat: -33.87, lon: 151.21, city: 'Sydney' },
-    'TR': { lang: 'en', tz: 'Europe/Istanbul', utcOffsetMin: 180, lat: 41.01, lon: 28.98, city: 'Istanbul' }
+    'DE': { flag: '🇩🇪', code: 'DE', lang: 'de', tz: 'Europe/Berlin', utcOffsetMin: 60, lat: 52.52, lon: 13.40, city: 'Berlin' },
+    'AT': { flag: '🇦🇹', code: 'AT', lang: 'de', tz: 'Europe/Vienna', utcOffsetMin: 60, lat: 48.21, lon: 16.37, city: 'Wien' },
+    'CH': { flag: '🇨🇭', code: 'CH', lang: 'de', tz: 'Europe/Zurich', utcOffsetMin: 60, lat: 47.37, lon: 8.54, city: 'Zürich' },
+    'TH': { flag: '🇹🇭', code: 'TH', lang: 'th', tz: 'Asia/Bangkok', utcOffsetMin: 420, lat: 13.75, lon: 100.50, city: 'Bangkok' },
+    'US': { flag: '🇺🇸', code: 'US', lang: 'en', tz: 'America/New_York', utcOffsetMin: -300, lat: 40.71, lon: -74.01, city: 'New York' },
+    'GB': { flag: '🇬🇧', code: 'GB', lang: 'en', tz: 'Europe/London', utcOffsetMin: 0, lat: 51.51, lon: -0.13, city: 'London' },
+    'FR': { flag: '🇫🇷', code: 'FR', lang: 'fr', tz: 'Europe/Paris', utcOffsetMin: 60, lat: 48.86, lon: 2.35, city: 'Paris' },
+    'ES': { flag: '🇪🇸', code: 'ES', lang: 'es', tz: 'Europe/Madrid', utcOffsetMin: 60, lat: 40.42, lon: -3.70, city: 'Madrid' },
+    'IT': { flag: '🇮🇹', code: 'IT', lang: 'it', tz: 'Europe/Rome', utcOffsetMin: 60, lat: 41.90, lon: 12.50, city: 'Rom' },
+    'PT': { flag: '🇵🇹', code: 'PT', lang: 'pt', tz: 'Europe/Lisbon', utcOffsetMin: 0, lat: 38.72, lon: -9.14, city: 'Lissabon' },
+    'RU': { flag: '🇷🇺', code: 'RU', lang: 'ru', tz: 'Europe/Moscow', utcOffsetMin: 180, lat: 55.75, lon: 37.62, city: 'Moskau' },
+    'CN': { flag: '🇨🇳', code: 'CN', lang: 'zh', tz: 'Asia/Shanghai', utcOffsetMin: 480, lat: 31.23, lon: 121.47, city: 'Shanghai' },
+    'JP': { flag: '🇯🇵', code: 'JP', lang: 'jp', tz: 'Asia/Tokyo', utcOffsetMin: 540, lat: 35.68, lon: 139.69, city: 'Tokyo' },
+    'IN': { flag: '🇮🇳', code: 'IN', lang: 'hi', tz: 'Asia/Kolkata', utcOffsetMin: 330, lat: 28.61, lon: 77.21, city: 'Delhi' },
+    'AE': { flag: '🇦🇪', code: 'AE', lang: 'ar', tz: 'Asia/Dubai', utcOffsetMin: 240, lat: 25.20, lon: 55.27, city: 'Dubai' },
+    'SG': { flag: '🇸🇬', code: 'SG', lang: 'en', tz: 'Asia/Singapore', utcOffsetMin: 480, lat: 1.35, lon: 103.82, city: 'Singapur' },
+    'BR': { flag: '🇧🇷', code: 'BR', lang: 'pt', tz: 'America/Sao_Paulo', utcOffsetMin: -180, lat: -23.55, lon: -46.63, city: 'São Paulo' },
+    'AU': { flag: '🇦🇺', code: 'AU', lang: 'en', tz: 'Australia/Sydney', utcOffsetMin: 600, lat: -33.87, lon: 151.21, city: 'Sydney' },
+    'TR': { flag: '🇹🇷', code: 'TR', lang: 'tr', tz: 'Europe/Istanbul', utcOffsetMin: 180, lat: 41.01, lon: 28.98, city: 'Istanbul' }
+  };
+
+  var LANG_TO_DEFAULT_COUNTRY = {
+    'de': 'DE', 'th': 'TH', 'en': 'GB', 'es': 'ES', 'fr': 'FR',
+    'ru': 'RU', 'zh': 'CN', 'jp': 'JP', 'ja': 'JP', 'ar': 'AE',
+    'hi': 'IN', 'it': 'IT', 'pt': 'PT', 'tr': 'TR'
+  };
+
+  function updateActiveCountryPill(info) {
+    var pill = document.getElementById('hdr-active-country-pill');
+    if (!pill) return;
+    if (!info) {
+      pill.style.display = 'none';
+      pill.innerHTML = '';
+      return;
+    }
+    pill.style.display = 'inline-flex';
+    pill.innerHTML = '<span>' + info.flag + '</span><span>' + info.code + ' • ' + info.city + '</span>';
+    pill.title = 'Aktives Land: ' + info.flag + ' ' + info.city + ' (' + info.tz + ')';
+  }
+
+  window.syncCountryFromLanguage = function(lang) {
+    var cc = LANG_TO_DEFAULT_COUNTRY[String(lang || '').toLowerCase()];
+    if (!cc || !COUNTRY_DB[cc]) return;
+    var info = COUNTRY_DB[cc];
+    window._selectedCountryGeo = info;
+    var sel = document.getElementById('hdr-country-select');
+    if (sel) sel.value = cc;
+    updateActiveCountryPill(info);
+    try { localStorage.setItem('sewwwes_selected_country', cc); } catch (e) {}
+    if (typeof window.focusSmartEarthGlobeOn === 'function') window.focusSmartEarthGlobeOn(info.lat, info.lon);
+    if (typeof window.updateGlobeLocalTime === 'function') window.updateGlobeLocalTime();
+    if (typeof window.renderEqualEarthGeoLinks === 'function') window.renderEqualEarthGeoLinks();
+    if (typeof window.renderSeWWWeSGeoFullscreen === 'function') window.renderSeWWWeSGeoFullscreen();
   };
 
   window.selectCountryFromDropdown = function(code) {
-    if (!code) {
+    var cc = String(code || '').toUpperCase().trim();
+    var sel = document.getElementById('hdr-country-select');
+    if (sel && sel.value !== cc) sel.value = cc;
+    if (!cc) {
       window._selectedCountryGeo = null;
+      updateActiveCountryPill(null);
+      try { localStorage.removeItem('sewwwes_selected_country'); } catch (e) {}
       if (typeof window.updateGlobeLocalTime === 'function') window.updateGlobeLocalTime();
       if (typeof window.renderEqualEarthGeoLinks === 'function') window.renderEqualEarthGeoLinks();
+      if (typeof window.renderSeWWWeSGeoFullscreen === 'function') window.renderSeWWWeSGeoFullscreen();
       return;
     }
-    var info = COUNTRY_DB[String(code).toUpperCase()];
+    var info = COUNTRY_DB[cc];
     if (!info) return;
     window._selectedCountryGeo = info;
+    updateActiveCountryPill(info);
+    try { localStorage.setItem('sewwwes_selected_country', cc); } catch (e) {}
     if (typeof window.setGlobalWebsiteLanguage === 'function') {
-      window.setGlobalWebsiteLanguage(info.lang, true);
+      window._suppressCountrySyncFromLang = true;
+      try { window.setGlobalWebsiteLanguage(info.lang, true); } finally { window._suppressCountrySyncFromLang = false; }
     }
+    if (typeof window.focusSmartEarthGlobeOn === 'function') window.focusSmartEarthGlobeOn(info.lat, info.lon);
     if (typeof window.updateGlobeLocalTime === 'function') window.updateGlobeLocalTime();
     if (typeof window.renderEqualEarthGeoLinks === 'function') window.renderEqualEarthGeoLinks();
     if (typeof window.renderSeWWWeSGeoFullscreen === 'function') window.renderSeWWWeSGeoFullscreen();
@@ -28731,7 +28801,7 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
     g.innerHTML = html;
   };
 
-  // Fullscreen Earth & Fullscreen World Map Modal (v1.3.1090)
+  // Fullscreen Earth & Fullscreen World Map Modal (v1.3.1091)
   window._geoFullscreenMode = 'map';
   window._geoFullscreenAnimId = null;
 
@@ -28776,6 +28846,16 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
   window.renderSeWWWeSGeoFullscreen = function() {
     var modal = document.getElementById('sewwwes-geo-fullscreen-modal');
     if (!modal || modal.style.display === 'none') return;
+    if (typeof window.renderEqualEarthGeoLinks === 'function') window.renderEqualEarthGeoLinks();
+    var btnEarth = document.getElementById('geo-fs-btn-earth');
+    var btnMap = document.getElementById('geo-fs-btn-map');
+    if (btnEarth && btnMap) {
+      var isEarth = (window._geoFullscreenMode === 'earth');
+      btnEarth.style.background = isEarth ? 'rgba(0,255,102,0.34)' : 'rgba(0,255,102,0.12)';
+      btnEarth.style.boxShadow = isEarth ? '0 0 16px rgba(0,255,102,0.55)' : 'none';
+      btnMap.style.background = !isEarth ? 'rgba(0,191,255,0.34)' : 'rgba(0,191,255,0.12)';
+      btnMap.style.boxShadow = !isEarth ? '0 0 16px rgba(0,191,255,0.55)' : 'none';
+    }
     var st = window.getSeWWWeSGeoMarkers();
     var bar = document.getElementById('geo-fs-coords-bar');
     if (bar && st && st.own) {
@@ -28798,7 +28878,7 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
         var clone = bgSvg.cloneNode(true);
         clone.removeAttribute('id');
         clone.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-        clone.style.cssText = 'width:100%; height:100%; max-width:100%; max-height:100%; opacity:1; filter:drop-shadow(0 0 24px rgba(0,255,102,0.35));';
+        clone.style.cssText = 'position:static; width:100%; height:100%; max-width:100%; max-height:100%; opacity:1; filter:drop-shadow(0 0 24px rgba(0,255,102,0.35));';
         var ov = document.getElementById('ee-geo-links');
         if (ov) {
           var gClone = ov.cloneNode(true);
@@ -28811,7 +28891,7 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
     } else {
       mapWrap.style.display = 'none';
       canvas.style.display = 'block';
-      var size = Math.min(window.innerWidth * 0.88, window.innerHeight * 0.80, 760);
+      var size = Math.max(280, Math.floor(Math.min(window.innerWidth * 0.88, window.innerHeight * 0.80, 760)));
       canvas.width = size;
       canvas.height = size;
       var srcCanvas = document.getElementById('smartearth-3d-globe-canvas');
@@ -28819,7 +28899,9 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
         if (modal.style.display === 'none' || window._geoFullscreenMode !== 'earth') return;
         var ctx = canvas.getContext('2d');
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        if (srcCanvas) ctx.drawImage(srcCanvas, 0, 0, canvas.width, canvas.height);
+        if (srcCanvas && srcCanvas.width > 0 && srcCanvas.height > 0) {
+          ctx.drawImage(srcCanvas, 0, 0, canvas.width, canvas.height);
+        }
         window._geoFullscreenAnimId = requestAnimationFrame(stepEarth);
       }
       if (window._geoFullscreenAnimId) cancelAnimationFrame(window._geoFullscreenAnimId);
@@ -28827,11 +28909,27 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
     }
   };
 
+  document.addEventListener('keydown', function(ev) {
+    if (ev && ev.key === 'Escape') {
+      var modal = document.getElementById('sewwwes-geo-fullscreen-modal');
+      if (modal && modal.style.display !== 'none') window.closeSeWWWeSGeoFullscreen();
+    }
+  });
+
+  function initCountryAndGeoBoot() {
+    window.renderEqualEarthGeoLinks();
+    var savedCountry = null;
+    try { savedCountry = localStorage.getItem('sewwwes_selected_country'); } catch (e) {}
+    if (savedCountry && COUNTRY_DB[savedCountry]) {
+      window.selectCountryFromDropdown(savedCountry);
+    }
+  }
+
   setInterval(window.renderEqualEarthGeoLinks, 2000);
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', window.renderEqualEarthGeoLinks);
+    document.addEventListener('DOMContentLoaded', initCountryAndGeoBoot);
   } else {
-    window.renderEqualEarthGeoLinks();
+    initCountryAndGeoBoot();
   }
 })();
 </script>
