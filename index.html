@@ -25,11 +25,11 @@ var ZENIQ_ZSC_PARAMS = {
   chainName: "Zeniq Smart Chain",
   nativeCurrency: { name: "ZENIQ", symbol: "ZENIQ", decimals: 18 },
   rpcUrls: [
+    "https://api.zeniq.network",
     "https://zsc.nomo.rest",
     "https://zsc.nomo.app",
     "https://smart2.zeniq.network:8545",
-    "https://smart.zeniq.network:8545",
-    "https://api.zeniq.network"
+    "https://smart.zeniq.network:8545"
   ],
   blockExplorerUrls: ["https://zeniqscan.com"]
 };
@@ -4420,7 +4420,7 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
   }
 }
 
-/* 🏛️ STAMM-ANKER BREITWAND-GROSSFLÄCHEN-MODAL (v1.3.1087) */
+/* 🏛️ STAMM-ANKER BREITWAND-GROSSFLÄCHEN-MODAL (v1.3.1088) */
 .stamm-modal-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -4435,7 +4435,7 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
   }
 }
 
-/* 🌍 v1.3.1087: AUTOMATISCHE RTL-AUSRICHTUNG FÜR ARABISCH (dir="rtl") MIT LTR-ISOLATION FÜR ZIFFERN & HEX */
+/* 🌍 v1.3.1088: AUTOMATISCHE RTL-AUSRICHTUNG FÜR ARABISCH (dir="rtl") MIT LTR-ISOLATION FÜR ZIFFERN & HEX */
 html[dir="rtl"] body {
   direction: rtl;
   text-align: right;
@@ -9383,17 +9383,17 @@ var ZENIQ_ZSC_PARAMS = {
   chainName: "Zeniq Smart Chain",
   nativeCurrency: { name: "ZENIQ", symbol: "ZENIQ", decimals: 18 },
   rpcUrls: [
+    "https://api.zeniq.network",
     "https://zsc.nomo.rest",
     "https://zsc.nomo.app",
     "https://smart2.zeniq.network:8545",
-    "https://smart.zeniq.network:8545",
-    "https://api.zeniq.network"
+    "https://smart.zeniq.network:8545"
   ],
   blockExplorerUrls: ["https://zeniqscan.com"]
 };
 window.ZENIQ_ZSC_PARAMS = ZENIQ_ZSC_PARAMS;
 
-var safeZscParams = { chainId: "0x59454e4951", chainName: "Zeniq Smart Chain", nativeCurrency: { name: "ZENIQ", symbol: "ZENIQ", decimals: 18 }, rpcUrls: ["https://smart.zeniq.network:8545", "https://smart2.zeniq.network:8545", "https://zsc.nomo.rest", "https://zsc.nomo.app", "https://api.zeniq.network"], blockExplorerUrls: ["https://zeniqscan.com"] }; window.ZENIQ_ZSC_PARAMS = safeZscParams;
+var safeZscParams = { chainId: "0x59454e4951", chainName: "Zeniq Smart Chain", nativeCurrency: { name: "ZENIQ", symbol: "ZENIQ", decimals: 18 }, rpcUrls: ["https://api.zeniq.network", "https://zsc.nomo.rest", "https://zsc.nomo.app", "https://smart2.zeniq.network:8545", "https://smart.zeniq.network:8545"], blockExplorerUrls: ["https://zeniqscan.com"] }; window.ZENIQ_ZSC_PARAMS = safeZscParams;
 
 async function ensureZSCMetaMask(forceUpdate = false) {
   if (!window.ethereum) {
@@ -9438,21 +9438,21 @@ async function ensureZSCMetaMask(forceUpdate = false) {
         chainId: "0x59454e4951",
         chainName: "Zeniq Smart Chain",
         nativeCurrency: { name: "ZENIQ", symbol: "ZENIQ", decimals: 18 },
-        rpcUrls: ["https://smart.zeniq.network:8545", "https://smart2.zeniq.network:8545", "https://api.zeniq.network", "https://zsc.nomo.rest"],
+        rpcUrls: ["https://api.zeniq.network", "https://zsc.nomo.rest", "https://zsc.nomo.app", "https://smart2.zeniq.network:8545", "https://smart.zeniq.network:8545"],
         blockExplorerUrls: ["https://zeniqscan.com"]
       },
       {
         chainId: "0x59454e4951",
         chainName: "Zeniq Smart Chain",
         nativeCurrency: { name: "ZENIQ", symbol: "ZENIQ", decimals: 18 },
-        rpcUrls: ["https://smart.zeniq.network:8545"],
+        rpcUrls: ["https://api.zeniq.network"],
         blockExplorerUrls: ["https://zeniqscan.com"]
       },
       {
         chainId: "0x95c5",
         chainName: "Zeniq Smart Chain",
         nativeCurrency: { name: "ZENIQ", symbol: "ZENIQ", decimals: 18 },
-        rpcUrls: ["https://smart.zeniq.network:8545", "https://api.zeniq.network"],
+        rpcUrls: ["https://api.zeniq.network", "https://smart.zeniq.network:8545"],
         blockExplorerUrls: ["https://zeniqscan.com"]
       }
     ];
@@ -9490,10 +9490,10 @@ const ZENIQ_ZSC_FALLBACK_PARAMS = {
   chainName: "Zeniq Smart Chain (Fallback)",
   nativeCurrency: { name: "ZENIQ", symbol: "ZENIQ", decimals: 18 },
   rpcUrls: [
+    "https://api.zeniq.network",
     "https://zsc.nomo.rest",
     "https://zsc.nomo.app",
-    "https://smart2.zeniq.network:8545",
-    "https://api.zeniq.network"
+    "https://smart2.zeniq.network:8545"
   ],
   blockExplorerUrls: ["https://zeniqscan.com"]
 };
@@ -9543,10 +9543,10 @@ async function repairMetaMaskZscRpcNode() {
     return;
   }
   try {
-    if (typeof sysLog === "function") sysLog("⚡ Starte 1-Klick Highspeed RPC Hot-Update (https://smart.zeniq.network:8545) in MetaMask...");
+    if (typeof sysLog === "function") sysLog("⚡ Starte 1-Klick Highspeed RPC Hot-Update (https://api.zeniq.network, Port 443) in MetaMask...");
     await window.ethereum.request({ method: 'wallet_addEthereumChain', params: [(window.ZENIQ_ZSC_PARAMS || window.ZENIQ_ZSC_FALLBACK_PARAMS || window.ZENIQ_ZSC_ALT_PARAMS)] });
-    if (typeof sysLog === "function") sysLog("✅ Highspeed RPC (https://smart.zeniq.network:8545) erfolgreich in MetaMask eingerichtet!");
-    alert("✅ Highspeed RPC (https://smart.zeniq.network:8545) erfolgreich in MetaMask eingerichtet!");
+    if (typeof sysLog === "function") sysLog("✅ Highspeed RPC (https://api.zeniq.network) an MetaMask übermittelt!");
+    alert("✅ Highspeed RPC (https://api.zeniq.network, Port 443) an MetaMask gesendet!\n\nHinweis falls das Netzwerk schon mit :8545 gespeichert war: Sollte MetaMask die alte URL nicht automatisch überschreiben, bitte in MetaMask unter Netzwerke → Zeniq Smart Chain die RPC-URL manuell auf https://api.zeniq.network ändern (oder das alte ZSC-Netzwerk kurz entfernen und diesen Button erneut klicken).");
   } catch(e) {
     if (typeof sysLog === "function") sysLog("Notice (repairMetaMaskZscRpcNode): " + (e.message || e));
   }
@@ -16869,7 +16869,7 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
   </div>
 </div>
 
-<!-- 🏛️ STAMM-ANKER DER SICHERHEIT MODAL (MUTTER SA & VATER DI + NOMOAPP HUB • v1.3.1087) -->
+<!-- 🏛️ STAMM-ANKER DER SICHERHEIT MODAL (MUTTER SA & VATER DI + NOMOAPP HUB • v1.3.1088) -->
 <div id="stamm-anchor-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:2147483647; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
   <div style="position:relative; width:100%; max-width:940px; max-height:92vh; overflow-y:auto; background:linear-gradient(145deg, rgba(14,22,38,0.99), rgba(6,12,24,0.99)); border:2.5px solid #FFD700; border-radius:22px; padding:22px; box-shadow:0 0 55px rgba(255,215,0,0.45); font-family:'Roboto Mono',monospace; color:#FFF; box-sizing:border-box;">
     <button type="button" onclick="closeStammAnchorModal()" style="position:absolute; top:14px; right:14px; background:rgba(255,255,255,0.12); border:1.5px solid #FFD700; color:#FFD700; width:34px; height:34px; border-radius:50%; font-weight:bold; cursor:pointer; font-size:1rem; z-index:10;">✕</button>
