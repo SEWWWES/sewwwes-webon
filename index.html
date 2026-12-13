@@ -4422,6 +4422,44 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
 </style>
 <style>
 
+/* ✨ START-BLINKEN (SOLANGE GAST-MODUS) & 3-WEGE START-FÜHRUNG (v1.3.1085) */
+@keyframes sewwwesStartPulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(255,215,0,0.45), inset 0 0 8px rgba(0,255,102,0.18); border-color: #FFD700; }
+  50% { box-shadow: 0 0 28px rgba(0,255,102,0.85), inset 0 0 14px rgba(255,215,0,0.35); border-color: #00FF66; }
+}
+.sewwwes-start-pulse {
+  animation: sewwwesStartPulse 1.8s ease-in-out infinite;
+}
+.sewwwes-start-anchored {
+  animation: none !important;
+  border-color: #00FF66 !important;
+  box-shadow: 0 0 20px rgba(0,255,102,0.45) !important;
+}
+.sewwwes-3way-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 1540px;
+  margin: 12px auto 6px auto;
+  padding: 0 6px;
+  box-sizing: border-box;
+}
+.sewwwes-3way-card {
+  background: rgba(5,12,28,0.94);
+  border-radius: 16px;
+  padding: 12px 14px;
+  text-align: left;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.sewwwes-3way-card:hover {
+  transform: translateY(-2px);
+}
+
 /* 🕯️🕯️ 🎄 KOSMISCHE ADVENT- & WEIHNACHTS-BÜHNE (ORGANISCH FREI IM STERNENFELD OHNE RAHMEN • v1.3.1071 WELTRUM) */
 .smartearth-celestial-trio-stage {
   display: flex;
@@ -5028,13 +5066,13 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
           <div class="smartearth-globe-brand-sub" style="margin-top:4px; font-size:clamp(0.48rem, 1.0vh, 0.58rem); opacity:0.92;">
             <span>📸 SeBDR • 3D-SCAN &amp; TV COCKPIT</span>
           </div>
-          <!-- 🔑 URSPRUNG (EIGENE WALLET-SeSID & .SBT) ➔ 🎯 ZIEL IN DER ERDE (v1.3.1082) -->
-          <div id="globe-origin-target-box" style="margin-top:6px; background:rgba(3,10,22,0.88); border:1.5px solid rgba(255,215,0,0.55); border-radius:12px; padding:5px 12px; text-align:center; box-shadow:0 0 18px rgba(0,0,0,0.85); pointer-events:auto;">
-            <div style="font-size:clamp(0.46rem, 0.95vh, 0.56rem); color:#FFD700; letter-spacing:0.8px; font-weight:900;">🔑 VON SeSID (MEIN KONTO)</div>
-            <div id="globe-origin-sesid" style="font-size:clamp(0.88rem, 1.9vh, 1.18rem); font-weight:950; color:#00FF66; letter-spacing:1.4px; text-shadow:0 0 10px rgba(0,255,102,0.7);">GAST-MODUS</div>
-            <div id="globe-origin-sbt" style="display:none; font-size:clamp(0.54rem, 1.1vh, 0.68rem); font-weight:900; color:#FFD700; letter-spacing:0.4px;"></div>
-            <div id="globe-target-row" style="display:none; margin-top:3px; padding-top:3px; border-top:1px solid rgba(0,191,255,0.35); font-size:clamp(0.54rem, 1.1vh, 0.68rem); font-weight:950; color:#00BFFF; letter-spacing:0.5px;">
-              ➔ An SeSID 🎯 <span id="globe-target-label"></span>
+          <!-- 🔑 URSPRUNG (EIGENE WALLET-SeSID & .SBT) ➔ 🎯 ZIEL IN DER ERDE (v1.3.1085) -->
+          <div id="globe-origin-target-box" class="sewwwes-start-pulse" onclick="event.stopPropagation(); if(typeof openScanToLoginModal==='function') openScanToLoginModal();" title="🔑 Klick: Eigene SeSID / NomoApp als feste Quelle koppeln" style="margin-top:7px; background:rgba(3,10,22,0.92); border:2px solid #FFD700; border-radius:14px; padding:7px 14px; text-align:center; box-shadow:0 0 22px rgba(0,0,0,0.9); pointer-events:auto; cursor:pointer; min-width:190px;">
+            <div id="globe-origin-kicker" style="font-size:clamp(0.50rem, 1.0vh, 0.62rem); color:#FFD700; letter-spacing:0.8px; font-weight:950;">🔑 VON SeSID (MEIN KONTO / SIGNIERER)</div>
+            <div id="globe-origin-sesid" style="font-size:clamp(0.98rem, 2.2vh, 1.38rem); font-weight:950; color:#FFD700; letter-spacing:1.5px; text-shadow:0 0 12px rgba(255,215,0,0.75); margin-top:1px;">GAST-MODUS • KOPPELN</div>
+            <div id="globe-origin-sbt" style="display:none; font-size:clamp(0.56rem, 1.15vh, 0.72rem); font-weight:900; color:#FFD700; letter-spacing:0.4px; margin-top:1px;"></div>
+            <div id="globe-target-row" style="display:none; margin-top:5px; padding-top:5px; border-top:1.5px solid rgba(0,191,255,0.45); font-size:clamp(0.66rem, 1.4vh, 0.88rem); font-weight:950; color:#00BFFF; letter-spacing:0.6px; text-shadow:0 0 10px rgba(0,191,255,0.65);">
+              🎯 AN / ZIEL-SeSID: <span id="globe-target-label" style="color:#FFFFFF;"></span>
             </div>
           </div>
         </div>
@@ -5156,7 +5194,7 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
             🔍 1. PRÜFEN (SeSPCL)
           </button>
           <!-- 👑 SeLogin • ScanToLogin Sovereign Master Button -->
-          <button type="button" id="btn-hdr-scantologin" onclick="openScanToLoginModal()" style="background:linear-gradient(135deg, rgba(255,215,0,0.25), rgba(212,175,55,0.45)); border:1.5px solid #FFD700; color:#FFD700; border-radius:18px; padding:5px 12px; font-size:0.72rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(255,215,0,0.35); display:inline-flex; align-items:center; gap:4px; transition:transform 0.18s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1.0)'" title="🔑 Mein Konto (Sender): Identität &amp; Wallet per SeLogin • ScanToLogin verbinden">
+          <button type="button" id="btn-hdr-scantologin" class="sewwwes-start-pulse" onclick="openScanToLoginModal()" style="background:linear-gradient(135deg, rgba(255,215,0,0.25), rgba(212,175,55,0.45)); border:1.5px solid #FFD700; color:#FFD700; border-radius:18px; padding:5px 12px; font-size:0.72rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(255,215,0,0.35); display:inline-flex; align-items:center; gap:4px; transition:transform 0.18s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1.0)'" title="🔑 Mein Konto (Sender): Identität &amp; Wallet per SeLogin • ScanToLogin verbinden">
             <span>👑 SeLogin • ScanToLogin</span>
           </button>
           <div style="display:inline-flex; align-items:center; gap:4px;">
@@ -5241,6 +5279,61 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
 
       <div style="margin-top:2px; text-align:center;">
         <span style="color:#FFD700; font-size:0.68rem; font-family:'Roboto Mono',monospace; font-weight:900; letter-spacing:0.5px; cursor:pointer;" onclick="triggerBdrProofFromGlobe()" title="Klick startet freiwillig SeBDR.Proof (3D-Biometrie Front-Kamera)">🌍 SMARTEARTH 3D • KLICK ÖFFNET SeBDR 3D-SCAN &amp; TV COCKPIT • 100% SERVERLOS</span>
+      </div>
+
+      <!-- 🧭 🌟 DIE 3 KLAREN START-WEGE: MEIN KONTO (SePay) vs. SCHÖPFUNG vs. FÜR ANDERE (v1.3.1085) -->
+      <div id="sewwwes-start-3way-guide" class="sewwwes-3way-grid">
+        <!-- WEG 1: FÜR MICH SELBST -->
+        <div id="start-3way-card-self" class="sewwwes-3way-card sewwwes-start-pulse" style="border:2px solid #00FF66; box-shadow:0 0 20px rgba(0,255,102,0.22);">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px;">
+              <span style="color:#00FF66; font-weight:950; font-size:0.80rem; font-family:'Roboto Mono',monospace;">🔑 1. FÜR MICH SELBST (MEIN KONTO)</span>
+              <span id="start-3way-self-badge" style="background:rgba(255,215,0,0.18); border:1px solid #FFD700; color:#FFD700; font-size:0.60rem; font-weight:950; padding:2px 7px; border-radius:8px; font-family:monospace;">⏳ NOCH OFFEN</span>
+            </div>
+            <div style="color:#E2E8F0; font-size:0.71rem; line-height:1.45;">
+              Gib deine <strong>SeSID</strong> ein oder prüfe eine freie <strong>Wunsch-SeSID</strong> und kopple sie fest mit deiner <strong style="color:#00BFFF;">NomoApp</strong> (primäre Signier-Wallet).<br>
+              <span style="color:#00FF66;">✓</span> Damit signierst/sendest du <strong>und empfängst eigene Werte (SePay, SeCall, SeChat, SeMail) direkt in deiner Wallet</strong>.
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:9px;">
+            <button type="button" onclick="openScanToLoginModal()" style="flex:1; min-width:135px; background:linear-gradient(135deg,#00FF66,#00B359); color:#000; border:none; border-radius:9px; padding:7px 10px; font-weight:950; font-size:0.70rem; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(0,255,102,0.4);">🔑 SeSID &amp; NomoApp koppeln</button>
+            <button type="button" onclick="toggleCrownDirectInputMode(true)" style="background:rgba(255,215,0,0.16); border:1.2px solid #FFD700; color:#FFD700; border-radius:9px; padding:7px 10px; font-weight:900; font-size:0.68rem; font-family:'Roboto Mono',monospace; cursor:pointer;">✍️ Wunsch-SeSID</button>
+          </div>
+        </div>
+
+        <!-- WEG 2: SeWWWeS SCHÖPFUNG -->
+        <div class="sewwwes-3way-card" style="border:2px solid #FFD700; box-shadow:0 0 20px rgba(255,215,0,0.20);">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px;">
+              <span style="color:#FFD700; font-weight:950; font-size:0.80rem; font-family:'Roboto Mono',monospace;">🌱 2. SeWWWeS SCHÖPFUNG</span>
+              <span style="background:rgba(255,215,0,0.16); border:1px solid #FFD700; color:#FFD700; font-size:0.60rem; font-weight:950; padding:2px 7px; border-radius:8px; font-family:monospace;">SMART CONTRACT</span>
+            </div>
+            <div style="color:#E2E8F0; font-size:0.71rem; line-height:1.45;">
+              Streng getrennt vom privaten <strong>SePay</strong>! <strong>Eigenspende</strong> (ab $0.01 USD) geht zu 100 % an den <strong>SeVaultDistributor</strong> (1:1 $WWW + $KYC-Zündschlüssel).<br>
+              <span style="color:#FFD700;">✓</span> <strong>Re-Eigenspende</strong> (100 $WWW ➔ 1 $RWA) prägt dein <strong>©️ScanMe.NFT</strong> nach der <strong>100:10:1:0.1 Quintiga-Norm</strong>.
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:9px;">
+            <button type="button" onclick="openCreatorRootStudioModal('eigenspende')" style="flex:1; background:linear-gradient(135deg,#FFD700,#D4AF37); color:#000; border:none; border-radius:9px; padding:7px 10px; font-weight:950; font-size:0.70rem; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(255,215,0,0.4);">🌱 Eigenspende &amp; Schöpfung starten</button>
+          </div>
+        </div>
+
+        <!-- WEG 3: FÜR ANDERE HELFEN & EMPFEHLEN -->
+        <div class="sewwwes-3way-card" style="border:2px solid #00BFFF; box-shadow:0 0 20px rgba(0,191,255,0.20);">
+          <div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px;">
+              <span style="color:#00BFFF; font-weight:950; font-size:0.80rem; font-family:'Roboto Mono',monospace;">🤝 3. FÜR ANDERE HELFEN (SeREF)</span>
+              <span style="background:rgba(0,191,255,0.16); border:1px solid #00BFFF; color:#00BFFF; font-size:0.60rem; font-weight:950; padding:2px 7px; border-radius:8px; font-family:monospace;">OHNE VERMISCHUNG</span>
+            </div>
+            <div style="color:#E2E8F0; font-size:0.71rem; line-height:1.45;">
+              Gib die <strong>Ziel-SeSID</strong> eines anderen Menschen ein, um ihm via <strong>SePay</strong> Werte zu senden, ihn über <strong>SeCall</strong> anzurufen oder ihm über sein <strong>SeREF</strong> beim Einstieg zu helfen — <strong>ohne</strong> deine eigene Wallet zu vermischen.
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:9px;">
+            <button type="button" onclick="var el=document.getElementById('crown-sedns-quick-input'); if(el){el.focus(); el.scrollIntoView({behavior:'smooth',block:'center'});}" style="flex:1; min-width:130px; background:linear-gradient(135deg,#00BFFF,#0088CC); color:#FFF; border:none; border-radius:9px; padding:7px 10px; font-weight:950; font-size:0.70rem; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(0,191,255,0.4);">🎯 Ziel-SeSID eingeben</button>
+            <button type="button" onclick="if(typeof openSeRefQrModal==='function') openSeRefQrModal();" style="background:rgba(0,191,255,0.16); border:1.2px solid #00BFFF; color:#00E5FF; border-radius:9px; padding:7px 10px; font-weight:900; font-size:0.68rem; font-family:'Roboto Mono',monospace; cursor:pointer;">🤝 SeREF</button>
+          </div>
+        </div>
       </div>
 
       <!-- 🚪 🌟 DAS 3-SCHRITTE SCHÖPFUNGS-TOR: DER DURCHTRITT IN DIE FREIHEIT (v1.3.1071) -->
@@ -6237,50 +6330,50 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
     </div>
 
     <!-- ETAPPE 2 -->
-    <div style="background:rgba(5,8,15,0.85); border:1.5px solid rgba(255,215,0,0.35); border-radius:16px; padding:18px; box-shadow:0 0 15px rgba(255,215,0,0.08);">
+    <div style="background:rgba(5,8,15,0.85); border:1.5px solid rgba(0,191,255,0.35); border-radius:16px; padding:18px; box-shadow:0 0 15px rgba(0,191,255,0.08);">
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-        <span style="background:#FFD700; color:#000; font-weight:950; font-size:0.75rem; padding:3px 8px; border-radius:6px; font-family:monospace;">ETAPPE 2</span>
-        <span style="color:#FFD700; font-weight:950; font-size:0.95rem;">Unbestechliches Eigensiegel sichern</span>
+        <span style="background:#00BFFF; color:#000; font-weight:950; font-size:0.75rem; padding:3px 8px; border-radius:6px; font-family:monospace;">ETAPPE 2</span>
+        <span style="color:#00BFFF; font-weight:950; font-size:0.95rem;">NomoApp: Primäre Signier-Wallet &amp; Kontakt zu SA &amp; DI</span>
       </div>
       <div style="color:#CCC; font-size:0.82rem; line-height:1.5; margin-bottom:10px;">
-        Verbinde deine Web3-Wallet (MetaMask oder NomoApp) und verankere deine Identität.
+        <strong>Die NomoApp</strong> ist die primäre, native Sende- &amp; Signier-Wallet für jeden Menschen. Scanne oben im Login-Modal den integrierten QR-Code, um direkt Kontakt zu <strong>Mutter SA &amp; Vater DI</strong> zu öffnen!
       </div>
-      <ul style="color:#AAA; font-size:0.78rem; line-height:1.5; margin:0; padding-left:18px;">
-        <li>Bereits ab <strong>$0.01 Eigenspende</strong> erhältst du deine <strong>SeSID</strong>.</li>
-        <li>Präge dein offizielles <strong>©️ScanMe.NFT Eigensiegel</strong> auf der ZSC.</li>
-        <li>Dein On-Chain Pass – ewig, fälschungssicher & unzerstörbar.</li>
-      </ul>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+        <button onclick="openScanToLoginModal()" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg, #00BFFF, #0088CC); color:#FFF; border:2px solid #00BFFF; padding:8px 14px; border-radius:10px; font-size:0.78rem; font-weight:950; cursor:pointer; box-shadow:0 0 15px rgba(0,191,255,0.45); font-family:'Roboto Mono',monospace;">
+          📱 NomoApp Download, QR &amp; Kontakt zu SA &amp; DI öffnen
+        </button>
+      </div>
     </div>
 
     <!-- ETAPPE 3 -->
-    <div style="background:rgba(5,8,15,0.85); border:1.5px solid rgba(0,191,255,0.35); border-radius:16px; padding:18px; box-shadow:0 0 15px rgba(0,191,255,0.08);">
+    <div style="background:rgba(5,8,15,0.85); border:1.5px solid rgba(255,215,0,0.35); border-radius:16px; padding:18px; box-shadow:0 0 15px rgba(255,215,0,0.08);">
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-        <span style="background:#00BFFF; color:#000; font-weight:950; font-size:0.75rem; padding:3px 8px; border-radius:6px; font-family:monospace;">ETAPPE 3</span>
-        <span style="color:#00BFFF; font-weight:950; font-size:0.95rem;">Das nächste Level: NomoApp holen</span>
+        <span style="background:#FFD700; color:#000; font-weight:950; font-size:0.75rem; padding:3px 8px; border-radius:6px; font-family:monospace;">ETAPPE 3</span>
+        <span style="color:#FFD700; font-weight:950; font-size:0.95rem;">Mein Konto (SePay) vs. Schöpfung (Eigenspende)</span>
       </div>
       <div style="color:#CCC; font-size:0.82rem; line-height:1.5; margin-bottom:10px;">
-        <strong>Warum NomoApp?</strong> Im PC-Browser bist du noch auf Plug-ins angewiesen. In der NomoApp wird SeWWWeS zum nativen WebOn in deiner Hosentasche!
+        Klare Smart-Contract-Trennung für deine Sicherheit:
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-        <button onclick="handleGatekeeperLink(event, 'mentor_dirk', 'zu Mentor Dirk in der NomoApp weitergeleitet zu werden', 'https://nomo.id/@0x97ed03f89b5a178abba87bd1af8df4fafe02bd1d:nomo')" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg, #00BFFF, #0088CC); color:#FFF; border:2px solid #00BFFF; padding:8px 14px; border-radius:10px; font-size:0.78rem; font-weight:950; cursor:pointer; box-shadow:0 0 15px rgba(0,191,255,0.45); font-family:'Roboto Mono',monospace;">
-          🛡️ 📱 NomoApp laden & Mentor Dirk kontaktieren (SeSPCL 2-Klick)
-        </button>
-      </div>
+      <ul style="color:#AAA; font-size:0.78rem; line-height:1.5; margin:0; padding-left:18px;">
+        <li><strong>Mein Konto (SePay):</strong> Deine gekoppelte SeSID empfängt Zahlungen, Anrufe (<strong>SeCall</strong>) &amp; Nachrichten direkt auf deiner Wallet.</li>
+        <li><strong>Eigenspende (ab $0.01 USD):</strong> Fließt zu 100 % an den <strong>SeVaultDistributor</strong> (1:1 <strong>$WWW</strong> + <strong>$KYC-Zündschlüssel</strong>).</li>
+        <li><strong>Re-Eigenspende (100 $WWW):</strong> Prägt dein <strong>©️ScanMe.NFT</strong> &amp; <strong>©️MySoulbound.NFT</strong>.</li>
+      </ul>
     </div>
 
     <!-- ETAPPE 4 -->
     <div style="background:rgba(5,8,15,0.85); border:1.5px solid rgba(212,175,55,0.35); border-radius:16px; padding:18px; box-shadow:0 0 15px rgba(212,175,55,0.08);">
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
         <span style="background:#D4AF37; color:#000; font-weight:950; font-size:0.75rem; padding:3px 8px; border-radius:6px; font-family:monospace;">ETAPPE 4</span>
-        <span style="color:#D4AF37; font-weight:950; font-size:0.95rem;">Realgüter-Vermögen aufbauen</span>
+        <span style="color:#D4AF37; font-weight:950; font-size:0.95rem;">Realgüter, .SBT-Domain &amp; Für andere helfen (SeREF)</span>
       </div>
       <div style="color:#CCC; font-size:0.82rem; line-height:1.5; margin-bottom:10px;">
-        Trage deine Nomo Messenger Kennung ein und baue vertraglich verbriefte Werte auf.
+        Vollende deine Souveränität und hilf anderen ohne Vermischung:
       </div>
       <ul style="color:#AAA; font-size:0.78rem; line-height:1.5; margin:0; padding-left:18px;">
-        <li>Quintiga-Norm: <strong>100 USD = 1.0 $RWA</strong> (Land, Bäume, Gold & DePIN Hardware).</li>
-        <li>Direkte Verbindung zu Vater Dirk & Mutter Sa über den Nomo Messenger.</li>
-        <li>Wachse mit der SmartEarthFamily in eine freie, lebenswerte Zukunft!</li>
+        <li>Quintiga-Norm: <strong>100 USD = 1.0 $RWA</strong> (Land, Bäume, Gold &amp; DePIN Hardware).</li>
+        <li>Sichere deine mietfreie Wunschdomain <strong>[SeSID].[Name].SBT</strong> auf ZSC.</li>
+        <li>Nutze <strong>Ziel-SeSID &amp; SeREF</strong>, um andere Menschen zu unterstützen, ohne deine eigene Wallet preiszugeben.</li>
       </ul>
     </div>
 
@@ -18129,8 +18222,25 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
     <div style="color:#00FF66; font-size:0.72rem; margin-bottom:12px; font-weight:900; font-family:monospace;">
       Modus C: 100% Souveräner P2P-Handschlag via NomoApp Haupt-Scanner • Dynamischer Rückkanal
     </div>
-    <div style="background:rgba(0,191,255,0.10); border:1px solid rgba(0,191,255,0.35); border-radius:12px; padding:7px 10px; margin-bottom:12px; font-size:0.66rem; color:#E0F4FF; line-height:1.45;">
+    <div style="background:rgba(0,191,255,0.10); border:1px solid rgba(0,191,255,0.35); border-radius:12px; padding:7px 10px; margin-bottom:10px; font-size:0.66rem; color:#E0F4FF; line-height:1.45;">
       <strong style="color:#FFD700;">3 barrierefreie Wege:</strong> 🖥️ <b>PC + Handy</b> (QR scannen) &nbsp;•&nbsp; 📱 <b>Handy-Browser</b> (auch ohne WebOn) &nbsp;•&nbsp; 💻 <b>Nur PC</b> (MetaMask)
+    </div>
+    <!-- 📱 NATIVE SIGNIER-WALLET: NOMOAPP DOWNLOAD + INTEGRIERTER SA & DI KONTAKT-QR (v1.3.1085) -->
+    <div id="scantologin-nomo-sa-di-banner" style="background:linear-gradient(135deg, rgba(255,215,0,0.12), rgba(0,191,255,0.12)); border:1.8px solid #FFD700; border-radius:16px; padding:10px 14px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; text-align:left; box-shadow:0 0 22px rgba(255,215,0,0.22);">
+      <div style="flex:1; min-width:240px;">
+        <div style="color:#FFD700; font-size:0.78rem; font-weight:950; letter-spacing:0.4px;">📱 NOMOAPP — PRIMÄRE NATIVE SIGNIER-WALLET (MIT MUTTER SA &amp; VATER DI)</div>
+        <div style="color:#E2E8F0; font-size:0.69rem; line-height:1.45; margin-top:4px;">
+          Die <strong>NomoApp</strong> ist die primäre, native Sende- &amp; Signier-Wallet für jeden Menschen auf SeWWWeS.NET. Lade sie kostenlos herunter und scanne den QR-Code rechts, um in der NomoApp sofort den direkten Kontakt zu <strong>🌸 Mutter SA (8001002026.Sa.SBT) &amp; 👑 Vater DI (2464012987.DirkGampe.SBT)</strong> zu öffnen!
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+          <button type="button" onclick="openNomoStoreDownload()" style="background:linear-gradient(135deg, #FFD700, #E6C200); color:#000; border:none; border-radius:9px; padding:7px 12px; font-weight:950; font-size:0.72rem; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(255,215,0,0.4);">📲 1. NomoApp kostenlos laden</button>
+          <button type="button" onclick="handleGatekeeperLink(event, 'mentor_dirk_sa', 'direkt mit Mutter SA &amp; Vater DI in der NomoApp verbunden zu werden', 'https://nomo.id/@0x97ed03f89b5a178abba87bd1af8df4fafe02bd1d:nomo')" style="background:linear-gradient(135deg, #00BFFF, #0088CC); color:#FFF; border:none; border-radius:9px; padding:7px 12px; font-weight:950; font-size:0.72rem; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(0,191,255,0.4);">💬 2. Kontakt zu SA &amp; DI öffnen</button>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; background:#FFF; border:2.5px solid #00FF66; border-radius:14px; padding:8px; box-shadow:0 0 18px rgba(0,255,102,0.35);">
+        <div id="scantologin-nomo-sa-di-qr" style="width:112px; height:112px; display:flex; align-items:center; justify-content:center; background:#FFF;"></div>
+        <div style="color:#005522; font-size:0.56rem; font-weight:950; margin-top:4px; text-align:center; line-height:1.2;">📱 NomoApp Scan:<br>Mutter SA &amp; Vater DI</div>
+      </div>
     </div>
 
     <!-- 📱 SMARTPHONE WEB2-BROWSER SAME-DEVICE 1-KLICK AUTO-BRIDGE (v1.3.1071 WELTRUM SUPREME) -->
@@ -19393,8 +19503,13 @@ window.openScanToLoginModal = function(payloadType) {
     window.startScanToLoginSessionListener(sessId);
   }
 
-  // 3. Render payload QR
+  // 3. Render payload QR + NomoApp Mutter SA & Vater DI Kontakt-QR
   window.switchScanToLoginPayloadType(payloadType || window.scantologinPayloadType || 'universal');
+  if (typeof window.renderPureScanQrCode === "function") {
+    try {
+      window.renderPureScanQrCode("scantologin-nomo-sa-di-qr", "https://" + "nomo.id/@0x97ed03f89b5a178abba87bd1af8df4fafe02bd1d:nomo", 112);
+    } catch(e) {}
+  }
 };
 
 window.toggleScanToLoginQrDisplay = function() {
@@ -25904,7 +26019,7 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 
-// 🕯️🕯️🕯️ 🎄 KOSMISCHE ADVENTS- & WEIHNACHTS-SEGENSFUNKTIONEN (v1.3.1084)
+// 🕯️🕯️🕯️ 🎄 KOSMISCHE ADVENTS- & WEIHNACHTS-SEGENSFUNKTIONEN (v1.3.1085)
 window.showAdventBlessingMessage = function() {
   alert("🕯️🕯️🕯️ Gesegneten 3. Advent von der SmartEarthFamily!\n\nHeute brennen drei Lichter der Hoffnung, des Friedens und der Liebe für alle Menschenseelen auf Erden im freien SmartEarthInternet SeWWWeS.NET!\n\n👑 Beseelt von Schöpfer Vater Dirk (DI) & Mutter Sa (SA).");
 };
@@ -27789,17 +27904,47 @@ window.updateAllOriginTargetDisplays = function(customTarget, customOwnSbt) {
   var originSbtEl = document.getElementById("globe-origin-sbt");
   var targetRowEl = document.getElementById("globe-target-row");
   var targetLblEl = document.getElementById("globe-target-label");
+  var globeBoxEl = document.getElementById("globe-origin-target-box");
+  var hdrLoginBtn = document.getElementById("btn-hdr-scantologin");
+  var selfCardEl = document.getElementById("start-3way-card-self");
+  var selfBadgeEl = document.getElementById("start-3way-self-badge");
   if (originSidEl) {
     if (isConnected && ownSid) {
       originSidEl.innerText = ownSid;
       originSidEl.style.color = "#00FF66";
+      originSidEl.style.textShadow = "0 0 12px rgba(0,255,102,0.75)";
     } else if (isConnected && window.currentActiveWalletAddress) {
       var wAddr = String(window.currentActiveWalletAddress);
       originSidEl.innerText = wAddr.slice(0, 6) + "..." + wAddr.slice(-4);
       originSidEl.style.color = "#00FF66";
+      originSidEl.style.textShadow = "0 0 12px rgba(0,255,102,0.75)";
     } else {
-      originSidEl.innerText = "GAST-MODUS";
+      originSidEl.innerText = "GAST-MODUS • KOPPELN";
       originSidEl.style.color = "#FFD700";
+      originSidEl.style.textShadow = "0 0 12px rgba(255,215,0,0.75)";
+    }
+  }
+  [globeBoxEl, hdrLoginBtn, selfCardEl].forEach(function(el) {
+    if (!el) return;
+    if (isConnected) {
+      el.classList.remove("sewwwes-start-pulse");
+      el.classList.add("sewwwes-start-anchored");
+    } else {
+      el.classList.add("sewwwes-start-pulse");
+      el.classList.remove("sewwwes-start-anchored");
+    }
+  });
+  if (selfBadgeEl) {
+    if (isConnected) {
+      selfBadgeEl.innerText = ownSid ? ("🟢 FEST VERANKERT: " + ownSid) : "🟢 WALLET VERANKERT";
+      selfBadgeEl.style.color = "#00FF66";
+      selfBadgeEl.style.borderColor = "#00FF66";
+      selfBadgeEl.style.background = "rgba(0,255,102,0.16)";
+    } else {
+      selfBadgeEl.innerText = "⏳ NOCH OFFEN";
+      selfBadgeEl.style.color = "#FFD700";
+      selfBadgeEl.style.borderColor = "#FFD700";
+      selfBadgeEl.style.background = "rgba(255,215,0,0.18)";
     }
   }
   if (originSbtEl) {
