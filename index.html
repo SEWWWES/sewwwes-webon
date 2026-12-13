@@ -4419,6 +4419,37 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
     text-align: left;
   }
 }
+
+/* 🏛️ STAMM-ANKER BREITWAND-GROSSFLÄCHEN-MODAL (v1.3.1087) */
+.stamm-modal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: stretch;
+  text-align: left;
+}
+@media (min-width: 820px) {
+  .stamm-modal-grid {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 20px;
+  }
+}
+
+/* 🌍 v1.3.1087: AUTOMATISCHE RTL-AUSRICHTUNG FÜR ARABISCH (dir="rtl") MIT LTR-ISOLATION FÜR ZIFFERN & HEX */
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+html[dir="rtl"] .sovereign-qr-digits-container,
+html[dir="rtl"] .sesid-crown-digits-row,
+html[dir="rtl"] #globe-local-time-badge,
+html[dir="rtl"] #world-soul-clock-display,
+html[dir="rtl"] code,
+html[dir="rtl"] .ltr-tech-value {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
 </style>
 <style>
 
@@ -5229,6 +5260,7 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
         </div>
         <div id="crown-sedns-quick-status" style="color:#88DFFF; font-size:0.68rem; font-family:'Roboto Mono',monospace; font-weight:900; margin-top:3px; text-align:center; min-height:16px; transition:all 0.3s ease;">
           <span id="sesid-crown-resolved-text">🌍 <strong style="color:#FFD700;">LEBENDIGE SEELEN-UHR:</strong> <span style="color:#00FF66; font-weight:950;">8.248.428.867</span> MENSCHENSEELEN AUF ERDEN • 🪷 LOY KRATHONG GOLDENE ZEIT</span>
+          <span id="globe-local-time-badge" style="display:inline-block; margin-left:8px; padding:1px 8px; border-radius:10px; background:rgba(0,191,255,0.12); border:1px solid rgba(0,191,255,0.35); color:#00E5FF; font-weight:900;"></span>
         </div>
 
         <!-- 🔍 🌐 DYNAMISCHES SeSPCL ERGEBNIS- & GOOGLE/LENS RADAR PANEL -->
@@ -10930,7 +10962,7 @@ function showGrandRwaMintSuccessModal(type, data) {
   try { modal.scrollTop = 0; } catch(e){}
   try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e){}
 
-  // 📖 SeSID-Book Registrierung: Bei Eigenspende direkt in die globale Chronik eintragen
+  // 📖 SeSID.Book Registrierung: Bei Eigenspende direkt in die globale Chronik eintragen
   try {
     const actSid = data && data.sid ? data.sid : (window.userSID || window.currentActiveSesid);
     const actWallet = data && data.wallet ? data.wallet : (window.userAddress || window.currentActiveWalletAddress);
@@ -11820,7 +11852,7 @@ window.startCameraStream = startCameraStream;
   }
 })();
 
-// SeSPCL Gatekeeper 2-Click Engine mit Pop-Up Info Modul
+// SeSPCL.Gatekeeper 2-Click Engine mit Pop-Up Info Modul
 window.gatekeeperClicks = window.gatekeeperClicks || {};
 function triggerGatekeeperSecondClick() {
   if (window.lastGatekeeperActionKey && typeof window.lastGatekeeperCallback === "function") {
@@ -11841,7 +11873,7 @@ function execute2ClickGatekeeperAction(actionKey, callback, promptText, targetUr
 
   if (now - last < 4000) {
     window.gatekeeperClicks[actionKey] = 0;
-    if (typeof sysLog === "function") sysLog("SeSPCL Gatekeeper: Mensch-Interaktion (2/2) & SPCL Ziel-Audit verifiziert für " + actionKey);
+    if (typeof sysLog === "function") sysLog("SeSPCL.Gatekeeper: Mensch-Interaktion (2/2) & SPCL Ziel-Audit verifiziert für " + actionKey);
     var modal = document.getElementById("sespcl-gatekeeper-2click-modal");
     if (modal) {
       var subtitle = document.getElementById("sespcl-gatekeeper-status-subtitle");
@@ -11853,7 +11885,7 @@ function execute2ClickGatekeeperAction(actionKey, callback, promptText, targetUr
     callback();
   } else {
     window.gatekeeperClicks[actionKey] = now;
-    if (typeof sysLog === "function") sysLog("SeSPCL Gatekeeper: Mensch-Interaktion (1/2) & SPCL Ziel-Audit gestartet für " + actionKey);
+    if (typeof sysLog === "function") sysLog("SeSPCL.Gatekeeper: Mensch-Interaktion (1/2) & SPCL Ziel-Audit gestartet für " + actionKey);
     window.lastGatekeeperActionKey = actionKey;
     window.lastGatekeeperCallback = callback;
     window.lastGatekeeperPromptText = promptText;
@@ -12645,11 +12677,214 @@ const GLOBAL_I18N = {
   }
 };
 
+// 🌍✨ v1.3.1086: OMNIBAR, SPOTLIGHT & SEELEN-UHR FÜR ALLE 13 WELTSPRACHEN
+(function extendGlobalI18nV1086() {
+  if (typeof GLOBAL_I18N === 'undefined') return;
+
+  const OMNIBAR_I18N_EXT = {
+    de: {
+      omnibar_ph: "🎯 Ziel-SeSID / .sbt / Wallet oder Web-Suche (verändert NICHT dein Konto)...",
+      omnibar_btn_full: "🔍 1. PRÜFEN (SeSPCL)",
+      omnibar_btn_short: "🔍 1. PRÜFEN",
+      drawer_hint: "🎯 ZIEL-RADAR (verändert NICHT dein Konto):",
+      spot_title: "SeSPCL SOUVERÄNES EINGABEZENTRUM",
+      spot_close: "✕ SCHLIESSEN",
+      spot_sub: "💡 Vollansicht: .SBT Wunschdomain, 10-Digit SeSID, 0x-Wallet oder Begriff eingeben:",
+      spot_ph: "z. B. cake.sbt, 1986532195 oder Begriff...",
+      spot_hint: "Tippe oder sprich deine SeSID, Wunschdomain oder Suchbegriff...",
+      spot_btn: "⚡ SOUVERÄN PRÜFEN & KOPPELN",
+      soul_label: "LEBENDIGE SEELEN-UHR:",
+      soul_unit: "MENSCHENSEELEN AUF ERDEN • 🪷 GOLDENE ZEIT"
+    },
+    th: {
+      omnibar_ph: "🎯 ค้นหา SeSID / .sbt / กระเป๋า หรือค้นหาเว็บ (ไม่เปลี่ยนบัญชีของคุณ)...",
+      omnibar_btn_full: "🔍 1. ตรวจสอบ (SeSPCL)",
+      omnibar_btn_short: "🔍 ตรวจสอบ",
+      drawer_hint: "🎯 เรดาร์เป้าหมาย (ไม่เปลี่ยนบัญชีของคุณ):",
+      spot_title: "ศูนย์ป้อนข้อมูลอธิปไตย SeSPCL",
+      spot_close: "✕ ปิด",
+      spot_sub: "💡 มุมมองเต็ม: ป้อนโดเมน .SBT, SeSID 10 หลัก, กระเป๋า 0x หรือคำค้นหา:",
+      spot_ph: "เช่น cake.sbt, 1986532195 หรือคำค้นหา...",
+      spot_hint: "พิมพ์หรือพูด SeSID, โดเมน หรือคำค้นหาของคุณ...",
+      spot_btn: "⚡ ตรวจสอบและเชื่อมต่ออย่างอิสระ",
+      soul_label: "นาฬิกาจิตวิญญาณโลก:",
+      soul_unit: "ดวงวิญญาณมนุษย์บนโลก • 🪷 ยุคทอง"
+    },
+    en: {
+      omnibar_ph: "🎯 Target SeSID / .sbt / Wallet or Web Search (does NOT alter your account)...",
+      omnibar_btn_full: "🔍 1. VERIFY (SeSPCL)",
+      omnibar_btn_short: "🔍 VERIFY",
+      drawer_hint: "🎯 TARGET RADAR (does NOT alter your account):",
+      spot_title: "SeSPCL SOVEREIGN INPUT CENTER",
+      spot_close: "✕ CLOSE",
+      spot_sub: "💡 Full View: Enter .SBT domain, 10-digit SeSID, 0x wallet, or search term:",
+      spot_ph: "e.g. cake.sbt, 1986532195 or keyword...",
+      spot_hint: "Type or speak your SeSID, desired domain, or search term...",
+      spot_btn: "⚡ SOVEREIGN VERIFY & CONNECT",
+      soul_label: "LIVING SOUL CLOCK:",
+      soul_unit: "HUMAN SOULS ON EARTH • 🪷 GOLDEN TIME"
+    },
+    es: {
+      omnibar_ph: "🎯 Buscar SeSID / .sbt / Billetera o Web (NO cambia tu cuenta)...",
+      omnibar_btn_full: "🔍 1. VERIFICAR (SeSPCL)",
+      omnibar_btn_short: "🔍 VERIFICAR",
+      drawer_hint: "🎯 RADAR DE DESTINO (NO cambia tu cuenta):",
+      spot_title: "CENTRO DE ENTRADA SOBERANO SeSPCL",
+      spot_close: "✕ CERRAR",
+      spot_sub: "💡 Vista completa: Ingresa dominio .SBT, SeSID de 10 dígitos, billetera 0x o término:",
+      spot_ph: "ej. cake.sbt, 1986532195 o término...",
+      spot_hint: "Escribe o dicta tu SeSID, dominio o búsqueda...",
+      spot_btn: "⚡ VERIFICAR Y CONECTAR",
+      soul_label: "RELOJ DE ALMAS VIVO:",
+      soul_unit: "ALMAS HUMANAS EN LA TIERRA • 🪷 ERA DORADA"
+    },
+    fr: {
+      omnibar_ph: "🎯 Chercher SeSID / .sbt / Portefeuille ou Web (NE modifie PAS votre compte)...",
+      omnibar_btn_full: "🔍 1. VÉRIFIER (SeSPCL)",
+      omnibar_btn_short: "🔍 VÉRIFIER",
+      drawer_hint: "🎯 RADAR CIBLE (NE modifie PAS votre compte) :",
+      spot_title: "CENTRE DE SAISIE SOUVERAIN SeSPCL",
+      spot_close: "✕ FERMER",
+      spot_sub: "💡 Vue complète : Entrez un domaine .SBT, SeSID à 10 chiffres, adresse 0x ou mot-clé :",
+      spot_ph: "ex. cake.sbt, 1986532195 ou mot-clé...",
+      spot_hint: "Tapez ou dictez votre SeSID, domaine ou recherche...",
+      spot_btn: "⚡ VÉRIFIER & CONNECTER",
+      soul_label: "HORLOGE DES ÂMES VIVANTE :",
+      soul_unit: "ÂMES HUMAINES SUR TERRE • 🪷 ÂGE D'OR"
+    },
+    ru: {
+      omnibar_ph: "🎯 Поиск SeSID / .sbt / Кошелька или в сети (НЕ меняет ваш аккаунт)...",
+      omnibar_btn_full: "🔍 1. ПРОВЕРИТЬ (SeSPCL)",
+      omnibar_btn_short: "🔍 ПРОВЕРИТЬ",
+      drawer_hint: "🎯 РАДАР ЦЕЛИ (НЕ меняет ваш аккаунт):",
+      spot_title: "СУВЕРЕННЫЙ ЦЕНТР ВВОДА SeSPCL",
+      spot_close: "✕ ЗАКРЫТЬ",
+      spot_sub: "💡 Полный вид: введите домен .SBT, 10-значный SeSID, 0x-кошелёк или запрос:",
+      spot_ph: "напр. cake.sbt, 1986532195 или запрос...",
+      spot_hint: "Введите или продиктуйте SeSID, домен или запрос...",
+      spot_btn: "⚡ ПРОВЕРИТЬ И ПОДКЛЮЧИТЬ",
+      soul_label: "ЖИВЫЕ ЧАСЫ ДУШ:",
+      soul_unit: "ЧЕЛОВЕЧЕСКИХ ДУШ НА ЗЕМЛЕ • 🪷 ЗОЛОТОЕ ВРЕМЯ"
+    },
+    zh: {
+      omnibar_ph: "🎯 搜索目标 SeSID / .sbt / 钱包或网页（不会更改您的账户）...",
+      omnibar_btn_full: "🔍 1. 验证 (SeSPCL)",
+      omnibar_btn_short: "🔍 验证",
+      drawer_hint: "🎯 目标雷达（不会更改您的账户）：",
+      spot_title: "SeSPCL 主权输入中心",
+      spot_close: "✕ 关闭",
+      spot_sub: "💡 完整视图：输入 .SBT 域名、10位 SeSID、0x 钱包或关键词：",
+      spot_ph: "例如 cake.sbt, 1986532195 或关键词...",
+      spot_hint: "输入或语音说出您的 SeSID、域名或搜索词...",
+      spot_btn: "⚡ 主权验证并连接",
+      soul_label: "生命灵魂时钟：",
+      soul_unit: "地球上的人类灵魂 • 🪷 黄金时代"
+    },
+    jp: {
+      omnibar_ph: "🎯 対象 SeSID / .sbt / ウォレットまたはWeb検索（アカウントは変更されません）...",
+      omnibar_btn_full: "🔍 1. 検証 (SeSPCL)",
+      omnibar_btn_short: "🔍 検証",
+      drawer_hint: "🎯 ターゲットレーダー（アカウントは変更されません）:",
+      spot_title: "SeSPCL 主権入力センター",
+      spot_close: "✕ 閉じる",
+      spot_sub: "💡 フル表示: .SBTドメイン、10桁SeSID、0xウォレット、または語句を入力:",
+      spot_ph: "例: cake.sbt, 1986532195 または語句...",
+      spot_hint: "SeSID、ドメイン、または検索語を入力または音声入力...",
+      spot_btn: "⚡ 主権検証して接続",
+      soul_label: "生ける魂の時計:",
+      soul_unit: "地球上の人間の魂 • 🪷 黄金時代"
+    },
+    ar: {
+      omnibar_ph: "🎯 ابحث عن SeSID / .sbt / محفظة أو بحث ويب (لا يغيّر حسابك)...",
+      omnibar_btn_full: "🔍 1. تحقق (SeSPCL)",
+      omnibar_btn_short: "🔍 تحقق",
+      drawer_hint: "🎯 رادار الهدف (لا يغيّر حسابك):",
+      spot_title: "مركز الإدخال السيادي SeSPCL",
+      spot_close: "✕ إغلاق",
+      spot_sub: "💡 عرض كامل: أدخل نطاق .SBT أو SeSID من 10 أرقام أو محفظة 0x أو كلمة:",
+      spot_ph: "مثال: cake.sbt أو 1986532195...",
+      spot_hint: "اكتب أو تحدث بـ SeSID أو النطاق أو كلمة البحث...",
+      spot_btn: "⚡ تحقق واتصال سيادي",
+      soul_label: "ساعة الأرواح الحية:",
+      soul_unit: "روح بشرية على الأرض • 🪷 العصر الذهبي"
+    },
+    hi: {
+      omnibar_ph: "🎯 लक्ष्य SeSID / .sbt / वॉलेट या वेब खोजें (आपका खाता नहीं बदलेगा)...",
+      omnibar_btn_full: "🔍 1. सत्यापित करें (SeSPCL)",
+      omnibar_btn_short: "🔍 सत्यापित",
+      drawer_hint: "🎯 लक्ष्य रडार (आपका खाता नहीं बदलेगा):",
+      spot_title: "SeSPCL संप्रभु इनपुट केंद्र",
+      spot_close: "✕ बंद करें",
+      spot_sub: "💡 पूर्ण दृश्य: .SBT डोमेन, 10-अंकीय SeSID, 0x वॉलेट या शब्द दर्ज करें:",
+      spot_ph: "जैसे cake.sbt, 1986532195 या शब्द...",
+      spot_hint: "अपना SeSID, डोमेन या खोज शब्द लिखें या बोलें...",
+      spot_btn: "⚡ सत्यापित करें और जोड़ें",
+      soul_label: "जीवित आत्मा घड़ी:",
+      soul_unit: "पृथ्वी पर मानव आत्माएँ • 🪷 स्वर्ण युग"
+    },
+    it: {
+      omnibar_ph: "🎯 Cerca SeSID / .sbt / Wallet o Web (NON modifica il tuo account)...",
+      omnibar_btn_full: "🔍 1. VERIFICA (SeSPCL)",
+      omnibar_btn_short: "🔍 VERIFICA",
+      drawer_hint: "🎯 RADAR OBIETTIVO (NON modifica il tuo account):",
+      spot_title: "CENTRO DI INPUT SOVRANO SeSPCL",
+      spot_close: "✕ CHIUDI",
+      spot_sub: "💡 Vista completa: inserisci dominio .SBT, SeSID a 10 cifre, wallet 0x o termine:",
+      spot_ph: "es. cake.sbt, 1986532195 o termine...",
+      spot_hint: "Digita o pronuncia il tuo SeSID, dominio o ricerca...",
+      spot_btn: "⚡ VERIFICA E COLLEGA",
+      soul_label: "OROLOGIO DELLE ANIME VIVO:",
+      soul_unit: "ANIME UMANE SULLA TERRA • 🪷 ETÀ D'ORO"
+    },
+    pt: {
+      omnibar_ph: "🎯 Buscar SeSID / .sbt / Carteira ou Web (NÃO altera sua conta)...",
+      omnibar_btn_full: "🔍 1. VERIFICAR (SeSPCL)",
+      omnibar_btn_short: "🔍 VERIFICAR",
+      drawer_hint: "🎯 RADAR DE DESTINO (NÃO altera sua conta):",
+      spot_title: "CENTRO DE ENTRADA SOBERANO SeSPCL",
+      spot_close: "✕ FECHAR",
+      spot_sub: "💡 Visão completa: digite domínio .SBT, SeSID de 10 dígitos, carteira 0x ou termo:",
+      spot_ph: "ex. cake.sbt, 1986532195 ou termo...",
+      spot_hint: "Digite ou fale seu SeSID, domínio ou pesquisa...",
+      spot_btn: "⚡ VERIFICAR E CONECTAR",
+      soul_label: "RELÓGIO VIVO DAS ALMAS:",
+      soul_unit: "ALMAS HUMANAS NA TERRA • 🪷 ERA DOURADA"
+    },
+    tr: {
+      omnibar_ph: "🎯 Hedef SeSID / .sbt / Cüzdan veya Web ara (hesabını DEĞİŞTİRMEZ)...",
+      omnibar_btn_full: "🔍 1. DOĞRULA (SeSPCL)",
+      omnibar_btn_short: "🔍 DOĞRULA",
+      drawer_hint: "🎯 HEDEF RADARI (hesabını DEĞİŞTİRMEZ):",
+      spot_title: "SeSPCL EGEMEN GİRİŞ MERKEZİ",
+      spot_close: "✕ KAPAT",
+      spot_sub: "💡 Tam Görünüm: .SBT alan adı, 10 haneli SeSID, 0x cüzdan veya terim girin:",
+      spot_ph: "örn. cake.sbt, 1986532195 veya terim...",
+      spot_hint: "SeSID, alan adı veya arama teriminizi yazın ya da söyleyin...",
+      spot_btn: "⚡ DOĞRULA VE BAĞLAN",
+      soul_label: "CANLI RUH SAATİ:",
+      soul_unit: "DÜNYADAKİ İNSAN RUHLARI • 🪷 ALTIN ÇAĞ"
+    }
+  };
+
+  Object.keys(OMNIBAR_I18N_EXT).forEach(function (langKey) {
+    GLOBAL_I18N[langKey] = Object.assign(GLOBAL_I18N[langKey] || {}, OMNIBAR_I18N_EXT[langKey]);
+  });
+})();
+
+function normalizeLangCode(lang) {
+  var c = String(lang || 'de').toLowerCase().trim();
+  if (c === 'ja') return 'jp';
+  return c;
+}
+window.normalizeLangCode = normalizeLangCode;
+
 function filterAndSelectCountryLanguage(val) {
   if (!val) return;
-  const q = val.trim().toLowerCase();
-  const cMap = {
-    'deutschland': 'de', 'germany': 'de', 'thailand': 'th', 'thai': 'th',
+  var q = val.trim().toLowerCase();
+  if (!q) return;
+  var cMap = {
+    'deutschland': 'de', 'germany': 'de', 'österreich': 'de', 'austria': 'de', 'schweiz': 'de', 'switzerland': 'de',
+    'thailand': 'th', 'thai': 'th',
     'united states': 'en', 'usa': 'en', 'uk': 'en', 'united kingdom': 'en', 'great britain': 'en',
     'russia': 'ru', 'russland': 'ru', 'france': 'fr', 'frankreich': 'fr',
     'spain': 'es', 'spanien': 'es', 'china': 'zh', 'japan': 'jp',
@@ -12657,40 +12892,58 @@ function filterAndSelectCountryLanguage(val) {
     'india': 'hi', 'indien': 'hi', 'turkey': 'tr', 'türkei': 'tr',
     'brazil': 'pt', 'brasilien': 'pt', 'portugal': 'pt'
   };
-  let targetLang = null;
-  for (let country in cMap) {
-    if (country.includes(q) || q.includes(country)) {
-      targetLang = cMap[country];
-      break;
+  var targetLang = (typeof COUNTRY_LANG_MAP !== 'undefined' && COUNTRY_LANG_MAP[q]) ? COUNTRY_LANG_MAP[q] : null;
+  if (!targetLang) {
+    for (var country in cMap) {
+      if (country.includes(q) || q.includes(country)) {
+        targetLang = cMap[country];
+        break;
+      }
     }
   }
-  if (!targetLang && q.length === 2 && GLOBAL_I18N[q]) {
+  if (!targetLang && q.length === 2 && typeof GLOBAL_I18N !== 'undefined' && (GLOBAL_I18N[q] || q === 'ja')) {
     targetLang = q;
   }
   if (targetLang) {
-    setGlobalWebsiteLanguage(targetLang);
-    const btn = document.getElementById('btn-glob-lang-' + targetLang);
+    setGlobalWebsiteLanguage(targetLang, true);
+    var norm = normalizeLangCode(targetLang);
+    var btn = document.getElementById('btn-glob-lang-' + norm) || (norm === 'jp' ? document.getElementById('btn-glob-lang-ja') : null);
     if (btn && btn.scrollIntoView) {
-      try { btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch(e){}
+      try { btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (e) {}
     }
   }
 }
 window.filterAndSelectCountryLanguage = filterAndSelectCountryLanguage;
 
-function setGlobalWebsiteLanguage(lang) {
-  var targetLang = lang || 'de';
+function setGlobalWebsiteLanguage(lang, isUserClick) {
+  var manual = (isUserClick !== false);
+  var targetLang = normalizeLangCode(lang);
+  if (typeof GLOBAL_I18N !== 'undefined' && !GLOBAL_I18N[targetLang]) targetLang = 'en';
+
+  if (manual) {
+    try { localStorage.setItem('sewwwes_user_lang_override', targetLang); } catch (e) {}
+  }
+
   window.currentGlobalLanguage = targetLang;
   window.currentSebdrLanguage = targetLang;
-  
-  // Highlight active button in Global Bar AND SeBDR Bar
+  document.documentElement.lang = (targetLang === 'jp') ? 'ja' : targetLang;
+  document.documentElement.dir = (targetLang === 'ar') ? 'rtl' : 'ltr';
+
+  // 1. Flaggen-Buttons (inkl. ja/jp-Brücke) markieren
   var langBtns = document.querySelectorAll('.glob-lang-btn, .bdr-lang-btn');
-  langBtns.forEach(function(btn) {
-    if (btn.id === 'btn-glob-lang-' + targetLang || btn.id === 'btn-lang-' + targetLang) {
+  langBtns.forEach(function (btn) {
+    var match =
+      btn.id === 'btn-glob-lang-' + targetLang ||
+      btn.id === 'btn-lang-' + targetLang ||
+      (targetLang === 'jp' && (btn.id === 'btn-glob-lang-ja' || btn.id === 'btn-lang-ja'));
+    if (match) {
       btn.style.background = 'rgba(0,255,102,0.25)';
       btn.style.color = '#00FF66';
       btn.style.border = '1px solid #00FF66';
       btn.classList.add('active');
-      try { btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch(e){}
+      if (manual) {
+        try { btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (e) {}
+      }
     } else {
       btn.style.background = 'rgba(255,255,255,0.08)';
       btn.style.color = '#AAA';
@@ -12699,34 +12952,34 @@ function setGlobalWebsiteLanguage(lang) {
     }
   });
 
-  // Update active language indicator in SeBDR Scanner
-  var activeLangEl = document.getElementById("bdr-active-lang-display");
+  // 2. SeBDR Scanner Sprach-Anzeige
+  var activeLangEl = document.getElementById('bdr-active-lang-display');
   if (activeLangEl) {
     var flagMap = {
-      'de': '🇩🇪 DE', 'th': '🇹🇭 TH', 'en': '🇬🇧 EN', 'ru': '🇷🇺 RU',
-      'fr': '🇫🇷 FR', 'es': '🇪🇸 ES', 'zh': '🇨🇳 ZH', 'jp': '🇯🇵 JP',
-      'it': '🇮🇹 IT', 'ar': '🇦🇪 AR', 'hi': '🇮🇳 HI', 'tr': '🇹🇷 TR', 'pt': '🇵🇹 PT'
+      de: '🇩🇪 DE', th: '🇹🇭 TH', en: '🇬🇧 EN', ru: '🇷🇺 RU',
+      fr: '🇫🇷 FR', es: '🇪🇸 ES', zh: '🇨🇳 ZH', jp: '🇯🇵 JP',
+      it: '🇮🇹 IT', ar: '🇦🇪 AR', hi: '🇮🇳 HI', tr: '🇹🇷 TR', pt: '🇵🇹 PT'
     };
     activeLangEl.innerHTML = flagMap[targetLang] || targetLang.toUpperCase();
   }
 
   // Live update SeBDR liveness prompt if scanning
   if (window.currentScanTab === 'biometric') {
-    const prompt = document.getElementById('bdr-liveness-prompt');
-    const dict = (typeof SeBDR_PROMPT_I18N !== "undefined" && SeBDR_PROMPT_I18N[targetLang]) ? SeBDR_PROMPT_I18N[targetLang] : ((typeof SeBDR_PROMPT_I18N !== "undefined") ? SeBDR_PROMPT_I18N['de'] : null);
-    if (prompt && dict) {
+    var promptEl = document.getElementById('bdr-liveness-prompt');
+    var pDict = (typeof SeBDR_PROMPT_I18N !== 'undefined' && SeBDR_PROMPT_I18N[targetLang]) ? SeBDR_PROMPT_I18N[targetLang] : ((typeof SeBDR_PROMPT_I18N !== 'undefined') ? SeBDR_PROMPT_I18N.de : null);
+    if (promptEl && pDict) {
       var prog = window.bioLivenessProgress || 0;
-      if (prog < 25) prompt.innerText = dict.stage1;
-      else if (prog < 50) prompt.innerText = dict.stage2;
-      else if (prog < 75) prompt.innerText = dict.stage3;
-      else prompt.innerText = dict.stage4;
+      if (prog < 25) promptEl.innerText = pDict.stage1;
+      else if (prog < 50) promptEl.innerText = pDict.stage2;
+      else if (prog < 75) promptEl.innerText = pDict.stage3;
+      else promptEl.innerText = pDict.stage4;
     }
   }
 
-  // Update DOM text elements for Main Page
-  const dict = (typeof GLOBAL_I18N !== "undefined" && GLOBAL_I18N[targetLang]) ? GLOBAL_I18N[targetLang] : ((typeof GLOBAL_I18N !== "undefined") ? GLOBAL_I18N['de'] : null);
+  // 3. Haupt-Texte + Omnibar + Spotlight umschalten
+  var dict = (typeof GLOBAL_I18N !== 'undefined') ? (GLOBAL_I18N[targetLang] || GLOBAL_I18N.de) : null;
   if (dict) {
-    const elMap = {
+    var elMap = {
       'spcl-brand-sub-slogan': dict.brand_sub,
       'bdr-scanner-title-text': dict.scanner_title,
       'bdr-manual-label-text': dict.manual_label,
@@ -12758,155 +13011,140 @@ function setGlobalWebsiteLanguage(lang) {
       'ses-hub-title-text': dict.ses_hub_title,
       'ses-hub-sub-text': dict.ses_hub_sub
     };
-    for (let idKey in elMap) {
-      const el = document.getElementById(idKey);
-      if (el && elMap[idKey]) {
-        el.innerText = elMap[idKey];
-      }
+    Object.keys(elMap).forEach(function (idKey) {
+      var el = document.getElementById(idKey);
+      if (el && elMap[idKey]) el.innerText = elMap[idKey];
+    });
+
+    // Omnibar-Eingabe & Hauptbutton
+    var omniInput = document.getElementById('crown-sedns-quick-input');
+    if (omniInput && dict.omnibar_ph) omniInput.placeholder = dict.omnibar_ph;
+
+    var btnFull = document.querySelector('#btn-omnibar-action-main .omnibar-action-btn-text-full');
+    var btnShort = document.querySelector('#btn-omnibar-action-main .omnibar-action-btn-text-short');
+    if (btnFull && dict.omnibar_btn_full) btnFull.textContent = dict.omnibar_btn_full;
+    if (btnShort && dict.omnibar_btn_short) btnShort.textContent = dict.omnibar_btn_short;
+
+    // Drawer Hinweis-Zeile & Prüf-Button
+    var drawerHintSpan = document.querySelector('#smartearth-omnibar-drawer > div:first-child > span:first-child');
+    if (drawerHintSpan && dict.drawer_hint) drawerHintSpan.textContent = dict.drawer_hint;
+    var drawerVerifyBtn = document.querySelector('#smartearth-omnibar-drawer button[onclick*="executeUniversalOmnibarAction"]');
+    if (drawerVerifyBtn && dict.omnibar_btn_full) drawerVerifyBtn.textContent = dict.omnibar_btn_full;
+
+    // Spotlight-Modal (#sespcl-mobile-spotlight-modal)
+    var spotModal = document.getElementById('sespcl-mobile-spotlight-modal');
+    if (spotModal) {
+      var spotTitle = spotModal.querySelector('div[style*="color:#FFD700"] span:last-child');
+      var spotClose = spotModal.querySelector('button[onclick*="closeSespclMobileSpotlightModal"]');
+      var spotSub = spotModal.querySelector('div[style*="color:#88DFFF"]');
+      var spotInput = document.getElementById('sespcl-spotlight-input');
+      var spotHint = document.getElementById('sespcl-spotlight-type-text');
+      var spotBtn = spotModal.querySelector('button[onclick*="executeSespclSpotlightSubmit"]');
+
+      if (spotTitle && dict.spot_title) spotTitle.textContent = dict.spot_title;
+      if (spotClose && dict.spot_close) spotClose.textContent = dict.spot_close;
+      if (spotSub && dict.spot_sub) spotSub.textContent = dict.spot_sub;
+      if (spotInput && dict.spot_ph) spotInput.placeholder = dict.spot_ph;
+      if (spotHint && dict.spot_hint) spotHint.textContent = dict.spot_hint;
+      if (spotBtn && dict.spot_btn) spotBtn.textContent = dict.spot_btn;
     }
   }
 
-  if (typeof window.switchSebdrTvVideoLanguage === "function") {
+  // 4. Globus-Uhr & SeBDR-TV sofort aktualisieren
+  if (typeof window.updateWorldSoulClock === 'function') window.updateWorldSoulClock();
+  if (typeof window.updateGlobeLocalTime === 'function') window.updateGlobeLocalTime();
+  if (typeof window.switchSebdrTvVideoLanguage === 'function') {
     window.switchSebdrTvVideoLanguage(targetLang, false);
   }
-  if (typeof sysLog === "function") sysLog("🌐 Global Web3 & SeBDR Sprache gewechselt zu: " + targetLang.toUpperCase());
+  if (typeof sysLog === 'function') sysLog("🌐 Global Web3 & SeBDR Sprache gewechselt zu: " + targetLang.toUpperCase());
 }
 window.setGlobalWebsiteLanguage = setGlobalWebsiteLanguage;
 window.setSebdrPromptLanguage = setGlobalWebsiteLanguage;
 window.setGlobalLanguage = setGlobalWebsiteLanguage;
 
+// 🌍🛰️ v1.3.1086: AUTO-STANDORT-BOOT (1. Manuelle Wahl -> 2. Zeitzone/Browser -> 3. IP-Land)
+(function bootSovereignGeoLanguage() {
+  var COUNTRY_TO_LANG = {
+    DE: 'de', AT: 'de', CH: 'de', LI: 'de', LU: 'de',
+    TH: 'th',
+    RU: 'ru', BY: 'ru', KZ: 'ru',
+    IN: 'hi',
+    JP: 'jp',
+    CN: 'zh', TW: 'zh', HK: 'zh', MO: 'zh', SG: 'zh',
+    FR: 'fr', BE: 'fr', MC: 'fr',
+    ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es',
+    IT: 'it', SM: 'it',
+    PT: 'pt', BR: 'pt',
+    TR: 'tr',
+    AE: 'ar', SA: 'ar', EG: 'ar', QA: 'ar', KW: 'ar', BH: 'ar', OM: 'ar',
+    GB: 'en', US: 'en', AU: 'en', CA: 'en', NZ: 'en', IE: 'en'
+  };
 
-function setSebdrPromptLanguage(lang) {
-  window.currentSebdrLanguage = lang || 'de';
-  window.currentGlobalLanguage = lang || 'de';
-  
-  document.querySelectorAll('.bdr-lang-btn, .glob-lang-btn').forEach(function(btn) {
-    if (btn.id === 'btn-lang-' + lang || btn.id === 'btn-glob-lang-' + lang) {
-      btn.style.background = 'rgba(0,255,102,0.25)';
-      btn.style.color = '#00FF66';
-      btn.style.border = '1px solid #00FF66';
-      btn.classList.add('active');
-    } else {
-      btn.style.background = 'rgba(255,255,255,0.08)';
-      btn.style.color = '#AAA';
-      btn.style.border = '1px solid rgba(255,255,255,0.2)';
-      btn.classList.remove('active');
-    }
-  });
-  if (typeof sysLog === "function") sysLog("🌐 Global & SeBDR Sprachauswahl gewechselt zu: " + lang.toUpperCase());
-}
-window.setSebdrPromptLanguage = setSebdrPromptLanguage;
+  var TZ_TO_LANG = {
+    'Asia/Bangkok': 'th',
+    'Europe/Berlin': 'de', 'Europe/Vienna': 'de', 'Europe/Zurich': 'de', 'Europe/Luxembourg': 'de',
+    'Europe/Moscow': 'ru', 'Europe/Samara': 'ru', 'Asia/Yekaterinburg': 'ru', 'Asia/Novosibirsk': 'ru', 'Europe/Minsk': 'ru',
+    'Asia/Kolkata': 'hi', 'Asia/Calcutta': 'hi',
+    'Asia/Tokyo': 'jp',
+    'Asia/Shanghai': 'zh', 'Asia/Taipei': 'zh', 'Asia/Hong_Kong': 'zh',
+    'Europe/Paris': 'fr', 'Europe/Brussels': 'fr',
+    'Europe/Madrid': 'es', 'America/Mexico_City': 'es', 'America/Bogota': 'es', 'America/Argentina/Buenos_Aires': 'es',
+    'Europe/Rome': 'it',
+    'Europe/Lisbon': 'pt', 'America/Sao_Paulo': 'pt',
+    'Europe/Istanbul': 'tr',
+    'Asia/Dubai': 'ar', 'Asia/Riyadh': 'ar', 'Africa/Cairo': 'ar', 'Asia/Qatar': 'ar'
+  };
 
-
-function filterAndSelectCountryLanguage(val) {
-  if (!val) return;
-  const clean = val.trim().toLowerCase();
-  if (!clean) return;
-  
-  let targetLang = COUNTRY_LANG_MAP[clean];
-  if (!targetLang) {
-    for (let key in COUNTRY_LANG_MAP) {
-      if (key.startsWith(clean) || clean.startsWith(key)) {
-        targetLang = COUNTRY_LANG_MAP[key];
-        break;
-      }
-    }
-  }
-  if (targetLang) {
-    setGlobalWebsiteLanguage(targetLang);
-    const btn = document.getElementById('btn-glob-lang-' + targetLang);
-    if (btn && btn.scrollIntoView) {
-      try { btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch(e){}
-    }
-  }
-}
-window.filterAndSelectCountryLanguage = filterAndSelectCountryLanguage;
-
-function setGlobalWebsiteLanguage(lang) {
-  var targetLang = lang || 'de';
-  window.currentGlobalLanguage = targetLang;
-  window.currentSebdrLanguage = targetLang;
-  
-  // Highlight active button in Global Bar AND SeBDR Bar
-  var langBtns = document.querySelectorAll('.glob-lang-btn, .bdr-lang-btn');
-  langBtns.forEach(function(btn) {
-    if (btn.id === 'btn-glob-lang-' + targetLang || btn.id === 'btn-lang-' + targetLang) {
-      btn.style.background = 'rgba(0,255,102,0.25)';
-      btn.style.color = '#00FF66';
-      btn.style.border = '1px solid #00FF66';
-      btn.classList.add('active');
-      try { btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch(e){}
-    } else {
-      btn.style.background = 'rgba(255,255,255,0.08)';
-      btn.style.color = '#AAA';
-      btn.style.border = '1px solid rgba(255,255,255,0.2)';
-      btn.classList.remove('active');
-    }
-  });
-
-  // Update active language indicator in SeBDR Scanner
-  var activeLangEl = document.getElementById("bdr-active-lang-display");
-  if (activeLangEl) {
-    var flagMap = {
-      'de': '🇩🇪 DE', 'th': '🇹🇭 TH', 'en': '🇬🇧 EN', 'ru': '🇷🇺 RU',
-      'fr': '🇫🇷 FR', 'es': '🇪🇸 ES', 'zh': '🇨🇳 ZH', 'jp': '🇯🇵 JP',
-      'it': '🇮🇹 IT', 'ar': '🇦🇪 AR', 'hi': '🇮🇳 HI', 'tr': '🇹🇷 TR', 'pt': '🇵🇹 PT'
-    };
-    activeLangEl.innerHTML = flagMap[targetLang] || targetLang.toUpperCase();
+  function detectLocalLang() {
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz && TZ_TO_LANG[tz]) return TZ_TO_LANG[tz];
+    } catch (e) {}
+    var navLang = (navigator.language || navigator.userLanguage || 'en').slice(0, 2).toLowerCase();
+    return (navLang === 'ja') ? 'jp' : navLang;
   }
 
-  // Live update SeBDR liveness prompt if scanning
-  if (window.currentScanTab === 'biometric') {
-    const prompt = document.getElementById('bdr-liveness-prompt');
-    const dict = (typeof SeBDR_PROMPT_I18N !== "undefined" && SeBDR_PROMPT_I18N[targetLang]) ? SeBDR_PROMPT_I18N[targetLang] : ((typeof SeBDR_PROMPT_I18N !== "undefined") ? SeBDR_PROMPT_I18N['de'] : null);
-    if (prompt && dict) {
-      var prog = window.bioLivenessProgress || 0;
-      if (prog < 25) prompt.innerText = dict.stage1;
-      else if (prog < 50) prompt.innerText = dict.stage2;
-      else if (prog < 75) prompt.innerText = dict.stage3;
-      else prompt.innerText = dict.stage4;
+  function runGeoBoot() {
+    var urlLang = null;
+    try { urlLang = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+    if (urlLang) {
+      setGlobalWebsiteLanguage(urlLang, true);
+      return;
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem('sewwwes_user_lang_override'); } catch (e) {}
+    if (saved) {
+      setGlobalWebsiteLanguage(saved, false);
+      return;
+    }
+
+    setGlobalWebsiteLanguage(detectLocalLang(), false);
+
+    if (typeof fetch === 'function') {
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 2500) : null;
+      fetch('https://ipapi.co/country_code/', ctrl ? { signal: ctrl.signal } : {})
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (cc) {
+          if (timer) clearTimeout(timer);
+          var nowSaved = null;
+          try { nowSaved = localStorage.getItem('sewwwes_user_lang_override'); } catch (e) {}
+          if (nowSaved) return;
+          var code = String(cc || '').trim().toUpperCase();
+          var ipLang = COUNTRY_TO_LANG[code] || 'en';
+          setGlobalWebsiteLanguage(ipLang, false);
+        })
+        .catch(function () { if (timer) clearTimeout(timer); });
     }
   }
 
-  // Update DOM text elements for Main Page
-  const dict = (typeof GLOBAL_I18N !== "undefined" && GLOBAL_I18N[targetLang]) ? GLOBAL_I18N[targetLang] : ((typeof GLOBAL_I18N !== "undefined") ? GLOBAL_I18N['de'] : null);
-  if (dict) {
-    const elMap = {
-      'spcl-brand-sub-slogan': dict.brand_sub,
-      'bdr-scanner-title-text': dict.scanner_title,
-      'bdr-manual-label-text': dict.manual_label,
-      'bdr-btn-speak-text': dict.btn_speak,
-      'bdr-btn-verify-text': dict.btn_verify,
-      'bdr-btn-lens-text': dict.btn_lens,
-      'bdr-btn-reset-text': dict.btn_reset,
-      'diag-terminal-title-text': dict.diag_title,
-      'diag-btn-support-text': dict.btn_support,
-      'diag-btn-copy-text': dict.btn_copy_logs,
-      'diag-btn-repair-text': dict.btn_rpc_repair,
-      'diag-btn-toggle-text': dict.btn_toggle_console,
-      'profile-title-text': dict.profile_title,
-      'profile-sub-text': dict.profile_sub,
-      'profile-locked-title-text': dict.profile_locked_title,
-      'profile-locked-body-text': dict.profile_locked_body,
-      'profile-btn-trigger-bdr': dict.btn_trigger_bdr,
-      'golden-middleway-title': dict.golden_title,
-      'don-center-title-text': dict.don_center_title,
-      'don-btn-exec-text': dict.don_btn_exec
-    };
-    for (let idKey in elMap) {
-      const el = document.getElementById(idKey);
-      if (el && elMap[idKey]) {
-        el.innerText = elMap[idKey];
-      }
-    }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', runGeoBoot);
+  } else {
+    runGeoBoot();
   }
-
-  if (typeof window.switchSebdrTvVideoLanguage === "function") {
-    window.switchSebdrTvVideoLanguage(targetLang, false);
-  }
-  if (typeof sysLog === "function") sysLog("🌐 Global Web3 & SeBDR Sprache gewechselt zu: " + targetLang.toUpperCase());
-}
-window.setGlobalWebsiteLanguage = setGlobalWebsiteLanguage;
+})();
 
 function toggleCameraFacingMode() {
   window.currentFacingMode = (window.currentFacingMode === 'user') ? 'environment' : 'user';
@@ -13922,6 +14160,13 @@ function openStammAnchorModal() {
   if (modal) {
     try { document.body.appendChild(modal); } catch (e) {}
     modal.style.display = "flex";
+    if (typeof window.renderPureScanQrCode === "function") {
+      setTimeout(function() {
+        var mentorUrl = (document.getElementById("bdr-input-nomo-link") ? document.getElementById("bdr-input-nomo-link").value.trim() : "") || ("https://" + "nomo.app");
+        window.renderPureScanQrCode("stamm-anchor-nomo-download-qr", "https://" + "nomo.app", 104);
+        window.renderPureScanQrCode("stamm-anchor-nomo-sadi-qr", mentorUrl, 104);
+      }, 30);
+    }
   }
 }
 function closeStammAnchorModal() {
@@ -16129,7 +16374,7 @@ function handleNativeSelfieCapture(evt) {
 window.handleNativeSelfieCapture = handleNativeSelfieCapture;
 
 function captureAndDecodeCameraFrame() {
-  if (typeof sysLog === "function") sysLog("📷 Scanner Frame erfasst - Analysiere SeBDR QR & Biometrie Matrix...");
+  if (typeof sysLog === "function") sysLog("📷 Scanner Frame erfasst - Analysiere SeBDR.QR & Biometrie Matrix...");
   const vEl = document.getElementById("bdr-video-feed") || document.getElementById("scanme-bdr-video-stream");
   if (vEl && vEl.readyState === 4) {
     try {
@@ -16320,7 +16565,7 @@ window.setDexMaxAmount = setDexMaxAmount;
     <!-- 3-PUNKTE DOWNLOAD & MYQR PHALANX -->
     <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:16px; margin:16px 0;">
       <div style="background:#000; border:1.5px solid var(--sewwwes-gold); padding:12px; border-radius:18px; text-align:center;">
-        <div style="color:var(--sewwwes-gold); font-size:0.75rem; font-weight:900; margin-bottom:6px;">1. NomoApp.Download & Verbindungsaufbau</div>
+        <div style="color:var(--sewwwes-gold); font-size:0.75rem; font-weight:900; margin-bottom:6px;">1. NomoApp.Download &amp; Verbindungsaufbau</div>
         <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https%3A%2F%2Fnomo.app" width="130" height="130" style="border-radius:10px; border:1px solid #333;">
         <div style="margin-top:6px;"><button onclick="triggerModalNomoDownload()" style="background:linear-gradient(135deg, rgba(212,175,55,0.2), rgba(212,175,55,0.4)); color:var(--sewwwes-gold); border:1.2px solid var(--sewwwes-gold); padding:6px 10px; border-radius:10px; font-weight:950; font-size:0.68rem; cursor:pointer; text-transform:none;">🌐 nomo.app öffnen (SPCL)</button></div>
       </div>
@@ -16624,21 +16869,26 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
   </div>
 </div>
 
-<!-- 🏛️ STAMM-ANKER DER SICHERHEIT MODAL (MUTTER SA & VATER DI • UNVERÄNDERLICH • v1.3.1082) -->
+<!-- 🏛️ STAMM-ANKER DER SICHERHEIT MODAL (MUTTER SA & VATER DI + NOMOAPP HUB • v1.3.1087) -->
 <div id="stamm-anchor-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:2147483647; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
-  <div style="position:relative; width:100%; max-width:620px; max-height:90vh; overflow-y:auto; background:linear-gradient(145deg, rgba(14,22,38,0.99), rgba(6,12,24,0.99)); border:2.5px solid #FFD700; border-radius:22px; padding:24px; box-shadow:0 0 55px rgba(255,215,0,0.45); font-family:'Roboto Mono',monospace; color:#FFF; box-sizing:border-box;">
-    <button type="button" onclick="closeStammAnchorModal()" style="position:absolute; top:14px; right:14px; background:rgba(255,255,255,0.12); border:1.5px solid #FFD700; color:#FFD700; width:34px; height:34px; border-radius:50%; font-weight:bold; cursor:pointer; font-size:1rem;">✕</button>
+  <div style="position:relative; width:100%; max-width:940px; max-height:92vh; overflow-y:auto; background:linear-gradient(145deg, rgba(14,22,38,0.99), rgba(6,12,24,0.99)); border:2.5px solid #FFD700; border-radius:22px; padding:22px; box-shadow:0 0 55px rgba(255,215,0,0.45); font-family:'Roboto Mono',monospace; color:#FFF; box-sizing:border-box;">
+    <button type="button" onclick="closeStammAnchorModal()" style="position:absolute; top:14px; right:14px; background:rgba(255,255,255,0.12); border:1.5px solid #FFD700; color:#FFD700; width:34px; height:34px; border-radius:50%; font-weight:bold; cursor:pointer; font-size:1rem; z-index:10;">✕</button>
+
     <div style="text-align:center; margin-bottom:14px;">
-      <div style="font-size:2rem; margin-bottom:4px;">🏛️ 🛡️ 👑</div>
-      <div style="color:#FFD700; font-size:1.12rem; font-weight:950; letter-spacing:0.6px;">STAMM-ANKER DER SICHERHEIT</div>
-      <div style="color:#00FF66; font-size:0.78rem; font-weight:900; margin-top:2px;">SmartEarthFamily • Mutter SA &amp; Vater DI (Unveränderliches Original)</div>
+      <div style="font-size:1.85rem; margin-bottom:2px;">🏛️ 🛡️ 👑</div>
+      <div style="color:#FFD700; font-size:1.14rem; font-weight:950; letter-spacing:0.6px;">STAMM-ANKER DER SICHERHEIT</div>
+      <div style="color:#00FF66; font-size:0.78rem; font-weight:900; margin-top:2px;">SmartEarthFamily • Mutter SA &amp; Vater DI (Unveränderliches Original auf SeWWWeS.NET)</div>
     </div>
-    <div style="background:rgba(255,215,0,0.1); border:1px solid rgba(255,215,0,0.45); border-radius:12px; padding:11px 13px; font-size:0.74rem; line-height:1.5; color:#FFE680; margin-bottom:14px;">
-      🔒 <strong>100% Schutz vor Manipulation &amp; Verwechslung:</strong><br>
-      Dieser Stamm-Anker steht immer fest oben im Portal und zeigt die echten, on-chain hinterlegten Gründer-Identitäten. Niemand kann sich als Mutter SA oder Vater DI ausgeben — wer dich einlädt, steht getrennt unter <strong>„🤝 Mein SeREF“</strong>.
-    </div>
-    <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px; font-size:0.76rem;">
-      <div style="background:rgba(0,0,0,0.5); border:1px solid rgba(255,215,0,0.35); border-radius:10px; padding:10px 12px;">
+
+    <div class="stamm-modal-grid">
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="background:rgba(255,215,0,0.1); border:1px solid rgba(255,215,0,0.45); border-radius:12px; padding:10px 12px; font-size:0.72rem; line-height:1.45; color:#FFE680;">
+          🔒 <strong>100% Schutz vor Manipulation &amp; Verwechslung:</strong><br>
+          Dieser Stamm-Anker steht immer fest oben im Portal und zeigt die echten, on-chain hinterlegten Gründer-Identitäten. Niemand kann sich als Mutter SA oder Vater DI ausgeben — wer dich einlädt, steht getrennt unter <strong>„🤝 Mein SeREF“</strong>.
+        </div>
+
+        <div class="ltr-tech-value" style="display:flex; flex-direction:column; gap:8px; font-size:0.74rem; word-break:break-all;">
+          <div style="background:rgba(0,0,0,0.5); border:1px solid rgba(255,215,0,0.35); border-radius:10px; padding:10px 12px;">
         <div style="color:#FFD700; font-weight:950;">👑 Vater Dirk (DI) • Schöpfer &amp; Mentor</div>
         <div style="color:#00FF66; font-weight:900;">SeSID: 2464012987 • 2464012987.DirkGampe.SBT</div>
         <div style="color:#9FB3C8; font-size:0.68rem;">Wallet: 0x7e28cab3978baf2f5d3c5d5b58f0bf1e979f707e</div>
@@ -16652,13 +16902,46 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
         <div style="color:#EEE;">SeFID: 9999999999 • 9999999999.Stamm.SBT</div>
         <div style="color:#9FB3C8; font-size:0.68rem;">ZSC SeDNS Registrar: 0x05e7155473660ee3518Cd9E8001bF6a90d61Ac02</div>
       </div>
+        </div>
+
+        <div id="stamm-anchor-current-ref-info" style="background:rgba(0,191,255,0.1); border:1px solid rgba(0,191,255,0.4); border-radius:10px; padding:9px 12px; font-size:0.71rem; color:#BFEFFF;">
+          🤝 <strong>Aktiver Einladungs-Partner (SeREF):</strong> Direkter Aufruf über SeWWWeS.NET (kein fremder Einladungs-Link aktiv).
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px; background:linear-gradient(145deg, rgba(0,191,255,0.10), rgba(255,215,0,0.08)); border:1.8px solid #00BFFF; border-radius:16px; padding:14px;">
+        <div>
+          <div style="color:#00BFFF; font-size:0.86rem; font-weight:950; letter-spacing:0.4px; margin-bottom:4px;">📱 NomoApp — Dreh- &amp; Angelpunkt deiner Wallet</div>
+          <div style="color:#E2E8F0; font-size:0.70rem; line-height:1.45;">
+            Die <strong>NomoApp</strong> ist dein souveräner Hardware-Schlüssel für 1-Klick-Signierung (PIN/FaceID), <strong>SeLogin</strong>, <strong>SePay</strong>, <strong>SeCall</strong> und <strong>©️ScanMe.NFT</strong>. Lade sie direkt von Anfang an über <strong>Mutter SA &amp; Vater DI</strong>, um nahtlos zu interagieren und zu signieren:
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div style="background:rgba(0,0,0,0.55); border:1.5px solid #FFD700; border-radius:12px; padding:10px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
+            <div style="color:#FFD700; font-size:0.68rem; font-weight:950; margin-bottom:6px;">1. NomoApp laden</div>
+            <div style="background:#FFF; border-radius:10px; padding:6px; border:2px solid #FFD700;">
+              <div id="stamm-anchor-nomo-download-qr" style="width:104px; height:104px; display:flex; align-items:center; justify-content:center; background:#FFF;"></div>
+            </div>
+            <button type="button" onclick="if(typeof triggerModalNomoDownload==='function') triggerModalNomoDownload();" style="margin-top:8px; width:100%; background:linear-gradient(135deg,#FFD700,#D4AF37); color:#000; border:none; border-radius:8px; padding:6px 8px; font-weight:950; font-size:0.66rem; cursor:pointer; font-family:'Roboto Mono',monospace;">📲 nomo.app laden</button>
+          </div>
+
+          <div style="background:rgba(0,0,0,0.55); border:1.5px solid #00FF66; border-radius:12px; padding:10px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
+            <div style="color:#00FF66; font-size:0.68rem; font-weight:950; margin-bottom:6px;">2. Kontakt SA &amp; DI</div>
+            <div style="background:#FFF; border-radius:10px; padding:6px; border:2px solid #00FF66;">
+              <div id="stamm-anchor-nomo-sadi-qr" style="width:104px; height:104px; display:flex; align-items:center; justify-content:center; background:#FFF;"></div>
+            </div>
+            <button type="button" onclick="if(typeof triggerModalMentorChat==='function') triggerModalMentorChat();" style="margin-top:8px; width:100%; background:linear-gradient(135deg,#00FF66,#00B359); color:#000; border:none; border-radius:8px; padding:6px 8px; font-weight:950; font-size:0.66rem; cursor:pointer; font-family:'Roboto Mono',monospace;">💬 SA &amp; DI Chat</button>
+          </div>
+        </div>
+
+        <button type="button" onclick="if(typeof triggerModalWebonLaunch==='function') triggerModalWebonLaunch();" style="width:100%; background:rgba(0,191,255,0.22); color:#00E5FF; border:1.4px solid #00BFFF; border-radius:10px; padding:8px 12px; font-weight:950; font-size:0.72rem; cursor:pointer; font-family:'Roboto Mono',monospace;">🚀 SeWWWeS.NET direkt als WebOn in der NomoApp starten</button>
+      </div>
     </div>
-    <div id="stamm-anchor-current-ref-info" style="background:rgba(0,191,255,0.1); border:1px solid rgba(0,191,255,0.4); border-radius:10px; padding:10px 12px; font-size:0.73rem; color:#BFEFFF; margin-bottom:14px;">
-      🤝 <strong>Aktiver Einladungs-Partner (SeREF):</strong> Direkter Besuch über SeWWWeS.NET (kein fremder Einladungs-Link aktiv).
-    </div>
-    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button type="button" onclick="closeStammAnchorModal(); if(typeof openSeRefQrModal==='function') openSeRefQrModal();" style="flex:1; min-width:160px; background:linear-gradient(135deg,#00FF66,#00BFFF); color:#000; border:none; border-radius:10px; padding:10px 14px; font-weight:950; font-size:0.76rem; cursor:pointer; font-family:'Roboto Mono',monospace;">🤝 Mein eigenes SeREF öffnen</button>
-      <button type="button" onclick="closeStammAnchorModal()" style="background:rgba(255,255,255,0.12); color:#FFF; border:1px solid #777; border-radius:10px; padding:10px 16px; font-weight:900; font-size:0.76rem; cursor:pointer; font-family:'Roboto Mono',monospace;">SCHLIESSEN</button>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+      <button type="button" onclick="closeStammAnchorModal(); if(typeof openSeRefQrModal==='function') openSeRefQrModal();" style="flex:1; min-width:180px; background:linear-gradient(135deg,#00FF66,#00BFFF); color:#000; border:none; border-radius:10px; padding:10px 14px; font-weight:950; font-size:0.76rem; cursor:pointer; font-family:'Roboto Mono',monospace;">🤝 Mein eigenes SeREF öffnen</button>
+      <button type="button" onclick="closeStammAnchorModal()" style="background:rgba(255,255,255,0.12); color:#FFF; border:1px solid #777; border-radius:10px; padding:10px 18px; font-weight:900; font-size:0.76rem; cursor:pointer; font-family:'Roboto Mono',monospace;">SCHLIESSEN</button>
     </div>
   </div>
 </div>
@@ -16879,7 +17162,7 @@ const SESID_USPS = [
     icon: '👨‍👩‍👧‍👦',
     title: 'USP 4: SeFID • Familien-Stamm-ID & Ahnengalerie',
     subtitle: '🟢 GENERATIONEN-VERBINDUNG DER SMARTEARTHFAMILY',
-    desc: 'Die SeFID verknüpft Familienmitglieder und Stamm-Allianzen weltweit in der digitalen Ahnengalerie der SmartEarthFamily. Sie sichert das Erbe und die Generationen-Kopplung über das SeREF-Mitheilungssystem.',
+    desc: 'Die SeFID verknüpft Familienmitglieder und Stamm-Allianzen weltweit in der digitalen Ahnengalerie der SmartEarthFamily. Sie sichert das Erbe und die Generationen-Kopplung über das SeREF.Tree Mitheilungssystem.',
     color: '#D450FF', bg: 'rgba(212,80,255,0.18)', border: '#D450FF',
     targetId: 'seref-referrer-welcome-banner',
     action: function(){ if (typeof scrollToSection === 'function') scrollToSection('seref'); }
@@ -16907,9 +17190,9 @@ const SESID_USPS = [
   {
     code: 'S',
     icon: '🎴',
-    title: 'USP 7: SeQRT • MyQR.NFT Instant Code-Schlüssel',
+    title: 'USP 7: SeQRT • ©️MyQR.NFT Instant Code-Schlüssel',
     subtitle: '🟢 VISUELLER SCAN-SCHLÜSSEL FÜR VERIFIKATION',
-    desc: 'Der MyQR.NFT Code dient als visueller 3D-Schlüssel für blitzschnelles Scannen, Bezahlen (ScanToPay) und Anmelden (ScanToLogin). Jeder Code kann per Kamera oder Drag & Drop eingelesen werden.',
+    desc: 'Der ©️MyQR.NFT Code dient als visueller 3D-Schlüssel für blitzschnelles Scannen, Bezahlen (ScanToPay) und Anmelden (ScanToLogin). Jeder Code kann per Kamera oder Drag & Drop eingelesen werden.',
     color: '#0070FF', bg: 'rgba(0,112,255,0.18)', border: '#0070FF',
     targetId: 'bdr-scanner-card',
     action: function(){ if (typeof openSovereignCameraScanner === 'function') openSovereignCameraScanner('qr'); }
@@ -16929,7 +17212,7 @@ const SESID_USPS = [
     icon: '💬',
     title: 'USP 9: SeChat & SeCall • Dezentraler P2P Messenger',
     subtitle: '🟢 ABHÖRSICHERE MENSCH-ZU-MENSCH VERBINDUNG',
-    desc: 'SeChat und SeCall ermöglichen verschlüsselte P2P-Textnachrichten, Sprach- und Anrufverbindungen direkt zwischen zwei Menschen via WebRTC und Nomo Messenger Kit.',
+    desc: 'SeChat und SeCall ermöglichen verschlüsselte P2P-Textnachrichten, Sprach- und Anrufverbindungen direkt zwischen zwei Menschen via WebRTC und NomoApp Messenger.',
     color: '#00E5FF', bg: 'rgba(0,229,255,0.18)', border: '#00E5FF',
     targetId: 'nomo-wallet-video-modal',
     action: function(){ if (typeof openNomoWalletVideoModal === 'function') openNomoWalletVideoModal(); }
@@ -17350,7 +17633,10 @@ function updateWorldSoulClock() {
   var resolvedBox = document.getElementById("sesid-crown-resolved-text");
   if (resolvedBox) {
     var formattedPop = soulSid.slice(0, 1) + '.' + soulSid.slice(1, 4) + '.' + soulSid.slice(4, 7) + '.' + soulSid.slice(7, 10);
-    resolvedBox.innerHTML = '🌍 <strong style="color:#FFD700;">LEBENDIGE SEELEN-UHR:</strong> <span style="color:#00FF66; font-weight:950;">' + formattedPop + '</span> MENSCHENSEELEN AUF ERDEN • 🪷 LOY KRATHONG GOLDENE ZEIT';
+    var sDict = (typeof GLOBAL_I18N !== 'undefined') ? (GLOBAL_I18N[window.currentGlobalLanguage || 'de'] || GLOBAL_I18N.de) : null;
+    var sLabel = (sDict && sDict.soul_label) ? sDict.soul_label : 'LEBENDIGE SEELEN-UHR:';
+    var sUnit = (sDict && sDict.soul_unit) ? sDict.soul_unit : 'MENSCHENSEELEN AUF ERDEN • 🪷 GOLDENE ZEIT';
+    resolvedBox.innerHTML = '🌍 <strong style="color:#FFD700;">' + sLabel + '</strong> <span style="color:#00FF66; font-weight:950;">' + formattedPop + '</span> ' + sUnit;
   }
 
   var roleTitle = document.getElementById("sesid-role-title-text");
@@ -17367,6 +17653,40 @@ function startWorldSoulClock() {
   window.worldSoulClockTimer = setInterval(updateWorldSoulClock, 1000);
 }
 window.startWorldSoulClock = startWorldSoulClock;
+
+// 🕒🌍 v1.3.1086: LOKALZEIT & ORTSZONE AM GLOBUS
+function updateGlobeLocalTime() {
+  var badge = document.getElementById('globe-local-time-badge');
+  if (!badge) return;
+
+  var now = new Date();
+  var lang = window.currentGlobalLanguage || 'de';
+  var localeMap = {
+    de: 'de-DE', th: 'th-TH', en: 'en-GB', es: 'es-ES', fr: 'fr-FR',
+    ru: 'ru-RU', zh: 'zh-CN', jp: 'ja-JP', ar: 'ar-AE', hi: 'hi-IN',
+    it: 'it-IT', pt: 'pt-PT', tr: 'tr-TR'
+  };
+  var locale = localeMap[lang] || 'en-GB';
+
+  var timeStr = now.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  var city = '';
+  try {
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (tz.indexOf('/') !== -1) city = tz.split('/').pop().replace(/_/g, ' ');
+  } catch (e) {}
+
+  var offsetMin = -now.getTimezoneOffset();
+  var sign = offsetMin >= 0 ? '+' : '-';
+  var absMin = Math.abs(offsetMin);
+  var hh = Math.floor(absMin / 60);
+  var mm = absMin % 60;
+  var utcStr = 'UTC' + sign + hh + (mm ? ':' + String(mm).padStart(2, '0') : '');
+
+  badge.textContent = '🕒 ' + timeStr + (city ? ' • ' + city : '') + ' (' + utcStr + ')';
+}
+window.updateGlobeLocalTime = updateGlobeLocalTime;
+setInterval(updateGlobeLocalTime, 1000);
+updateGlobeLocalTime();
 
 
 // SOUVERÄNE SPRACHERKENNUNG (VOICE-TO-TEXT RADAR)
@@ -21185,7 +21505,7 @@ window.executeScanToLoginDirect = function(sid, addr, name) {
   // Sprachansage
   try {
     if (typeof speakLivenessInstruction === "function") {
-      speakLivenessInstruction(99, "Herzlich willkommen! Dein SeWWWeS MyDePIN ist online mit deiner NomoApp Wallet in Verbindung. Bitte führe jetzt noch den SeBDR Proof durch, um deine Realgüter freizuschalten.");
+      speakLivenessInstruction(99, "Herzlich willkommen! Dein SeWWWeS MyDePIN ist online mit deiner NomoApp Wallet in Verbindung. Bitte führe jetzt noch den SeBDR.Proof durch, um deine Realgüter freizuschalten.");
     }
   } catch(eVoice) {}
 
@@ -26176,12 +26496,12 @@ window.openFrequencyOnChainRegister = function(freqKey) {
   } else if (freqKey === 'sesbt') {
     if (hIcon) hIcon.innerText = "💎";
     if (hTitle) hTitle.innerText = "ON-CHAIN REGISTER: ©️MySoulbound.NFT SEELENSIEGEL";
-    if (hSub) hSub.innerText = "UNÜBERTRAGBARER SEELEN-ANKER CONTRACT 0x27eF...26a34 • PROOF-OF-HUMANITY ZSC MAINNET";
+    if (hSub) hSub.innerText = "UNÜBERTRAGBARER SEELEN-ANKER CONTRACT 0x27eF0A7CE72a3963c02837408bc50E7549926a34 • PROOF-OF-HUMANITY ZSC MAINNET";
     if (statsBadge) statsBadge.innerText = "📊 " + sbtTotal + " Seelen-Siegel auf ZSC besiegelt";
   } else if (freqKey === 'sedns') {
     if (hIcon) hIcon.innerText = "🌐";
     if (hTitle) hTitle.innerText = "ON-CHAIN REGISTER: SeDNS .SBT DOMAINS & SeROOT WURZELN";
-    if (hSub) hSub.innerText = "ZSC REGISTRAR CONTRACTS 0x05e7...Ac02 & 0xf561...6044 • MIETFREI AUF EWIG";
+    if (hSub) hSub.innerText = "ZSC REGISTRAR: 0x05e7155473660ee3518Cd9E8001bF6a90d61Ac02 & SeROOT: 0xf561ba8A836793dAEdb1f8a9DbDB479a52916044";
     if (statsBadge) statsBadge.innerText = "📊 " + sednsTotal + " Domains & Wurzeln registriert";
   } else if (freqKey === 'gold' || freqKey === 'land' || freqKey === 'trees' || freqKey === 'depin') {
     if (hIcon) hIcon.innerText = "🪙";
@@ -26276,9 +26596,12 @@ window.renderFrequencyRegisterCards = function(freqKey, filterText) {
           '<div style="color:#00BFFF; font-size:0.65rem; font-weight:950;">ZSC MAINNET</div>' +
         '</div>' +
         '<div style="color:#FFF; font-weight:950; font-size:0.85rem; margin-bottom:4px;">' + rec.name + '</div>' +
-        '<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; font-size:0.72rem;">' +
-          '<span style="color:#FFD700; font-weight:900;">SeSID: <span style="color:#FFF; font-family:monospace;">' + rec.sid + '</span></span>' +
-          '<span style="color:#AAA; font-family:monospace;" title="' + rec.wallet + '">' + shortAddr + '</span>' +
+        '<div style="display:flex; flex-direction:column; gap:3px; margin-bottom:6px; font-size:0.72rem;">' +
+          '<div style="display:flex; align-items:center; justify-content:space-between;">' +
+            '<span style="color:#FFD700; font-weight:900;">SeSID: <span class="ltr-tech-value" style="color:#FFF; font-family:monospace;">' + rec.sid + '</span></span>' +
+            '<span style="color:#00BFFF; font-size:0.60rem; font-weight:900;">42-Char Wallet</span>' +
+          '</div>' +
+          '<div class="ltr-tech-value" style="color:#9FB3C8; font-family:monospace; font-size:0.61rem; word-break:break-all; background:rgba(0,0,0,0.45); padding:3px 6px; border-radius:6px; border:1px solid rgba(255,255,255,0.08);" title="' + rec.wallet + '">' + rec.wallet + '</div>' +
         '</div>' +
         specificContent +
       '</div>' +
