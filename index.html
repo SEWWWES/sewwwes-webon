@@ -5366,6 +5366,7 @@ html[dir="rtl"] .ltr-tech-value {
           <button type="button" onclick="openSeWWWeSGeoFullscreen('earth')" style="background:rgba(0,255,102,0.14); border:1.4px solid #00FF66; color:#00FF66; border-radius:10px; padding:4px 12px; font-size:0.68rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(0,255,102,0.28); transition:all 0.2s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">🌍 ERDE (VOLLBILD)</button>
           <button type="button" onclick="openSeWWWeSGeoFullscreen('map')" style="background:rgba(0,191,255,0.14); border:1.4px solid #00BFFF; color:#00E5FF; border-radius:10px; padding:4px 12px; font-size:0.68rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(0,191,255,0.28); transition:all 0.2s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">🗺️ WELTKARTE (GANZES BILD)</button>
         </div>
+        <div style="font-size:0.60rem; color:#88DFFF; opacity:0.88; font-family:'Roboto Mono',monospace; letter-spacing:0.2px;">⚖️ Flächentreue Equal-Earth-Projektion • Echte 3D-Kugeldistanz (R = 6.371 km)</div>
       </div>
 
       <!-- 🧭 🌟 DIE 3 KLAREN START-WEGE: MEIN KONTO (SePay) vs. SCHÖPFUNG vs. FÜR ANDERE (v1.3.1085) -->
@@ -14790,6 +14791,8 @@ document.addEventListener("DOMContentLoaded", function() {
           <div id="secall-resolved-name-display" style="color:#FFD700; font-size:0.75rem; font-weight:900; margin-top:4px;">
             👑 SmartEarthFamily • Bereit zur P2P-Wahl
           </div>
+          <!-- 🌍 v1.3.1092: EINBLENDBARE VERBINDUNGS- & WELTKARTEN-VORSCHAU VOR ANRUFSTART -->
+          <div id="secall-dialer-geo-bar" style="display:none; margin-top:8px;"></div>
           <!-- 🟢 1-KLICK SOFORT-ANRUF FÜR BERECHNETE SeSID AUS 0x-WALLET -->
           <div id="secall-hex-call-container" style="display:none; margin:8px 0; text-align:center;">
             <button type="button" id="btn-secall-hex-call" onclick="secallCallResolvedHexSid()" style="width:100%; background:linear-gradient(135deg, #00FF66, #00B359); color:#000; border:2px solid #FFD700; border-radius:12px; padding:10px 14px; font-weight:950; font-size:0.88rem; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 20px rgba(0,255,102,0.6); display:flex; align-items:center; justify-content:center; gap:8px;">
@@ -14930,6 +14933,9 @@ document.addEventListener("DOMContentLoaded", function() {
             🎙️ Live-Untertitel aktiv: Sprache wird in Echtzeit erfasst...
           </div>
         </div>
+
+        <!-- 🌍 v1.3.1092: LIVE VERBINDUNGS-ERDE & WELTKARTE IM AKTIVEN ANRUF -->
+        <div id="secall-active-geo-stage" style="display:none; margin:8px 0 12px 0;"></div>
 
         <!-- AUDIO-ONLY ANIMATED WAVEFORM -->
           <div id="secall-audio-waveform" style="display:none; padding:14px; background:rgba(0,0,0,0.6); border:1.5px solid #00FF66; border-radius:12px; margin-bottom:12px; align-items:center; justify-content:center; gap:8px;">
@@ -19050,6 +19056,9 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
       </div>
     </div>
 
+    <!-- 🌍 v1.3.1092: EINBLENDBARE GELDWEG- & WERTE-KARTE IM SePay TERMINAL -->
+    <div id="sepay-geo-route-box" style="max-width:960px; margin:0 auto 12px auto;"></div>
+
     <!-- TERMINAL TABS: ScanToPay vs. ScanToDonate vs. ScanToMint -->
     <div style="display:flex; justify-content:center; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
       <button type="button" id="btn-sepay-tab-pay" onclick="switchSePayMode('pay')" style="background:linear-gradient(135deg, rgba(255,215,0,0.35), rgba(212,175,55,0.5)); border:1.8px solid #FFD700; color:#FFD700; padding:7px 16px; border-radius:12px; font-size:0.76rem; font-weight:950; cursor:pointer; font-family:monospace; box-shadow:0 0 14px rgba(255,215,0,0.4); transition:all 0.2s;">
@@ -20455,8 +20464,14 @@ window.handleIncomingP2pCallSignaling = function(msg) {
     }
     return;
   } else if (msg.action === "SECALL_INVITE") {
+    if (msg.geo && typeof msg.geo.lat === "number" && typeof msg.geo.lon === "number" && typeof window.setSeSidTargetGeo === "function") {
+      window.setSeSidTargetGeo(msg.callerSid, msg.geo.lat, msg.geo.lon, msg.geo.label || msg.callerName || msg.callerSid);
+    }
     window.showIncomingSeCallModal(msg);
   } else if (msg.action === "SECALL_ACCEPT") {
+    if (msg.geo && typeof msg.geo.lat === "number" && typeof msg.geo.lon === "number" && typeof window.setSeSidTargetGeo === "function") {
+      window.setSeSidTargetGeo(msg.callerSid, msg.geo.lat, msg.geo.lon, msg.geo.label || msg.callerName || msg.callerSid);
+    }
     window.onSeCallAcceptedByPartner(msg);
   } else if (msg.action === "SECALL_OFFER") {
     window.onSeCallOfferReceived(msg);
@@ -20829,12 +20844,17 @@ window.acceptIncomingSeCall = async function() {
 
   window.currentActiveCallTargetSid = data.callerSid;
 
-  // Send SECALL_ACCEPT to caller
+  if (typeof window.updateSeCallActiveGeoStage === "function") {
+    window.updateSeCallActiveGeoStage(data.callerSid, data.mode === "video");
+  }
+
+  // Send SECALL_ACCEPT to caller (inkl. optionalem Geo-Marker ohne Server)
   window.sendP2pCallMessage(data.callerSid, {
     action: "SECALL_ACCEPT",
     callerSid: mySid,
     callerName: myName,
     targetSid: data.callerSid,
+    geo: (typeof window.getOwnGeoPayload === "function" ? window.getOwnGeoPayload() : null),
     timestamp: Date.now()
   });
 
@@ -21917,6 +21937,9 @@ window.openSePayTerminalModal = function(mode) {
   switchSePayMode(window.sepayCurrentMode);
   switchSePayQrPayloadType('nomo');
   updateSePayQrFromInputs();
+  if (typeof window.updateSePayGeoRouteBox === "function") {
+    window.updateSePayGeoRouteBox(window.sepayCurrentMode);
+  }
 };
 
 window.closeSePayTerminalModal = function() {
@@ -21926,6 +21949,9 @@ window.closeSePayTerminalModal = function() {
 
 window.switchSePayMode = function(mode) {
   window.sepayCurrentMode = mode || 'pay';
+  if (typeof window.updateSePayGeoRouteBox === "function") {
+    window.updateSePayGeoRouteBox(window.sepayCurrentMode);
+  }
   const btnPay = document.getElementById("btn-sepay-tab-pay");
   const btnDonate = document.getElementById("btn-sepay-tab-donate");
   const btnMint = document.getElementById("btn-sepay-tab-mint");
@@ -22421,6 +22447,8 @@ window.triggerDonateFromTerminal = function(tabName) {
       if (telCont0) telCont0.style.display = "none";
       window.secallResolvedHexTargetSid = null;
       window.secallResolvedClassicTel = null;
+      window._secallGeoPreviewSid = "";
+      if (typeof window.updateSeCallDialerGeoBar === "function") window.updateSeCallDialerGeoBar("");
       return;
     }
 
@@ -22442,6 +22470,8 @@ window.triggerDonateFromTerminal = function(tabName) {
         if (hexBtnText) hexBtnText.innerHTML = "🟢 BERECHNETE SeSID (" + resolvedSid + ") ANRUFEN";
       }
       window.secallResolvedHexTargetSid = resolvedSid;
+      window._secallGeoPreviewSid = resolvedSid;
+      if (typeof window.updateSeCallDialerGeoBar === "function") window.updateSeCallDialerGeoBar(resolvedSid);
       return;
     } else {
       if (hexContainer) hexContainer.style.display = "none";
@@ -22470,6 +22500,8 @@ window.triggerDonateFromTerminal = function(tabName) {
       if (telCont) telCont.style.display = "block";
       if (telBtnTxt) telBtnTxt.innerText = "ÜBER TELEFON-APP ANRUFEN (" + normalizedTel + ")";
       if (telAnchor) telAnchor.setAttribute("href", "tel:" + normalizedTel);
+      window._secallGeoPreviewSid = "";
+      if (typeof window.updateSeCallDialerGeoBar === "function") window.updateSeCallDialerGeoBar("");
       return;
     } else {
       if (telCont) telCont.style.display = "none";
@@ -22485,6 +22517,8 @@ window.triggerDonateFromTerminal = function(tabName) {
 
     if (resolvedEl) resolvedEl.innerHTML = lookupName;
     if (badge) badge.innerText = (clean.length >= 5) ? "🟢 ADRESSE GÜLTIG" : "🟡 EINGABE...";
+    window._secallGeoPreviewSid = (clean.length >= 5) ? clean : "";
+    if (typeof window.updateSeCallDialerGeoBar === "function") window.updateSeCallDialerGeoBar(window._secallGeoPreviewSid);
   };
 
   window.secallCallResolvedHexSid = function() {
@@ -22577,6 +22611,9 @@ window.secallStartCall = async function(mode) {
     if (partnerLabel) {
       partnerLabel.innerHTML = "Ziel: <strong>" + partnerName + " (" + target + ")</strong> • Dauer: <span id='secall-timer-display' style='color:#FFF;'>00:00</span>";
     }
+    if (typeof window.updateSeCallActiveGeoStage === "function") {
+      window.updateSeCallActiveGeoStage(target, mode === "video");
+    }
 
     // Play synthetic ringtone!
     window.secallPlayRingtone('outgoing');
@@ -22652,6 +22689,7 @@ window.secallStartCall = async function(mode) {
         isKycVerified: isCallerKyc,
         targetSid: target,
         mode: mode,
+        geo: (typeof window.getOwnGeoPayload === "function" ? window.getOwnGeoPayload() : null),
         timestamp: Date.now()
       };
       window.sendP2pCallMessage(target, callInvite);
@@ -22687,6 +22725,10 @@ window.secallStartCall = async function(mode) {
     if (window.secallRingTimeout) {
       clearTimeout(window.secallRingTimeout);
       window.secallRingTimeout = null;
+    }
+
+    if (typeof window.hideSeCallActiveGeoStage === "function") {
+      window.hideSeCallActiveGeoStage();
     }
 
     if (window.secallPeerConnection) {
@@ -28632,10 +28674,19 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
     return { own: own, target: target };
   };
 
-  // Equal-Earth approximation for #sewwwes-equal-earth-bg (viewBox 0 0 1600 820)
+  // Exact Equal Earth projection (Šavrič, Patterson & Jenny 2018) for #sewwwes-equal-earth-bg (viewBox 0 0 1600 820)
   function projEqualEarth(latD, lonD) {
-    var x = 800 + (lonD / 180) * 690 * Math.cos((latD * Math.PI) / 230);
-    var y = 410 - (latD / 90) * 355;
+    var A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796;
+    var lat = (Number(latD) || 0) * Math.PI / 180;
+    var lon = (Number(lonD) || 0) * Math.PI / 180;
+    var theta = Math.asin(Math.max(-1, Math.min(1, (Math.sqrt(3) / 2) * Math.sin(lat))));
+    var t2 = theta * theta;
+    var t6 = t2 * t2 * t2;
+    var denom = 3 * (9 * A4 * t6 * t2 + 7 * A3 * t6 + 3 * A2 * t2 + A1);
+    var xRaw = (2 * Math.sqrt(3) * lon * Math.cos(theta)) / denom;
+    var yRaw = theta * (A1 + A2 * t2 + t6 * (A3 + A4 * t2));
+    var x = 800 + xRaw * 280.459466;
+    var y = 410 - yRaw * 280.408716;
     return { x: x, y: y };
   }
 
@@ -28752,7 +28803,7 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
     var ownSid = window.userSID || window.currentActiveSesid || '';
     if (ownSid && ownSid !== '9999999999') own.label = ownSid + ' (' + own.label + ')';
 
-    var targetVal = window.currentSupporterTargetSid || window.currentActiveInspectedSid || window.currentSespclSearchTerm || window.currentActiveCallTargetSid || '';
+    var targetVal = window._sewwwesGeoOverrideTargetSid || window.currentActiveCallTargetSid || window._sepayGeoTargetSid || window._secallGeoPreviewSid || window.currentSupporterTargetSid || window.currentActiveInspectedSid || window.currentSespclSearchTerm || '';
     if (!targetVal) {
       var q1 = document.getElementById('crown-sedns-quick-input');
       var q2 = document.getElementById('sespcl-omni-input');
@@ -28760,6 +28811,9 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
       if (/^\d{10}$/.test(cand)) targetVal = cand;
     }
     var target = (targetVal && String(targetVal).trim() !== String(ownSid).trim()) ? getTargetCoords(targetVal) : null;
+    if (target && window._sewwwesGeoOverrideLabel) {
+      target = { lat: target.lat, lon: target.lon, label: window._sewwwesGeoOverrideLabel };
+    }
     return { own: own, target: target };
   };
 
@@ -28822,6 +28876,9 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
       '<div id="geo-fs-stage" style="flex:1; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:10px;">' +
         '<canvas id="geo-fs-earth-canvas" style="display:none; max-width:92vmin; max-height:84vh; border-radius:50%; box-shadow:0 0 70px rgba(0,255,102,0.35), 0 0 120px rgba(0,191,255,0.25);"></canvas>' +
         '<div id="geo-fs-map-wrap" style="display:none; width:100%; height:100%; align-items:center; justify-content:center;"></div>' +
+      '</div>' +
+      '<div id="geo-fs-truth-legend" style="padding:7px 14px; background:rgba(3,10,22,0.92); border-top:1px solid rgba(0,191,255,0.28); text-align:center; font-size:0.68rem; color:#88DFFF; letter-spacing:0.3px;">' +
+        '⚖️ <strong style="color:#00FF66;">Flächentreue Equal-Earth-Projektion</strong> (wahre Kontinentgrößen ohne Mercator-Verzerrung) &nbsp;•&nbsp; <strong style="color:#FFD700;">Echte 3D-Kugeldistanz</strong> (Haversine, R = 6.371 km)' +
       '</div>';
     document.body.appendChild(modal);
   }
@@ -28915,6 +28972,259 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
       if (modal && modal.style.display !== 'none') window.closeSeWWWeSGeoFullscreen();
     }
   });
+
+
+  // 🌍 v1.3.1092: SeCall & SePay VERBINDUNGS- & GELDWEG-KARTE (ERDE & WELTKARTE)
+  window.getOwnGeoPayload = function() {
+    var own = (window._selectedCountryGeo && window._selectedCountryGeo.city)
+      ? { lat: window._selectedCountryGeo.lat, lon: window._selectedCountryGeo.lon, label: window._selectedCountryGeo.city + ' (' + window._selectedCountryGeo.flag + ')' }
+      : getOwnCoords();
+    return own;
+  };
+
+  function formatApproxLocalTime(lon, explicitTz) {
+    var now = new Date();
+    if (explicitTz) {
+      try {
+        return new Intl.DateTimeFormat('de-DE', { timeZone: explicitTz, hour: '2-digit', minute: '2-digit' }).format(now);
+      } catch (e) {}
+    }
+    var offsetHours = Math.round(Number(lon || 0) / 15);
+    var utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+    var targetDate = new Date(utcMs + offsetHours * 3600000);
+    var hh = String(targetDate.getHours()).padStart(2, '0');
+    var mm = String(targetDate.getMinutes()).padStart(2, '0');
+    return hh + ':' + mm;
+  }
+
+  function resolveKnownTimezoneForTarget(sid, label) {
+    var s = String(sid || '');
+    if (s === '2464012987') return 'Europe/Berlin';
+    if (s === '8001002026' || s === '1986532195' || s === '9999999999') return 'Asia/Bangkok';
+    if (label && /DE|Berlin/i.test(label)) return 'Europe/Berlin';
+    if (label && /TH|Bangkok/i.test(label)) return 'Asia/Bangkok';
+    return '';
+  }
+
+  window._geoWidgetState = window._geoWidgetState || {};
+  window._geoWidgetAnimIds = window._geoWidgetAnimIds || {};
+
+  window.openSeWWWeSGeoFullscreenWithTarget = function(mode, targetSid, customLabel) {
+    window._sewwwesGeoOverrideTargetSid = targetSid || '';
+    window._sewwwesGeoOverrideLabel = customLabel || '';
+    window.openSeWWWeSGeoFullscreen(mode);
+  };
+
+  var origCloseFs = window.closeSeWWWeSGeoFullscreen;
+  window.closeSeWWWeSGeoFullscreen = function() {
+    window._sewwwesGeoOverrideTargetSid = '';
+    window._sewwwesGeoOverrideLabel = '';
+    if (typeof origCloseFs === 'function') origCloseFs();
+  };
+
+  window.toggleSeWWWeSGeoWidgetOpen = function(containerId) {
+    var st = window._geoWidgetState[containerId] || { open: false, view: 'map' };
+    st.open = !st.open;
+    window._geoWidgetState[containerId] = st;
+    if (st._lastArgs) {
+      window.renderSeWWWeSGeoWidget(containerId, st._lastArgs.targetSid, st._lastArgs.opts);
+    }
+  };
+
+  window.switchSeWWWeSGeoWidgetView = function(containerId, viewMode) {
+    var st = window._geoWidgetState[containerId] || { open: true, view: 'map' };
+    st.open = true;
+    st.view = (viewMode === 'earth') ? 'earth' : 'map';
+    window._geoWidgetState[containerId] = st;
+    if (st._lastArgs) {
+      window.renderSeWWWeSGeoWidget(containerId, st._lastArgs.targetSid, st._lastArgs.opts);
+    }
+  };
+
+  window.renderSeWWWeSGeoWidget = function(containerId, targetSid, opts) {
+    var box = document.getElementById(containerId);
+    if (!box) return;
+    opts = opts || {};
+    var prev = window._geoWidgetState[containerId] || {
+      open: !!opts.defaultOpen,
+      view: opts.defaultView || 'map'
+    };
+    prev._lastArgs = { targetSid: targetSid, opts: opts };
+    window._geoWidgetState[containerId] = prev;
+
+    if (window._geoWidgetAnimIds[containerId]) {
+      cancelAnimationFrame(window._geoWidgetAnimIds[containerId]);
+      window._geoWidgetAnimIds[containerId] = null;
+    }
+
+    var own = (window._selectedCountryGeo && window._selectedCountryGeo.city)
+      ? { lat: window._selectedCountryGeo.lat, lon: window._selectedCountryGeo.lon, label: window._selectedCountryGeo.city }
+      : getOwnCoords();
+    var ownSid = window.userSID || window.currentActiveSesid || '';
+    var ownName = (ownSid && ownSid !== '9999999999') ? (ownSid + ' (' + own.label + ')') : own.label;
+    var ownTz = (window._selectedCountryGeo && window._selectedCountryGeo.tz) ? window._selectedCountryGeo.tz : '';
+    var ownTime = formatApproxLocalTime(own.lon, ownTz);
+
+    var target = targetSid ? getTargetCoords(targetSid) : null;
+    if (target && opts.targetLabel) {
+      target = { lat: target.lat, lon: target.lon, label: opts.targetLabel };
+    }
+    var distKm = target ? haversineKm(own, target) : 0;
+    var tgtTime = target ? formatApproxLocalTime(target.lon, resolveKnownTimezoneForTarget(targetSid, target.label)) : '';
+
+    var isPay = (opts.kind === 'pay');
+    var accent = isPay ? '#FFD700' : '#00BFFF';
+    var arcColor = isPay ? '#FFD700' : '#00BFFF';
+    var titlePrefix = isPay ? '💸 GELDWEG & WERTE-ROUTE' : '🌍 VERBINDUNG AUF ERDE & WELTKARTE';
+
+    var headerHtml = '' +
+      '<div style="background:rgba(3,10,22,0.92); border:1.5px solid ' + accent + '; border-radius:14px; padding:8px 12px; font-family:\'Roboto Mono\',monospace; box-shadow:0 0 18px rgba(0,191,255,0.18);">' +
+        '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">' +
+          '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:0.70rem; font-weight:900;">' +
+            '<span style="color:' + accent + ';">' + titlePrefix + '</span>' +
+            '<span style="color:#00FF66;">🔑 ' + ownName + ' (' + ownTime + ')</span>' +
+            (target ? ('<span style="color:#88DFFF;">➔</span><span style="color:#00E5FF;">🎯 ' + target.label + ' (' + tgtTime + ')</span><span style="color:#FFD700; background:rgba(255,215,0,0.12); border:1px solid rgba(255,215,0,0.4); padding:1px 7px; border-radius:8px;">📏 ' + distKm.toLocaleString('de-DE') + ' km</span>') : '') +
+          '</div>' +
+          '<div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">' +
+            '<button type="button" onclick="switchSeWWWeSGeoWidgetView(\'' + containerId + '\', \'map\')" style="background:' + (prev.open && prev.view==='map' ? 'rgba(0,191,255,0.30)' : 'rgba(0,191,255,0.10)') + '; border:1px solid #00BFFF; color:#00E5FF; border-radius:8px; padding:3px 9px; font-size:0.66rem; font-weight:950; cursor:pointer;">🗺️ Karte</button>' +
+            '<button type="button" onclick="switchSeWWWeSGeoWidgetView(\'' + containerId + '\', \'earth\')" style="background:' + (prev.open && prev.view==='earth' ? 'rgba(0,255,102,0.30)' : 'rgba(0,255,102,0.10)') + '; border:1px solid #00FF66; color:#00FF66; border-radius:8px; padding:3px 9px; font-size:0.66rem; font-weight:950; cursor:pointer;">🌍 3D-Erde</button>' +
+            '<button type="button" onclick="openSeWWWeSGeoFullscreenWithTarget(\'' + (prev.view === 'earth' ? 'earth' : 'map') + '\', \'' + String(targetSid || '').replace(/'/g, '') + '\', \'' + String(opts.targetLabel || '').replace(/'/g, '') + '\')" style="background:rgba(255,215,0,0.14); border:1px solid #FFD700; color:#FFD700; border-radius:8px; padding:3px 9px; font-size:0.66rem; font-weight:950; cursor:pointer;">⛶ Vollbild</button>' +
+            '<button type="button" onclick="toggleSeWWWeSGeoWidgetOpen(\'' + containerId + '\')" style="background:rgba(255,255,255,0.08); border:1px solid #888; color:#FFF; border-radius:8px; padding:3px 9px; font-size:0.66rem; font-weight:950; cursor:pointer;">' + (prev.open ? '▲ Ausblenden' : '▼ Einblenden') + '</button>' +
+          '</div>' +
+        '</div>' +
+        (prev.open ? '<div id="' + containerId + '-stage" style="margin-top:8px; background:radial-gradient(circle at center, #051626 0%, #010409 100%); border:1px solid rgba(0,191,255,0.35); border-radius:12px; padding:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; min-height:175px;"></div>' : '') +
+      '</div>';
+
+    box.innerHTML = headerHtml;
+    if (!prev.open) return;
+
+    var stage = document.getElementById(containerId + '-stage');
+    if (!stage) return;
+
+    if (prev.view === 'map') {
+      var bgSvg = document.getElementById('sewwwes-equal-earth-bg');
+      if (bgSvg) {
+        var clone = bgSvg.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+        clone.style.cssText = 'position:static; width:100%; max-height:220px; height:auto; opacity:1; filter:drop-shadow(0 0 12px rgba(0,255,102,0.28));';
+        var pOwn = projEqualEarth(own.lat, own.lon);
+        var overlayG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        var gHtml = '';
+        if (target) {
+          var pTgt = projEqualEarth(target.lat, target.lon);
+          var mx = (pOwn.x + pTgt.x) / 2;
+          var my = Math.min(pOwn.y, pTgt.y) - 70;
+          var pathD = 'M ' + pOwn.x.toFixed(1) + ',' + pOwn.y.toFixed(1) + ' Q ' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + pTgt.x.toFixed(1) + ',' + pTgt.y.toFixed(1);
+          gHtml += '<path d="' + pathD + '" fill="none" stroke="' + arcColor + '" stroke-width="3.2" stroke-dasharray="9 6" opacity="0.95"/>';
+          gHtml += '<circle r="6" fill="' + (isPay ? '#00FF66' : '#FFD700') + '" stroke="#FFF" stroke-width="1.5"><animateMotion dur="2.6s" repeatCount="indefinite" path="' + pathD + '"/></circle>';
+          gHtml += '<circle cx="' + pTgt.x.toFixed(1) + '" cy="' + pTgt.y.toFixed(1) + '" r="15" fill="rgba(0,191,255,0.24)" stroke="' + arcColor + '" stroke-width="1.6"/>';
+          gHtml += '<circle cx="' + pTgt.x.toFixed(1) + '" cy="' + pTgt.y.toFixed(1) + '" r="6.5" fill="' + arcColor + '" stroke="#FFF" stroke-width="2"/>';
+          gHtml += '<text x="' + (pTgt.x + 12).toFixed(1) + '" y="' + (pTgt.y + 4).toFixed(1) + '" fill="#00E5FF" font-size="16" font-family="Roboto Mono, monospace" font-weight="bold">🎯 ' + target.label + '</text>';
+        }
+        gHtml += '<circle cx="' + pOwn.x.toFixed(1) + '" cy="' + pOwn.y.toFixed(1) + '" r="15" fill="rgba(0,255,102,0.25)" stroke="#00FF66" stroke-width="1.6"/>';
+        gHtml += '<circle cx="' + pOwn.x.toFixed(1) + '" cy="' + pOwn.y.toFixed(1) + '" r="6.5" fill="#00FF66" stroke="#FFF" stroke-width="2"/>';
+        gHtml += '<text x="' + (pOwn.x + 12).toFixed(1) + '" y="' + (pOwn.y - 8).toFixed(1) + '" fill="#00FF66" font-size="16" font-family="Roboto Mono, monospace" font-weight="bold">🔑 ' + ownName + '</text>';
+        overlayG.innerHTML = gHtml;
+        clone.appendChild(overlayG);
+        stage.appendChild(clone);
+      }
+      var cap = document.createElement('div');
+      cap.style.cssText = 'font-size:0.64rem; color:#88DFFF; margin-top:4px; text-align:center;';
+      cap.innerHTML = (target
+        ? ('✨ Verbunden im selben Jetzt: <strong>' + ownTime + '</strong> ↔ <strong>' + tgtTime + '</strong> • <strong>' + distKm.toLocaleString('de-DE') + ' km</strong> über SmartEarthWorld')
+        : ('📍 Dein Standort: <strong>' + ownName + '</strong> (' + fmtCoord(own.lat, own.lon) + ')')) +
+        '<div style="font-size:0.58rem; color:#7CC8FF; margin-top:2px; opacity:0.9;">⚖️ Flächentreue Equal-Earth-Projektion • Echte 3D-Kugeldistanz (R = 6.371 km)</div>';
+      stage.appendChild(cap);
+    } else {
+      var miniCanvas = document.createElement('canvas');
+      miniCanvas.width = 210;
+      miniCanvas.height = 210;
+      miniCanvas.style.cssText = 'width:190px; height:190px; border-radius:50%; box-shadow:0 0 28px rgba(0,255,102,0.32), 0 0 42px rgba(0,191,255,0.22);';
+      stage.appendChild(miniCanvas);
+      var capE = document.createElement('div');
+      capE.style.cssText = 'font-size:0.64rem; color:#00FF66; margin-top:6px; text-align:center;';
+      capE.innerHTML = (target
+        ? ('🌍 3D-SmartEarth • <strong>' + ownTime + '</strong> ↔ <strong>' + tgtTime + '</strong> • <strong>' + distKm.toLocaleString('de-DE') + ' km</strong>')
+        : ('🌍 3D-SmartEarth • ' + ownName)) +
+        '<div style="font-size:0.58rem; color:#88E8B0; margin-top:2px; opacity:0.9;">🌍 Wahre 3D-Erdkugel ohne Projektionsverzerrung • Echte 3D-Kugeldistanz (R = 6.371 km)</div>';
+      stage.appendChild(capE);
+      var srcCanvas = document.getElementById('smartearth-3d-globe-canvas');
+      function stepMiniEarth() {
+        var stNow = window._geoWidgetState[containerId];
+        if (!stNow || !stNow.open || stNow.view !== 'earth' || !document.body.contains(miniCanvas)) return;
+        var ctx = miniCanvas.getContext('2d');
+        ctx.clearRect(0, 0, miniCanvas.width, miniCanvas.height);
+        if (srcCanvas && srcCanvas.width > 0 && srcCanvas.height > 0) {
+          ctx.drawImage(srcCanvas, 0, 0, miniCanvas.width, miniCanvas.height);
+        }
+        window._geoWidgetAnimIds[containerId] = requestAnimationFrame(stepMiniEarth);
+      }
+      stepMiniEarth();
+    }
+  };
+
+  window.updateSeCallDialerGeoBar = function(sidOrEmpty) {
+    var box = document.getElementById('secall-dialer-geo-bar');
+    if (!box) return;
+    var clean = String(sidOrEmpty || '').trim();
+    if (!clean || clean.length < 5) {
+      box.style.display = 'none';
+      box.innerHTML = '';
+      return;
+    }
+    box.style.display = 'block';
+    window.renderSeWWWeSGeoWidget('secall-dialer-geo-bar', clean, {
+      kind: 'call',
+      defaultOpen: false,
+      defaultView: 'map'
+    });
+  };
+
+  window.updateSeCallActiveGeoStage = function(targetSid, isVideo) {
+    var box = document.getElementById('secall-active-geo-stage');
+    if (!box) return;
+    box.style.display = 'block';
+    window.renderSeWWWeSGeoWidget('secall-active-geo-stage', targetSid, {
+      kind: 'call',
+      defaultOpen: !isVideo,
+      defaultView: 'map'
+    });
+  };
+
+  window.hideSeCallActiveGeoStage = function() {
+    var box = document.getElementById('secall-active-geo-stage');
+    if (box) {
+      box.style.display = 'none';
+      box.innerHTML = '';
+    }
+    if (window._geoWidgetAnimIds && window._geoWidgetAnimIds['secall-active-geo-stage']) {
+      cancelAnimationFrame(window._geoWidgetAnimIds['secall-active-geo-stage']);
+      window._geoWidgetAnimIds['secall-active-geo-stage'] = null;
+    }
+  };
+
+  window.updateSePayGeoRouteBox = function(mode) {
+    var m = mode || window.sepayCurrentMode || 'pay';
+    var sidEl = document.getElementById('sepay-active-sid-display');
+    var nameEl = document.getElementById('sepay-active-name-display');
+    var targetSid = (sidEl && sidEl.innerText ? sidEl.innerText.trim() : '') || window.currentActiveSesid || '2464012987';
+    var customLabel = (nameEl && nameEl.innerText ? nameEl.innerText.trim() : targetSid);
+    if (m === 'donate') {
+      targetSid = '7212697214';
+      customLabel = 'SeVaultDistributor • SmartEarthRoot';
+    } else if (m === 'mint') {
+      targetSid = '9999999999';
+      customLabel = 'ZSC Smart Contracts (©️ScanMe.NFT / .SBT)';
+    }
+    window._sepayGeoTargetSid = targetSid;
+    window.renderSeWWWeSGeoWidget('sepay-geo-route-box', targetSid, {
+      kind: 'pay',
+      targetLabel: customLabel,
+      defaultOpen: false,
+      defaultView: 'map'
+    });
+  };
 
   function initCountryAndGeoBoot() {
     window.renderEqualEarthGeoLinks();
