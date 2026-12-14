@@ -14735,10 +14735,32 @@ document.addEventListener("DOMContentLoaded", function() {
       <button type="button" id="btn-tab-sesid-global" onclick="switchSeSidBookTab('global')" style="flex:1; min-width:125px; padding:9px 4px; border-radius:12px; border:1.5px solid #00FF66; font-weight:950; font-size:0.72rem; font-family:'Roboto Mono',monospace; cursor:pointer; background:rgba(0,255,102,0.15); color:#00FF66; box-shadow:0 0 10px rgba(0,255,102,0.25); transition:all 0.2s;">
         🌐 5. Chronik
       </button>
+      <button type="button" id="btn-tab-seict-help" onclick="switchSeSidBookTab('help')" style="flex:1; min-width:120px; padding:9px 4px; border-radius:12px; border:1.5px solid #FFD700; font-weight:950; font-size:0.72rem; font-family:'Roboto Mono',monospace; cursor:pointer; background:rgba(255,215,0,0.12); color:#FFD700; box-shadow:0 0 10px rgba(255,215,0,0.22); transition:all 0.2s;">
+        🛠️ 6. Hilfe &amp; FAQ
+      </button>
     </div>
 
     <!-- TAB 1: ScanToCall DEPIN-TELEFON -->
     <div id="sesid-book-tab-view-call" style="display:block;">
+      <!-- 🛡️ SeSPCL INTELLIGENTE TECHNIK- & BERECHTIGUNGS-STATUSLEISTE (v1.3.1094) -->
+      <div id="sespcl-seict-guard-bar" style="background:linear-gradient(135deg, rgba(10,18,36,0.96), rgba(4,12,24,0.98)); border:1.5px solid rgba(0,191,255,0.55); border-radius:14px; padding:10px 14px; margin-bottom:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; box-shadow:0 0 18px rgba(0,191,255,0.18); font-family:'Roboto Mono',monospace; text-align:left;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:0.72rem;">
+          <span id="sespcl-guard-label" style="color:#FFD700; font-weight:950;">🛡️ SeSPCL Technik-Check:</span>
+          <span id="sespcl-badge-env" style="background:rgba(0,191,255,0.15); border:1px solid #00BFFF; color:#88DFFF; padding:3px 8px; border-radius:8px; font-weight:bold;">🖥️ Erkenne System...</span>
+          <span id="sespcl-badge-mic" style="background:rgba(255,215,0,0.12); border:1px solid #FFD700; color:#FFD700; padding:3px 8px; border-radius:8px; font-weight:bold;">🎤 Mikrofon: Prüfe...</span>
+          <span id="sespcl-badge-cam" style="background:rgba(255,215,0,0.12); border:1px solid #FFD700; color:#FFD700; padding:3px 8px; border-radius:8px; font-weight:bold;">📷 Kamera: Prüfe...</span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button type="button" id="sespcl-guard-btn-req" onclick="sespclQuickRequestMedia()" style="background:linear-gradient(135deg, #00FF66, #00B359); color:#000; border:none; border-radius:9px; padding:6px 11px; font-size:0.70rem; font-weight:950; cursor:pointer; box-shadow:0 0 12px rgba(0,255,102,0.35);">
+            🎤📷 Jetzt freigeben &amp; testen
+          </button>
+          <button type="button" id="sespcl-guard-btn-faq" onclick="switchSeSidBookTab('help')" style="background:rgba(255,215,0,0.18); color:#FFD700; border:1px solid #FFD700; border-radius:9px; padding:6px 11px; font-size:0.70rem; font-weight:950; cursor:pointer;">
+            🛠️ Assistent &amp; FAQ
+          </button>
+        </div>
+      </div>
+      <!-- Dynamisches SeSPCL Mentoring-Banner bei Blockade / Fehler -->
+      <div id="sespcl-inline-mentor-alert" style="display:none; background:rgba(30,14,8,0.96); border:1.8px solid #FF9900; border-radius:14px; padding:12px 14px; margin-bottom:12px; text-align:left; font-family:'Roboto Mono',monospace; box-shadow:0 0 20px rgba(255,153,0,0.28);"></div>
       <div style="background:rgba(4,9,18,0.92); border:1.8px solid #00FF66; border-radius:20px; padding:18px; margin-bottom:14px; box-shadow:0 0 45px rgba(0,255,102,0.18);">
         
         <!-- 🌟 RESPONSIVE 2-COLUMN DESK GRID (BREITWAND-COCKPIT) -->
@@ -15217,6 +15239,113 @@ document.addEventListener("DOMContentLoaded", function() {
         <!-- List container -->
         <div id="sesid-book-global-list-container" style="display:flex; flex-direction:column; gap:10px; max-height:380px; overflow-y:auto; padding-right:4px;">
         </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: 🛡️ SeSPCL TECHNIK-ASSISTENT, BERECHTIGUNGEN & WISSENS-FAQ (v1.3.1094 MULTILINGUAL) -->
+    <div id="sesid-book-tab-view-help" style="display:none; text-align:left; font-family:'Roboto Mono',monospace;">
+      <div style="background:rgba(4,9,20,0.96); border:1.8px solid #FFD700; border-radius:18px; padding:16px; box-shadow:inset 0 0 28px rgba(255,215,0,0.12); margin-bottom:12px;">
+        
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; border-bottom:1px solid rgba(255,215,0,0.25); padding-bottom:10px;">
+          <div>
+            <div id="sespcl-help-title" style="color:#FFD700; font-size:1.02rem; font-weight:950; letter-spacing:0.6px;">
+              🛠️ SeSPCL TECHNIK-ASSISTENT &amp; WISSENS-FAQ
+            </div>
+            <div id="sespcl-help-sub" style="color:#00FF66; font-size:0.70rem; margin-top:3px; font-weight:bold;">
+              Automatische System-Erkennung • 1-Klick-Freigabe • Schritt-für-Schritt Mentoring für jeden Menschen
+            </div>
+          </div>
+          <button type="button" id="sespcl-btn-recheck" onclick="sespclRefreshDiagnostics()" style="background:rgba(0,191,255,0.18); border:1.5px solid #00BFFF; color:#00BFFF; border-radius:10px; padding:7px 12px; font-size:0.72rem; font-weight:950; cursor:pointer;">
+            🔄 System neu prüfen
+          </button>
+        </div>
+
+        <!-- 1. LIVE SYSTEM- & HARDWARE-DIAGNOSE -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:14px;">
+          <!-- Erkannte Umgebung -->
+          <div style="background:rgba(0,0,0,0.55); border:1.4px solid rgba(0,191,255,0.45); border-radius:14px; padding:12px;">
+            <div id="sespcl-diag-sys-title" style="color:#00BFFF; font-size:0.78rem; font-weight:950; margin-bottom:8px;">🖥️ 1. DEIN ERKANNTES SYSTEM</div>
+            <div id="sespcl-diag-os-browser" style="color:#E8F4FF; font-size:0.74rem; line-height:1.55;">
+              Prüfe Betriebssystem &amp; Browser...
+            </div>
+          </div>
+
+          <!-- Berechtigungen & Hardware -->
+          <div style="background:rgba(0,0,0,0.55); border:1.4px solid rgba(0,255,102,0.45); border-radius:14px; padding:12px;">
+            <div id="sespcl-diag-perms-title" style="color:#00FF66; font-size:0.78rem; font-weight:950; margin-bottom:8px;">🔐 2. BERECHTIGUNGEN &amp; GERÄTE</div>
+            <div id="sespcl-diag-perms" style="color:#E8FFF0; font-size:0.74rem; line-height:1.55;">
+              Prüfe Mikrofon, Kamera &amp; Hardware...
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. AKTIVER 1-KLICK FREIGABE- & LIVE-TEST-BEREICH -->
+        <div style="background:linear-gradient(135deg, rgba(0,255,102,0.08), rgba(0,191,255,0.08)); border:1.5px solid #00FF66; border-radius:14px; padding:14px; margin-bottom:14px;">
+          <div id="sespcl-test-title" style="color:#FFD700; font-size:0.82rem; font-weight:950; margin-bottom:6px;">
+            🚀 3. JETZT FREIGEBEN &amp; LIVE TESTEN (DER MENSCH GIBT FREI)
+          </div>
+          <div id="sespcl-test-desc" style="color:#DDD; font-size:0.72rem; line-height:1.45; margin-bottom:10px;">
+            Aus Sicherheitsgründen darf keine Webseite Kamera oder Mikrofon heimlich einschalten. Klicke auf den grünen Knopf und bestätige oben im Browser mit <strong>„Zulassen“</strong> – danach siehst du hier sofort deinen Live-Tonpegel und dein Kamerabild.
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <button type="button" id="sespcl-btn-test-both" onclick="sespclRunLiveMediaTest('both')" style="background:linear-gradient(135deg, #00FF66, #00B359); color:#000; border:none; border-radius:10px; padding:9px 14px; font-size:0.75rem; font-weight:950; cursor:pointer; box-shadow:0 0 14px rgba(0,255,102,0.35);">
+              🎤📷 Mikrofon &amp; Kamera freigeben + testen
+            </button>
+            <button type="button" id="sespcl-btn-test-audio" onclick="sespclRunLiveMediaTest('audio')" style="background:rgba(0,191,255,0.20); color:#00E5FF; border:1.5px solid #00BFFF; border-radius:10px; padding:9px 14px; font-size:0.75rem; font-weight:950; cursor:pointer;">
+              🎤 Nur Mikrofon testen
+            </button>
+            <button type="button" id="sespcl-btn-test-notif" onclick="sespclTestNotificationPermission()" style="background:rgba(255,215,0,0.18); color:#FFD700; border:1.5px solid #FFD700; border-radius:10px; padding:9px 14px; font-size:0.75rem; font-weight:950; cursor:pointer;">
+              🔔 Klingelton &amp; Benachrichtigung testen
+            </button>
+            <button type="button" id="sespcl-btn-stop-test" onclick="sespclStopLiveMediaTest()" style="display:none; background:rgba(255,68,68,0.22); color:#FF6666; border:1.5px solid #FF4444; border-radius:10px; padding:9px 14px; font-size:0.75rem; font-weight:950; cursor:pointer;">
+              ⏹️ Test beenden (Kamera aus)
+            </button>
+          </div>
+          <div id="sespcl-live-test-feedback" style="display:none; background:rgba(0,0,0,0.65); border:1px solid rgba(255,255,255,0.18); border-radius:10px; padding:10px; margin-top:8px;">
+            <div id="sespcl-live-test-status" style="font-size:0.74rem; font-weight:bold; margin-bottom:8px;"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+              <div style="flex:1; min-width:200px;">
+                <div id="sespcl-mic-meter-label" style="color:#88DFFF; font-size:0.68rem; margin-bottom:4px;">🎤 Mikrofon-Pegel (sprich kurz „Hallo SeWWWeS“):</div>
+                <div style="width:100%; height:14px; background:#111; border:1px solid #333; border-radius:7px; overflow:hidden;">
+                  <div id="sespcl-mic-meter-bar" style="width:0%; height:100%; background:linear-gradient(90deg, #00FF66, #FFD700); transition:width 0.08s;"></div>
+                </div>
+              </div>
+              <video id="sespcl-test-video-preview" autoplay muted playsinline style="display:none; width:140px; height:96px; object-fit:cover; border-radius:10px; border:1.5px solid #00FF66; background:#000;"></video>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. MASSGESCHNEIDERTE ANLEITUNG FÜR GENAU DEINEN BROWSER & DEIN SYSTEM -->
+        <div id="sespcl-tailored-guide-box" style="background:rgba(255,215,0,0.07); border:1.5px solid rgba(255,215,0,0.5); border-radius:14px; padding:14px; margin-bottom:14px;">
+          <div id="sespcl-guide-title" style="color:#FFD700; font-size:0.82rem; font-weight:950; margin-bottom:6px;">
+            🎯 4. MASSGESCHNEIDERTE FREIGABE-ANLEITUNG FÜR DEIN GERÄT
+          </div>
+          <div id="sespcl-tailored-guide-content" style="color:#F0F6FF; font-size:0.74rem; line-height:1.55;">
+            Lade persönliche Anleitung...
+          </div>
+        </div>
+
+        <!-- 4. INTERAKTIVES SeSPCL WISSENS-LEXIKON & FAQ (ALLE PROBLEMFELDER) -->
+        <div style="background:rgba(0,0,0,0.5); border:1.5px solid rgba(0,191,255,0.4); border-radius:14px; padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div id="sespcl-faq-title" style="color:#00BFFF; font-size:0.84rem; font-weight:950;">
+              📚 5. SeSPCL WISSENS-FAQ: PROBLEME ERKENNEN &amp; SELBST LÖSEN
+            </div>
+            <button type="button" id="sespcl-btn-google-help" onclick="sespclOpenGoogleHelp()" style="background:rgba(255,255,255,0.08); border:1px solid #88DFFF; color:#88DFFF; border-radius:8px; padding:5px 10px; font-size:0.68rem; font-weight:bold; cursor:pointer;" title="Öffnet eine gezielte Google-Hilfesuche passend zu deinem Browser und Betriebssystem">
+              🔍 Gezielte Google-Hilfe für mein System öffnen
+            </button>
+          </div>
+
+          <!-- Suchfeld für FAQ -->
+          <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+            <input type="text" id="sespcl-faq-search" oninput="sespclRenderFaqList(this.value)" placeholder="🔍 Problem suchen: z. B. Kaspersky, Bitdefender, Safari, iPhone, Huawei, Extension, AdBlocker, Bluetooth, Firewall, kein Ton..." style="flex:1; min-width:220px; background:#000; border:1.2px solid #00BFFF; border-radius:10px; padding:8px 12px; color:#00FF66; font-size:0.74rem; font-family:'Roboto Mono',monospace; outline:none;">
+            <button type="button" id="sespcl-btn-faq-all" onclick="document.getElementById('sespcl-faq-search').value=''; sespclRenderFaqList('');" style="background:rgba(255,255,255,0.1); border:1px solid #555; color:#FFF; border-radius:8px; padding:8px 12px; font-size:0.70rem; cursor:pointer; font-weight:bold;">Alle zeigen</button>
+          </div>
+
+          <div id="sespcl-faq-list-container" style="display:flex; flex-direction:column; gap:8px; max-height:420px; overflow-y:auto; padding-right:4px;">
+          </div>
+        </div>
+
       </div>
     </div>
 
@@ -29243,5 +29372,1740 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
   }
 })();
 </script>
+
+<script>
+(function() {
+  window._sespclTestStream = null;
+  window._sespclAudioCtx = null;
+  window._sespclMeterRaf = null;
+
+  function getActiveLang() {
+    var l = (window.currentGlobalLanguage || document.documentElement.lang || 'de').toLowerCase();
+    if (l === 'ja') l = 'jp';
+    return SESPCL_I18N[l] ? l : 'en';
+  }
+
+  var SESPCL_I18N = {
+    de: {
+      tab_help: '🛠️ 6. Hilfe & FAQ',
+      guard_label: '🛡️ SeSPCL Technik-Check:',
+      guard_btn_req: '🎤📷 Jetzt freigeben & testen',
+      guard_btn_faq: '🛠️ Assistent & FAQ',
+      help_title: '🛠️ SeSPCL TECHNIK-ASSISTENT & WISSENS-FAQ',
+      help_sub: 'Automatische System-Erkennung • 1-Klick-Freigabe • Schritt-für-Schritt Mentoring für jeden Menschen',
+      btn_recheck: '🔄 System neu prüfen',
+      diag_sys_title: '🖥️ 1. DEIN ERKANNTES SYSTEM',
+      diag_perms_title: '🔐 2. BERECHTIGUNGEN & GERÄTE',
+      test_title: '🚀 3. JETZT FREIGEBEN & LIVE TESTEN (DER MENSCH GIBT FREI)',
+      test_desc: 'Aus Sicherheitsgründen darf keine Webseite Kamera oder Mikrofon heimlich einschalten. Klicke auf den grünen Knopf und bestätige oben im Browser mit <strong>„Zulassen“</strong> – danach siehst du hier sofort deinen Live-Tonpegel und dein Kamerabild.',
+      btn_test_both: '🎤📷 Mikrofon & Kamera freigeben + testen',
+      btn_test_audio: '🎤 Nur Mikrofon testen',
+      btn_test_notif: '🔔 Klingelton & Benachrichtigung testen',
+      btn_stop_test: '⏹️ Test beenden (Kamera aus)',
+      mic_meter_label: '🎤 Mikrofon-Pegel (sprich kurz „Hallo SeWWWeS“):',
+      guide_title: '🎯 4. MASSGESCHNEIDERTE FREIGABE-ANLEITUNG FÜR DEIN GERÄT',
+      faq_title: '📚 5. SeSPCL WISSENS-FAQ: PROBLEME ERKENNEN & SELBST LÖSEN',
+      btn_google_help: '🔍 Gezielte Google-Hilfe für mein System öffnen',
+      faq_search_ph: '🔍 Problem suchen: z. B. Kaspersky, Bitdefender, Safari, iPhone, Huawei, Extension, AdBlocker, Bluetooth, Firewall, Linux...',
+      btn_show_all: 'Alle zeigen',
+      os_label: 'Betriebssystem:',
+      browser_label: 'Browser / App:',
+      https_label: 'HTTPS-Sicherheit:',
+      https_ok: '✓ Geschützt (HTTPS)',
+      https_bad: '✕ Unsicher (HTTPS nötig!)',
+      webrtc_label: 'WebRTC P2P Engine:',
+      webrtc_ok: '✓ Bereit (256-Bit DTLS-SRTP)',
+      webrtc_bad: '✕ Nicht unterstützt',
+      hw_label: 'Erkannte Hardware:',
+      hw_after: 'Wird nach Freigabe sichtbar',
+      mic_label: 'Mikrofon',
+      cam_label: 'Kamera',
+      perm_granted: 'Freigegeben ✓',
+      perm_denied: 'Blockiert ✕',
+      perm_prompt: 'Freigabe nötig',
+      perm_unknown: 'Bereit (Test empfohlen)',
+      notif_granted: '🔔 Klingel-Hinweis: Erlaubt ✓',
+      notif_denied: '🔔 Klingel-Hinweis: Blockiert',
+      notif_prompt: '🔔 Klingel-Hinweis: Optional aktivierbar',
+      test_wait: '⏳ Bitte jetzt oben im Browser auf „Zulassen“ klicken...',
+      test_no_webrtc: '✕ Dieser Browser unterstützt kein WebRTC getUserMedia (HTTPS erforderlich).',
+      test_ok_audio: '✅ Mikrofon freigegeben! (Keine Kamera gefunden – Sprach-SeCall funktioniert einwandfrei.)',
+      test_ok_both: '✅ Hervorragend! Mikrofon & Kamera sind freigegeben und bereit für SeCall & SeChat!',
+      notif_ok: '🔔 Klingelton & Benachrichtigungen sind freigegeben! Du verpasst keinen SeCall-Anruf.',
+      notif_tested: '🔔 Klingelton getestet. Benachrichtigungen stehen auf „{state}“ (im Browser jederzeit aktivierbar).',
+      notif_nosupport: '🔔 Klingelton getestet! (Browser-Benachrichtigungen werden direkt im Portal angezeigt.)',
+      err_blocked_note: '⚠️ Aktuell ist mindestens eine Berechtigung im Browser blockiert. So schaltest du sie in 10 Sekunden wieder frei:',
+      err_title_audio: '⚠️ Zugriff auf Mikrofon wurde verhindert',
+      err_title_video: '⚠️ Zugriff auf Kamera & Mikrofon wurde verhindert',
+      err_cause_lbl: 'Ursache:',
+      err_cause_denied: 'Der Browser ({browser}) oder das System ({os}) hat die Erlaubnis blockiert oder auf „Nicht zulassen“ gespeichert.',
+      err_cause_inuse: 'Die Berechtigung ist zwar erteilt, aber ein anderes Programm (z. B. Zoom, Microsoft Teams, WhatsApp, Skype, OBS) oder ein <strong>Antiviren-Webcam-Schutz</strong> (Kaspersky, Bitdefender, Norton) hält Kamera/Mikrofon exklusiv besetzt.',
+      err_fix_inuse: '<ul style="margin:0; padding-left:18px;"><li>Schließe andere Video-/Telefon-Apps (Teams, Zoom, WhatsApp Desktop, OBS).</li><li>Prüfe im Antiviren-Programm den <strong>Webcam-/Mikrofon-Schutz</strong> und erlaube {browser}.</li><li>Bei Windows: <em>Einstellungen → Datenschutz → Mikrofon &amp; Kamera</em> prüfen.</li></ul>',
+      err_cause_notfound: 'Es wurde kein angeschlossenes Mikrofon bzw. keine Kamera gefunden.',
+      err_fix_notfound: 'Stecke dein Headset/Webcam ein (oder prüfe Bluetooth-Verbindung) und klicke im Tab <strong>🛠️ 6. Hilfe &amp; FAQ</strong> auf <em>„System neu prüfen“</em>.',
+      err_cause_sec: 'WebRTC und Kamera/Mikrofon funktionieren nur über eine verschlüsselte HTTPS-Verbindung.',
+      err_fix_sec: 'Rufe das Portal immer über <strong>https://sewwwes.net</strong> auf.',
+      err_cause_other: 'Technischer Hinweis ({name}): {msg}',
+      btn_go_assist: '🛠️ Zum Technik-Assistenten & Live-Test',
+      btn_google_sol: '🔍 Google-Lösung anzeigen',
+      btn_close: '✕ Schließen',
+      faq_no_match: 'Kein direkter Treffer für „{q}“.',
+      faq_google_btn: '🔍 Auf Google suchen',
+      google_kw: 'Mikrofon Kamera Berechtigung freigeben',
+      steps: {
+        chrome: '<strong>1. Im Browser ({browser}):</strong> Klicke links in der Adresszeile auf das <strong>Schalter-/Schloss-Symbol</strong> neben <em>sewwwes.net</em> → schalte <strong>Mikrofon</strong> &amp; <strong>Kamera</strong> auf <strong>Zulassen</strong> → Seite kurz neu laden.',
+        brave: '<strong>2. Brave Shields prüfen:</strong> Falls P2P-Anrufe hängen, klicke auf das orange <strong>Löwen-Symbol (Brave Shields)</strong> und stelle sicher, dass WebRTC/Skripte für <em>sewwwes.net</em> erlaubt sind.',
+        firefox: '<strong>1. Im Browser (Mozilla Firefox):</strong> Klicke links neben der URL auf das <strong>Kamera-/Mikrofon-Symbol</strong> (oder Schloss) → entferne ein eventuelles <strong>„Blockiert“</strong>-Kreuz und klicke oben auf <strong>„Jetzt freigeben“</strong>.',
+        safari1: '<strong>1. In Apple Safari:</strong> Tippe in der Adresszeile auf <strong>„aA“</strong> (bzw. das Einstellungs-Symbol) → <strong>Website-Einstellungen</strong> → stelle <strong>Kamera</strong> &amp; <strong>Mikrofon</strong> auf <strong>„Erlauben“</strong>.',
+        safari2: '<strong>2. iPhone / iPad System-Check:</strong> Falls es trotzdem nicht geht: <em>Einstellungen → Safari → Kamera &amp; Mikrofon</em> auf <strong>„Fragen“</strong> oder <strong>„Erlauben“</strong> stellen.',
+        nomo: '<strong>1. In der NomoApp:</strong> Wenn du einen Anruf startest, fragt dein Handy nach Kamera &amp; Mikrofon. Falls zuvor „Nicht erlauben“ gewählt wurde: <em>Handy-Einstellungen → Apps → Nomo → Berechtigungen → Kamera &amp; Mikrofon → Zulassen</em>.',
+        other: '<strong>1. Im Browser:</strong> Klicke in der Adresszeile links auf das Schloss- oder Einstellungs-Symbol und stelle <strong>Kamera</strong> &amp; <strong>Mikrofon</strong> für <em>sewwwes.net</em> auf <strong>Erlauben</strong>.',
+        win1: '<strong>Windows 10/11 Datenschutz:</strong> <em>Start → Einstellungen → Datenschutz &amp; Sicherheit → Mikrofon (und Kamera)</em> → „Mikrofonzugriff“ &amp; „Desktop-Apps den Zugriff erlauben“ einschalten.',
+        win2: '<strong>Antiviren-Schutz (Kaspersky, Bitdefender, Norton, Avast):</strong> Viele Virenscanner haben einen „Webcam-Schutz“. Wenn das Licht der Kamera nicht angeht, <em>sewwwes.net</em> bzw. deinen Browser dort freigeben.',
+        mac: '<strong>macOS Datenschutz:</strong> <em>Systemeinstellungen → Datenschutz &amp; Sicherheit → Kamera &amp; Mikrofon</em> → Häkchen bei deinem Browser (<strong>{browser}</strong>) setzen.',
+        android: '<strong>Android / Huawei App-Rechte:</strong> <em>Einstellungen → Apps → {browser} → Berechtigungen</em> → Kamera &amp; Mikrofon auf <strong>„Bei Nutzung der App zulassen“</strong> stellen.',
+        linux: '<strong>Linux (PipeWire / Snap / Flatpak):</strong> Prüfe unter <em>Einstellungen → Datenschutz</em> bzw. im Browser unter <code>chrome://settings/content</code>, ob Kamera &amp; Mikrofon nicht durch die App-Sandbox blockiert werden.'
+      },
+      faq: [
+        { cat: '🔐 Grundlagen & Vertrauen', q: 'Warum fragt SeWWWeS.NET überhaupt nach Kamera & Mikrofon?', a: 'SeCall und SeChat arbeiten 100% dezentral von Mensch zu Mensch (WebRTC P2P mit 256-Bit DTLS-SRTP) ohne zentrale Server. Jeder moderne Browser schützt deine Privatsphäre und verbietet Webseiten den Zugriff auf Kamera/Mikrofon, bis DU als souveräner Mensch aktiv auf „Zulassen“ klickst.' },
+        { cat: '🌐 Chrome / Edge / Brave / Opera', q: 'Ich habe versehentlich „Blockieren“ geklickt – wie gebe ich es wieder frei?', a: 'Klicke ganz links in der Adresszeile auf das kleine Schloss- oder Schalter-Symbol neben „sewwwes.net“. Stelle dort „Kamera“ und „Mikrofon“ auf „Zulassen“ (bzw. „Zurücksetzen“) und lade die Seite einmal neu.' },
+        { cat: '🦊 Mozilla Firefox', q: 'Firefox blockiert Kamera/Mikrofon oder fragt nicht erneut?', a: 'Klicke links neben der Adresse auf das durchgestrichene Kamera-/Mikrofon-Symbol. Klicke auf das kleine „X“ neben „Blockiert“, um die Sperre zu löschen, und lade die Seite neu.' },
+        { cat: '🍎 Apple (iPhone / iPad / Safari / Mac)', q: 'Auf dem iPhone/Mac kommt kein Bild oder der Browser fragt gar nicht erst?', a: 'Tippe in Safari auf „aA“ (links in der Adresszeile) → „Website-Einstellungen“ → Kamera & Mikrofon auf „Erlauben“. Prüfe zusätzlich unter iPhone-Einstellungen → Safari → Kamera/Mikrofon sowie auf dem Mac unter Systemeinstellungen → Datenschutz & Sicherheit → Kamera/Mikrofon.' },
+        { cat: '🛡️ Antivirus (Kaspersky, Bitdefender, Norton, Avast, ESET)', q: 'Berechtigung ist erlaubt, aber Kamera bleibt schwarz (NotReadableError)?', a: 'Viele Antiviren-Programme haben einen „Webcam-Schutz“ oder „Mikrofon-Schutz“, der den Stream stumm blockiert. Öffne dein Antiviren-Programm → Privatsphäre/Webcam-Schutz → füge deinen Browser (Chrome/Edge/Firefox) und „sewwwes.net“ zu den vertrauenswürdigen Ausnahmen hinzu.' },
+        { cat: '🧩 Extensions & VPN (uBlock, Brave Shields, Privacy Badger, NordVPN)', q: 'Anruf klingelt nicht oder Verbindung bricht ab (WebRTC-Blocker)?', a: 'Manche Datenschutz-Extensions („WebRTC Leak Prevent“, strenge AdBlocker oder VPN-Kill-Switches) blockieren direkte P2P-Verbindungen. Deaktiviere den Blocker testweise nur für sewwwes.net oder erlaube WebRTC-Verbindungen.' },
+        { cat: '💻 Andere Apps (Zoom, Teams, WhatsApp, Skype, OBS)', q: 'Fehlermeldung „Gerät wird bereits verwendet“?', a: 'Unter Windows kann oft nur ein Programm gleichzeitig auf die Kamera zugreifen. Beende Zoom, Microsoft Teams, Skype, Discord oder WhatsApp Desktop vollständig (auch unten rechts in der Taskleiste) und starte den SeCall-Test erneut.' },
+        { cat: '📱 Huawei / HarmonyOS, Xiaomi & Android', q: 'Im Handy-Browser funktioniert das Mikrofon nicht oder Anrufe brechen ab?', a: 'Öffne: Einstellungen → Apps → [Dein Browser / NomoApp] → Berechtigungen → Kamera & Mikrofon auf „Bei Nutzung der App zulassen“. Bei Huawei/Xiaomi zudem unter „Akku / App-Start“ die automatische Verwaltung für den Browser deaktivieren.' },
+        { cat: '🔵 Bluetooth-Headsets & AirPods', q: 'Bluetooth-Kopfhörer spielen Ton, aber das Mikrofon geht nicht?', a: 'Bluetooth schaltet für Anrufe automatisch vom „Stereo“-Modus ins „Hands-Free (Freisprech)“-Profil. Falls kein Ton kommt: Prüfe in den Windows/Mac-Soundeinstellungen, ob dein Headset sowohl als Eingabe- als auch als Ausgabegerät gewählt ist, oder verbinde Bluetooth kurz neu.' },
+        { cat: '🏢 Firmen-, Hotel- & Schul-WLAN (Firewall)', q: 'Im Firmen- oder Hotel-WLAN kommt keine Sprach-/Videoverbindung zustande?', a: 'Manche strengen Firmen- oder Hotel-Firewalls blockieren direkte P2P-UDP-Ports. Test: Schalte am Handy kurz auf Mobilfunk (4G/5G) oder nutze einen Handy-Hotspot, um eine freie Leitung zu prüfen.' },
+        { cat: '🔔 Klingelton & Hintergrund-Benachrichtigungen', q: 'Warum höre ich keinen Klingelton, wenn der Tab im Hintergrund ist?', a: 'Klicke oben im Assistenten auf „🔔 Klingelton & Benachrichtigung testen“ und erlaube Browser-Benachrichtigungen. So darf dein Browser auch bei minimiertem Fenster klingeln und melden.' },
+        { cat: '🐧 Linux (Ubuntu / Mint / Snap / Flatpak)', q: 'Kamera/Mikrofon gehen unter Linux im Browser nicht?', a: 'Bei Snap- oder Flatpak-Installationen von Chrome/Firefox müssen die Portale für Kamera/Mikrofon (PipeWire / xdg-desktop-portal) freigegeben sein. Prüfe unter Ubuntu „Einstellungen → Anwendungen → [Browser] → Berechtigungen“.' },
+        { cat: '🏛️ SeWWWeS Wissen (NomoApp vs. Browser)', q: 'Muss ich die NomoApp für SeCall / SeChat installieren?', a: 'Nein! SeCall und SeChat laufen direkt in jedem Standard-Browser auf PC, Laptop, Tablet und Handy. Die NomoApp dient als souveräne Hardware-Schlüsselkarte (oder als WebOn) – du kannst aber völlig barrierefrei auch direkt im Web2-Browser telefonieren und chatten.' },
+        { cat: '🔍 Selbsthilfe & Google-Assistent', q: 'Mein spezielles Gerät macht immer noch Probleme – was tun?', a: 'Nutze oben den Button „🔍 Gezielte Google-Hilfe für mein System öffnen“: Er sucht automatisch passend zu deinem erkannten Browser und Betriebssystem nach der aktuellen Lösung.' }
+      ]
+    },
+
+    en: {
+      tab_help: '🛠️ 6. Help & FAQ',
+      guard_label: '🛡️ SeSPCL Tech-Check:',
+      guard_btn_req: '🎤📷 Grant & Test Now',
+      guard_btn_faq: '🛠️ Assistant & FAQ',
+      help_title: '🛠️ SeSPCL TECH ASSISTANT & KNOWLEDGE FAQ',
+      help_sub: 'Automatic System Detection • 1-Click Permission • Step-by-Step Mentoring for Everyone',
+      btn_recheck: '🔄 Re-check System',
+      diag_sys_title: '🖥️ 1. YOUR DETECTED SYSTEM',
+      diag_perms_title: '🔐 2. PERMISSIONS & DEVICES',
+      test_title: '🚀 3. GRANT PERMISSION & LIVE TEST NOW',
+      test_desc: 'For your privacy, no website can turn on your camera or mic secretly. Click the green button and confirm <strong>“Allow”</strong> in your browser – you will immediately see your live mic level and camera preview here.',
+      btn_test_both: '🎤📷 Grant & Test Mic + Camera',
+      btn_test_audio: '🎤 Test Microphone Only',
+      btn_test_notif: '🔔 Test Ringtone & Notifications',
+      btn_stop_test: '⏹️ Stop Test (Camera Off)',
+      mic_meter_label: '🎤 Microphone Level (say “Hello SeWWWeS”):',
+      guide_title: '🎯 4. TAILORED PERMISSION GUIDE FOR YOUR DEVICE',
+      faq_title: '📚 5. SeSPCL KNOWLEDGE FAQ: DIAGNOSE & FIX IT YOURSELF',
+      btn_google_help: '🔍 Open Targeted Google Help for My System',
+      faq_search_ph: '🔍 Search issue: e.g. Kaspersky, Bitdefender, Safari, iPhone, Huawei, Extension, AdBlocker, Bluetooth, Firewall, Linux...',
+      btn_show_all: 'Show All',
+      os_label: 'Operating System:',
+      browser_label: 'Browser / App:',
+      https_label: 'HTTPS Security:',
+      https_ok: '✓ Protected (HTTPS)',
+      https_bad: '✕ Insecure (HTTPS required!)',
+      webrtc_label: 'WebRTC P2P Engine:',
+      webrtc_ok: '✓ Ready (256-Bit DTLS-SRTP)',
+      webrtc_bad: '✕ Not supported',
+      hw_label: 'Detected Hardware:',
+      hw_after: 'Visible after permission',
+      mic_label: 'Microphone',
+      cam_label: 'Camera',
+      perm_granted: 'Granted ✓',
+      perm_denied: 'Blocked ✕',
+      perm_prompt: 'Permission needed',
+      perm_unknown: 'Ready (Test recommended)',
+      notif_granted: '🔔 Ring Alert: Allowed ✓',
+      notif_denied: '🔔 Ring Alert: Blocked',
+      notif_prompt: '🔔 Ring Alert: Optional',
+      test_wait: '⏳ Please click “Allow” at the top of your browser now...',
+      test_no_webrtc: '✕ This browser does not support WebRTC getUserMedia (HTTPS required).',
+      test_ok_audio: '✅ Microphone granted! (No camera found – voice SeCall works great.)',
+      test_ok_both: '✅ Excellent! Microphone & Camera are granted and ready for SeCall & SeChat!',
+      notif_ok: '🔔 Ringtone & notifications are enabled! You will never miss a SeCall.',
+      notif_tested: '🔔 Ringtone tested. Notifications are set to “{state}” (can be enabled in browser anytime).',
+      notif_nosupport: '🔔 Ringtone tested! (Alerts will appear directly inside the portal.)',
+      err_blocked_note: '⚠️ At least one permission is currently blocked in your browser. Here is how to unblock it in 10 seconds:',
+      err_title_audio: '⚠️ Microphone access was prevented',
+      err_title_video: '⚠️ Camera & Microphone access was prevented',
+      err_cause_lbl: 'Cause:',
+      err_cause_denied: 'Your browser ({browser}) or OS ({os}) blocked access or saved “Block”.',
+      err_cause_inuse: 'Permission is granted, but another app (e.g. Zoom, Teams, WhatsApp, Skype, OBS) or an <strong>antivirus webcam shield</strong> (Kaspersky, Bitdefender, Norton) is holding the camera/mic exclusively.',
+      err_fix_inuse: '<ul style="margin:0; padding-left:18px;"><li>Close other video/call apps (Teams, Zoom, WhatsApp Desktop, OBS).</li><li>Check your antivirus <strong>Webcam/Mic Protection</strong> and allow {browser}.</li><li>On Windows: check <em>Settings → Privacy &amp; security → Microphone &amp; Camera</em>.</li></ul>',
+      err_cause_notfound: 'No connected microphone or camera was found.',
+      err_fix_notfound: 'Plug in your headset/webcam (or check Bluetooth) and click <em>“Re-check System”</em> in tab <strong>🛠️ 6. Help &amp; FAQ</strong>.',
+      err_cause_sec: 'WebRTC and camera/mic only work over an encrypted HTTPS connection.',
+      err_fix_sec: 'Always open the portal via <strong>https://sewwwes.net</strong>.',
+      err_cause_other: 'Technical note ({name}): {msg}',
+      btn_go_assist: '🛠️ Open Tech Assistant & Live Test',
+      btn_google_sol: '🔍 Search Google Solution',
+      btn_close: '✕ Close',
+      faq_no_match: 'No direct match for “{q}”.',
+      faq_google_btn: '🔍 Search on Google',
+      google_kw: 'allow microphone camera permission',
+      steps: {
+        chrome: '<strong>1. In Browser ({browser}):</strong> Click the <strong>lock / tune icon</strong> to the left of <em>sewwwes.net</em> in the address bar → set <strong>Microphone</strong> &amp; <strong>Camera</strong> to <strong>Allow</strong> → reload the page.',
+        brave: '<strong>2. Check Brave Shields:</strong> If P2P calls stall, click the orange <strong>Lion icon (Brave Shields)</strong> and ensure WebRTC/scripts are allowed for <em>sewwwes.net</em>.',
+        firefox: '<strong>1. In Mozilla Firefox:</strong> Click the <strong>camera/mic icon</strong> (or lock) next to the URL → remove any <strong>“Blocked”</strong> cross and click <strong>“Allow”</strong>.',
+        safari1: '<strong>1. In Apple Safari:</strong> Tap <strong>“aA”</strong> (or settings icon) in the address bar → <strong>Website Settings</strong> → set <strong>Camera</strong> &amp; <strong>Microphone</strong> to <strong>“Allow”</strong>.',
+        safari2: '<strong>2. iPhone / iPad System Check:</strong> Also check <em>Settings → Safari → Camera &amp; Microphone</em> and set to <strong>“Ask”</strong> or <strong>“Allow”</strong>.',
+        nomo: '<strong>1. In NomoApp:</strong> When starting a call, your phone asks for Camera &amp; Mic. If you previously tapped Deny: <em>Phone Settings → Apps → Nomo → Permissions → Camera &amp; Microphone → Allow</em>.',
+        other: '<strong>1. In Browser:</strong> Click the lock or settings icon in the address bar and set <strong>Camera</strong> &amp; <strong>Microphone</strong> for <em>sewwwes.net</em> to <strong>Allow</strong>.',
+        win1: '<strong>Windows 10/11 Privacy:</strong> <em>Start → Settings → Privacy &amp; security → Microphone (and Camera)</em> → turn ON “Microphone access” &amp; “Let desktop apps access your microphone”.',
+        win2: '<strong>Antivirus Protection (Kaspersky, Bitdefender, Norton, Avast):</strong> Many AV suites include “Webcam Protection”. If your camera LED stays off, whitelist <em>sewwwes.net</em> and your browser there.',
+        mac: '<strong>macOS Privacy:</strong> <em>System Settings → Privacy &amp; Security → Camera &amp; Microphone</em> → enable the toggle for your browser (<strong>{browser}</strong>).',
+        android: '<strong>Android / Huawei App Permissions:</strong> <em>Settings → Apps → {browser} → Permissions</em> → set Camera &amp; Microphone to <strong>“Allow only while using the app”</strong>.',
+        linux: '<strong>Linux (PipeWire / Snap / Flatpak):</strong> Check <em>Settings → Privacy</em> or <code>chrome://settings/content</code> to ensure Camera &amp; Mic are not blocked by app sandboxing.'
+      },
+      faq: [
+        { cat: '🔐 Basics & Trust', q: 'Why does SeWWWeS.NET ask for Camera & Microphone?', a: 'SeCall and SeChat work 100% peer-to-peer (WebRTC with 256-bit DTLS-SRTP) with zero central servers. Every modern browser protects your privacy and blocks camera/mic until YOU actively click “Allow”.' },
+        { cat: '🌐 Chrome / Edge / Brave / Opera', q: 'I accidentally clicked “Block” – how do I allow it again?', a: 'Click the small lock or tune icon on the far left of the address bar next to “sewwwes.net”. Switch Camera and Microphone to “Allow” (or Reset) and reload the page.' },
+        { cat: '🦊 Mozilla Firefox', q: 'Firefox blocks camera/mic or does not ask again?', a: 'Click the crossed-out camera/mic icon next to the URL, click the small “X” next to “Blocked” to clear it, and reload the page.' },
+        { cat: '🍎 Apple (iPhone / iPad / Safari / Mac)', q: 'No video on iPhone/Mac or browser never prompts?', a: 'In Safari tap “aA” in the address bar → Website Settings → set Camera & Microphone to “Allow”. Also check iPhone Settings → Safari → Camera/Microphone, or macOS System Settings → Privacy & Security.' },
+        { cat: '🛡️ Antivirus (Kaspersky, Bitdefender, Norton, Avast, ESET)', q: 'Permission is allowed, but camera stays black (NotReadableError)?', a: 'Many antivirus suites have a “Webcam Protection” or “Mic Guard” that silently blocks the stream. Open your antivirus → Privacy/Webcam Protection → add your browser and “sewwwes.net” to trusted exceptions.' },
+        { cat: '🧩 Extensions & VPN (uBlock, Brave Shields, Privacy Badger, NordVPN)', q: 'Call does not ring or drops (WebRTC blocker)?', a: 'Extensions like “WebRTC Leak Prevent”, strict ad-blockers, or VPN kill-switches can block direct P2P connections. Whitelist sewwwes.net or allow WebRTC.' },
+        { cat: '💻 Competing Apps (Zoom, Teams, WhatsApp, Skype, OBS)', q: 'Error “Device is already in use”?', a: 'On Windows, often only one app can access the camera at a time. Fully quit Zoom, Microsoft Teams, Skype, Discord, or WhatsApp Desktop (check the system tray) and retry the SeCall test.' },
+        { cat: '📱 Huawei / HarmonyOS, Xiaomi & Android', q: 'Mic not working or calls drop in mobile browser?', a: 'Go to Settings → Apps → [Your Browser / NomoApp] → Permissions → set Camera & Mic to “Allow while using the app”. On Huawei/Xiaomi, also disable automatic battery killing for the browser.' },
+        { cat: '🔵 Bluetooth Headsets & AirPods', q: 'Bluetooth headphones play audio, but microphone does not work?', a: 'Bluetooth switches from “Stereo” to “Hands-Free” profile during calls. Check Windows/Mac Sound settings to ensure your headset is selected for both Input and Output, or reconnect Bluetooth.' },
+        { cat: '🏢 Corporate / Hotel / School Wi-Fi (Firewall)', q: 'Voice/video fails to connect on hotel or office Wi-Fi?', a: 'Strict corporate or hotel firewalls sometimes block direct P2P UDP ports. Quick test: switch your phone to 4G/5G mobile data or use a hotspot.' },
+        { cat: '🔔 Ringtone & Background Alerts', q: 'Why do I not hear a ringtone when the tab is in the background?', a: 'Click “🔔 Test Ringtone & Notifications” above and allow browser notifications so your browser can ring and alert you even when minimized.' },
+        { cat: '🐧 Linux (Ubuntu / Mint / Snap / Flatpak)', q: 'Camera/mic not working on Linux browser?', a: 'Snap/Flatpak builds of Chrome or Firefox require xdg-desktop-portal / PipeWire permissions. Check Ubuntu Settings → Applications → [Browser] → Permissions.' },
+        { cat: '🏛️ SeWWWeS Knowledge (NomoApp vs. Browser)', q: 'Do I have to install NomoApp for SeCall / SeChat?', a: 'No! SeCall and SeChat run directly in any standard browser on PC, laptop, tablet, and phone. NomoApp acts as your optional sovereign hardware keycard / WebOn.' },
+        { cat: '🔍 Self-Help & Google Assistant', q: 'My specific device still has an issue – what next?', a: 'Click “🔍 Open Targeted Google Help for My System” above: it automatically searches Google for your exact OS, browser, and error.' }
+      ]
+    },
+
+    th: {
+      tab_help: '🛠️ 6. ช่วยเหลือ & FAQ',
+      guard_label: '🛡️ ตรวจเช็คระบบ SeSPCL:',
+      guard_btn_req: '🎤📷 อนุญาต & ทดสอบเลย',
+      guard_btn_faq: '🛠️ ผู้ช่วย & FAQ',
+      help_title: '🛠️ ผู้ช่วยเทคนิค SeSPCL & คลังความรู้ FAQ',
+      help_sub: 'ตรวจจับระบบอัตโนมัติ • อนุญาตใน 1 คลิก • แนะนำทีละขั้นตอนสำหรับทุกคน',
+      btn_recheck: '🔄 ตรวจสอบระบบอีกครั้ง',
+      diag_sys_title: '🖥️ 1. ระบบที่ตรวจพบบนอุปกรณ์ของคุณ',
+      diag_perms_title: '🔐 2. สิทธิ์การใช้งาน & อุปกรณ์',
+      test_title: '🚀 3. กดอนุญาต & ทดสอบสดตอนนี้',
+      test_desc: 'เพื่อความปลอดภัย เว็บไซต์ไม่สามารถเปิดกล้องหรือไมค์เองได้ กดปุ่มสีเขียวแล้วกด <strong>“อนุญาต (Allow)”</strong> ที่ด้านบนของเบราว์เซอร์ – จากนั้นจะเห็นระดับเสียงไมค์และภาพกล้องทันที',
+      btn_test_both: '🎤📷 อนุญาต & ทดสอบไมค์ + กล้อง',
+      btn_test_audio: '🎤 ทดสอบเฉพาะไมโครโฟน',
+      btn_test_notif: '🔔 ทดสอบเสียงเรียกเข้า & การแจ้งเตือน',
+      btn_stop_test: '⏹️ หยุดการทดสอบ (ปิดกล้อง)',
+      mic_meter_label: '🎤 ระดับเสียงไมโครโฟน (ลองพูด “สวัสดี SeWWWeS”):',
+      guide_title: '🎯 4. คู่มือการเปิดสิทธิ์เฉพาะสำหรับอุปกรณ์ของคุณ',
+      faq_title: '📚 5. คลังความรู้ SeSPCL FAQ: รู้ปัญหา & แก้ไขได้ด้วยตัวเอง',
+      btn_google_help: '🔍 ค้นหาวิธีแก้บน Google สำหรับระบบของฉัน',
+      faq_search_ph: '🔍 ค้นหาปัญหา: เช่น Kaspersky, Safari, iPhone, Huawei, AdBlocker, Bluetooth, Firewall...',
+      btn_show_all: 'แสดงทั้งหมด',
+      os_label: 'ระบบปฏิบัติการ:',
+      browser_label: 'เบราว์เซอร์ / แอป:',
+      https_label: 'ความปลอดภัย HTTPS:',
+      https_ok: '✓ ปลอดภัย (HTTPS)',
+      https_bad: '✕ ไม่ปลอดภัย (ต้องใช้ HTTPS!)',
+      webrtc_label: 'ระบบโทร P2P WebRTC:',
+      webrtc_ok: '✓ พร้อมใช้งาน (256-Bit DTLS-SRTP)',
+      webrtc_bad: '✕ ไม่รองรับ',
+      hw_label: 'อุปกรณ์ที่ตรวจพบ:',
+      hw_after: 'จะแสดงหลังกดอนุญาต',
+      mic_label: 'ไมโครโฟน',
+      cam_label: 'กล้อง',
+      perm_granted: 'อนุญาตแล้ว ✓',
+      perm_denied: 'ถูกบล็อก ✕',
+      perm_prompt: 'รอการอนุญาต',
+      perm_unknown: 'พร้อม (แนะนำให้ทดสอบ)',
+      notif_granted: '🔔 การแจ้งเตือนสายเข้า: อนุญาตแล้ว ✓',
+      notif_denied: '🔔 การแจ้งเตือนสายเข้า: ถูกบล็อก',
+      notif_prompt: '🔔 การแจ้งเตือนสายเข้า: เปิดเพิ่มได้',
+      test_wait: '⏳ กรุณากด “อนุญาต (Allow)” ที่แถบด้านบนของเบราว์เซอร์...',
+      test_no_webrtc: '✕ เบราว์เซอร์นี้ไม่รองรับ WebRTC getUserMedia (ต้องใช้ HTTPS)',
+      test_ok_audio: '✅ อนุญาตไมโครโฟนแล้ว! (ไม่พบกล้อง – โทรด้วยเสียง SeCall ใช้งานได้สมบูรณ์)',
+      test_ok_both: '✅ ยอดเยี่ยม! ไมโครโฟนและกล้องพร้อมใช้งานสำหรับ SeCall & SeChat แล้ว!',
+      notif_ok: '🔔 ทดสอบเสียงเรียกเข้าและเปิดการแจ้งเตือนเรียบร้อย! ไม่พลาดทุกสาย SeCall',
+      notif_tested: '🔔 ทดสอบเสียงเรียกเข้าแล้ว สถานะการแจ้งเตือนคือ “{state}”',
+      notif_nosupport: '🔔 ทดสอบเสียงเรียกเข้าแล้ว! (การแจ้งเตือนจะแสดงในหน้าพอร์ทัลโดยตรง)',
+      err_blocked_note: '⚠️ ขณะนี้มีสิทธิ์อย่างน้อยหนึ่งรายการถูกบล็อกในเบราว์เซอร์ วิธีปลดล็อกใน 10 วินาที:',
+      err_title_audio: '⚠️ ไม่สามารถเข้าถึงไมโครโฟนได้',
+      err_title_video: '⚠️ ไม่สามารถเข้าถึงกล้องและไมโครโฟนได้',
+      err_cause_lbl: 'สาเหตุ:',
+      err_cause_denied: 'เบราว์เซอร์ ({browser}) หรือระบบ ({os}) บล็อกสิทธิ์ไว้',
+      err_cause_inuse: 'อนุญาตสิทธิ์แล้ว แต่มีโปรแกรมอื่น (เช่น Zoom, Teams, WhatsApp, OBS) หรือ <strong>แอนติไวรัสป้องกันเว็บแคม</strong> (Kaspersky, Bitdefender, Norton) ใช้งานกล้อง/ไมค์อยู่',
+      err_fix_inuse: '<ul style="margin:0; padding-left:18px;"><li>ปิดแอปวิดีโอ/โทรอื่น ๆ (Teams, Zoom, WhatsApp, OBS)</li><li>ตรวจสอบระบบป้องกันเว็บแคมในแอนติไวรัส แล้วอนุญาต {browser}</li><li>บน Windows: ตรวจที่ <em>Settings → Privacy → Microphone &amp; Camera</em></li></ul>',
+      err_cause_notfound: 'ไม่พบไมโครโฟนหรือกล้องที่เชื่อมต่ออยู่',
+      err_fix_notfound: 'เสียบหูฟัง/เว็บแคม (หรือเช็ค Bluetooth) แล้วกด <em>“ตรวจสอบระบบอีกครั้ง”</em> ในแท็บ <strong>🛠️ 6. ช่วยเหลือ &amp; FAQ</strong>',
+      err_cause_sec: 'WebRTC และกล้อง/ไมค์ทำงานเฉพาะบนการเชื่อมต่อ HTTPS ที่เข้ารหัสเท่านั้น',
+      err_fix_sec: 'เปิดเว็บไซต์ผ่าน <strong>https://sewwwes.net</strong> เสมอ',
+      err_cause_other: 'รายละเอียดทางเทคนิค ({name}): {msg}',
+      btn_go_assist: '🛠️ ไปยังผู้ช่วยเทคนิค & ทดสอบสด',
+      btn_google_sol: '🔍 ค้นหาวิธีแก้บน Google',
+      btn_close: '✕ ปิด',
+      faq_no_match: 'ไม่พบหัวข้อที่ตรงกับ “{q}”',
+      faq_google_btn: '🔍 ค้นหาบน Google',
+      google_kw: 'เปิดสิทธิ์ไมโครโฟน กล้อง เบราว์เซอร์',
+      steps: {
+        chrome: '<strong>1. ในเบราว์เซอร์ ({browser}):</strong> กดที่รูป <strong>แม่กุญแจ / ตั้งค่า</strong> ด้านซ้ายของช่องเว็บ <em>sewwwes.net</em> → ตั้งค่า <strong>ไมโครโฟน</strong> และ <strong>กล้อง</strong> เป็น <strong>อนุญาต (Allow)</strong> → โหลดหน้าเว็บใหม่',
+        brave: '<strong>2. ตรวจสอบ Brave Shields:</strong> กดที่ไอคอน <strong>สิงโตสีส้ม (Brave Shields)</strong> และอนุญาต WebRTC/สคริปต์สำหรับ <em>sewwwes.net</em>',
+        firefox: '<strong>1. ใน Mozilla Firefox:</strong> กดที่ไอคอน <strong>กล้อง/ไมค์</strong> ข้าง URL → กด <strong>“X”</strong> เพื่อลบสถานะบล็อก แล้วกด <strong>อนุญาต</strong>',
+        safari1: '<strong>1. ใน Apple Safari:</strong> แตะ <strong>“aA”</strong> ในช่องที่อยู่ → <strong>การตั้งค่าเว็บไซต์</strong> → ตั้งค่า <strong>กล้อง</strong> และ <strong>ไมโครโฟน</strong> เป็น <strong>อนุญาต</strong>',
+        safari2: '<strong>2. ตรวจระบบ iPhone / iPad:</strong> ไปที่ <em>การตั้งค่า → Safari → กล้อง &amp; ไมโครโฟน</em> ตั้งเป็น <strong>ถาม</strong> หรือ <strong>อนุญาต</strong>',
+        nomo: '<strong>1. ใน NomoApp:</strong> หากเคยกดไม่อนุญาต ให้ไปที่ <em>การตั้งค่ามือถือ → แอป → Nomo → การอนุญาต → กล้อง &amp; ไมโครโฟน → อนุญาต</em>',
+        other: '<strong>1. ในเบราว์เซอร์:</strong> กดไอคอนแม่กุญแจข้าง URL แล้วตั้งค่า <strong>กล้อง</strong> และ <strong>ไมโครโฟน</strong> ของ <em>sewwwes.net</em> เป็น <strong>อนุญาต</strong>',
+        win1: '<strong>ความเป็นส่วนตัว Windows 10/11:</strong> <em>Settings → Privacy &amp; security → Microphone / Camera</em> → เปิดการเข้าถึงสำหรับแอปเดสก์ท็อป',
+        win2: '<strong>โปรแกรมแอนติไวรัส (Kaspersky, Bitdefender, Norton, Avast):</strong> หากไฟกล้องไม่ติด ให้เพิ่ม <em>sewwwes.net</em> และเบราว์เซอร์ในรายการยกเว้น Webcam Protection',
+        mac: '<strong>ความเป็นส่วนตัว macOS:</strong> <em>System Settings → Privacy &amp; Security → Camera &amp; Microphone</em> → เปิดสวิตช์ให้ <strong>{browser}</strong>',
+        android: '<strong>สิทธิ์แอป Android / Huawei:</strong> <em>การตั้งค่า → แอป → {browser} → การอนุญาต</em> → เปิดกล้อง &amp; ไมค์เป็น <strong>อนุญาตขณะใช้แอป</strong>',
+        linux: '<strong>Linux (PipeWire / Snap / Flatpak):</strong> ตรวจสอบสิทธิ์พอร์ทัลกล้อง/ไมค์ใน <em>Settings → Privacy</em> หรือ <code>chrome://settings/content</code>'
+      },
+      faq: [
+        { cat: '🔐 พื้นฐานและความปลอดภัย', q: 'ทำไม SeWWWeS.NET ต้องขอสิทธิ์กล้องและไมโครโฟน?', a: 'SeCall และ SeChat ทำงานแบบ P2P 100% (WebRTC 256-Bit DTLS-SRTP) ไม่มีเซิร์ฟเวอร์กลาง เบราว์เซอร์จึงปกป้องความเป็นส่วนตัวของคุณจนกว่าคุณจะกด “อนุญาต” ด้วยตัวเอง' },
+        { cat: '🌐 Chrome / Edge / Brave / Opera', q: 'เผลอกด “บล็อก (Block)” ไปแล้ว จะเปิดคืนอย่างไร?', a: 'กดที่ไอคอนแม่กุญแจหรือตัวปรับแต่งด้านซ้ายสุดของช่อง URL ข้าง “sewwwes.net” แล้วเปลี่ยนกล้องและไมค์เป็น “อนุญาต (Allow)” จากนั้นรีเฟรชหน้าเว็บ' },
+        { cat: '🦊 Mozilla Firefox', q: 'Firefox บล็อกกล้อง/ไมค์ หรือไม่ถามซ้ำ?', a: 'กดที่ไอคอนกล้อง/ไมค์ที่มีขีดฆ่าข้าง URL แล้วกด “X” เพื่อลบการบล็อก จากนั้นโหลดหน้าเว็บใหม่' },
+        { cat: '🍎 Apple (iPhone / iPad / Safari / Mac)', q: 'บน iPhone/Mac ไม่มีภาพหรือเบราว์เซอร์ไม่ขึ้นถาม?', a: 'ใน Safari แตะ “aA” → การตั้งค่าเว็บไซต์ → อนุญาตกล้องและไมค์ และตรวจใน การตั้งค่า iPhone → Safari → กล้อง/ไมโครโฟน (หรือ Privacy & Security บน Mac)' },
+        { cat: '🛡️ แอนติไวรัส (Kaspersky, Bitdefender, Norton, Avast)', q: 'อนุญาตแล้วแต่ภาพกล้องดำมืด (NotReadableError)?', a: 'แอนติไวรัสหลายตัวมีระบบ “Webcam Protection” ที่บล็อกสตรีมกล้อง ให้เปิดแอนติไวรัส → เพิ่มเบราว์เซอร์และ “sewwwes.net” ในข้อยกเว้น' },
+        { cat: '🧩 ส่วนขยาย & VPN (uBlock, Brave Shields, VPN)', q: 'โทรไม่ดังหรือสายหลุดบ่อย (ตัวบล็อก WebRTC)?', a: 'ส่วนขยายป้องกัน WebRTC, AdBlocker หรือ VPN Kill-Switch อาจบล็อกการเชื่อมต่อ P2P ให้ปิดตัวบล็อกเฉพาะหน้า sewwwes.net ชั่วคราว' },
+        { cat: '💻 แอปอื่นใช้งานอยู่ (Zoom, Teams, WhatsApp, OBS)', q: 'ขึ้นข้อความ “อุปกรณ์ถูกใช้งานอยู่”?', a: 'บน Windows มักใช้กล้องได้ทีละ 1 โปรแกรม ให้ปิด Zoom, Teams, Skype หรือ WhatsApp Desktop ให้สนิท แล้วลองทดสอบใหม่' },
+        { cat: '📱 Huawei / HarmonyOS, Xiaomi & Android', q: 'เบราว์เซอร์บนมือถือไมค์ไม่ดังหรือสายตัด?', a: 'ไปที่ การตั้งค่า → แอป → [เบราว์เซอร์ / NomoApp] → การอนุญาต → เปิดกล้อง & ไมค์ และปิดการประหยัดแบตเตอรี่อัตโนมัติของเบราว์เซอร์' },
+        { cat: '🔵 หูฟัง Bluetooth & AirPods', q: 'หูฟังบลูทูธได้ยินเสียง แต่ไมค์ไม่ทำงาน?', a: 'ตรวจการตั้งค่าเสียงของเครื่องให้เลือกหูฟังเป็นทั้ง Input และ Output หรือตัดการเชื่อมต่อ Bluetooth แล้วเชื่อมต่อใหม่' },
+        { cat: '🏢 Wi-Fi บริษัท / โรงแรม (Firewall)', q: 'ใช้ Wi-Fi โรงแรม/ออฟฟิศแล้วโทรไม่ติด?', a: 'ไฟร์วอลล์บางแห่งบล็อกพอร์ต P2P UDP ให้ลองสลับไปใช้เน็ตมือถือ 4G/5G หรือ Hotspot เพื่อทดสอบ' },
+        { cat: '🔔 เสียงเรียกเข้า & การแจ้งเตือน', q: 'ไม่ได้ยินเสียงเรียกเข้าเมื่อพับหน้าจอเบราว์เซอร์?', a: 'กดปุ่ม “🔔 ทดสอบเสียงเรียกเข้า & การแจ้งเตือน” ด้านบนแล้วกดอนุญาตการแจ้งเตือน' },
+        { cat: '🐧 Linux (Ubuntu / Snap / Flatpak)', q: 'กล้อง/ไมค์ไม่ทำงานบนเบราว์เซอร์ Linux?', a: 'ตรวจสอบสิทธิ์ PipeWire / xdg-desktop-portal ในการตั้งค่าแอปพลิเคชันของ Ubuntu' },
+        { cat: '🏛️ ความรู้ SeWWWeS (NomoApp กับเบราว์เซอร์)', q: 'ต้องติดตั้ง NomoApp เพื่อใช้ SeCall / SeChat หรือไม่?', a: 'ไม่จำเป็น! SeCall และ SeChat ใช้งานได้ทันทีในเบราว์เซอร์มาตรฐานทุกเครื่องทั้งคอมและมือถือ ส่วน NomoApp เป็นตัวเลือกเสริมสำหรับคีย์การ์ดฮาร์ดแวร์' },
+        { cat: '🔍 ค้นหาวิธีแก้ด้วยตัวเอง', q: 'อุปกรณ์เฉพาะรุ่นยังมีปัญหาอยู่ ทำอย่างไรต่อ?', a: 'กดปุ่ม “🔍 ค้นหาวิธีแก้บน Google สำหรับระบบของฉัน” ด้านบน ระบบจะค้นหาวิธีแก้ที่ตรงกับเครื่องและเบราว์เซอร์ของคุณให้อัตโนมัติ' }
+      ]
+    },
+
+    es: {
+      tab_help: '🛠️ 6. Ayuda y FAQ',
+      guard_label: '🛡️ Chequeo SeSPCL:',
+      guard_btn_req: '🎤📷 Permitir y probar',
+      guard_btn_faq: '🛠️ Asistente y FAQ',
+      help_title: '🛠️ ASISTENTE TÉCNICO SeSPCL Y FAQ',
+      help_sub: 'Detección automática • Permiso en 1 clic • Guía paso a paso para todos',
+      btn_recheck: '🔄 Revisar sistema',
+      diag_sys_title: '🖥️ 1. TU SISTEMA DETECTADO',
+      diag_perms_title: '🔐 2. PERMISOS Y DISPOSITIVOS',
+      test_title: '🚀 3. CONCEDER PERMISO Y PROBAR EN VIVO',
+      test_desc: 'Por privacidad, ninguna web puede activar tu cámara o micrófono sin tu permiso. Haz clic en el botón verde y pulsa <strong>“Permitir”</strong> arriba en el navegador.',
+      btn_test_both: '🎤📷 Permitir y probar Mic + Cámara',
+      btn_test_audio: '🎤 Solo probar micrófono',
+      btn_test_notif: '🔔 Probar timbre y notificaciones',
+      btn_stop_test: '⏹️ Detener prueba (Apagar cámara)',
+      mic_meter_label: '🎤 Nivel del micrófono (di “Hola SeWWWeS”):',
+      guide_title: '🎯 4. GUÍA PERSONALIZADA PARA TU DISPOSITIVO',
+      faq_title: '📚 5. FAQ DE CONOCIMIENTO SeSPCL: SOLUCIONES',
+      btn_google_help: '🔍 Abrir ayuda de Google para mi sistema',
+      faq_search_ph: '🔍 Buscar problema: Kaspersky, Safari, iPhone, Huawei, AdBlocker, Bluetooth, Firewall...',
+      btn_show_all: 'Ver todo',
+      os_label: 'Sistema operativo:',
+      browser_label: 'Navegador / App:',
+      https_label: 'Seguridad HTTPS:',
+      https_ok: '✓ Protegido (HTTPS)',
+      https_bad: '✕ Inseguro (¡Requiere HTTPS!)',
+      webrtc_label: 'Motor P2P WebRTC:',
+      webrtc_ok: '✓ Listo (256-Bit DTLS-SRTP)',
+      webrtc_bad: '✕ No compatible',
+      hw_label: 'Hardware detectado:',
+      hw_after: 'Visible tras dar permiso',
+      mic_label: 'Micrófono',
+      cam_label: 'Cámara',
+      perm_granted: 'Permitido ✓',
+      perm_denied: 'Bloqueado ✕',
+      perm_prompt: 'Requiere permiso',
+      perm_unknown: 'Listo (Probar)',
+      notif_granted: '🔔 Alertas: Permitidas ✓',
+      notif_denied: '🔔 Alertas: Bloqueadas',
+      notif_prompt: '🔔 Alertas: Opcional',
+      test_wait: '⏳ Haz clic en “Permitir” arriba en tu navegador...',
+      test_no_webrtc: '✕ Este navegador no soporta WebRTC getUserMedia (requiere HTTPS).',
+      test_ok_audio: '✅ ¡Micrófono permitido! (Sin cámara – las llamadas de voz funcionan.)',
+      test_ok_both: '✅ ¡Excelente! Micrófono y cámara listos para SeCall y SeChat.',
+      notif_ok: '🔔 ¡Timbre y notificaciones activados!',
+      notif_tested: '🔔 Timbre probado. Estado de notificaciones: “{state}”.',
+      notif_nosupport: '🔔 ¡Timbre probado! (Las alertas se muestran en el portal.)',
+      err_blocked_note: '⚠️ Hay al menos un permiso bloqueado en tu navegador. Cómo desbloquearlo en 10 segundos:',
+      err_title_audio: '⚠️ Acceso al micrófono bloqueado',
+      err_title_video: '⚠️ Acceso a cámara y micrófono bloqueado',
+      err_cause_lbl: 'Causa:',
+      err_cause_denied: 'Tu navegador ({browser}) o sistema ({os}) bloqueó el permiso.',
+      err_cause_inuse: 'Otra aplicación (Zoom, Teams, WhatsApp, OBS) o un <strong>antivirus con protección de webcam</strong> (Kaspersky, Bitdefender, Norton) está usando la cámara/micrófono.',
+      err_fix_inuse: '<ul style="margin:0; padding-left:18px;"><li>Cierra otras apps de vídeo (Teams, Zoom, WhatsApp, OBS).</li><li>Revisa la protección de webcam en tu antivirus y permite {browser}.</li></ul>',
+      err_cause_notfound: 'No se encontró ningún micrófono ni cámara conectados.',
+      err_fix_notfound: 'Conecta tus auriculares/webcam y pulsa <em>“Revisar sistema”</em>.',
+      err_cause_sec: 'WebRTC requiere una conexión segura HTTPS.',
+      err_fix_sec: 'Abre siempre <strong>https://sewwwes.net</strong>.',
+      err_cause_other: 'Aviso técnico ({name}): {msg}',
+      btn_go_assist: '🛠️ Ir al Asistente y Prueba en Vivo',
+      btn_google_sol: '🔍 Buscar en Google',
+      btn_close: '✕ Cerrar',
+      faq_no_match: 'Sin resultados para “{q}”.',
+      faq_google_btn: '🔍 Buscar en Google',
+      google_kw: 'permitir microfono camara navegador',
+      steps: {
+        chrome: '<strong>1. En {browser}:</strong> Haz clic en el <strong>icono de candado/ajustes</strong> junto a <em>sewwwes.net</em> → pon <strong>Micrófono</strong> y <strong>Cámara</strong> en <strong>Permitir</strong> → recarga la página.',
+        brave: '<strong>2. Brave Shields:</strong> Haz clic en el <strong>león naranja</strong> y permite WebRTC/scripts para <em>sewwwes.net</em>.',
+        firefox: '<strong>1. En Firefox:</strong> Haz clic en el icono de <strong>cámara/micrófono</strong> junto a la URL → quita la “X” de bloqueado y pulsa <strong>Permitir</strong>.',
+        safari1: '<strong>1. En Safari:</strong> Toca <strong>“aA”</strong> en la barra → <strong>Ajustes del sitio web</strong> → pon <strong>Cámara</strong> y <strong>Micrófono</strong> en <strong>Permitir</strong>.',
+        safari2: '<strong>2. iPhone / iPad:</strong> Revisa <em>Ajustes → Safari → Cámara y Micrófono</em>.',
+        nomo: '<strong>1. En NomoApp:</strong> Ve a <em>Ajustes del teléfono → Aplicaciones → Nomo → Permisos → Cámara y Micrófono → Permitir</em>.',
+        other: '<strong>1. En el navegador:</strong> Pulsa el candado junto a la URL y permite <strong>Cámara</strong> y <strong>Micrófono</strong>.',
+        win1: '<strong>Windows 10/11:</strong> <em>Configuración → Privacidad y seguridad → Micrófono y Cámara</em> → activa el acceso.',
+        win2: '<strong>Antivirus (Kaspersky, Bitdefender, Norton):</strong> Añade <em>sewwwes.net</em> y tu navegador a las excepciones de Protección de Webcam.',
+        mac: '<strong>macOS:</strong> <em>Ajustes del Sistema → Privacidad y seguridad → Cámara y Micrófono</em> → activa <strong>{browser}</strong>.',
+        android: '<strong>Android / Huawei:</strong> <em>Ajustes → Aplicaciones → {browser} → Permisos</em> → activa Cámara y Micrófono.',
+        linux: '<strong>Linux (PipeWire / Snap / Flatpak):</strong> Revisa los permisos de portal en <em>Configuración → Privacidad</em>.'
+      },
+      faq: [
+        { cat: '🔐 Privacidad', q: '¿Por qué pide cámara y micrófono SeWWWeS.NET?', a: 'SeCall y SeChat funcionan 100% P2P (WebRTC 256-Bit DTLS-SRTP) sin servidores. Tu navegador protege tu privacidad hasta que tú pulses “Permitir”.' },
+        { cat: '🌐 Chrome / Edge / Brave', q: 'Pulsé “Bloquear” por error, ¿cómo lo activo?', a: 'Haz clic en el candado o icono de ajustes a la izquierda de “sewwwes.net”, cambia Cámara y Micrófono a “Permitir” y recarga.' },
+        { cat: '🍎 Apple Safari / iPhone / Mac', q: '¿No hay vídeo o no pregunta en iPhone/Mac?', a: 'En Safari toca “aA” → Ajustes del sitio web → Permitir. También revisa Ajustes de iPhone → Safari → Cámara/Micrófono.' },
+        { cat: '🛡️ Antivirus (Kaspersky, Bitdefender, Norton)', q: 'Permiso concedido pero cámara en negro?', a: 'Desactiva o añade una excepción para tu navegador en el módulo “Protección de Webcam” de tu antivirus.' },
+        { cat: '🧩 Extensiones y VPN', q: '¿No suena o se corta la llamada?', a: 'Extensiones como WebRTC Leak Prevent, AdBlockers estrictos o VPNs pueden bloquear P2P. Permite sewwwes.net.' },
+        { cat: '💻 Otras apps (Zoom, Teams, WhatsApp, OBS)', q: '¿Error “Dispositivo en uso”?', a: 'Cierra completamente Zoom, Teams, Skype o WhatsApp Desktop en Windows y repite la prueba.' },
+        { cat: '🔵 Auriculares Bluetooth / AirPods', q: '¿Oigo audio pero no funciona el micrófono?', a: 'Revisa en la configuración de sonido que los auriculares estén seleccionados como Entrada y Salida, o reconecta el Bluetooth.' },
+        { cat: '🏛️ NomoApp vs. Navegador', q: '¿Debo instalar NomoApp para usar SeCall?', a: '¡No! SeCall y SeChat funcionan directamente en cualquier navegador estándar en PC y móvil.' }
+      ]
+    },
+
+    fr: {
+      tab_help: '🛠️ 6. Aide & FAQ',
+      guard_label: '🛡️ Contrôle SeSPCL :',
+      guard_btn_req: '🎤📷 Autoriser & tester',
+      guard_btn_faq: '🛠️ Assistant & FAQ',
+      help_title: '🛠️ ASSISTANT TECHNIQUE SeSPCL & FAQ',
+      help_sub: 'Détection automatique • Autorisation en 1 clic • Mentorat étape par étape',
+      btn_recheck: '🔄 Revérifier le système',
+      diag_sys_title: '🖥️ 1. VOTRE SYSTÈME DÉTECTÉ',
+      diag_perms_title: '🔐 2. AUTORISATIONS & APPAREILS',
+      test_title: '🚀 3. AUTORISER ET TESTER EN DIRECT',
+      test_desc: 'Par sécurité, aucun site ne peut activer votre caméra ou micro en secret. Cliquez sur le bouton vert puis sur <strong>« Autoriser »</strong> dans votre navigateur.',
+      btn_test_both: '🎤📷 Autoriser & tester Micro + Caméra',
+      btn_test_audio: '🎤 Tester le micro uniquement',
+      btn_test_notif: '🔔 Tester sonnerie & notifications',
+      btn_stop_test: '⏹️ Arrêter le test',
+      mic_meter_label: '🎤 Niveau du micro (dites « Bonjour SeWWWeS ») :',
+      guide_title: '🎯 4. GUIDE SUR MESURE POUR VOTRE APPAREIL',
+      faq_title: '📚 5. FAQ SeSPCL : COMPRENDRE & RÉSOUDRE',
+      btn_google_help: '🔍 Aide Google ciblée pour mon système',
+      faq_search_ph: '🔍 Chercher un problème : Kaspersky, Safari, iPhone, Huawei, AdBlocker, Bluetooth, Firewall...',
+      btn_show_all: 'Tout afficher',
+      os_label: 'Système :',
+      browser_label: 'Navigateur / App :',
+      https_label: 'Sécurité HTTPS :',
+      https_ok: '✓ Protégé (HTTPS)',
+      https_bad: '✕ Non sécurisé (HTTPS requis)',
+      webrtc_label: 'Moteur P2P WebRTC :',
+      webrtc_ok: '✓ Prêt (256-Bit DTLS-SRTP)',
+      webrtc_bad: '✕ Non supporté',
+      hw_label: 'Matériel détecté :',
+      hw_after: 'Visible après autorisation',
+      mic_label: 'Microphone',
+      cam_label: 'Caméra',
+      perm_granted: 'Autorisé ✓',
+      perm_denied: 'Bloqué ✕',
+      perm_prompt: 'Autorisation requise',
+      perm_unknown: 'Prêt (Test recommandé)',
+      notif_granted: '🔔 Alertes : Autorisées ✓',
+      notif_denied: '🔔 Alertes : Bloquées',
+      notif_prompt: '🔔 Alertes : Optionnel',
+      test_wait: '⏳ Cliquez sur « Autoriser » en haut de votre navigateur...',
+      test_no_webrtc: '✕ Ce navigateur ne supporte pas WebRTC getUserMedia (HTTPS requis).',
+      test_ok_audio: '✅ Micro autorisé ! (Pas de caméra – les appels vocaux fonctionnent.)',
+      test_ok_both: '✅ Parfait ! Micro et caméra sont prêts pour SeCall & SeChat !',
+      notif_ok: '🔔 Sonnerie et notifications activées !',
+      notif_tested: '🔔 Sonnerie testée. Notifications : « {state} ».',
+      notif_nosupport: '🔔 Sonnerie testée !',
+      err_blocked_note: '⚠️ Au moins une autorisation est bloquée. Voici comment la débloquer en 10 secondes :',
+      err_title_audio: '⚠️ Accès au microphone bloqué',
+      err_title_video: '⚠️ Accès caméra & microphone bloqué',
+      err_cause_lbl: 'Cause :',
+      err_cause_denied: 'Votre navigateur ({browser}) ou système ({os}) a bloqué l’accès.',
+      err_cause_inuse: 'Une autre application (Zoom, Teams, WhatsApp, OBS) ou un <strong>antivirus (protection webcam)</strong> (Kaspersky, Bitdefender, Norton) occupe la caméra/le micro.',
+      err_fix_inuse: '<ul style="margin:0; padding-left:18px;"><li>Fermez Zoom, Teams, WhatsApp Desktop ou OBS.</li><li>Vérifiez la protection webcam de votre antivirus et autorisez {browser}.</li></ul>',
+      err_cause_notfound: 'Aucun microphone ni caméra détecté.',
+      err_fix_notfound: 'Branchez votre casque/webcam et cliquez sur <em>« Revérifier le système »</em>.',
+      err_cause_sec: 'WebRTC nécessite une connexion HTTPS chiffrée.',
+      err_fix_sec: 'Utilisez toujours <strong>https://sewwwes.net</strong>.',
+      err_cause_other: 'Note technique ({name}) : {msg}',
+      btn_go_assist: '🛠️ Ouvrir l’assistant & test en direct',
+      btn_google_sol: '🔍 Chercher sur Google',
+      btn_close: '✕ Fermer',
+      faq_no_match: 'Aucun résultat pour « {q} ».',
+      faq_google_btn: '🔍 Chercher sur Google',
+      google_kw: 'autoriser micro camera navigateur',
+      steps: {
+        chrome: '<strong>1. Dans {browser} :</strong> Cliquez sur l’<strong>icône cadenas/réglages</strong> à gauche de <em>sewwwes.net</em> → mettez <strong>Micro</strong> &amp; <strong>Caméra</strong> sur <strong>Autoriser</strong> → rechargez.',
+        brave: '<strong>2. Brave Shields :</strong> Cliquez sur le <strong>lion orange</strong> et autorisez WebRTC/scripts pour <em>sewwwes.net</em>.',
+        firefox: '<strong>1. Dans Firefox :</strong> Cliquez sur l’icône <strong>caméra/micro</strong> près de l’URL → supprimez le blocage et cliquez sur <strong>Autoriser</strong>.',
+        safari1: '<strong>1. Dans Safari :</strong> Touchez <strong>« aA »</strong> → <strong>Réglages du site web</strong> → mettez <strong>Caméra</strong> &amp; <strong>Micro</strong> sur <strong>Autoriser</strong>.',
+        safari2: '<strong>2. iPhone / iPad :</strong> Vérifiez <em>Réglages → Safari → Caméra et Micro</em>.',
+        nomo: '<strong>1. Dans NomoApp :</strong> Allez dans <em>Paramètres → Applications → Nomo → Autorisations → Caméra &amp; Micro → Autoriser</em>.',
+        other: '<strong>1. Dans le navigateur :</strong> Cliquez sur le cadenas près de l’URL et autorisez <strong>Caméra</strong> &amp; <strong>Micro</strong>.',
+        win1: '<strong>Windows 10/11 :</strong> <em>Paramètres → Confidentialité et sécurité → Microphone &amp; Caméra</em> → activez l’accès.',
+        win2: '<strong>Antivirus (Kaspersky, Bitdefender, Norton) :</strong> Ajoutez <em>sewwwes.net</em> et votre navigateur aux exceptions de protection webcam.',
+        mac: '<strong>macOS :</strong> <em>Réglages Système → Confidentialité et sécurité → Caméra &amp; Micro</em> → cochez <strong>{browser}</strong>.',
+        android: '<strong>Android / Huawei :</strong> <em>Paramètres → Applications → {browser} → Autorisations</em> → autorisez Caméra &amp; Micro.',
+        linux: '<strong>Linux :</strong> Vérifiez les permissions PipeWire / xdg-desktop-portal dans <em>Paramètres → Confidentialité</em>.'
+      },
+      faq: [
+        { cat: '🔐 Confidentialité', q: 'Pourquoi SeWWWeS.NET demande-t-il la caméra et le micro ?', a: 'SeCall et SeChat fonctionnent 100% en P2P (WebRTC 256-Bit DTLS-SRTP) sans serveur central. Votre navigateur bloque l’accès tant que vous ne cliquez pas sur « Autoriser ».' },
+        { cat: '🌐 Chrome / Edge / Brave', q: 'J’ai cliqué sur « Bloquer » par erreur, comment réactiver ?', a: 'Cliquez sur le cadenas à gauche de « sewwwes.net », réglez Caméra et Micro sur « Autoriser » et rechargez la page.' },
+        { cat: '🍎 Apple Safari / iPhone / Mac', q: 'Pas d’image ou aucune demande sur iPhone/Mac ?', a: 'Dans Safari, touchez « aA » → Réglages du site web → Autoriser. Vérifiez aussi Réglages iPhone → Safari.' },
+        { cat: '🛡️ Antivirus (Kaspersky, Bitdefender, Norton)', q: 'Autorisé mais écran noir ?', a: 'Ajoutez votre navigateur et sewwwes.net aux exceptions du module « Protection Webcam » de votre antivirus.' },
+        { cat: '🧩 Extensions & VPN', q: 'L’appel ne sonne pas ou coupe ?', a: 'Les bloqueurs WebRTC, AdBlockers stricts ou VPN peuvent bloquer le P2P. Autorisez sewwwes.net.' },
+        { cat: '💻 Autres apps (Zoom, Teams, OBS)', q: 'Erreur « Appareil déjà utilisé » ?', a: 'Fermez complètement Zoom, Teams, Skype ou WhatsApp Desktop puis relancez le test.' },
+        { cat: '🔵 Bluetooth / AirPods', q: 'Le son passe mais pas le micro en Bluetooth ?', a: 'Vérifiez que votre casque est sélectionné en Entrée et Sortie dans les paramètres audio, ou reconnectez le Bluetooth.' },
+        { cat: '🏛️ NomoApp vs Navigateur', q: 'Faut-il installer NomoApp pour SeCall ?', a: 'Non ! SeCall et SeChat fonctionnent directement dans tout navigateur standard sur PC et mobile.' }
+      ]
+    },
+
+    ru: {
+      tab_help: '🛠️ 6. Помощь и FAQ',
+      guard_label: '🛡️ Проверка SeSPCL:',
+      guard_btn_req: '🎤📷 Разрешить и тест',
+      guard_btn_faq: '🛠️ Помощник и FAQ',
+      help_title: '🛠️ ТЕХПОМОЩНИК SeSPCL И БАЗА ЗНАНИЙ FAQ',
+      help_sub: 'Автоопределение системы • Доступ в 1 клик • Пошаговое руководство',
+      btn_recheck: '🔄 Проверить снова',
+      diag_sys_title: '🖥️ 1. ВАША СИСТЕМА',
+      diag_perms_title: '🔐 2. РАЗРЕШЕНИЯ И УСТРОЙСТВА',
+      test_title: '🚀 3. РАЗРЕШИТЬ И ПРОВЕРИТЬ ВЖИВУЮ',
+      test_desc: 'В целях безопасности сайт не может включить камеру или микрофон тайно. Нажмите зеленую кнопку и выберите <strong>«Разрешить»</strong> вверху браузера.',
+      btn_test_both: '🎤📷 Разрешить и тест Микро + Камера',
+      btn_test_audio: '🎤 Тест только микрофона',
+      btn_test_notif: '🔔 Тест звонка и уведомлений',
+      btn_stop_test: '⏹️ Остановить тест',
+      mic_meter_label: '🎤 Уровень микрофона (скажите «Привет SeWWWeS»):',
+      guide_title: '🎯 4. ИНСТРУКЦИЯ ДЛЯ ВАШЕГО УСТРОЙСТВА',
+      faq_title: '📚 5. SeSPCL FAQ: РЕШЕНИЕ ПРОБЛЕМ',
+      btn_google_help: '🔍 Найти решение в Google для моей системы',
+      faq_search_ph: '🔍 Поиск: Kaspersky, Bitdefender, Safari, iPhone, Huawei, AdBlocker, Bluetooth...',
+      btn_show_all: 'Показать все',
+      os_label: 'ОС:',
+      browser_label: 'Браузер / Прил.:',
+      https_label: 'HTTPS защита:',
+      https_ok: '✓ Защищено (HTTPS)',
+      https_bad: '✕ Не защищено (нужен HTTPS)',
+      webrtc_label: 'WebRTC P2P:',
+      webrtc_ok: '✓ Готово (256-Bit DTLS-SRTP)',
+      webrtc_bad: '✕ Не поддерживается',
+      hw_label: 'Оборудование:',
+      hw_after: 'Видно после разрешения',
+      mic_label: 'Микрофон',
+      cam_label: 'Камера',
+      perm_granted: 'Разрешено ✓',
+      perm_denied: 'Заблокировано ✕',
+      perm_prompt: 'Нужно разрешение',
+      perm_unknown: 'Готово (Рекомендуем тест)',
+      notif_granted: '🔔 Уведомления: Разрешены ✓',
+      notif_denied: '🔔 Уведомления: Заблокированы',
+      notif_prompt: '🔔 Уведомления: По желанию',
+      test_wait: '⏳ Нажмите «Разрешить» вверху окна браузера...',
+      test_no_webrtc: '✕ Браузер не поддерживает WebRTC getUserMedia (нужен HTTPS).',
+      test_ok_audio: '✅ Микрофон разрешен! (Камера не найдена – голосовые звонки работают.)',
+      test_ok_both: '✅ Отлично! Микрофон и камера готовы к SeCall и SeChat!',
+      notif_ok: '🔔 Звонок и уведомления включены!',
+      notif_tested: '🔔 Звук проверен. Статус уведомлений: «{state}».',
+      notif_nosupport: '🔔 Звук проверен!',
+      err_blocked_note: '⚠️ Доступ в браузере заблокирован. Как разблокировать за 10 секунд:',
+      err_title_audio: '⚠️ Доступ к микрофону запрещен',
+      err_title_video: '⚠️ Доступ к камере и микрофону запрещен',
+      err_cause_lbl: 'Причина:',
+      err_cause_denied: 'Браузер ({browser}) или система ({os}) заблокировали доступ.',
+      err_cause_inuse: 'Другая программа (Zoom, Teams, WhatsApp, OBS) или <strong>защита веб-камеры антивируса</strong> (Kaspersky, Bitdefender, Norton) заняли устройство.',
+      err_fix_inuse: '<ul style="margin:0; padding-left:18px;"><li>Закройте Zoom, Teams, WhatsApp, OBS.</li><li>Проверьте защиту веб-камеры в антивирусе и разрешите {browser}.</li></ul>',
+      err_cause_notfound: 'Микрофон или камера не найдены.',
+      err_fix_notfound: 'Подключите гарнитуру/камеру и нажмите <em>«Проверить снова»</em>.',
+      err_cause_sec: 'WebRTC работает только по защищенному HTTPS.',
+      err_fix_sec: 'Открывайте <strong>https://sewwwes.net</strong>.',
+      err_cause_other: 'Ошибка ({name}): {msg}',
+      btn_go_assist: '🛠️ Открыть помощник и тест',
+      btn_google_sol: '🔍 Искать в Google',
+      btn_close: '✕ Закрыть',
+      faq_no_match: 'Нет совпадений для «{q}».',
+      faq_google_btn: '🔍 Искать в Google',
+      google_kw: 'разрешить микрофон камеру браузер',
+      steps: {
+        chrome: '<strong>1. В {browser}:</strong> Нажмите на <strong>замок/настройки</strong> слева от <em>sewwwes.net</em> → выберите <strong>Разрешить</strong> для микрофона и камеры → обновите страницу.',
+        brave: '<strong>2. Brave Shields:</strong> Нажмите на <strong>оранжевого льва</strong> и разрешите WebRTC для <em>sewwwes.net</em>.',
+        firefox: '<strong>1. В Firefox:</strong> Нажмите на значок <strong>камеры/микрофона</strong> у адреса → снимите блокировку и нажмите <strong>Разрешить</strong>.',
+        safari1: '<strong>1. В Safari:</strong> Нажмите <strong>«aA»</strong> → <strong>Настройки веб-сайта</strong> → <strong>Разрешить</strong> камеру и микрофон.',
+        safari2: '<strong>2. iPhone / iPad:</strong> Проверьте <em>Настройки → Safari → Камера и микрофон</em>.',
+        nomo: '<strong>1. В NomoApp:</strong> <em>Настройки телефона → Приложения → Nomo → Разрешения → Камера и микрофон → Разрешить</em>.',
+        other: '<strong>1. В браузере:</strong> Нажмите на замок у адреса и разрешите <strong>Камеру</strong> и <strong>Микрофон</strong>.',
+        win1: '<strong>Windows 10/11:</strong> <em>Параметры → Конфиденциальность → Микрофон и Камера</em> → включите доступ.',
+        win2: '<strong>Антивирус (Kaspersky, Bitdefender, Norton):</strong> Добавьте {browser} и <em>sewwwes.net</em> в исключения защиты веб-камеры.',
+        mac: '<strong>macOS:</strong> <em>Системные настройки → Конфиденциальность → Камера и Микрофон</em> → включите <strong>{browser}</strong>.',
+        android: '<strong>Android / Huawei:</strong> <em>Настройки → Приложения → {browser} → Разрешения</em> → разрешите Камеру и Микрофон.',
+        linux: '<strong>Linux:</strong> Проверьте разрешения PipeWire / xdg-desktop-portal.'
+      },
+      faq: [
+        { cat: '🔐 Безопасность', q: 'Зачем SeWWWeS.NET просит камеру и микрофон?', a: 'SeCall и SeChat работают напрямую P2P (WebRTC 256-Bit DTLS-SRTP) без серверов. Браузер блокирует доступ, пока вы сами не нажмете «Разрешить».' },
+        { cat: '🌐 Chrome / Edge / Brave', q: 'Я случайно нажал «Блокировать», как вернуть?', a: 'Нажмите на замок слева от «sewwwes.net», выберите «Разрешить» для камеры и микрофона и обновите страницу.' },
+        { cat: '🛡️ Антивирус (Kaspersky, Bitdefender, Norton)', q: 'Доступ разрешен, но экран черный?', a: 'Отключите блокировку в модуле «Защита веб-камеры» вашего антивируса для браузера.' },
+        { cat: '🍎 Apple Safari / iPhone / Mac', q: 'Нет видео на iPhone/Mac?', a: 'В Safari нажмите «aA» → Настройки веб-сайта → Разрешить. Проверьте также Настройки iPhone → Safari.' },
+        { cat: '💻 Другие программы (Zoom, Teams, OBS)', q: 'Ошибка «Устройство уже используется»?', a: 'Полностью закройте Zoom, Teams, Skype или WhatsApp Desktop и повторите тест.' },
+        { cat: '🏛️ NomoApp или браузер', q: 'Нужно ли устанавливать NomoApp?', a: 'Нет! SeCall и SeChat работают прямо в любом стандартном браузере.' }
+      ]
+    },
+
+    zh: {
+      tab_help: '🛠️ 6. 帮助与FAQ',
+      guard_label: '🛡️ SeSPCL 检测:',
+      guard_btn_req: '🎤📷 立即授权并测试',
+      guard_btn_faq: '🛠️ 助手与FAQ',
+      help_title: '🛠️ SeSPCL 技术助手与知识库 FAQ',
+      help_sub: '自动系统检测 • 一键授权 • 逐步指导每一位用户',
+      btn_recheck: '🔄 重新检测系统',
+      diag_sys_title: '🖥️ 1. 已检测到的系统',
+      diag_perms_title: '🔐 2. 权限与硬件设备',
+      test_title: '🚀 3. 立即授权并实时测试',
+      test_desc: '为保护隐私，任何网站都无法偷偷开启摄像头或麦克风。请点击绿色按钮并在浏览器顶部点击<strong>“允许”</strong>。',
+      btn_test_both: '🎤📷 授权并测试麦克风+摄像头',
+      btn_test_audio: '🎤 仅测试麦克风',
+      btn_test_notif: '🔔 测试铃声与通知',
+      btn_stop_test: '⏹️ 停止测试',
+      mic_meter_label: '🎤 麦克风音量（请说“你好 SeWWWeS”）:',
+      guide_title: '🎯 4. 针对您设备的专属授权指南',
+      faq_title: '📚 5. SeSPCL 常见问题 FAQ',
+      btn_google_help: '🔍 打开针对我系统的 Google 帮助',
+      faq_search_ph: '🔍 搜索问题：Kaspersky, Safari, iPhone, 华为, 广告拦截, 蓝牙, 防火墙...',
+      btn_show_all: '显示全部',
+      os_label: '操作系统:',
+      browser_label: '浏览器 / 应用:',
+      https_label: 'HTTPS 安全:',
+      https_ok: '✓ 已保护 (HTTPS)',
+      https_bad: '✕ 不安全 (需要 HTTPS)',
+      webrtc_label: 'WebRTC P2P:',
+      webrtc_ok: '✓ 就绪 (256-Bit DTLS-SRTP)',
+      webrtc_bad: '✕ 不支持',
+      hw_label: '检测到的硬件:',
+      hw_after: '授权后显示',
+      mic_label: '麦克风',
+      cam_label: '摄像头',
+      perm_granted: '已允许 ✓',
+      perm_denied: '已阻止 ✕',
+      perm_prompt: '需要授权',
+      perm_unknown: '就绪 (建议测试)',
+      notif_granted: '🔔 来电提醒: 已允许 ✓',
+      notif_denied: '🔔 来电提醒: 已阻止',
+      notif_prompt: '🔔 来电提醒: 可选',
+      test_wait: '⏳ 请在浏览器顶部点击“允许”...',
+      test_no_webrtc: '✕ 当前浏览器不支持 WebRTC getUserMedia (需要 HTTPS)。',
+      test_ok_audio: '✅ 麦克风已授权！（未检测到摄像头，语音通话可正常使用。）',
+      test_ok_both: '✅ 太棒了！麦克风和摄像头已就绪，可使用 SeCall 和 SeChat！',
+      notif_ok: '🔔 铃声与通知已启用！',
+      notif_tested: '🔔 铃声已测试。通知状态：“{state}”。',
+      notif_nosupport: '🔔 铃声已测试！',
+      err_blocked_note: '⚠️ 浏览器中至少有一项权限被阻止。10秒解除方法：',
+      err_title_audio: '⚠️ 麦克风访问被阻止',
+      err_title_video: '⚠️ 摄像头和麦克风访问被阻止',
+      err_cause_lbl: '原因:',
+      err_cause_denied: '您的浏览器 ({browser}) 或系统 ({os}) 阻止了权限。',
+      err_cause_inuse: '其他程序（Zoom、Teams、微信、OBS）或<strong>杀毒软件摄像头保护</strong>（Kaspersky、Bitdefender、360）正在占用设备。',
+      err_fix_inuse: '<ul style="margin:0; padding-left:18px;"><li>关闭其他视频/语音软件。</li><li>在杀毒软件的摄像头保护中允许 {browser}。</li></ul>',
+      err_cause_notfound: '未找到麦克风或摄像头。',
+      err_fix_notfound: '请插好耳机/摄像头并点击<em>“重新检测系统”</em>。',
+      err_cause_sec: 'WebRTC 需要 HTTPS 加密连接。',
+      err_fix_sec: '请始终通过 <strong>https://sewwwes.net</strong> 访问。',
+      err_cause_other: '技术提示 ({name}): {msg}',
+      btn_go_assist: '🛠️ 前往技术助手与实时测试',
+      btn_google_sol: '🔍 搜索 Google 解决方案',
+      btn_close: '✕ 关闭',
+      faq_no_match: '没有找到“{q}”的相关结果。',
+      faq_google_btn: '🔍 在 Google 搜索',
+      google_kw: '浏览器 允许 麦克风 摄像头 权限',
+      steps: {
+        chrome: '<strong>1. 在 {browser} 中：</strong> 点击地址栏左侧的<strong>锁/设置图标</strong> → 将<strong>麦克风</strong>和<strong>摄像头</strong>设为<strong>允许</strong> → 刷新页面。',
+        brave: '<strong>2. Brave Shields：</strong> 点击橙色狮子图标，允许 <em>sewwwes.net</em> 的 WebRTC。',
+        firefox: '<strong>1. 在 Firefox 中：</strong> 点击网址旁的<strong>摄像头/麦克风图标</strong> → 清除阻止并点击<strong>允许</strong>。',
+        safari1: '<strong>1. 在 Safari 中：</strong> 点击地址栏 <strong>“aA”</strong> → <strong>网站设置</strong> → 允许摄像头和麦克风。',
+        safari2: '<strong>2. iPhone / iPad：</strong> 检查<em>设置 → Safari → 相机与麦克风</em>。',
+        nomo: '<strong>1. 在 NomoApp 中：</strong> <em>手机设置 → 应用 → Nomo → 权限 → 相机和麦克风 → 允许</em>。',
+        other: '<strong>1. 在浏览器中：</strong> 点击地址栏锁图标并允许<strong>摄像头</strong>和<strong>麦克风</strong>。',
+        win1: '<strong>Windows 10/11：</strong> <em>设置 → 隐私和安全性 → 麦克风和相机</em> → 开启桌面应用访问权限。',
+        win2: '<strong>杀毒软件：</strong> 在摄像头保护白名单中添加 {browser} 和 <em>sewwwes.net</em>。',
+        mac: '<strong>macOS：</strong> <em>系统设置 → 隐私与安全性 → 相机和麦克风</em> → 勾选 <strong>{browser}</strong>。',
+        android: '<strong>Android / 华为：</strong> <em>设置 → 应用 → {browser} → 权限</em> → 允许相机和麦克风。',
+        linux: '<strong>Linux：</strong> 检查 PipeWire / xdg-desktop-portal 权限。'
+      },
+      faq: [
+        { cat: '🔐 隐私与信任', q: '为什么 SeWWWeS.NET 需要摄像头和麦克风权限？', a: 'SeCall 和 SeChat 100% 采用点对点加密通信（WebRTC 256-Bit DTLS-SRTP），无中心服务器。浏览器会保护您的隐私，直到您点击“允许”。' },
+        { cat: '🌐 Chrome / Edge / Brave', q: '不小心点了“阻止”，如何重新允许？', a: '点击地址栏左侧的锁图标，将摄像头和麦克风改为“允许”，然后刷新页面。' },
+        { cat: '🛡️ 杀毒软件', q: '已允许权限但摄像头黑屏？', a: '请检查杀毒软件的“摄像头保护”功能，并将浏览器加入信任列表。' },
+        { cat: '🍎 Apple Safari / iPhone / Mac', q: 'iPhone/Mac 上没有画面？', a: '在 Safari 中点击“aA”→ 网站设置 → 允许，并检查 iPhone 设置 → Safari。' },
+        { cat: '💻 其他软件占用', q: '提示“设备正在使用中”？', a: '请完全退出 Zoom、Teams、OBS 等软件后重试。' },
+        { cat: '🏛️ NomoApp 与浏览器', q: '必须安装 NomoApp 才能用 SeCall 吗？', a: '不需要！SeCall 和 SeChat 可直接在任何标准浏览器中使用。' }
+      ]
+    },
+
+    jp: {
+      tab_help: '🛠️ 6. ヘルプ & FAQ',
+      guard_label: '🛡️ SeSPCL チェック:',
+      guard_btn_req: '🎤📷 今すぐ許可 & テスト',
+      guard_btn_faq: '🛠️ アシスタント & FAQ',
+      help_title: '🛠️ SeSPCL 技術アシスタント & FAQ',
+      help_sub: '自動システム検出 • ワンクリック許可 • ステップバイステップ案内',
+      btn_recheck: '🔄 再チェック',
+      diag_sys_title: '🖥️ 1. 検出されたシステム',
+      diag_perms_title: '🔐 2. 権限とデバイス',
+      test_title: '🚀 3. 権限を許可してライブテスト',
+      test_desc: 'プライバシー保護のため、ブラウザが自動でカメラやマイクをオンにすることはありません。緑色のボタンを押してブラウザ上部の<strong>「許可」</strong>をクリックしてください。',
+      btn_test_both: '🎤📷 マイク & カメラを許可してテスト',
+      btn_test_audio: '🎤 マイクのみテスト',
+      btn_test_notif: '🔔 着信音 & 通知テスト',
+      btn_stop_test: '⏹️ テスト終了',
+      mic_meter_label: '🎤 マイクレベル（「こんにちは SeWWWeS」と話してください）:',
+      guide_title: '🎯 4. お使いの端末向け設定ガイド',
+      faq_title: '📚 5. SeSPCL よくある質問 FAQ',
+      btn_google_help: '🔍 このシステム向けのGoogleヘルプを開く',
+      faq_search_ph: '🔍 検索: Kaspersky, Safari, iPhone, Huawei, AdBlocker, Bluetooth...',
+      btn_show_all: 'すべて表示',
+      os_label: 'OS:',
+      browser_label: 'ブラウザ / アプリ:',
+      https_label: 'HTTPS セキュリティ:',
+      https_ok: '✓ 保護されています (HTTPS)',
+      https_bad: '✕ 安全ではありません (HTTPS必須)',
+      webrtc_label: 'WebRTC P2P:',
+      webrtc_ok: '✓ 準備完了 (256-Bit DTLS-SRTP)',
+      webrtc_bad: '✕ 非対応',
+      hw_label: '検出されたハードウェア:',
+      hw_after: '許可後に表示されます',
+      mic_label: 'マイク',
+      cam_label: 'カメラ',
+      perm_granted: '許可済み ✓',
+      perm_denied: 'ブロック中 ✕',
+      perm_prompt: '許可が必要',
+      perm_unknown: '準備完了 (テスト推奨)',
+      notif_granted: '🔔 着信通知: 許可済み ✓',
+      notif_denied: '🔔 着信通知: ブロック中',
+      notif_prompt: '🔔 着信通知: 任意',
+      test_wait: '⏳ ブラウザ上部の「許可」をクリックしてください...',
+      test_no_webrtc: '✕ このブラウザは WebRTC getUserMedia に対応していません。',
+      test_ok_audio: '✅ マイクが許可されました！（カメラなし – 音声通話は利用可能です。）',
+      test_ok_both: '✅ 完了！マイクとカメラの準備が整いました！',
+      notif_ok: '🔔 着信音と通知が有効になりました！',
+      notif_tested: '🔔 着信音をテストしました。通知状態: 「{state}」',
+      notif_nosupport: '🔔 着信音をテストしました！',
+      err_blocked_note: '⚠️ 権限がブロックされています。10秒で解除する方法：',
+      err_title_audio: '⚠️ マイクへのアクセスが拒否されました',
+      err_title_video: '⚠️ カメラとマイクへのアクセスが拒否されました',
+      err_cause_lbl: '原因:',
+      err_cause_denied: 'ブラウザ ({browser}) または OS ({os}) がアクセスをブロックしています。',
+      err_cause_inuse: '他のアプリ（Zoom、Teams、OBS等）または<strong>セキュリティソフトのWebカメラ保護</strong>がカメラ/マイクを占有しています。',
+      err_fix_inuse: '<ul style="margin:0; padding-left:18px;"><li>他のビデオ通話アプリを終了してください。</li><li>ウイルス対策ソフトのカメラ保護で {browser} を許可してください。</li></ul>',
+      err_cause_notfound: 'マイクまたはカメラが見つかりません。',
+      err_fix_notfound: 'ヘッドセットやWebカメラを接続して<em>「再チェック」</em>を押してください。',
+      err_cause_sec: 'WebRTC には HTTPS 接続が必要です。',
+      err_fix_sec: '<strong>https://sewwwes.net</strong> からアクセスしてください。',
+      err_cause_other: '技術情報 ({name}): {msg}',
+      btn_go_assist: '🛠️ アシスタント & ライブテストへ',
+      btn_google_sol: '🔍 Googleで解決策を探す',
+      btn_close: '✕ 閉じる',
+      faq_no_match: '「{q}」に一致する項目はありません。',
+      faq_google_btn: '🔍 Googleで検索',
+      google_kw: 'ブラウザ マイク カメラ 許可',
+      steps: {
+        chrome: '<strong>1. {browser} の場合:</strong> アドレスバー左の<strong>鍵/設定アイコン</strong> → <strong>マイク</strong>と<strong>カメラ</strong>を<strong>許可</strong>に変更 → 再読み込み。',
+        brave: '<strong>2. Brave Shields:</strong> オレンジのライオンアイコンから WebRTC を許可してください。',
+        firefox: '<strong>1. Firefox の場合:</strong> URL横の<strong>カメラ/マイクアイコン</strong>からブロックを解除し「許可」をクリック。',
+        safari1: '<strong>1. Safari の場合:</strong> アドレスバーの<strong>「aA」</strong> → <strong>Webサイトの設定</strong> → カメラとマイクを<strong>許可</strong>。',
+        safari2: '<strong>2. iPhone / iPad:</strong> <em>設定 → Safari → カメラ / マイク</em>も確認してください。',
+        nomo: '<strong>1. NomoApp:</strong> <em>端末の設定 → アプリ → Nomo → 権限 → カメラとマイク → 許可</em>。',
+        other: '<strong>1. ブラウザ:</strong> URL左のアイコンからカメラとマイクを許可してください。',
+        win1: '<strong>Windows 10/11:</strong> <em>設定 → プライバシーとセキュリティ → マイクとカメラ</em>をオンにしてください。',
+        win2: '<strong>セキュリティソフト:</strong> Webカメラ保護の例外に {browser} を追加してください。',
+        mac: '<strong>macOS:</strong> <em>システム設定 → プライバシーとセキュリティ</em>で <strong>{browser}</strong> をオンにしてください。',
+        android: '<strong>Android / Huawei:</strong> <em>設定 → アプリ → {browser} → 権限</em>でカメラとマイクを許可。',
+        linux: '<strong>Linux:</strong> PipeWire / xdg-desktop-portal の権限を確認してください。'
+      },
+      faq: [
+        { cat: '🔐 基本とプライバシー', q: 'なぜカメラとマイクの許可が必要ですか？', a: 'SeCall と SeChat はサーバーを介さない100% P2P暗号化通信（WebRTC 256-Bit）です。許可をクリックするまでアクセスされません。' },
+        { cat: '🌐 Chrome / Edge / Brave', q: '誤って「ブロック」を押した場合は？', a: 'アドレスバー左の鍵アイコンをクリックし、カメラとマイクを「許可」にして再読み込みしてください。' },
+        { cat: '🍎 Apple Safari / iPhone / Mac', q: 'iPhone/Macで映像が出ない場合は？', a: 'Safariの「aA」→ Webサイトの設定 → 許可、および iPhoneの設定 → Safari を確認してください。' },
+        { cat: '🛡️ セキュリティソフト', q: '許可したのに画面が真っ暗です', a: 'ウイルス対策ソフトのWebカメラ保護機能でブラウザを許可リストに追加してください。' },
+        { cat: '🏛️ NomoApp vs ブラウザ', q: 'NomoApp のインストールは必須ですか？', a: 'いいえ！PCやスマホの標準ブラウザだけでそのまま通話・チャットが可能です。' }
+      ]
+    },
+
+    ar: {
+      tab_help: '🛠️ 6. المساعدة والأسئلة',
+      guard_label: '🛡️ فحص SeSPCL:',
+      guard_btn_req: '🎤📷 السماح والاختبار الآن',
+      guard_btn_faq: '🛠️ المساعد والأسئلة',
+      help_title: '🛠️ مساعد SeSPCL التقني والأسئلة الشائعة',
+      help_sub: 'كشف تلقائي للنظام • إذن بنقرة واحدة • إرشاد خطوة بخطوة للجميع',
+      btn_recheck: '🔄 إعادة الفحص',
+      diag_sys_title: '🖥️ 1. نظامك المكتشف',
+      diag_perms_title: '🔐 2. الأذونات والأجهزة',
+      test_title: '🚀 3. امنح الإذن واختبر مباشرة الآن',
+      test_desc: 'لحماية خصوصيتك، لا يمكن لأي موقع تشغيل الكاميرا أو الميكروفون سراً. اضغط على الزر الأخضر ثم اختر <strong>«السماح»</strong> في المتصفح.',
+      btn_test_both: '🎤📷 السماح واختبار الميكروفون + الكاميرا',
+      btn_test_audio: '🎤 اختبار الميكروفون فقط',
+      btn_test_notif: '🔔 اختبار الرنين والإشعارات',
+      btn_stop_test: '⏹️ إيقاف الاختبار',
+      mic_meter_label: '🎤 مستوى الميكروفون (قل «مرحباً SeWWWeS»):',
+      guide_title: '🎯 4. دليل مخصص لجهازك',
+      faq_title: '📚 5. الأسئلة الشائعة SeSPCL: الحلول',
+      btn_google_help: '🔍 فتح مساعدة Google لنظامي',
+      faq_search_ph: '🔍 ابحث عن مشكلة: Kaspersky, Safari, iPhone, Huawei, AdBlocker, Bluetooth...',
+      btn_show_all: 'عرض الكل',
+      os_label: 'نظام التشغيل:',
+      browser_label: 'المتصفح / التطبيق:',
+      https_label: 'أمان HTTPS:',
+      https_ok: '✓ محمي (HTTPS)',
+      https_bad: '✕ غير آمن (يتطلب HTTPS)',
+      webrtc_label: 'محرك WebRTC P2P:',
+      webrtc_ok: '✓ جاهز (256-Bit DTLS-SRTP)',
+      webrtc_bad: '✕ غير مدعوم',
+      hw_label: 'الأجهزة المكتشفة:',
+      hw_after: 'تظهر بعد السماح',
+      mic_label: 'الميكروفون',
+      cam_label: 'الكاميرا',
+      perm_granted: 'مسموح ✓',
+      perm_denied: 'محظور ✕',
+      perm_prompt: 'مطلوب إذن',
+      perm_unknown: 'جاهز (ينصح بالاختبار)',
+      notif_granted: '🔔 التنبيهات: مسموحة ✓',
+      notif_denied: '🔔 التنبيهات: محظورة',
+      notif_prompt: '🔔 التنبيهات: اختيارية',
+      test_wait: '⏳ يرجى الضغط على «السماح» أعلى المتصفح الآن...',
+      test_no_webrtc: '✕ المتصفح لا يدعم WebRTC getUserMedia.',
+      test_ok_audio: '✅ تم السماح للميكروفون! (لا توجد كاميرا – المكالمات الصوتية تعمل.)',
+      test_ok_both: '✅ ممتاز! الميكروفون والكاميرا جاهزان لـ SeCall و SeChat!',
+      notif_ok: '🔔 تم تفعيل الرنين والإشعارات!',
+      notif_tested: '🔔 تم اختبار الرنين. حالة الإشعارات: «{state}».',
+      notif_nosupport: '🔔 تم اختبار الرنين!',
+      err_blocked_note: '⚠️ هناك إذن محظور حالياً في المتصفح. طريقة إلغاء الحظر في 10 ثوانٍ:',
+      err_title_audio: '⚠️ تم منع الوصول إلى الميكروفون',
+      err_title_video: '⚠️ تم منع الوصول إلى الكاميرا والميكروفون',
+      err_cause_lbl: 'السبب:',
+      err_cause_denied: 'قام المتصفح ({browser}) أو النظام ({os}) بحظر الإذن.',
+      err_cause_inuse: 'تطبيق آخر (Zoom, Teams, WhatsApp, OBS) أو <strong>حماية الكاميرا في مضاد الفيروسات</strong> يستخدم الجهاز.',
+      err_fix_inuse: '<ul style="margin:0; padding-left:18px;"><li>أغلق تطبيقات الفيديو الأخرى.</li><li>اسمح لـ {browser} في إعدادات حماية الكاميرا بمضاد الفيروسات.</li></ul>',
+      err_cause_notfound: 'لم يتم العثور على ميكروفون أو كاميرا.',
+      err_fix_notfound: 'قم بتوصيل السماعة/الكاميرا واضغط على <em>«إعادة الفحص»</em>.',
+      err_cause_sec: 'يتطلب WebRTC اتصال HTTPS مشفر.',
+      err_fix_sec: 'افتح دائماً <strong>https://sewwwes.net</strong>.',
+      err_cause_other: 'ملاحظة تقنية ({name}): {msg}',
+      btn_go_assist: '🛠️ الذهاب للمساعد والاختبار المباشر',
+      btn_google_sol: '🔍 البحث في Google',
+      btn_close: '✕ إغلاق',
+      faq_no_match: 'لا توجد نتائج لـ «{q}».',
+      faq_google_btn: '🔍 ابحث في Google',
+      google_kw: 'السماح بالميكروفون والكاميرا في المتصفح',
+      steps: {
+        chrome: '<strong>1. في {browser}:</strong> اضغط على <strong>أيقونة القفل/الإعدادات</strong> بجانب <em>sewwwes.net</em> ← اختر <strong>السماح</strong> للميكروفون والكاميرا ← أعد تحميل الصفحة.',
+        brave: '<strong>2. Brave Shields:</strong> اضغط على أيقونة الأسد البرتقالية واسمح بـ WebRTC.',
+        firefox: '<strong>1. في Firefox:</strong> اضغط على أيقونة الكاميرا/الميكروفون بجانب الرابط وأزل الحظر.',
+        safari1: '<strong>1. في Safari:</strong> اضغط على <strong>«aA»</strong> ← <strong>إعدادات الموقع</strong> ← السماح للكاميرا والميكروفون.',
+        safari2: '<strong>2. iPhone / iPad:</strong> تحقق من <em>الإعدادات ← Safari ← الكاميرا والميكروفون</em>.',
+        nomo: '<strong>1. في NomoApp:</strong> <em>إعدادات الهاتف ← التطبيقات ← Nomo ← الأذونات ← الكاميرا والميكروفون ← السماح</em>.',
+        other: '<strong>1. في المتصفح:</strong> اضغط على القفل بجانب الرابط واسمح بالكاميرا والميكروفون.',
+        win1: '<strong>Windows 10/11:</strong> <em>الإعدادات ← الخصوصية والأمان ← الميكروفون والكاميرا</em>.',
+        win2: '<strong>مضاد الفيروسات:</strong> أضف {browser} و <em>sewwwes.net</em> إلى استثناءات حماية الكاميرا.',
+        mac: '<strong>macOS:</strong> <em>إعدادات النظام ← الخصوصية والأمان</em> ← فعّل <strong>{browser}</strong>.',
+        android: '<strong>Android / Huawei:</strong> <em>الإعدادات ← التطبيقات ← {browser} ← الأذونات</em>.',
+        linux: '<strong>Linux:</strong> تحقق من أذونات PipeWire / xdg-desktop-portal.'
+      },
+      faq: [
+        { cat: '🔐 الخصوصية', q: 'لماذا يطلب SeWWWeS.NET الكاميرا والميكروفون؟', a: 'يعمل SeCall و SeChat بتقنية P2P (WebRTC 256-Bit) بدون خوادم مركزية. يحمي المتصفح خصوصيتك حتى تضغط «السماح».' },
+        { cat: '🌐 Chrome / Edge / Brave', q: 'ضغطت «حظر» بالخطأ، كيف أسمح مجدداً؟', a: 'اضغط على القفل بجانب sewwwes.net، غيّر الكاميرا والميكروفون إلى «السماح» وأعد تحميل الصفحة.' },
+        { cat: '🛡️ مضاد الفيروسات', q: 'الإذن مسموح لكن الكاميرا سوداء؟', a: 'أضف المتصفح إلى استثناءات حماية الكاميرا في برنامج الحماية (Kaspersky / Bitdefender / Norton).' },
+        { cat: '🏛️ NomoApp مقابل المتصفح', q: 'هل يجب تثبيت NomoApp؟', a: 'لا! يعمل SeCall و SeChat مباشرة في أي متصفح قياسي.' }
+      ]
+    },
+
+    hi: {
+      tab_help: '🛠️ 6. सहायता व FAQ',
+      guard_label: '🛡️ SeSPCL जांच:',
+      guard_btn_req: '🎤📷 अनुमति दें और जांचें',
+      guard_btn_faq: '🛠️ सहायक व FAQ',
+      help_title: '🛠️ SeSPCL तकनीकी सहायक व ज्ञान FAQ',
+      help_sub: 'स्वतः सिस्टम पहचान • 1-क्लिक अनुमति • चरण-दर-चरण मार्गदर्शन',
+      btn_recheck: '🔄 पुनः जांचें',
+      diag_sys_title: '🖥️ 1. आपका सिस्टम',
+      diag_perms_title: '🔐 2. अनुमतियाँ और डिवाइस',
+      test_title: '🚀 3. अनुमति दें और लाइव टेस्ट करें',
+      test_desc: 'आपकी गोपनीयता के लिए कोई भी वेबसाइट चुपके से कैमरा या माइक चालू नहीं कर सकती। हरे बटन पर क्लिक करें और ब्राउज़र में <strong>“Allow”</strong> दबाएँ।',
+      btn_test_both: '🎤📷 माइक और कैमरा टेस्ट करें',
+      btn_test_audio: '🎤 केवल माइक टेस्ट करें',
+      btn_test_notif: '🔔 रिंगटोन व सूचना टेस्ट करें',
+      btn_stop_test: '⏹️ टेस्ट रोकें',
+      mic_meter_label: '🎤 माइक स्तर (बोलें “नमस्ते SeWWWeS”):',
+      guide_title: '🎯 4. आपके डिवाइस के लिए विशेष गाइड',
+      faq_title: '📚 5. SeSPCL FAQ: समस्या पहचानें व हल करें',
+      btn_google_help: '🔍 मेरे सिस्टम के लिए Google सहायता खोलें',
+      faq_search_ph: '🔍 समस्या खोजें: Kaspersky, Safari, iPhone, Huawei, AdBlocker, Bluetooth...',
+      btn_show_all: 'सभी दिखाएँ',
+      os_label: 'ऑपरेटिंग सिस्टम:',
+      browser_label: 'ब्राउज़र / ऐप:',
+      https_label: 'HTTPS सुरक्षा:',
+      https_ok: '✓ सुरक्षित (HTTPS)',
+      https_bad: '✕ असुरक्षित (HTTPS आवश्यक)',
+      webrtc_label: 'WebRTC P2P:',
+      webrtc_ok: '✓ तैयार (256-Bit DTLS-SRTP)',
+      webrtc_bad: '✕ समर्थित नहीं',
+      hw_label: 'हार्डवेयर:',
+      hw_after: 'अनुमति के बाद दिखेगा',
+      mic_label: 'माइक्रोफ़ोन',
+      cam_label: 'कैमरा',
+      perm_granted: 'अनुमति प्राप्त ✓',
+      perm_denied: 'ब्लॉक ✕',
+      perm_prompt: 'अनुमति आवश्यक',
+      perm_unknown: 'तैयार (टेस्ट करें)',
+      notif_granted: '🔔 सूचनाएँ: चालू ✓',
+      notif_denied: '🔔 सूचनाएँ: बंद',
+      notif_prompt: '🔔 सूचनाएँ: वैकल्पिक',
+      test_wait: '⏳ कृपया ब्राउज़र में ऊपर “Allow” पर क्लिक करें...',
+      test_no_webrtc: '✕ यह ब्राउज़र WebRTC का समर्थन नहीं करता।',
+      test_ok_audio: '✅ माइक चालू! (कैमरा नहीं मिला – वॉइस कॉल काम करेगी।)',
+      test_ok_both: '✅ बहुत बढ़िया! माइक और कैमरा SeCall के लिए तैयार हैं!',
+      notif_ok: '🔔 रिंगटोन और सूचनाएँ चालू हो गईं!',
+      notif_tested: '🔔 रिंगटोन टेस्ट हुई। स्थिति: “{state}”।',
+      notif_nosupport: '🔔 रिंगटोन टेस्ट हुई!',
+      err_blocked_note: '⚠️ ब्राउज़र में अनुमति ब्लॉक है। 10 सेकंड में ऐसे खोलें:',
+      err_title_audio: '⚠️ माइक्रोफ़ोन एक्सेस रोका गया',
+      err_title_video: '⚠️ कैमरा और माइक एक्सेस रोका गया',
+      err_cause_lbl: 'कारण:',
+      err_cause_denied: 'ब्राउज़र ({browser}) या सिस्टम ({os}) ने अनुमति ब्लॉक की है।',
+      err_cause_inuse: 'कोई अन्य ऐप (Zoom, Teams, WhatsApp, OBS) या <strong>एंटीवायरस वेबकैम सुरक्षा</strong> डिवाइस का उपयोग कर रही है।',
+      err_fix_inuse: '<ul style="margin:0; padding-left:18px;"><li>अन्य वीडियो/कॉल ऐप्स बंद करें।</li><li>एंटीवायरस में {browser} को अनुमति दें।</li></ul>',
+      err_cause_notfound: 'कोई माइक या कैमरा नहीं मिला।',
+      err_fix_notfound: 'हेडसेट/वेबकैम जोड़ें और <em>“पुनः जांचें”</em> दबाएँ।',
+      err_cause_sec: 'WebRTC के लिए HTTPS आवश्यक है।',
+      err_fix_sec: 'हमेशा <strong>https://sewwwes.net</strong> खोलें।',
+      err_cause_other: 'तकनीकी त्रुटि ({name}): {msg}',
+      btn_go_assist: '🛠️ सहायक और लाइव टेस्ट खोलें',
+      btn_google_sol: '🔍 Google पर खोजें',
+      btn_close: '✕ बंद करें',
+      faq_no_match: '“{q}” के लिए कोई परिणाम नहीं।',
+      faq_google_btn: '🔍 Google पर खोजें',
+      google_kw: 'allow microphone camera permission browser',
+      steps: {
+        chrome: '<strong>1. {browser} में:</strong> URL के बाईं ओर <strong>लॉक/सेटिंग आइकन</strong> पर क्लिक करें → कैमरा और माइक को <strong>Allow</strong> करें → पेज रीलोड करें।',
+        brave: '<strong>2. Brave Shields:</strong> नारंगी शेर आइकन से WebRTC अनुमति दें।',
+        firefox: '<strong>1. Firefox में:</strong> URL के पास कैमरा/माइक आइकन से ब्लॉक हटाएँ।',
+        safari1: '<strong>1. Safari में:</strong> “aA” → Website Settings → कैमरा व माइक Allow करें।',
+        safari2: '<strong>2. iPhone / iPad:</strong> <em>Settings → Safari → Camera &amp; Microphone</em> जांचें।',
+        nomo: '<strong>1. NomoApp में:</strong> <em>Settings → Apps → Nomo → Permissions → Camera &amp; Mic → Allow</em>।',
+        other: '<strong>1. ब्राउज़र में:</strong> URL के पास लॉक आइकन से कैमरा व माइक Allow करें।',
+        win1: '<strong>Windows 10/11:</strong> <em>Settings → Privacy → Microphone &amp; Camera</em> चालू करें।',
+        win2: '<strong>एंटीवायरस:</strong> Webcam Protection में {browser} को अनुमति दें।',
+        mac: '<strong>macOS:</strong> <em>System Settings → Privacy → Camera &amp; Mic</em> में <strong>{browser}</strong> चालू करें।',
+        android: '<strong>Android / Huawei:</strong> <em>Settings → Apps → {browser} → Permissions</em>।',
+        linux: '<strong>Linux:</strong> PipeWire / xdg-desktop-portal अनुमतियाँ जांचें।'
+      },
+      faq: [
+        { cat: '🔐 गोपनीयता', q: 'SeWWWeS.NET कैमरा और माइक क्यों पूछता है?', a: 'SeCall और SeChat बिना सर्वर के 100% P2P (WebRTC 256-Bit) पर चलते हैं। जब तक आप Allow नहीं करते, ब्राउज़र इन्हें बंद रखता है।' },
+        { cat: '🌐 Chrome / Edge / Brave', q: 'गलती से Block हो गया, वापस कैसे चालू करें?', a: 'एड्रेस बार में बाईं ओर लॉक आइकन दबाएँ और कैमरा/माइक को Allow करें।' },
+        { cat: '🏛️ NomoApp बनाम ब्राउज़र', q: 'क्या SeCall के लिए NomoApp ज़रूरी है?', a: 'नहीं! यह किसी भी सामान्य ब्राउज़र में सीधे चलता है।' }
+      ]
+    },
+
+    it: {
+      tab_help: '🛠️ 6. Aiuto & FAQ',
+      guard_label: '🛡️ Controllo SeSPCL:',
+      guard_btn_req: '🎤📷 Consenti e testa',
+      guard_btn_faq: '🛠️ Assistente & FAQ',
+      help_title: '🛠️ ASSISTENTE TECNICO SeSPCL & FAQ',
+      help_sub: 'Rilevamento automatico • Permesso in 1 clic • Guida passo-passo',
+      btn_recheck: '🔄 Ricontrolla',
+      diag_sys_title: '🖥️ 1. SISTEMA RILEVATO',
+      diag_perms_title: '🔐 2. PERMESSI E DISPOSITIVI',
+      test_title: '🚀 3. CONSENTI E TESTA DAL VIVO',
+      test_desc: 'Per la tua privacy, nessun sito può attivare fotocamera o microfono di nascosto. Clicca sul pulsante verde e conferma <strong>“Consenti”</strong> nel browser.',
+      btn_test_both: '🎤📷 Consenti e testa Mic + Cam',
+      btn_test_audio: '🎤 Testa solo microfono',
+      btn_test_notif: '🔔 Testa suoneria e notifiche',
+      btn_stop_test: '⏹️ Ferma test',
+      mic_meter_label: '🎤 Livello microfono (di’ “Ciao SeWWWeS”):',
+      guide_title: '🎯 4. GUIDA SU MISURA PER IL TUO DISPOSITIVO',
+      faq_title: '📚 5. FAQ SeSPCL: SOLUZIONI RAPIDE',
+      btn_google_help: '🔍 Apri aiuto Google per il mio sistema',
+      faq_search_ph: '🔍 Cerca problema: Kaspersky, Safari, iPhone, Huawei, AdBlocker, Bluetooth...',
+      btn_show_all: 'Mostra tutto',
+      os_label: 'Sistema:',
+      browser_label: 'Browser / App:',
+      https_label: 'Sicurezza HTTPS:',
+      https_ok: '✓ Protetto (HTTPS)',
+      https_bad: '✕ Non sicuro (Serve HTTPS)',
+      webrtc_label: 'Motore WebRTC P2P:',
+      webrtc_ok: '✓ Pronto (256-Bit DTLS-SRTP)',
+      webrtc_bad: '✕ Non supportato',
+      hw_label: 'Hardware rilevato:',
+      hw_after: 'Visibile dopo il permesso',
+      mic_label: 'Microfono',
+      cam_label: 'Fotocamera',
+      perm_granted: 'Consentito ✓',
+      perm_denied: 'Bloccato ✕',
+      perm_prompt: 'Permesso richiesto',
+      perm_unknown: 'Pronto (Test consigliato)',
+      notif_granted: '🔔 Avvisi: Consentiti ✓',
+      notif_denied: '🔔 Avvisi: Bloccati',
+      notif_prompt: '🔔 Avvisi: Opzionali',
+      test_wait: '⏳ Clicca su “Consenti” in alto nel browser...',
+      test_no_webrtc: '✕ Il browser non supporta WebRTC getUserMedia.',
+      test_ok_audio: '✅ Microfono consentito! (Nessuna fotocamera – chiamate vocali attive.)',
+      test_ok_both: '✅ Ottimo! Microfono e fotocamera pronti per SeCall & SeChat!',
+      notif_ok: '🔔 Suoneria e notifiche attivate!',
+      notif_tested: '🔔 Suoneria testata. Stato notifiche: “{state}”.',
+      notif_nosupport: '🔔 Suoneria testata!',
+      err_blocked_note: '⚠️ Almeno un permesso è bloccato. Ecco come sbloccarlo in 10 secondi:',
+      err_title_audio: '⚠️ Accesso al microfono impedito',
+      err_title_video: '⚠️ Accesso a fotocamera e microfono impedito',
+      err_cause_lbl: 'Causa:',
+      err_cause_denied: 'Il browser ({browser}) o il sistema ({os}) ha bloccato il permesso.',
+      err_cause_inuse: 'Un’altra app (Zoom, Teams, WhatsApp, OBS) o un <strong>antivirus (protezione webcam)</strong> sta occupando il dispositivo.',
+      err_fix_inuse: '<ul style="margin:0; padding-left:18px;"><li>Chiudi altre app video (Teams, Zoom, WhatsApp, OBS).</li><li>Consenti {browser} nella protezione webcam dell’antivirus.</li></ul>',
+      err_cause_notfound: 'Nessun microfono o fotocamera trovati.',
+      err_fix_notfound: 'Collega cuffie/webcam e clicca <em>“Ricontrolla”</em>.',
+      err_cause_sec: 'WebRTC richiede HTTPS.',
+      err_fix_sec: 'Apri sempre <strong>https://sewwwes.net</strong>.',
+      err_cause_other: 'Nota tecnica ({name}): {msg}',
+      btn_go_assist: '🛠️ Vai all’Assistente & Test',
+      btn_google_sol: '🔍 Cerca su Google',
+      btn_close: '✕ Chiudi',
+      faq_no_match: 'Nessun risultato per “{q}”.',
+      faq_google_btn: '🔍 Cerca su Google',
+      google_kw: 'consentire microfono fotocamera browser',
+      steps: {
+        chrome: '<strong>1. In {browser}:</strong> Clicca sull’<strong>icona lucchetto/impostazioni</strong> vicino a <em>sewwwes.net</em> → imposta <strong>Microfono</strong> e <strong>Fotocamera</strong> su <strong>Consenti</strong> → ricarica.',
+        brave: '<strong>2. Brave Shields:</strong> Clicca sul leone arancione e consenti WebRTC.',
+        firefox: '<strong>1. In Firefox:</strong> Clicca sull’icona fotocamera/microfono vicino all’URL e rimuovi il blocco.',
+        safari1: '<strong>1. In Safari:</strong> Tocca <strong>“aA”</strong> → <strong>Impostazioni sito web</strong> → Consenti.',
+        safari2: '<strong>2. iPhone / iPad:</strong> Controlla <em>Impostazioni → Safari → Fotocamera e Microfono</em>.',
+        nomo: '<strong>1. In NomoApp:</strong> <em>Impostazioni → App → Nomo → Autorizzazioni → Fotocamera e Microfono → Consenti</em>.',
+        other: '<strong>1. Nel browser:</strong> Clicca sul lucchetto vicino all’URL e consenti Fotocamera e Microfono.',
+        win1: '<strong>Windows 10/11:</strong> <em>Impostazioni → Privacy e sicurezza → Microfono e Fotocamera</em>.',
+        win2: '<strong>Antivirus:</strong> Aggiungi {browser} alle eccezioni di Protezione Webcam.',
+        mac: '<strong>macOS:</strong> <em>Impostazioni di Sistema → Privacy e sicurezza</em> → attiva <strong>{browser}</strong>.',
+        android: '<strong>Android / Huawei:</strong> <em>Impostazioni → App → {browser} → Autorizzazioni</em>.',
+        linux: '<strong>Linux:</strong> Controlla i permessi PipeWire / xdg-desktop-portal.'
+      },
+      faq: [
+        { cat: '🔐 Privacy', q: 'Perché SeWWWeS.NET chiede fotocamera e microfono?', a: 'SeCall e SeChat funzionano 100% P2P (WebRTC 256-Bit) senza server. Il browser protegge i tuoi dispositivi finché non premi “Consenti”.' },
+        { cat: '🌐 Chrome / Edge / Brave', q: 'Ho premuto “Blocca” per errore, come sblocco?', a: 'Clicca sul lucchetto a sinistra di sewwwes.net, imposta Consenti e ricarica la pagina.' },
+        { cat: '🛡️ Antivirus', q: 'Permesso attivo ma schermo nero?', a: 'Aggiungi il browser alle eccezioni “Protezione Webcam” del tuo antivirus.' },
+        { cat: '🏛️ NomoApp vs Browser', q: 'Devo installare NomoApp?', a: 'No! SeCall e SeChat funzionano direttamente in qualsiasi browser standard.' }
+      ]
+    },
+
+    pt: {
+      tab_help: '🛠️ 6. Ajuda & FAQ',
+      guard_label: '🛡️ Verificação SeSPCL:',
+      guard_btn_req: '🎤📷 Permitir e testar',
+      guard_btn_faq: '🛠️ Assistente & FAQ',
+      help_title: '🛠️ ASSISTENTE TÉCNICO SeSPCL & FAQ',
+      help_sub: 'Detecção automática • Permissão em 1 clique • Guia passo a passo',
+      btn_recheck: '🔄 Verificar novamente',
+      diag_sys_title: '🖥️ 1. SISTEMA DETECTADO',
+      diag_perms_title: '🔐 2. PERMISSÕES E DISPOSITIVOS',
+      test_title: '🚀 3. PERMITIR E TESTAR AO VIVO',
+      test_desc: 'Por privacidade, nenhum site pode ligar sua câmera ou microfone sem permissão. Clique no botão verde e confirme <strong>“Permitir”</strong> no navegador.',
+      btn_test_both: '🎤📷 Permitir e testar Mic + Câmera',
+      btn_test_audio: '🎤 Testar só o microfone',
+      btn_test_notif: '🔔 Testar toque e notificações',
+      btn_stop_test: '⏹️ Parar teste',
+      mic_meter_label: '🎤 Nível do microfone (diga “Olá SeWWWeS”):',
+      guide_title: '🎯 4. GUIA PERSONALIZADO PARA SEU DISPOSITIVO',
+      faq_title: '📚 5. FAQ SeSPCL: RESOLVA VOCÊ MESMO',
+      btn_google_help: '🔍 Abrir ajuda do Google para meu sistema',
+      faq_search_ph: '🔍 Buscar problema: Kaspersky, Safari, iPhone, Huawei, AdBlocker, Bluetooth...',
+      btn_show_all: 'Mostrar tudo',
+      os_label: 'Sistema:',
+      browser_label: 'Navegador / App:',
+      https_label: 'Segurança HTTPS:',
+      https_ok: '✓ Protegido (HTTPS)',
+      https_bad: '✕ Inseguro (Requer HTTPS)',
+      webrtc_label: 'Motor WebRTC P2P:',
+      webrtc_ok: '✓ Pronto (256-Bit DTLS-SRTP)',
+      webrtc_bad: '✕ Não suportado',
+      hw_label: 'Hardware:',
+      hw_after: 'Visível após permissão',
+      mic_label: 'Microfone',
+      cam_label: 'Câmera',
+      perm_granted: 'Permitido ✓',
+      perm_denied: 'Bloqueado ✕',
+      perm_prompt: 'Requer permissão',
+      perm_unknown: 'Pronto (Teste)',
+      notif_granted: '🔔 Alertas: Permitidos ✓',
+      notif_denied: '🔔 Alertas: Bloqueados',
+      notif_prompt: '🔔 Alertas: Opcional',
+      test_wait: '⏳ Clique em “Permitir” no topo do navegador...',
+      test_no_webrtc: '✕ Navegador não suporta WebRTC getUserMedia.',
+      test_ok_audio: '✅ Microfone permitido! (Sem câmera – chamadas de voz funcionam.)',
+      test_ok_both: '✅ Excelente! Microfone e câmera prontos para SeCall e SeChat!',
+      notif_ok: '🔔 Toque e notificações ativados!',
+      notif_tested: '🔔 Toque testado. Notificações: “{state}”.',
+      notif_nosupport: '🔔 Toque testado!',
+      err_blocked_note: '⚠️ Pelo menos uma permissão está bloqueada. Como liberar em 10 segundos:',
+      err_title_audio: '⚠️ Acesso ao microfone bloqueado',
+      err_title_video: '⚠️ Acesso à câmera e microfone bloqueado',
+      err_cause_lbl: 'Causa:',
+      err_cause_denied: 'Seu navegador ({browser}) ou sistema ({os}) bloqueou o acesso.',
+      err_cause_inuse: 'Outro app (Zoom, Teams, WhatsApp, OBS) ou <strong>antivírus (proteção de webcam)</strong> está usando o dispositivo.',
+      err_fix_inuse: '<ul style="margin:0; padding-left:18px;"><li>Feche outros apps de vídeo.</li><li>Libere o {browser} na proteção de webcam do antivírus.</li></ul>',
+      err_cause_notfound: 'Nenhum microfone ou câmera encontrado.',
+      err_fix_notfound: 'Conecte seu headset/webcam e clique em <em>“Verificar novamente”</em>.',
+      err_cause_sec: 'WebRTC requer conexão HTTPS.',
+      err_fix_sec: 'Acesse sempre via <strong>https://sewwwes.net</strong>.',
+      err_cause_other: 'Nota técnica ({name}): {msg}',
+      btn_go_assist: '🛠️ Ir para Assistente e Teste',
+      btn_google_sol: '🔍 Buscar no Google',
+      btn_close: '✕ Fechar',
+      faq_no_match: 'Nenhum resultado para “{q}”.',
+      faq_google_btn: '🔍 Buscar no Google',
+      google_kw: 'permitir microfone camera navegador',
+      steps: {
+        chrome: '<strong>1. No {browser}:</strong> Clique no <strong>cadeado/ajustes</strong> ao lado de <em>sewwwes.net</em> → defina <strong>Microfone</strong> e <strong>Câmera</strong> como <strong>Permitir</strong> → recarregue.',
+        brave: '<strong>2. Brave Shields:</strong> Clique no leão laranja e permita WebRTC.',
+        firefox: '<strong>1. No Firefox:</strong> Clique no ícone de câmera/microfone junto à URL e remova o bloqueio.',
+        safari1: '<strong>1. No Safari:</strong> Toque em <strong>“aA”</strong> → <strong>Ajustes do Site</strong> → Permitir.',
+        safari2: '<strong>2. iPhone / iPad:</strong> Verifique <em>Ajustes → Safari → Câmera e Microfone</em>.',
+        nomo: '<strong>1. No NomoApp:</strong> <em>Configurações → Apps → Nomo → Permissões → Câmera e Microfone → Permitir</em>.',
+        other: '<strong>1. No navegador:</strong> Clique no cadeado junto à URL e permita Câmera e Microfone.',
+        win1: '<strong>Windows 10/11:</strong> <em>Configurações → Privacidade → Microfone e Câmera</em>.',
+        win2: '<strong>Antivírus:</strong> Adicione {browser} às exceções de Proteção de Webcam.',
+        mac: '<strong>macOS:</strong> <em>Ajustes do Sistema → Privacidade</em> → ative <strong>{browser}</strong>.',
+        android: '<strong>Android / Huawei:</strong> <em>Configurações → Apps → {browser} → Permissões</em>.',
+        linux: '<strong>Linux:</strong> Verifique permissões PipeWire / xdg-desktop-portal.'
+      },
+      faq: [
+        { cat: '🔐 Privacidade', q: 'Por que o SeWWWeS.NET pede câmera e microfone?', a: 'SeCall e SeChat funcionam 100% P2P (WebRTC 256-Bit) sem servidores. O navegador protege sua privacidade até você clicar em “Permitir”.' },
+        { cat: '🌐 Chrome / Edge / Brave', q: 'Cliquei em “Bloquear” por engano, como liberar?', a: 'Clique no cadeado à esquerda de sewwwes.net, selecione Permitir e recarregue.' },
+        { cat: '🛡️ Antivírus', q: 'Permitido, mas câmera preta?', a: 'Adicione seu navegador às exceções de “Proteção de Webcam” do antivírus.' },
+        { cat: '🏛️ NomoApp vs Navegador', q: 'Preciso instalar o NomoApp?', a: 'Não! Funciona diretamente em qualquer navegador padrão.' }
+      ]
+    },
+
+    tr: {
+      tab_help: '🛠️ 6. Yardım & SSS',
+      guard_label: '🛡️ SeSPCL Kontrol:',
+      guard_btn_req: '🎤📷 İzin Ver & Test Et',
+      guard_btn_faq: '🛠️ Asistan & SSS',
+      help_title: '🛠️ SeSPCL TEKNİK ASİSTAN & BİLGİ SSS',
+      help_sub: 'Otomatik Sistem Algılama • Tek Tıkla İzin • Adım Adım Rehber',
+      btn_recheck: '🔄 Yeniden Tara',
+      diag_sys_title: '🖥️ 1. ALGILANAN SİSTEMİNİZ',
+      diag_perms_title: '🔐 2. İZİNLER VE CİHAZLAR',
+      test_title: '🚀 3. İZİN VER VE CANLI TEST ET',
+      test_desc: 'Gizliliğiniz için hiçbir site kamera veya mikrofonu gizlice açamaz. Yeşil düğmeye tıklayın ve tarayıcıda <strong>“İzin Ver”</strong> seçeneğini onaylayın.',
+      btn_test_both: '🎤📷 Mikrofon & Kamerayı Test Et',
+      btn_test_audio: '🎤 Sadece Mikrofonu Test Et',
+      btn_test_notif: '🔔 Zil Sesi & Bildirim Testi',
+      btn_stop_test: '⏹️ Testi Durdur',
+      mic_meter_label: '🎤 Mikrofon Seviyesi (“Merhaba SeWWWeS” deyin):',
+      guide_title: '🎯 4. CİHAZINIZA ÖZEL İZİN REHBERİ',
+      faq_title: '📚 5. SeSPCL SSS: SORUNLARI ÇÖZÜN',
+      btn_google_help: '🔍 Sistemim için Google Yardımı Aç',
+      faq_search_ph: '🔍 Sorun ara: Kaspersky, Safari, iPhone, Huawei, AdBlocker, Bluetooth...',
+      btn_show_all: 'Tümünü Göster',
+      os_label: 'İşletim Sistemi:',
+      browser_label: 'Tarayıcı / Uygulama:',
+      https_label: 'HTTPS Güvenliği:',
+      https_ok: '✓ Korumalı (HTTPS)',
+      https_bad: '✕ Güvensiz (HTTPS gerekli)',
+      webrtc_label: 'WebRTC P2P:',
+      webrtc_ok: '✓ Hazır (256-Bit DTLS-SRTP)',
+      webrtc_bad: '✕ Desteklenmiyor',
+      hw_label: 'Algılanan Donanım:',
+      hw_after: 'İzinden sonra görünür',
+      mic_label: 'Mikrofon',
+      cam_label: 'Kamera',
+      perm_granted: 'İzin Verildi ✓',
+      perm_denied: 'Engellendi ✕',
+      perm_prompt: 'İzin Gerekli',
+      perm_unknown: 'Hazır (Test önerilir)',
+      notif_granted: '🔔 Bildirimler: İzinli ✓',
+      notif_denied: '🔔 Bildirimler: Engelli',
+      notif_prompt: '🔔 Bildirimler: İsteğe bağlı',
+      test_wait: '⏳ Lütfen tarayıcının üst kısmında “İzin Ver”e tıklayın...',
+      test_no_webrtc: '✕ Tarayıcı WebRTC getUserMedia desteklemiyor.',
+      test_ok_audio: '✅ Mikrofon izinli! (Kamera yok – sesli arama çalışır.)',
+      test_ok_both: '✅ Harika! Mikrofon ve kamera SeCall & SeChat için hazır!',
+      notif_ok: '🔔 Zil sesi ve bildirimler etkinleştirildi!',
+      notif_tested: '🔔 Zil sesi test edildi. Bildirim durumu: “{state}”.',
+      notif_nosupport: '🔔 Zil sesi test edildi!',
+      err_blocked_note: '⚠️ Tarayıcıda en az bir izin engellenmiş. 10 saniyede nasıl açılır:',
+      err_title_audio: '⚠️ Mikrofon erişimi engellendi',
+      err_title_video: '⚠️ Kamera ve mikrofon erişimi engellendi',
+      err_cause_lbl: 'Neden:',
+      err_cause_denied: 'Tarayıcınız ({browser}) veya sisteminiz ({os}) izni engelledi.',
+      err_cause_inuse: 'Başka bir uygulama (Zoom, Teams, WhatsApp, OBS) veya <strong>antivirüs web kamerası koruması</strong> cihazı kullanıyor.',
+      err_fix_inuse: '<ul style="margin:0; padding-left:18px;"><li>Diğer görüntülü arama uygulamalarını kapatın.</li><li>Antivirüs web kamerası korumasında {browser} tarayıcısına izin verin.</li></ul>',
+      err_cause_notfound: 'Mikrofon veya kamera bulunamadı.',
+      err_fix_notfound: 'Kulaklık/kamera bağlayın ve <em>“Yeniden Tara”</em>ya basın.',
+      err_cause_sec: 'WebRTC şifreli HTTPS bağlantısı gerektirir.',
+      err_fix_sec: 'Her zaman <strong>https://sewwwes.net</strong> kullanın.',
+      err_cause_other: 'Teknik not ({name}): {msg}',
+      btn_go_assist: '🛠️ Asistana ve Canlı Teste Git',
+      btn_google_sol: '🔍 Google’da Ara',
+      btn_close: '✕ Kapat',
+      faq_no_match: '“{q}” için sonuç bulunamadı.',
+      faq_google_btn: '🔍 Google’da Ara',
+      google_kw: 'tarayıcı mikrofon kamera izni verme',
+      steps: {
+        chrome: '<strong>1. {browser} içinde:</strong> Adres çubuğundaki <strong>kilit/ayar simgesine</strong> tıklayın → Mikrofon ve Kamerayı <strong>İzin Ver</strong> yapın → sayfayı yenileyin.',
+        brave: '<strong>2. Brave Shields:</strong> Turuncu aslan simgesinden WebRTC’ye izin verin.',
+        firefox: '<strong>1. Firefox’ta:</strong> URL yanındaki kamera/mikrofon simgesinden engeli kaldırın.',
+        safari1: '<strong>1. Safari’de:</strong> <strong>“aA”</strong> → <strong>Web Sitesi Ayarları</strong> → İzin Ver.',
+        safari2: '<strong>2. iPhone / iPad:</strong> <em>Ayarlar → Safari → Kamera ve Mikrofon</em> kontrol edin.',
+        nomo: '<strong>1. NomoApp’te:</strong> <em>Ayarlar → Uygulamalar → Nomo → İzinler → Kamera ve Mikrofon → İzin Ver</em>.',
+        other: '<strong>1. Tarayıcıda:</strong> URL yanındaki kilit simgesinden izin verin.',
+        win1: '<strong>Windows 10/11:</strong> <em>Ayarlar → Gizlilik → Mikrofon ve Kamera</em>.',
+        win2: '<strong>Antivirüs:</strong> Web kamerası koruma istisnalarına {browser} ekleyin.',
+        mac: '<strong>macOS:</strong> <em>Sistem Ayarları → Gizlilik</em> → <strong>{browser}</strong> açın.',
+        android: '<strong>Android / Huawei:</strong> <em>Ayarlar → Uygulamalar → {browser} → İzinler</em>.',
+        linux: '<strong>Linux:</strong> PipeWire / xdg-desktop-portal izinlerini kontrol edin.'
+      },
+      faq: [
+        { cat: '🔐 Gizlilik', q: 'SeWWWeS.NET neden kamera ve mikrofon istiyor?', a: 'SeCall ve SeChat sunucusuz %100 P2P (WebRTC 256-Bit) çalışır. Siz “İzin Ver” diyene kadar tarayıcı erişimi engeller.' },
+        { cat: '🌐 Chrome / Edge / Brave', q: 'Yanlışlıkla “Engelle”ye bastım, nasıl açarım?', a: 'sewwwes.net yanındaki kilit simgesine tıklayıp İzin Ver’i seçin ve sayfayı yenileyin.' },
+        { cat: '🛡️ Antivirüs', q: 'İzin verdim ama kamera siyah?', a: 'Antivirüsünüzdeki “Web Kamerası Koruması” modülünde tarayıcınıza izin verin.' },
+        { cat: '🏛️ NomoApp vs Tarayıcı', q: 'NomoApp kurmak zorunda mıyım?', a: 'Hayır! Herhangi bir standart tarayıcıda doğrudan çalışır.' }
+      ]
+    }
+  };
+
+  function tr(key, vars) {
+    var lang = getActiveLang();
+    var dict = SESPCL_I18N[lang] || SESPCL_I18N.en;
+    var val = (dict[key] !== undefined) ? dict[key] : (SESPCL_I18N.en[key] !== undefined ? SESPCL_I18N.en[key] : key);
+    if (vars && typeof val === 'string') {
+      Object.keys(vars).forEach(function(k) {
+        val = val.split('{' + k + '}').join(vars[k]);
+      });
+    }
+    return val;
+  }
+
+  function trStep(stepKey, vars) {
+    var lang = getActiveLang();
+    var dict = SESPCL_I18N[lang] || SESPCL_I18N.en;
+    var steps = dict.steps || SESPCL_I18N.en.steps;
+    var val = steps[stepKey] || SESPCL_I18N.en.steps[stepKey] || '';
+    if (vars) {
+      Object.keys(vars).forEach(function(k) {
+        val = val.split('{' + k + '}').join(vars[k]);
+      });
+    }
+    return val;
+  }
+
+  window.sespclApplyLanguage = function() {
+    var lang = getActiveLang();
+    var dict = SESPCL_I18N[lang] || SESPCL_I18N.en;
+    var helpView = document.getElementById('sesid-book-tab-view-help');
+    if (helpView) helpView.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    var guardBar = document.getElementById('sespcl-seict-guard-bar');
+    if (guardBar) guardBar.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+    var textMap = {
+      'btn-tab-seict-help': dict.tab_help,
+      'sespcl-guard-label': dict.guard_label,
+      'sespcl-guard-btn-req': dict.guard_btn_req,
+      'sespcl-guard-btn-faq': dict.guard_btn_faq,
+      'sespcl-help-title': dict.help_title,
+      'sespcl-help-sub': dict.help_sub,
+      'sespcl-btn-recheck': dict.btn_recheck,
+      'sespcl-diag-sys-title': dict.diag_sys_title,
+      'sespcl-diag-perms-title': dict.diag_perms_title,
+      'sespcl-test-title': dict.test_title,
+      'sespcl-btn-test-both': dict.btn_test_both,
+      'sespcl-btn-test-audio': dict.btn_test_audio,
+      'sespcl-btn-test-notif': dict.btn_test_notif,
+      'sespcl-btn-stop-test': dict.btn_stop_test,
+      'sespcl-mic-meter-label': dict.mic_meter_label,
+      'sespcl-guide-title': dict.guide_title,
+      'sespcl-faq-title': dict.faq_title,
+      'sespcl-btn-google-help': dict.btn_google_help,
+      'sespcl-btn-faq-all': dict.btn_show_all
+    };
+    Object.keys(textMap).forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el && textMap[id]) el.innerText = textMap[id];
+    });
+    var descEl = document.getElementById('sespcl-test-desc');
+    if (descEl && dict.test_desc) descEl.innerHTML = dict.test_desc;
+    var searchEl = document.getElementById('sespcl-faq-search');
+    if (searchEl && dict.faq_search_ph) searchEl.placeholder = dict.faq_search_ph;
+
+    if (typeof window.sespclRefreshDiagnostics === 'function') {
+      window.sespclRefreshDiagnostics();
+    }
+    if (typeof window.sespclRenderFaqList === 'function') {
+      var curQ = searchEl ? searchEl.value : '';
+      window.sespclRenderFaqList(curQ);
+    }
+  };
+
+  window.detectSeIctEnvironment = function() {
+    var ua = navigator.userAgent || '';
+    var p = navigator.platform || '';
+
+    var os = 'Desktop / Mobile';
+    var osKey = 'other';
+    if (/HarmonyOS|HMSCore|HUAWEI/i.test(ua)) {
+      os = 'Huawei / HarmonyOS';
+      osKey = 'huawei';
+    } else if (/Android/i.test(ua)) {
+      os = 'Android';
+      osKey = 'android';
+    } else if (/iPhone|iPad|iPod/i.test(ua) || (p === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+      os = 'iOS / iPadOS (Apple)';
+      osKey = 'ios';
+    } else if (/Windows NT/i.test(ua)) {
+      os = 'Windows 10 / 11';
+      osKey = 'windows';
+    } else if (/Mac OS X|Macintosh/i.test(ua)) {
+      os = 'macOS (Apple Mac)';
+      osKey = 'macos';
+    } else if (/Linux/i.test(ua)) {
+      os = 'Linux / Desktop';
+      osKey = 'linux';
+    }
+
+    var browser = 'Standard Browser';
+    var browserKey = 'other';
+    var isNomo = (typeof window.isRealNomoApp === 'function' && window.isRealNomoApp()) || /Nomo/i.test(ua);
+    if (isNomo) {
+      browser = 'NomoApp (WebOn)';
+      browserKey = 'nomo';
+    } else if (/MetaMaskMobile/i.test(ua)) {
+      browser = 'MetaMask Browser';
+      browserKey = 'metamask';
+    } else if (/Brave/i.test(ua) || (navigator.brave && typeof navigator.brave.isBrave === 'function')) {
+      browser = 'Brave Browser';
+      browserKey = 'brave';
+    } else if (/Edg\//i.test(ua)) {
+      browser = 'Microsoft Edge';
+      browserKey = 'edge';
+    } else if (/OPR\/|Opera/i.test(ua)) {
+      browser = 'Opera Browser';
+      browserKey = 'opera';
+    } else if (/SamsungBrowser/i.test(ua)) {
+      browser = 'Samsung Internet';
+      browserKey = 'samsung';
+    } else if (/Firefox|FxiOS/i.test(ua)) {
+      browser = 'Mozilla Firefox';
+      browserKey = 'firefox';
+    } else if (/CriOS|Chrome/i.test(ua)) {
+      browser = 'Google Chrome';
+      browserKey = 'chrome';
+    } else if (/Safari/i.test(ua)) {
+      browser = 'Apple Safari';
+      browserKey = 'safari';
+    }
+
+    return {
+      os: os,
+      osKey: osKey,
+      browser: browser,
+      browserKey: browserKey,
+      isSecure: !!window.isSecureContext,
+      hasMediaDevices: !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia),
+      hasWebRTC: !!(window.RTCPeerConnection || window.webkitRTCPeerConnection),
+      isMobile: /android|ios|huawei/.test(osKey)
+    };
+  };
+
+  async function querySinglePermission(name) {
+    if (!navigator.permissions || typeof navigator.permissions.query !== 'function') return 'unknown';
+    try {
+      var res = await navigator.permissions.query({ name: name });
+      return res && res.state ? res.state : 'unknown';
+    } catch (e) {
+      return 'unknown';
+    }
+  }
+
+  function formatPermBadge(label, icon, state) {
+    if (state === 'granted') {
+      return { text: icon + ' ' + label + ': ' + tr('perm_granted'), bg: 'rgba(0,255,102,0.16)', border: '#00FF66', color: '#00FF66' };
+    }
+    if (state === 'denied') {
+      return { text: icon + ' ' + label + ': ' + tr('perm_denied'), bg: 'rgba(255,51,51,0.18)', border: '#FF4444', color: '#FF6666' };
+    }
+    if (state === 'prompt') {
+      return { text: icon + ' ' + label + ': ' + tr('perm_prompt'), bg: 'rgba(255,215,0,0.14)', border: '#FFD700', color: '#FFD700' };
+    }
+    return { text: icon + ' ' + label + ': ' + tr('perm_unknown'), bg: 'rgba(0,191,255,0.14)', border: '#00BFFF', color: '#88DFFF' };
+  }
+
+  function applyBadgeStyle(el, info) {
+    if (!el) return;
+    el.innerText = info.text;
+    el.style.background = info.bg;
+    el.style.borderColor = info.border;
+    el.style.color = info.color;
+  }
+
+  function buildTailoredGuideHtml(env, micState, camState) {
+    var steps = [];
+    var alertNote = '';
+
+    if (micState === 'denied' || camState === 'denied') {
+      alertNote = '<div style="background:rgba(255,51,51,0.16); border:1px solid #FF4444; border-radius:8px; padding:8px 10px; margin-bottom:10px; color:#FF8888; font-weight:bold;">' + tr('err_blocked_note') + '</div>';
+    }
+
+    if (env.browserKey === 'chrome' || env.browserKey === 'edge' || env.browserKey === 'brave' || env.browserKey === 'opera') {
+      steps.push(trStep('chrome', { browser: env.browser }));
+      if (env.browserKey === 'brave') steps.push(trStep('brave'));
+    } else if (env.browserKey === 'firefox') {
+      steps.push(trStep('firefox'));
+    } else if (env.browserKey === 'safari' || env.osKey === 'ios') {
+      steps.push(trStep('safari1'));
+      steps.push(trStep('safari2'));
+    } else if (env.browserKey === 'nomo') {
+      steps.push(trStep('nomo'));
+    } else {
+      steps.push(trStep('other'));
+    }
+
+    if (env.osKey === 'windows') {
+      steps.push(trStep('win1'));
+      steps.push(trStep('win2', { browser: env.browser }));
+    } else if (env.osKey === 'macos') {
+      steps.push(trStep('mac', { browser: env.browser }));
+    } else if (env.osKey === 'android' || env.osKey === 'huawei') {
+      steps.push(trStep('android', { browser: env.browser }));
+    } else if (env.osKey === 'linux') {
+      steps.push(trStep('linux'));
+    }
+
+    return alertNote + '<ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:6px;"><li>' + steps.join('</li><li>') + '</li></ul>';
+  }
+
+  window.sespclRefreshDiagnostics = async function() {
+    var env = window.detectSeIctEnvironment();
+    var micState = await querySinglePermission('microphone');
+    var camState = await querySinglePermission('camera');
+
+    var envBadge = document.getElementById('sespcl-badge-env');
+    if (envBadge) envBadge.innerText = '🖥️ ' + env.os + ' • ' + env.browser;
+
+    applyBadgeStyle(document.getElementById('sespcl-badge-mic'), formatPermBadge(tr('mic_label'), '🎤', micState));
+    applyBadgeStyle(document.getElementById('sespcl-badge-cam'), formatPermBadge(tr('cam_label'), '📷', camState));
+
+    var diagEnvEl = document.getElementById('sespcl-diag-os-browser');
+    if (diagEnvEl) {
+      diagEnvEl.innerHTML =
+        '<div><strong>' + tr('os_label') + '</strong> <span style="color:#FFD700;">' + env.os + '</span></div>' +
+        '<div><strong>' + tr('browser_label') + '</strong> <span style="color:#00FF66;">' + env.browser + '</span></div>' +
+        '<div><strong>' + tr('https_label') + '</strong> ' + (env.isSecure ? '<span style="color:#00FF66;">' + tr('https_ok') + '</span>' : '<span style="color:#FF6666;">' + tr('https_bad') + '</span>') + '</div>' +
+        '<div><strong>' + tr('webrtc_label') + '</strong> ' + (env.hasWebRTC ? '<span style="color:#00FF66;">' + tr('webrtc_ok') + '</span>' : '<span style="color:#FF6666;">' + tr('webrtc_bad') + '</span>') + '</div>';
+    }
+
+    var hwSummary = '';
+    if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
+      try {
+        var devs = await navigator.mediaDevices.enumerateDevices();
+        var mics = devs.filter(function(d){ return d.kind === 'audioinput'; }).length;
+        var cams = devs.filter(function(d){ return d.kind === 'videoinput'; }).length;
+        var spks = devs.filter(function(d){ return d.kind === 'audiooutput'; }).length;
+        hwSummary = '<div><strong>' + tr('hw_label') + '</strong> 🎤 ' + mics + ' • 📷 ' + cams + ' • 🔊 ' + spks + '</div>';
+      } catch (e) {
+        hwSummary = '<div><strong>' + tr('hw_label') + '</strong> ' + tr('hw_after') + '</div>';
+      }
+    }
+
+    var diagPermsEl = document.getElementById('sespcl-diag-perms');
+    if (diagPermsEl) {
+      var micInfo = formatPermBadge(tr('mic_label'), '🎤', micState);
+      var camInfo = formatPermBadge(tr('cam_label'), '📷', camState);
+      var notifState = (typeof Notification !== 'undefined') ? Notification.permission : 'unsupported';
+      var notifText = notifState === 'granted' ? tr('notif_granted') : (notifState === 'denied' ? tr('notif_denied') : tr('notif_prompt'));
+      diagPermsEl.innerHTML =
+        '<div style="color:' + micInfo.color + '; font-weight:bold;">' + micInfo.text + '</div>' +
+        '<div style="color:' + camInfo.color + '; font-weight:bold;">' + camInfo.text + '</div>' +
+        '<div style="color:#88DFFF;">' + notifText + '</div>' +
+        hwSummary;
+    }
+
+    var guideEl = document.getElementById('sespcl-tailored-guide-content');
+    if (guideEl) guideEl.innerHTML = buildTailoredGuideHtml(env, micState, camState);
+  };
+
+  window.sespclExplainMediaError = function(err, kind) {
+    var env = window.detectSeIctEnvironment();
+    var name = (err && err.name) ? err.name : 'UnknownError';
+    var title = (kind === 'audio') ? tr('err_title_audio') : tr('err_title_video');
+    var cause = '';
+    var fix = '';
+
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+      cause = tr('err_cause_denied', { browser: env.browser, os: env.os });
+      fix = buildTailoredGuideHtml(env, 'denied', 'denied');
+    } else if (name === 'NotReadableError' || name === 'TrackStartError' || name === 'AbortError') {
+      cause = tr('err_cause_inuse');
+      fix = tr('err_fix_inuse', { browser: env.browser });
+    } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+      cause = tr('err_cause_notfound');
+      fix = tr('err_fix_notfound');
+    } else if (name === 'SecurityError') {
+      cause = tr('err_cause_sec');
+      fix = tr('err_fix_sec');
+    } else {
+      cause = tr('err_cause_other', { name: name, msg: (err && err.message ? err.message : '') });
+      fix = buildTailoredGuideHtml(env, 'unknown', 'unknown');
+    }
+
+    var alertEl = document.getElementById('sespcl-inline-mentor-alert');
+    if (alertEl) {
+      alertEl.style.display = 'block';
+      alertEl.innerHTML =
+        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">' +
+          '<strong style="color:#FFD700; font-size:0.82rem;">' + title + '</strong>' +
+          '<button type="button" onclick="document.getElementById(\'sespcl-inline-mentor-alert\').style.display=\'none\'" style="background:none; border:1px solid #888; color:#CCC; border-radius:6px; padding:2px 8px; cursor:pointer; font-size:0.68rem;">' + tr('btn_close') + '</button>' +
+        '</div>' +
+        '<div style="color:#FFD2A6; font-size:0.74rem; margin-bottom:8px;"><strong>' + tr('err_cause_lbl') + '</strong> ' + cause + '</div>' +
+        '<div style="color:#E8F4FF; font-size:0.72rem; line-height:1.5;">' + fix + '</div>' +
+        '<div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">' +
+          '<button type="button" onclick="switchSeSidBookTab(\'help\')" style="background:linear-gradient(135deg,#FFD700,#D4AF37); color:#000; border:none; border-radius:8px; padding:6px 12px; font-size:0.72rem; font-weight:950; cursor:pointer;">' + tr('btn_go_assist') + '</button>' +
+          '<button type="button" onclick="sespclOpenGoogleHelp(\'' + name + '\')" style="background:rgba(0,191,255,0.18); color:#88DFFF; border:1px solid #00BFFF; border-radius:8px; padding:6px 12px; font-size:0.72rem; font-weight:bold; cursor:pointer;">' + tr('btn_google_sol') + '</button>' +
+        '</div>';
+    }
+    return { title: title, cause: cause, name: name };
+  };
+
+  window.sespclQuickRequestMedia = function() {
+    if (typeof window.switchSeSidBookTab === 'function') window.switchSeSidBookTab('help');
+    window.sespclRunLiveMediaTest('both');
+  };
+
+  window.sespclStopLiveMediaTest = function() {
+    if (window._sespclMeterRaf) { cancelAnimationFrame(window._sespclMeterRaf); window._sespclMeterRaf = null; }
+    if (window._sespclAudioCtx) { try { window._sespclAudioCtx.close(); } catch (e) {} window._sespclAudioCtx = null; }
+    if (window._sespclTestStream) {
+      try { window._sespclTestStream.getTracks().forEach(function(t) { t.stop(); }); } catch (e) {}
+      window._sespclTestStream = null;
+    }
+    var vid = document.getElementById('sespcl-test-video-preview');
+    if (vid) { vid.srcObject = null; vid.style.display = 'none'; }
+    var bar = document.getElementById('sespcl-mic-meter-bar');
+    if (bar) bar.style.width = '0%';
+    var btnStop = document.getElementById('sespcl-btn-stop-test');
+    if (btnStop) btnStop.style.display = 'none';
+  };
+
+  window.sespclRunLiveMediaTest = async function(mode) {
+    window.sespclStopLiveMediaTest();
+    var box = document.getElementById('sespcl-live-test-feedback');
+    var st = document.getElementById('sespcl-live-test-status');
+    var vid = document.getElementById('sespcl-test-video-preview');
+    var bar = document.getElementById('sespcl-mic-meter-bar');
+    var btnStop = document.getElementById('sespcl-btn-stop-test');
+    if (box) box.style.display = 'block';
+    if (st) { st.style.color = '#FFD700'; st.innerText = tr('test_wait'); }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      if (st) { st.style.color = '#FF6666'; st.innerText = tr('test_no_webrtc'); }
+      return;
+    }
+
+    var stream = null;
+    var usedAudioOnlyFallback = false;
+    try {
+      if (mode === 'audio') {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } else {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: true });
+        } catch (eBoth) {
+          if (eBoth && (eBoth.name === 'NotFoundError' || eBoth.name === 'DevicesNotFoundError' || eBoth.name === 'OverconstrainedError')) {
+            stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            usedAudioOnlyFallback = true;
+          } else {
+            throw eBoth;
+          }
+        }
+      }
+
+      window._sespclTestStream = stream;
+      if (btnStop) btnStop.style.display = 'inline-block';
+      var alertEl = document.getElementById('sespcl-inline-mentor-alert');
+      if (alertEl) alertEl.style.display = 'none';
+
+      if (vid && stream.getVideoTracks().length > 0) {
+        vid.srcObject = stream;
+        vid.style.display = 'block';
+        vid.play().catch(function(){});
+      }
+
+      if (st) {
+        st.style.color = '#00FF66';
+        st.innerHTML = usedAudioOnlyFallback ? tr('test_ok_audio') : tr('test_ok_both');
+      }
+
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx && stream.getAudioTracks().length > 0 && bar) {
+        var ctx = new AudioCtx();
+        window._sespclAudioCtx = ctx;
+        var src = ctx.createMediaStreamSource(stream);
+        var analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        src.connect(analyser);
+        var data = new Uint8Array(analyser.frequencyBinCount);
+        var tick = function() {
+          if (!window._sespclTestStream) return;
+          analyser.getByteFrequencyData(data);
+          var sum = 0;
+          for (var i = 0; i < data.length; i++) sum += data[i];
+          var avg = sum / data.length;
+          bar.style.width = Math.min(100, Math.round(avg * 2.4)) + '%';
+          window._sespclMeterRaf = requestAnimationFrame(tick);
+        };
+        tick();
+      }
+      window.sespclRefreshDiagnostics();
+    } catch (err) {
+      var info = window.sespclExplainMediaError(err, mode);
+      if (st) {
+        st.style.color = '#FF6666';
+        st.innerHTML = '✕ ' + info.title + ' — ' + info.cause;
+      }
+      window.sespclRefreshDiagnostics();
+    }
+  };
+
+  window.sespclTestNotificationPermission = async function() {
+    var box = document.getElementById('sespcl-live-test-feedback');
+    var st = document.getElementById('sespcl-live-test-status');
+    if (box) box.style.display = 'block';
+    if (typeof window.secallPlayRingtone === 'function') {
+      try {
+        window.secallPlayRingtone('incoming');
+        setTimeout(function() { if (typeof window.secallStopRingtone === 'function') window.secallStopRingtone(); }, 1800);
+      } catch (e) {}
+    }
+    if (typeof Notification === 'undefined') {
+      if (st) { st.style.color = '#FFD700'; st.innerText = tr('notif_nosupport'); }
+      return;
+    }
+    try {
+      var perm = await Notification.requestPermission();
+      if (st) {
+        st.style.color = perm === 'granted' ? '#00FF66' : '#FFD700';
+        st.innerText = (perm === 'granted') ? tr('notif_ok') : tr('notif_tested', { state: perm });
+      }
+      window.sespclRefreshDiagnostics();
+    } catch (e) {}
+  };
+
+  window.sespclOpenGoogleHelp = function(extraTerm) {
+    var env = window.detectSeIctEnvironment();
+    var q = env.browser + ' ' + env.os + ' ' + tr('google_kw') + ' ' + (extraTerm || '');
+    window.open('https://www.google.com/search?q=' + encodeURIComponent(q.trim()), '_blank', 'noopener,noreferrer');
+  };
+
+  window.sespclRenderFaqList = function(filterText) {
+    var container = document.getElementById('sespcl-faq-list-container');
+    if (!container) return;
+    var lang = getActiveLang();
+    var faqList = (SESPCL_I18N[lang] && SESPCL_I18N[lang].faq) ? SESPCL_I18N[lang].faq : SESPCL_I18N.en.faq;
+    var q = (filterText || '').trim().toLowerCase();
+    var items = faqList.filter(function(item) {
+      if (!q) return true;
+      return (item.cat + ' ' + item.q + ' ' + item.a).toLowerCase().indexOf(q) !== -1;
+    });
+
+    if (items.length === 0) {
+      container.innerHTML =
+        '<div style="padding:12px; color:#FFD700; font-size:0.74rem; text-align:center;">' +
+        tr('faq_no_match', { q: q.replace(/</g, '&lt;') }) + ' ' +
+        '<button type="button" onclick="sespclOpenGoogleHelp(\'' + q.replace(/'/g, '') + '\')" style="margin-left:8px; background:rgba(0,191,255,0.2); border:1px solid #00BFFF; color:#88DFFF; border-radius:6px; padding:4px 10px; cursor:pointer; font-weight:bold;">' + tr('faq_google_btn') + '</button>' +
+        '</div>';
+      return;
+    }
+
+    container.innerHTML = items.map(function(item) {
+      return (
+        '<details style="background:rgba(10,18,34,0.9); border:1px solid rgba(0,191,255,0.3); border-radius:10px; padding:9px 12px;">' +
+          '<summary style="cursor:pointer; color:#FFD700; font-size:0.75rem; font-weight:bold; list-style:none;">' +
+            '<span style="color:#00FF66; font-size:0.66rem; margin-right:6px;">[' + item.cat + ']</span>' + item.q +
+          '</summary>' +
+          '<div style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1); color:#E4F0FF; font-size:0.72rem; line-height:1.5;">' +
+            item.a +
+          '</div>' +
+        '</details>'
+      );
+    }).join('');
+  };
+
+  // Hook into setGlobalWebsiteLanguage so switching any flag updates SeSPCL Assistant immediately
+  var origSetLang = window.setGlobalWebsiteLanguage;
+  if (typeof origSetLang === 'function') {
+    window.setGlobalWebsiteLanguage = function(lang, isUserClick) {
+      var res = origSetLang.apply(this, arguments);
+      if (typeof window.sespclApplyLanguage === 'function') {
+        window.sespclApplyLanguage();
+      }
+      return res;
+    };
+  }
+
+  // Extend switchSeSidBookTab cleanly to support 'help' tab & cleanup test camera when leaving
+  var origSwitchTab = window.switchSeSidBookTab;
+  window.switchSeSidBookTab = function(tabName) {
+    if (typeof origSwitchTab === 'function') origSwitchTab(tabName);
+    var viewHelp = document.getElementById('sesid-book-tab-view-help');
+    var btnHelp = document.getElementById('btn-tab-seict-help');
+    if (viewHelp) viewHelp.style.display = (tabName === 'help') ? 'block' : 'none';
+    if (btnHelp) {
+      btnHelp.style.background = (tabName === 'help') ? 'linear-gradient(135deg, #FFD700, #D4AF37)' : 'rgba(255,215,0,0.12)';
+      btnHelp.style.color = (tabName === 'help') ? '#000' : '#FFD700';
+      btnHelp.style.boxShadow = (tabName === 'help') ? '0 0 15px rgba(255,215,0,0.5)' : '0 0 10px rgba(255,215,0,0.22)';
+    }
+    if (tabName === 'help') {
+      window.sespclApplyLanguage();
+    } else {
+      window.sespclStopLiveMediaTest();
+    }
+    if (tabName === 'call') {
+      window.sespclRefreshDiagnostics();
+    }
+  };
+
+  var origOpenModal = window.openSeSidBookModal;
+  if (typeof origOpenModal === 'function') {
+    window.openSeSidBookModal = function(initialTab, targetSid) {
+      origOpenModal(initialTab, targetSid);
+      setTimeout(function() {
+        if (typeof window.sespclApplyLanguage === 'function') window.sespclApplyLanguage();
+      }, 150);
+    };
+  }
+
+  if (navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function') {
+    var origGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    navigator.mediaDevices.getUserMedia = async function(constraints) {
+      try {
+        return await origGetUserMedia(constraints);
+      } catch (err) {
+        if (typeof window.sespclExplainMediaError === 'function') {
+          var kind = (constraints && constraints.video) ? 'video' : 'audio';
+          window.sespclExplainMediaError(err, kind);
+        }
+        throw err;
+      }
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() {
+      window.sespclApplyLanguage();
+    });
+  } else {
+    window.sespclApplyLanguage();
+  }
+})();
+</script>
+
 </body>
 </html>
