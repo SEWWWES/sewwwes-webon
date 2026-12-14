@@ -14742,7 +14742,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     <!-- TAB 1: ScanToCall DEPIN-TELEFON -->
     <div id="sesid-book-tab-view-call" style="display:block;">
-      <!-- 🛡️ SeSPCL INTELLIGENTE TECHNIK- & BERECHTIGUNGS-STATUSLEISTE (v1.3.1094) -->
+      <!-- 🛡️ SeSPCL INTELLIGENTE TECHNIK- & BERECHTIGUNGS-STATUSLEISTE (v1.3.1095) -->
       <div id="sespcl-seict-guard-bar" style="background:linear-gradient(135deg, rgba(10,18,36,0.96), rgba(4,12,24,0.98)); border:1.5px solid rgba(0,191,255,0.55); border-radius:14px; padding:10px 14px; margin-bottom:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; box-shadow:0 0 18px rgba(0,191,255,0.18); font-family:'Roboto Mono',monospace; text-align:left;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:0.72rem;">
           <span id="sespcl-guard-label" style="color:#FFD700; font-weight:950;">🛡️ SeSPCL Technik-Check:</span>
@@ -15242,7 +15242,7 @@ document.addEventListener("DOMContentLoaded", function() {
       </div>
     </div>
 
-    <!-- TAB 6: 🛡️ SeSPCL TECHNIK-ASSISTENT, BERECHTIGUNGEN & WISSENS-FAQ (v1.3.1094 MULTILINGUAL) -->
+    <!-- TAB 6: 🛡️ SeSPCL TECHNIK-ASSISTENT, BERECHTIGUNGEN & WISSENS-FAQ (v1.3.1095 MULTILINGUAL) -->
     <div id="sesid-book-tab-view-help" style="display:none; text-align:left; font-family:'Roboto Mono',monospace;">
       <div style="background:rgba(4,9,20,0.96); border:1.8px solid #FFD700; border-radius:18px; padding:16px; box-shadow:inset 0 0 28px rgba(255,215,0,0.12); margin-bottom:12px;">
         
@@ -15313,6 +15313,27 @@ document.addEventListener("DOMContentLoaded", function() {
               <video id="sespcl-test-video-preview" autoplay muted playsinline style="display:none; width:140px; height:96px; object-fit:cover; border-radius:10px; border:1.5px solid #00FF66; background:#000;"></video>
             </div>
           </div>
+
+          <!-- 🔬 v1.3.1095: EINGEKLAPPTES PROFI- & SUPPORT-MENÜ (HINTERGRUND-KLINGELTEST & AUDIO-AUSGABE) -->
+          <details id="sespcl-deep-tests-details" style="margin-top:10px; background:rgba(0,0,0,0.45); border:1px dashed rgba(0,191,255,0.45); border-radius:10px; padding:8px 12px;">
+            <summary id="sespcl-deep-tests-summary" style="cursor:pointer; color:#88DFFF; font-size:0.74rem; font-weight:bold; user-select:none;">
+              🔬 Erweiterte Tiefen-Tests (Support &amp; Profis)
+            </summary>
+            <div style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.1);">
+              <div id="sespcl-deep-tests-desc" style="color:#CCC; font-size:0.70rem; line-height:1.45; margin-bottom:8px;">
+                Prüft gezielt, ob Klingelton &amp; Benachrichtigung auch bei <strong>minimiertem Fenster / anderem Tab</strong> durchkommen sowie ob dein Lautsprecher bzw. Bluetooth-Headset Ton ausgibt.
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button type="button" id="sespcl-btn-bg-ringtone" onclick="sespclRunDelayedRingTest(5)" style="background:rgba(255,215,0,0.14); color:#FFD700; border:1px solid #FFD700; border-radius:8px; padding:7px 12px; font-size:0.72rem; font-weight:bold; cursor:pointer;">
+                  ⏱️ 5-Sek. Hintergrund-Klingeltest
+                </button>
+                <button type="button" id="sespcl-btn-speaker-test" onclick="sespclRunSpeakerToneTest()" style="background:rgba(0,191,255,0.14); color:#00E5FF; border:1px solid #00BFFF; border-radius:8px; padding:7px 12px; font-size:0.72rem; font-weight:bold; cursor:pointer;">
+                  🔊 Lautsprecher / Headset-Testton
+                </button>
+              </div>
+              <div id="sespcl-deep-tests-status" style="display:none; margin-top:8px; font-size:0.72rem; font-weight:bold; color:#00FF66;"></div>
+            </div>
+          </details>
         </div>
 
         <!-- 3. MASSGESCHNEIDERTE ANLEITUNG FÜR GENAU DEINEN BROWSER & DEIN SYSTEM -->
@@ -29402,6 +29423,14 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
       btn_test_audio: '🎤 Nur Mikrofon testen',
       btn_test_notif: '🔔 Klingelton & Benachrichtigung testen',
       btn_stop_test: '⏹️ Test beenden (Kamera aus)',
+      deep_tests_summary: '🔬 Erweiterte Tiefen-Tests (Support & Profis)',
+      deep_tests_desc: 'Prüft gezielt, ob Klingelton &amp; Benachrichtigung auch bei <strong>minimiertem Fenster / anderem Tab</strong> durchkommen sowie ob dein Lautsprecher bzw. Bluetooth-Headset Ton ausgibt.',
+      btn_bg_ringtone: '⏱️ 5-Sek. Hintergrund-Klingeltest',
+      btn_speaker_test: '🔊 Lautsprecher / Headset-Testton',
+      bg_ring_countdown: '⏳ Noch {s} Sek. – jetzt Browser minimieren oder Tab wechseln...',
+      bg_ring_fired: '🔔 Hintergrund-Klingelton &amp; Hinweis ausgelöst! Falls du ihn gehört hast, funktioniert der Hintergrund-Ruf.',
+      speaker_tone_ok: '🔊 Test-Akkord abgespielt! Wenn du den klaren Ton gehört hast, ist deine Audio-Ausgabe bereit.',
+      speaker_tone_err: '⚠️ Audio-Ausgabe konnte nicht gestartet werden: {msg}',
       mic_meter_label: '🎤 Mikrofon-Pegel (sprich kurz „Hallo SeWWWeS“):',
       guide_title: '🎯 4. MASSGESCHNEIDERTE FREIGABE-ANLEITUNG FÜR DEIN GERÄT',
       faq_title: '📚 5. SeSPCL WISSENS-FAQ: PROBLEME ERKENNEN & SELBST LÖSEN',
@@ -29500,6 +29529,14 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
       btn_test_audio: '🎤 Test Microphone Only',
       btn_test_notif: '🔔 Test Ringtone & Notifications',
       btn_stop_test: '⏹️ Stop Test (Camera Off)',
+      deep_tests_summary: '🔬 Advanced Deep Tests (Support & Pros)',
+      deep_tests_desc: 'Tests whether ringtone &amp; notifications still fire when the <strong>browser window is minimized / in another tab</strong> and verifies your speaker or Bluetooth headset output.',
+      btn_bg_ringtone: '⏱️ 5-Sec Background Ring Test',
+      btn_speaker_test: '🔊 Speaker / Headset Test Tone',
+      bg_ring_countdown: '⏳ {s}s left – minimize browser or switch tab now...',
+      bg_ring_fired: '🔔 Background ringtone &amp; alert triggered! If you heard it, background calls work on your device.',
+      speaker_tone_ok: '🔊 Test chord played! If you heard the clear tone, your audio output is ready.',
+      speaker_tone_err: '⚠️ Could not start audio output: {msg}',
       mic_meter_label: '🎤 Microphone Level (say “Hello SeWWWeS”):',
       guide_title: '🎯 4. TAILORED PERMISSION GUIDE FOR YOUR DEVICE',
       faq_title: '📚 5. SeSPCL KNOWLEDGE FAQ: DIAGNOSE & FIX IT YOURSELF',
@@ -30621,6 +30658,9 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
       'sespcl-btn-test-audio': dict.btn_test_audio,
       'sespcl-btn-test-notif': dict.btn_test_notif,
       'sespcl-btn-stop-test': dict.btn_stop_test,
+      'sespcl-deep-tests-summary': dict.deep_tests_summary || SESPCL_I18N.en.deep_tests_summary,
+      'sespcl-btn-bg-ringtone': dict.btn_bg_ringtone || SESPCL_I18N.en.btn_bg_ringtone,
+      'sespcl-btn-speaker-test': dict.btn_speaker_test || SESPCL_I18N.en.btn_speaker_test,
       'sespcl-mic-meter-label': dict.mic_meter_label,
       'sespcl-guide-title': dict.guide_title,
       'sespcl-faq-title': dict.faq_title,
@@ -30633,6 +30673,8 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
     });
     var descEl = document.getElementById('sespcl-test-desc');
     if (descEl && dict.test_desc) descEl.innerHTML = dict.test_desc;
+    var deepDescEl = document.getElementById('sespcl-deep-tests-desc');
+    if (deepDescEl) deepDescEl.innerHTML = dict.deep_tests_desc || SESPCL_I18N.en.deep_tests_desc;
     var searchEl = document.getElementById('sespcl-faq-search');
     if (searchEl && dict.faq_search_ph) searchEl.placeholder = dict.faq_search_ph;
 
@@ -30996,6 +31038,85 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
       }
       window.sespclRefreshDiagnostics();
     } catch (e) {}
+  };
+
+  window.sespclRunDelayedRingTest = function(seconds) {
+    var st = document.getElementById('sespcl-deep-tests-status');
+    var rem = parseInt(seconds || 5, 10);
+    if (window._sespclBgRingTimer) {
+      clearInterval(window._sespclBgRingTimer);
+      window._sespclBgRingTimer = null;
+    }
+    var showMsg = function(color, msg) {
+      if (st) {
+        st.style.display = 'block';
+        st.style.color = color;
+        st.innerHTML = msg;
+      }
+    };
+    showMsg('#FFD700', tr('bg_ring_countdown', { s: rem }));
+    window._sespclBgRingTimer = setInterval(function() {
+      rem -= 1;
+      if (rem > 0) {
+        showMsg('#FFD700', tr('bg_ring_countdown', { s: rem }));
+      } else {
+        clearInterval(window._sespclBgRingTimer);
+        window._sespclBgRingTimer = null;
+        if (typeof window.secallPlayRingtone === 'function') {
+          try {
+            window.secallPlayRingtone('incoming');
+            setTimeout(function() {
+              if (typeof window.secallStopRingtone === 'function') window.secallStopRingtone();
+            }, 2200);
+          } catch (e) {}
+        }
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          try {
+            new Notification('📞 SeCall Hintergrund-Test (SeWWWeS.NET)', {
+              body: 'Klingelton & Benachrichtigung im Hintergrund aktiv!',
+              icon: '/assets/images/sewwwes-logo.png',
+              tag: 'sespcl-bg-ring-test'
+            });
+          } catch (e) {}
+        }
+        showMsg('#00FF66', tr('bg_ring_fired'));
+      }
+    }, 1000);
+  };
+
+  window.sespclRunSpeakerToneTest = function() {
+    var st = document.getElementById('sespcl-deep-tests-status');
+    try {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      var ctx = new AudioCtx();
+      var freqs = [440, 554.37, 659.25];
+      var now = ctx.currentTime;
+      freqs.forEach(function(freq, idx) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.12 + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.12 + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.12);
+        osc.stop(now + idx * 0.12 + 0.6);
+      });
+      setTimeout(function() { try { ctx.close(); } catch (e) {} }, 1400);
+      if (st) {
+        st.style.display = 'block';
+        st.style.color = '#00FF66';
+        st.innerHTML = tr('speaker_tone_ok');
+      }
+    } catch (e) {
+      if (st) {
+        st.style.display = 'block';
+        st.style.color = '#FF6666';
+        st.innerHTML = tr('speaker_tone_err', { msg: (e && e.message) ? e.message : 'AudioContext error' });
+      }
+    }
   };
 
   window.sespclOpenGoogleHelp = function(extraTerm) {
