@@ -3164,9 +3164,27 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
   letter-spacing: 0.8px !important;
 }
 #crown-sedns-quick-input::placeholder {
-  color: #7DD3FC !important;
-  opacity: 0.85 !important;
+  color: #BAE6FD !important;
+  opacity: 0.94 !important;
   text-shadow: none !important;
+}
+.sespcl-omnibar-usp-ribbon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: rgba(3, 10, 24, 0.90);
+  border: 1.2px solid rgba(0, 191, 255, 0.45);
+  border-radius: 18px;
+  padding: 4px 14px;
+  margin-bottom: 7px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: clamp(0.62rem, 1.05vw, 0.72rem);
+  font-weight: 900;
+  color: #E0F2FE;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.75), 0 0 12px rgba(0, 191, 255, 0.22);
+  text-align: center;
 }
 
 /* Kristallklare Statuszeile */
@@ -5237,10 +5255,20 @@ html[dir="rtl"] .ltr-tech-value {
 
       <!-- 🌐 👑 SOUVERÄNER GOOGLE-STYLE OMNIBAR-VORSCHALTHEBEL: 3D-SATURNRING DIREKT AM ERDGLOBUS ZENTRIERT (v1.3.1071 WELTMEISTER) -->
       <div id="crown-sedns-quick-dock" class="smartearth-omnibar-dock" onmouseenter="if(window.matchMedia('(hover: hover)').matches){var el=document.getElementById('crown-sedns-quick-input');if(el&&document.activeElement!==el)el.focus();}">
+        <!-- 🛡️ SOUVERÄNE SeSPCL SUCH- & USP-LEISTE (v1.3.1097) -->
+        <div id="sespcl-omnibar-usp-ribbon" class="sespcl-omnibar-usp-ribbon">
+          <span style="color:#FFD700;">🛡️ SeSPCL • SearchProof Control Labeling</span>
+          <span style="color:#475569;">|</span>
+          <span style="color:#00FF66;">✓ 0% Phishing &amp; Quishing</span>
+          <span style="color:#475569;">•</span>
+          <span style="color:#38BDF8;">⚡ &lt; 1s On-Chain Prüfung</span>
+          <span style="color:#475569;">•</span>
+          <span style="color:#E2E8F0;">🔒 100% Serverlos &amp; Werbefrei</span>
+        </div>
         <!-- 💎 TRANSPARENTE HOLOGRAPHISCHE GLAS-OMNIBAR (ERDE SCHEINT DURCH) -->
         <div id="globe-sedns-omnibar-box" class="smartearth-omnibar-glass-pill">
           <span style="font-size:1.15rem; margin-right:8px; filter:drop-shadow(0 0 8px #00BFFF); user-select:none;">🔍 🌐</span>
-          <input type="text" id="crown-sedns-quick-input" placeholder="🎯 Ziel-SeSID / .sbt / Wallet suchen (verändert NICHT dein Konto)..." oninput="if(typeof handleUniversalOmnibarInput==='function') handleUniversalOmnibarInput(this.value);" onkeydown="if(event.key==='Enter') executeUniversalOmnibarAction();" onclick="if(typeof onCrownOmnibarClicked==='function') onCrownOmnibarClicked(event);" style="flex:1; background:transparent; border:none; color:#00FF66; font-family:'Roboto Mono',monospace; font-size:clamp(0.75rem, 1.3vw, 0.92rem); font-weight:900; outline:none; letter-spacing:0.6px; text-shadow:none; min-width:0;">
+          <input type="text" id="crown-sedns-quick-input" placeholder="🔍 Alles suchen, prüfen &amp; koppeln (Web, Name.sbt, SeSID, 0x... – schützt dein Konto)..." oninput="if(typeof handleUniversalOmnibarInput==='function') handleUniversalOmnibarInput(this.value);" onkeydown="if(event.key==='Enter') executeUniversalOmnibarAction();" onclick="if(typeof onCrownOmnibarClicked==='function') onCrownOmnibarClicked(event);" style="flex:1; background:transparent; border:none; color:#00FF66; font-family:'Roboto Mono',monospace; font-size:clamp(0.75rem, 1.3vw, 0.92rem); font-weight:900; outline:none; letter-spacing:0.6px; text-shadow:none; min-width:0;">
           <!-- ⛶ SOUVERÄNE VOLLANSICHT (AUFGEHENDES EINGABEFENSTER) -->
           <button type="button" id="btn-omnibar-expand" onclick="openSespclMobileSpotlightModal(event)" title="⛶ Vollansicht / Aufgehendes Eingabefenster öffnen" style="background:rgba(0,191,255,0.18); border:1.2px solid #00BFFF; color:#00E5FF; border-radius:50%; width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-size:0.95rem; margin:0 2px; transition:all 0.22s ease; box-shadow:0 0 10px rgba(0,191,255,0.3); flex-shrink:0;">
             <span id="omnibar-expand-icon">⛶</span>
@@ -5254,8 +5282,8 @@ html[dir="rtl"] .ltr-tech-value {
             <span id="omnibar-scan-icon">📸</span>
           </button>
           <button type="button" id="btn-omnibar-action-main" class="omnibar-action-btn" onclick="executeUniversalOmnibarAction()" style="background:linear-gradient(135deg, #FFD700 0%, #00FF66 100%); color:#000; border:none; border-radius:22px; padding:6px 16px; font-weight:950; font-size:clamp(0.70rem, 1.1vw, 0.82rem); font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 18px rgba(0,255,102,0.55); transition:transform 0.18s, box-shadow 0.18s; white-space:nowrap; margin-left:4px;" onmouseover="this.style.transform='scale(1.04)'; this.style.boxShadow='0 0 26px rgba(0,255,102,0.85)';" onmouseout="this.style.transform='scale(1.0)'; this.style.boxShadow='0 0 18px rgba(0,255,102,0.55)';">
-            <span class="omnibar-action-btn-text-full">🔍 1. PRÜFEN (SeSPCL)</span>
-            <span class="omnibar-action-btn-text-short">🔍 1. PRÜFEN</span>
+            <span class="omnibar-action-btn-text-full">🔍 SUCHEN &amp; PRÜFEN</span>
+            <span class="omnibar-action-btn-text-short">🔍 SUCHEN</span>
             <span class="omnibar-action-btn-text-tiny">🔍</span>
           </button>
         </div>
@@ -5263,17 +5291,17 @@ html[dir="rtl"] .ltr-tech-value {
 <!-- 🌟 DYNAMISCH AUSFAHRENDE SeSPCL BEGLEIT-LEISTE (HOVER / FOCUS BLOOM) -->
         <div id="smartearth-omnibar-drawer" class="smartearth-omnibar-drawer">
           <div style="width:100%; text-align:center; margin-bottom:6px; font-size:clamp(0.64rem, 1.1vw, 0.74rem); color:#88DFFF; font-family:'Roboto Mono',monospace; font-weight:900; letter-spacing:0.4px;">
-            <span>🎯 ZIEL-RADAR (verändert NICHT dein Konto):</span>
+            <span>🛡️ SeSPCL • SearchProof Control Labeling:</span>
             <span style="color:#00FF66;">• 10-Digit SeSID</span>
             <span style="color:#555;">|</span>
             <span style="color:#FFD700;">• .SBT Domain</span>
             <span style="color:#555;">|</span>
             <span style="color:#00BFFF;">• 0x-Wallet</span>
             <span style="color:#555;">|</span>
-            <span style="color:#FFF;">• Begriff &amp; Google/Lens</span>
+            <span style="color:#FFF;">• Web-Suche &amp; Kamera-Scan (Zero-Phishing)</span>
           </div>
-          <button type="button" onclick="executeUniversalOmnibarAction()" style="background:linear-gradient(135deg, rgba(0,255,102,0.30), rgba(0,179,89,0.35)); border:1.5px solid #00FF66; color:#00FF66; padding:5px 12px; border-radius:18px; font-weight:950; font-size:0.72rem; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(0,255,102,0.35); transition:transform 0.18s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1.0)'" title="Schritt 1: Prüfen (SeSPCL Radar) ➔ Schritt 2: Weiterverwenden">
-            🔍 1. PRÜFEN (SeSPCL)
+          <button type="button" onclick="executeUniversalOmnibarAction()" style="background:linear-gradient(135deg, rgba(0,255,102,0.30), rgba(0,179,89,0.35)); border:1.5px solid #00FF66; color:#00FF66; padding:5px 12px; border-radius:18px; font-weight:950; font-size:0.72rem; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(0,255,102,0.35); transition:transform 0.18s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1.0)'" title="Schritt 1: Suchen &amp; Prüfen (SeSPCL Radar) ➔ Schritt 2: Weiterverwenden">
+            🔍 SUCHEN &amp; PRÜFEN
           </button>
           <!-- 👑 SeLogin • ScanToLogin Sovereign Master Button -->
           <button type="button" id="btn-hdr-scantologin" class="sewwwes-start-pulse" onclick="openScanToLoginModal()" style="background:linear-gradient(135deg, rgba(255,215,0,0.25), rgba(212,175,55,0.45)); border:1.5px solid #FFD700; color:#FFD700; border-radius:18px; padding:5px 12px; font-size:0.72rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(255,215,0,0.35); display:inline-flex; align-items:center; gap:4px; transition:transform 0.18s;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1.0)'" title="🔑 Mein Konto (Sender): Identität &amp; Wallet per SeLogin • ScanToLogin verbinden">
@@ -10099,38 +10127,55 @@ async function sendEvmContractCall(toAddress, calldata, gasLimitHex, assetSymbol
     if (typeof sysLog === "function") sysLog("Stage 2 (MetaMask Web3): Sende Transaktion an ZENIQ Smart Chain...");
     if (typeof ensureZSCMetaMask === "function") await ensureZSCMetaMask();
 
-    try {
-      let accs = await window.ethereum.request({ method: "eth_accounts" });
-      if (!accs || accs.length === 0) {
-        if (typeof sysLog === "function") sysLog("⚡ MetaMask Autorisierung erforderlich: Fordere Konto-Freigabe (eth_requestAccounts) an...");
-        accs = await window.ethereum.request({ method: "eth_requestAccounts" });
+    const resolveValidFrom = async (forcePrompt) => {
+      let resolved = null;
+      try {
+        let accs = await window.ethereum.request({ method: forcePrompt ? "eth_requestAccounts" : "eth_accounts" });
+        if ((!accs || accs.length === 0) && !forcePrompt) {
+          if (typeof sysLog === "function") sysLog("⚡ MetaMask Autorisierung erforderlich: Fordere Konto-Freigabe (eth_requestAccounts) an...");
+          accs = await window.ethereum.request({ method: "eth_requestAccounts" });
+        }
+        if (accs && accs.length > 0 && typeof accs[0] === "string") {
+          resolved = accs[0].trim().toLowerCase();
+        }
+      } catch(eAcc) {
+        if (typeof sysLog === "function") sysLog("Notice (MetaMask Account Request): " + (eAcc.message || eAcc));
       }
-      if (accs && accs.length > 0) {
-        activeFrom = String(accs[0]).trim().toLowerCase();
-        window.userAddress = activeFrom;
-        window.currentActiveWalletAddress = activeFrom;
-      } else if (window.ethereum.selectedAddress) {
-        activeFrom = String(window.ethereum.selectedAddress).trim().toLowerCase();
+      if (!resolved) {
+        const fallbackCandidates = [
+          window.ethereum.selectedAddress,
+          (typeof userAddress !== "undefined" ? userAddress : null),
+          window.userAddress,
+          window.currentActiveWalletAddress
+        ];
+        for (let i = 0; i < fallbackCandidates.length; i++) {
+          const cand = fallbackCandidates[i];
+          if (typeof cand === "string" && /^0x[a-fA-F0-9]{40}$/.test(cand.trim())) {
+            resolved = cand.trim().toLowerCase();
+            break;
+          }
+        }
       }
-    } catch(eAcc){
-      if (typeof sysLog === "function") sysLog("Notice (MetaMask Account Request): " + (eAcc.message || eAcc));
+      if (resolved) {
+        window.userAddress = resolved;
+        window.currentActiveWalletAddress = resolved;
+      }
+      return resolved;
+    };
+
+    activeFrom = await resolveValidFrom(false);
+    if (!activeFrom || !/^0x[a-fA-F0-9]{40}$/.test(activeFrom)) {
+      throw new Error("Keine gültige Absender-Adresse (from) in MetaMask gefunden. Bitte Wallet neu verbinden.");
     }
 
-    if (!activeFrom) activeFrom = (window.ethereum.selectedAddress || userAddress || window.currentActiveWalletAddress || null);
-    if (activeFrom) activeFrom = String(activeFrom).trim().toLowerCase();
-
-    if (activeFrom && typeof checkGasBalanceBeforeSend === "function") await checkGasBalanceBeforeSend(activeFrom);
+    if (typeof checkGasBalanceBeforeSend === "function") await checkGasBalanceBeforeSend(activeFrom);
 
     const txParams = {
+      from: activeFrom,
       to: cleanTo,
       data: cleanData || "0x",
       value: cleanValue
     };
-    
-    // Pass activeFrom if valid, else let MetaMask apply its selected account automatically
-    if (activeFrom && activeFrom.startsWith("0x") && activeFrom.length === 42) {
-      txParams.from = activeFrom;
-    }
 
     if (cleanGasLimit) {
       txParams.gas = cleanGasLimit;
@@ -10149,60 +10194,52 @@ async function sendEvmContractCall(toAddress, calldata, gasLimitHex, assetSymbol
     } catch (txErr) {
       const errStr = String(txErr && txErr.message ? txErr.message : txErr);
       const errCode = txErr && txErr.code ? txErr.code : "";
-      
-      // Check if user genuinely clicked Reject in the MetaMask popup
+
       if (txErr && (txErr.code === 4001 || errStr.includes("User rejected") || errStr.includes("user rejected"))) {
         if (typeof sysLog === "function") sysLog("⚠️ Transaktion vom Benutzer in Wallet abgebrochen/abgelehnt.");
         return null;
       }
-      
+
       if (typeof sysLog === "function") sysLog("Notice (MetaMask EVM Call Notice): " + errStr + (errCode ? " [Code " + errCode + "]" : ""));
 
-      // ⚡ RE-AUTHORIZATION HANDSHAKE: If MetaMask throws Code 4100 or Unauthorized, retry without 'from' & prompt permissions
-      if (txErr && (txErr.code === 4100 || errStr.includes("not authorized") || errStr.includes("not been authorized") || errStr.includes("unauthorized") || errStr.includes("invalid params"))) {
-        if (typeof sysLog === "function") sysLog("⚡ MetaMask Re-Authorizing Account Access (Auto-Account & Permission Handshake)...");
+      // ⚡ RE-AUTHORIZATION HANDSHAKE (immer mit gültigem 'from' String!)
+      if (txErr && (txErr.code === 4100 || errStr.includes("not authorized") || errStr.includes("not been authorized") || errStr.includes("unauthorized") || errStr.includes("invalid params") || errStr.includes("Invalid params"))) {
+        if (typeof sysLog === "function") sysLog("⚡ MetaMask Re-Authorizing Account Access (Permission Handshake mit 'from')...");
         try {
-          // Retry without 'from' so MetaMask uses currently active account
-          const directNoFrom = {
-            to: cleanTo,
-            data: cleanData || "0x",
-            value: cleanValue
-          };
-          if (cleanGasLimit) directNoFrom.gas = cleanGasLimit;
-          let resNoFrom = await window.ethereum.request({
-            method: "eth_sendTransaction",
-            params: [directNoFrom]
+          await window.ethereum.request({
+            method: "wallet_requestPermissions",
+            params: [{ eth_accounts: {} }]
           });
-          if (resNoFrom && typeof resNoFrom === "string" && resNoFrom.startsWith("0x")) {
-            if (typeof sysLog === "function") sysLog("✅ Stage 2 MetaMask EVM Call ohne 'from' erfolgreich! TxHash: " + resNoFrom);
-            return resNoFrom;
+          const refreshedFrom = await resolveValidFrom(true);
+          if (refreshedFrom) {
+            activeFrom = refreshedFrom;
+            txParams.from = activeFrom;
           }
-        } catch(eNoFrom) {
-          try {
-            await window.ethereum.request({
-              method: "wallet_requestPermissions",
-              params: [{ eth_accounts: {} }]
-            });
-            const freshAccs = await window.ethereum.request({ method: "eth_requestAccounts" });
-            if (freshAccs && freshAccs.length > 0) {
-              txParams.from = freshAccs[0].toLowerCase();
-              let resAuth = await window.ethereum.request({
-                method: "eth_sendTransaction",
-                params: [txParams]
-              });
-              if (resAuth) return resAuth;
-            }
-          } catch(eReAuth) {
-            const eReAuthStr = String(eReAuth && eReAuth.message ? eReAuth.message : eReAuth);
-            if (typeof sysLog === "function") sysLog("Notice (Re-Auth): " + eReAuthStr);
+          let resAuth = await window.ethereum.request({
+            method: "eth_sendTransaction",
+            params: [txParams]
+          });
+          if (resAuth && typeof resAuth === "string" && resAuth.startsWith("0x")) {
+            if (typeof sysLog === "function") sysLog("✅ Stage 2 MetaMask EVM Call nach Re-Auth erfolgreich! TxHash: " + resAuth);
+            return resAuth;
           }
+        } catch(eReAuth) {
+          const eReAuthStr = String(eReAuth && eReAuth.message ? eReAuth.message : eReAuth);
+          if (eReAuth && (eReAuth.code === 4001 || eReAuthStr.includes("User rejected") || eReAuthStr.includes("user rejected"))) {
+            if (typeof sysLog === "function") sysLog("⚠️ Transaktion vom Benutzer in Wallet abgebrochen/abgelehnt.");
+            return null;
+          }
+          if (typeof sysLog === "function") sysLog("Notice (Re-Auth): " + eReAuthStr);
         }
       }
 
-      // ⚡ FAIL-PROOF FALLBACK 2: Guaranteed direct call
+      // ⚡ FALLBACK 2: Auto-Gas-Retry – aber IMMER mit gültigem 'from' String!
       try {
-        if (typeof sysLog === "function") sysLog("⚡ Sende Direkt-Aufruf an MetaMask (Auto-Account & Auto-Gas)...");
+        if (typeof sysLog === "function") sysLog("⚡ Sende Direkt-Aufruf an MetaMask (Auto-Gas mit gültigem 'from')...");
+        const refreshedFrom2 = await resolveValidFrom(false);
+        const safeFrom = refreshedFrom2 || activeFrom;
         const directParams = {
+          from: safeFrom,
           to: cleanTo,
           data: cleanData || "0x",
           value: cleanValue
@@ -10212,7 +10249,7 @@ async function sendEvmContractCall(toAddress, calldata, gasLimitHex, assetSymbol
           params: [directParams]
         });
         if (res2 && typeof res2 === "string" && res2.startsWith("0x")) {
-          if (typeof sysLog === "function") sysLog("✅ Stage 2 MetaMask EVM Call (Direct Auto-Account) erfolgreich! TxHash: " + res2);
+          if (typeof sysLog === "function") sysLog("✅ Stage 2 MetaMask EVM Call (Auto-Gas) erfolgreich! TxHash: " + res2);
           return res2;
         }
       } catch(eRetry) {
@@ -12739,184 +12776,184 @@ const GLOBAL_I18N = {
 
   const OMNIBAR_I18N_EXT = {
     de: {
-      omnibar_ph: "🎯 Ziel-SeSID / .sbt / Wallet oder Web-Suche (verändert NICHT dein Konto)...",
-      omnibar_btn_full: "🔍 1. PRÜFEN (SeSPCL)",
-      omnibar_btn_short: "🔍 1. PRÜFEN",
-      drawer_hint: "🎯 ZIEL-RADAR (verändert NICHT dein Konto):",
-      spot_title: "SeSPCL SOUVERÄNES EINGABEZENTRUM",
+      omnibar_ph: "🔍 Alles suchen, prüfen & koppeln (Web, Name.sbt, SeSID, 0x... – schützt dein Konto)...",
+      omnibar_btn_full: "🔍 SUCHEN & PRÜFEN",
+      omnibar_btn_short: "🔍 SUCHEN",
+      drawer_hint: "🛡️ SeSPCL • SearchProof Control Labeling:",
+      spot_title: "SeSPCL • SearchProof Control Labeling",
       spot_close: "✕ SCHLIESSEN",
-      spot_sub: "💡 Vollansicht: .SBT Wunschdomain, 10-Digit SeSID, 0x-Wallet oder Begriff eingeben:",
-      spot_ph: "z. B. cake.sbt, 1986532195 oder Begriff...",
-      spot_hint: "Tippe oder sprich deine SeSID, Wunschdomain oder Suchbegriff...",
-      spot_btn: "⚡ SOUVERÄN PRÜFEN & KOPPELN",
+      spot_sub: "💡 Alles suchen & prüfen: Web-Begriff, .SBT Wunschdomain, 10-Digit SeSID oder 0x-Wallet (100% Zero-Phishing):",
+      spot_ph: "🔍 Alles suchen, prüfen & koppeln (Web, Name.sbt, SeSID, 0x...)...",
+      spot_hint: "Tippe oder sprich deinen Suchbegriff, deine Wunschdomain oder SeSID...",
+      spot_btn: "🔍 SUCHEN, PRÜFEN & KOPPELN",
       soul_label: "LEBENDIGE SEELEN-UHR:",
       soul_unit: "MENSCHENSEELEN AUF ERDEN • 🪷 GOLDENE ZEIT"
     },
     th: {
-      omnibar_ph: "🎯 ค้นหา SeSID / .sbt / กระเป๋า หรือค้นหาเว็บ (ไม่เปลี่ยนบัญชีของคุณ)...",
-      omnibar_btn_full: "🔍 1. ตรวจสอบ (SeSPCL)",
-      omnibar_btn_short: "🔍 ตรวจสอบ",
-      drawer_hint: "🎯 เรดาร์เป้าหมาย (ไม่เปลี่ยนบัญชีของคุณ):",
-      spot_title: "ศูนย์ป้อนข้อมูลอธิปไตย SeSPCL",
+      omnibar_ph: "🔍 ค้นหา ตรวจสอบ และเชื่อมต่อทุกอย่าง (เว็บ, Name.sbt, SeSID, 0x...)...",
+      omnibar_btn_full: "🔍 ค้นหาและตรวจสอบ",
+      omnibar_btn_short: "🔍 ค้นหา",
+      drawer_hint: "🛡️ SeSPCL • SearchProof Control Labeling:",
+      spot_title: "SeSPCL • SearchProof Control Labeling",
       spot_close: "✕ ปิด",
-      spot_sub: "💡 มุมมองเต็ม: ป้อนโดเมน .SBT, SeSID 10 หลัก, กระเป๋า 0x หรือคำค้นหา:",
-      spot_ph: "เช่น cake.sbt, 1986532195 หรือคำค้นหา...",
-      spot_hint: "พิมพ์หรือพูด SeSID, โดเมน หรือคำค้นหาของคุณ...",
-      spot_btn: "⚡ ตรวจสอบและเชื่อมต่ออย่างอิสระ",
+      spot_sub: "💡 ค้นหาและตรวจสอบทุกอย่าง: คำค้นหาเว็บ, โดเมน .SBT, SeSID 10 หลัก หรือกระเป๋า 0x (ป้องกันฟิชชิ่ง 100%):",
+      spot_ph: "🔍 ค้นหา ตรวจสอบ และเชื่อมต่อทุกอย่าง (เว็บ, Name.sbt, SeSID, 0x...)...",
+      spot_hint: "พิมพ์หรือพูดคำค้นหา โดเมน หรือ SeSID ของคุณ...",
+      spot_btn: "🔍 ค้นหา ตรวจสอบ และเชื่อมต่อ",
       soul_label: "นาฬิกาจิตวิญญาณโลก:",
       soul_unit: "ดวงวิญญาณมนุษย์บนโลก • 🪷 ยุคทอง"
     },
     en: {
-      omnibar_ph: "🎯 Target SeSID / .sbt / Wallet or Web Search (does NOT alter your account)...",
-      omnibar_btn_full: "🔍 1. VERIFY (SeSPCL)",
-      omnibar_btn_short: "🔍 VERIFY",
-      drawer_hint: "🎯 TARGET RADAR (does NOT alter your account):",
-      spot_title: "SeSPCL SOVEREIGN INPUT CENTER",
+      omnibar_ph: "🔍 Search, verify & connect everything (Web, Name.sbt, SeSID, 0x... – protects your account)...",
+      omnibar_btn_full: "🔍 SEARCH & VERIFY",
+      omnibar_btn_short: "🔍 SEARCH",
+      drawer_hint: "🛡️ SeSPCL • SearchProof Control Labeling:",
+      spot_title: "SeSPCL • SearchProof Control Labeling",
       spot_close: "✕ CLOSE",
-      spot_sub: "💡 Full View: Enter .SBT domain, 10-digit SeSID, 0x wallet, or search term:",
-      spot_ph: "e.g. cake.sbt, 1986532195 or keyword...",
-      spot_hint: "Type or speak your SeSID, desired domain, or search term...",
-      spot_btn: "⚡ SOVEREIGN VERIFY & CONNECT",
+      spot_sub: "💡 Search & verify everything: Web query, .SBT domain, 10-digit SeSID or 0x wallet (100% Zero-Phishing):",
+      spot_ph: "🔍 Search, verify & connect everything (Web, Name.sbt, SeSID, 0x...)...",
+      spot_hint: "Type or speak your search term, desired domain, or SeSID...",
+      spot_btn: "🔍 SEARCH, VERIFY & CONNECT",
       soul_label: "LIVING SOUL CLOCK:",
       soul_unit: "HUMAN SOULS ON EARTH • 🪷 GOLDEN TIME"
     },
     es: {
-      omnibar_ph: "🎯 Buscar SeSID / .sbt / Billetera o Web (NO cambia tu cuenta)...",
-      omnibar_btn_full: "🔍 1. VERIFICAR (SeSPCL)",
-      omnibar_btn_short: "🔍 VERIFICAR",
-      drawer_hint: "🎯 RADAR DE DESTINO (NO cambia tu cuenta):",
-      spot_title: "CENTRO DE ENTRADA SOBERANO SeSPCL",
+      omnibar_ph: "🔍 Buscar, verificar y conectar todo (Web, Name.sbt, SeSID, 0x... – protege tu cuenta)...",
+      omnibar_btn_full: "🔍 BUSCAR Y VERIFICAR",
+      omnibar_btn_short: "🔍 BUSCAR",
+      drawer_hint: "🛡️ SeSPCL • SearchProof Control Labeling:",
+      spot_title: "SeSPCL • SearchProof Control Labeling",
       spot_close: "✕ CERRAR",
-      spot_sub: "💡 Vista completa: Ingresa dominio .SBT, SeSID de 10 dígitos, billetera 0x o término:",
-      spot_ph: "ej. cake.sbt, 1986532195 o término...",
-      spot_hint: "Escribe o dicta tu SeSID, dominio o búsqueda...",
-      spot_btn: "⚡ VERIFICAR Y CONECTAR",
+      spot_sub: "💡 Busca y verifica todo: término web, dominio .SBT, SeSID de 10 dígitos o billetera 0x (100% Zero-Phishing):",
+      spot_ph: "🔍 Buscar, verificar y conectar todo (Web, Name.sbt, SeSID, 0x...)...",
+      spot_hint: "Escribe o dicta tu búsqueda, dominio o SeSID...",
+      spot_btn: "🔍 BUSCAR, VERIFICAR Y CONECTAR",
       soul_label: "RELOJ DE ALMAS VIVO:",
       soul_unit: "ALMAS HUMANAS EN LA TIERRA • 🪷 ERA DORADA"
     },
     fr: {
-      omnibar_ph: "🎯 Chercher SeSID / .sbt / Portefeuille ou Web (NE modifie PAS votre compte)...",
-      omnibar_btn_full: "🔍 1. VÉRIFIER (SeSPCL)",
-      omnibar_btn_short: "🔍 VÉRIFIER",
-      drawer_hint: "🎯 RADAR CIBLE (NE modifie PAS votre compte) :",
-      spot_title: "CENTRE DE SAISIE SOUVERAIN SeSPCL",
+      omnibar_ph: "🔍 Tout rechercher, vérifier et connecter (Web, Name.sbt, SeSID, 0x... – protège votre compte)...",
+      omnibar_btn_full: "🔍 RECHERCHER & VÉRIFIER",
+      omnibar_btn_short: "🔍 CHERCHER",
+      drawer_hint: "🛡️ SeSPCL • SearchProof Control Labeling :",
+      spot_title: "SeSPCL • SearchProof Control Labeling",
       spot_close: "✕ FERMER",
-      spot_sub: "💡 Vue complète : Entrez un domaine .SBT, SeSID à 10 chiffres, adresse 0x ou mot-clé :",
-      spot_ph: "ex. cake.sbt, 1986532195 ou mot-clé...",
-      spot_hint: "Tapez ou dictez votre SeSID, domaine ou recherche...",
-      spot_btn: "⚡ VÉRIFIER & CONNECTER",
+      spot_sub: "💡 Tout rechercher et vérifier : mot-clé web, domaine .SBT, SeSID à 10 chiffres ou adresse 0x (100% Zero-Phishing) :",
+      spot_ph: "🔍 Tout rechercher, vérifier et connecter (Web, Name.sbt, SeSID, 0x...)...",
+      spot_hint: "Tapez ou dictez votre recherche, domaine ou SeSID...",
+      spot_btn: "🔍 RECHERCHER, VÉRIFIER & CONNECTER",
       soul_label: "HORLOGE DES ÂMES VIVANTE :",
       soul_unit: "ÂMES HUMAINES SUR TERRE • 🪷 ÂGE D'OR"
     },
     ru: {
-      omnibar_ph: "🎯 Поиск SeSID / .sbt / Кошелька или в сети (НЕ меняет ваш аккаунт)...",
-      omnibar_btn_full: "🔍 1. ПРОВЕРИТЬ (SeSPCL)",
-      omnibar_btn_short: "🔍 ПРОВЕРИТЬ",
-      drawer_hint: "🎯 РАДАР ЦЕЛИ (НЕ меняет ваш аккаунт):",
-      spot_title: "СУВЕРЕННЫЙ ЦЕНТР ВВОДА SeSPCL",
+      omnibar_ph: "🔍 Искать, проверять и подключать всё (Веб, Name.sbt, SeSID, 0x... – защита аккаунта)...",
+      omnibar_btn_full: "🔍 ПОИСК И ПРОВЕРКА",
+      omnibar_btn_short: "🔍 ПОИСК",
+      drawer_hint: "🛡️ SeSPCL • SearchProof Control Labeling:",
+      spot_title: "SeSPCL • SearchProof Control Labeling",
       spot_close: "✕ ЗАКРЫТЬ",
-      spot_sub: "💡 Полный вид: введите домен .SBT, 10-значный SeSID, 0x-кошелёк или запрос:",
-      spot_ph: "напр. cake.sbt, 1986532195 или запрос...",
-      spot_hint: "Введите или продиктуйте SeSID, домен или запрос...",
-      spot_btn: "⚡ ПРОВЕРИТЬ И ПОДКЛЮЧИТЬ",
+      spot_sub: "💡 Ищите и проверяйте всё: веб-запрос, домен .SBT, 10-значный SeSID или 0x-кошелёк (100% Zero-Phishing):",
+      spot_ph: "🔍 Искать, проверять и подключать всё (Веб, Name.sbt, SeSID, 0x...)...",
+      spot_hint: "Введите или продиктуйте запрос, домен или SeSID...",
+      spot_btn: "🔍 ИСКАТЬ, ПРОВЕРИТЬ И ПОДКЛЮЧИТЬ",
       soul_label: "ЖИВЫЕ ЧАСЫ ДУШ:",
       soul_unit: "ЧЕЛОВЕЧЕСКИХ ДУШ НА ЗЕМЛЕ • 🪷 ЗОЛОТОЕ ВРЕМЯ"
     },
     zh: {
-      omnibar_ph: "🎯 搜索目标 SeSID / .sbt / 钱包或网页（不会更改您的账户）...",
-      omnibar_btn_full: "🔍 1. 验证 (SeSPCL)",
-      omnibar_btn_short: "🔍 验证",
-      drawer_hint: "🎯 目标雷达（不会更改您的账户）：",
-      spot_title: "SeSPCL 主权输入中心",
+      omnibar_ph: "🔍 搜索、验证并连接一切（网页、Name.sbt、SeSID、0x... – 保护您的账户）...",
+      omnibar_btn_full: "🔍 搜索与验证",
+      omnibar_btn_short: "🔍 搜索",
+      drawer_hint: "🛡️ SeSPCL • SearchProof Control Labeling：",
+      spot_title: "SeSPCL • SearchProof Control Labeling",
       spot_close: "✕ 关闭",
-      spot_sub: "💡 完整视图：输入 .SBT 域名、10位 SeSID、0x 钱包或关键词：",
-      spot_ph: "例如 cake.sbt, 1986532195 或关键词...",
-      spot_hint: "输入或语音说出您的 SeSID、域名或搜索词...",
-      spot_btn: "⚡ 主权验证并连接",
+      spot_sub: "💡 搜索并验证一切：网页关键词、.SBT 域名、10位 SeSID 或 0x 钱包（100% 零钓鱼）：",
+      spot_ph: "🔍 搜索、验证并连接一切（网页、Name.sbt、SeSID、0x...）...",
+      spot_hint: "输入或语音说出您的搜索词、域名或 SeSID...",
+      spot_btn: "🔍 搜索、验证并连接",
       soul_label: "生命灵魂时钟：",
       soul_unit: "地球上的人类灵魂 • 🪷 黄金时代"
     },
     jp: {
-      omnibar_ph: "🎯 対象 SeSID / .sbt / ウォレットまたはWeb検索（アカウントは変更されません）...",
-      omnibar_btn_full: "🔍 1. 検証 (SeSPCL)",
-      omnibar_btn_short: "🔍 検証",
-      drawer_hint: "🎯 ターゲットレーダー（アカウントは変更されません）:",
-      spot_title: "SeSPCL 主権入力センター",
+      omnibar_ph: "🔍 すべてを検索・検証・接続（Web、Name.sbt、SeSID、0x... – アカウント保護）...",
+      omnibar_btn_full: "🔍 検索・検証",
+      omnibar_btn_short: "🔍 検索",
+      drawer_hint: "🛡️ SeSPCL • SearchProof Control Labeling:",
+      spot_title: "SeSPCL • SearchProof Control Labeling",
       spot_close: "✕ 閉じる",
-      spot_sub: "💡 フル表示: .SBTドメイン、10桁SeSID、0xウォレット、または語句を入力:",
-      spot_ph: "例: cake.sbt, 1986532195 または語句...",
-      spot_hint: "SeSID、ドメイン、または検索語を入力または音声入力...",
-      spot_btn: "⚡ 主権検証して接続",
+      spot_sub: "💡 すべてを検索・検証：Web語句、.SBTドメイン、10桁SeSID、0xウォレット（100% ゼロフィッシング）:",
+      spot_ph: "🔍 すべてを検索・検証・接続（Web、Name.sbt、SeSID、0x...）...",
+      spot_hint: "検索語、ドメイン、またはSeSIDを入力・音声入力...",
+      spot_btn: "🔍 検索・検証して接続",
       soul_label: "生ける魂の時計:",
       soul_unit: "地球上の人間の魂 • 🪷 黄金時代"
     },
     ar: {
-      omnibar_ph: "🎯 ابحث عن SeSID / .sbt / محفظة أو بحث ويب (لا يغيّر حسابك)...",
-      omnibar_btn_full: "🔍 1. تحقق (SeSPCL)",
-      omnibar_btn_short: "🔍 تحقق",
-      drawer_hint: "🎯 رادار الهدف (لا يغيّر حسابك):",
-      spot_title: "مركز الإدخال السيادي SeSPCL",
+      omnibar_ph: "🔍 ابحث وتحقق واتصل بكل شيء (الويب، Name.sbt، SeSID، 0x... – يحمي حسابك)...",
+      omnibar_btn_full: "🔍 بحث وتحقق",
+      omnibar_btn_short: "🔍 بحث",
+      drawer_hint: "🛡️ SeSPCL • SearchProof Control Labeling:",
+      spot_title: "SeSPCL • SearchProof Control Labeling",
       spot_close: "✕ إغلاق",
-      spot_sub: "💡 عرض كامل: أدخل نطاق .SBT أو SeSID من 10 أرقام أو محفظة 0x أو كلمة:",
-      spot_ph: "مثال: cake.sbt أو 1986532195...",
-      spot_hint: "اكتب أو تحدث بـ SeSID أو النطاق أو كلمة البحث...",
-      spot_btn: "⚡ تحقق واتصال سيادي",
+      spot_sub: "💡 ابحث وتحقق من كل شيء: بحث ويب، نطاق .SBT، رقم SeSID أو محفظة 0x (حماية 100%):",
+      spot_ph: "🔍 ابحث وتحقق واتصل بكل شيء (الويب، Name.sbt، SeSID، 0x...)...",
+      spot_hint: "اكتب أو تحدث بكلمة البحث أو النطاق أو SeSID...",
+      spot_btn: "🔍 بحث وتحقق واتصال",
       soul_label: "ساعة الأرواح الحية:",
       soul_unit: "روح بشرية على الأرض • 🪷 العصر الذهبي"
     },
     hi: {
-      omnibar_ph: "🎯 लक्ष्य SeSID / .sbt / वॉलेट या वेब खोजें (आपका खाता नहीं बदलेगा)...",
-      omnibar_btn_full: "🔍 1. सत्यापित करें (SeSPCL)",
-      omnibar_btn_short: "🔍 सत्यापित",
-      drawer_hint: "🎯 लक्ष्य रडार (आपका खाता नहीं बदलेगा):",
-      spot_title: "SeSPCL संप्रभु इनपुट केंद्र",
+      omnibar_ph: "🔍 सब कुछ खोजें, सत्यापित करें और जोड़ें (वेब, Name.sbt, SeSID, 0x... – खाता सुरक्षित)...",
+      omnibar_btn_full: "🔍 खोजें और सत्यापित करें",
+      omnibar_btn_short: "🔍 खोजें",
+      drawer_hint: "🛡️ SeSPCL • SearchProof Control Labeling:",
+      spot_title: "SeSPCL • SearchProof Control Labeling",
       spot_close: "✕ बंद करें",
-      spot_sub: "💡 पूर्ण दृश्य: .SBT डोमेन, 10-अंकीय SeSID, 0x वॉलेट या शब्द दर्ज करें:",
-      spot_ph: "जैसे cake.sbt, 1986532195 या शब्द...",
-      spot_hint: "अपना SeSID, डोमेन या खोज शब्द लिखें या बोलें...",
-      spot_btn: "⚡ सत्यापित करें और जोड़ें",
+      spot_sub: "💡 सब कुछ खोजें और सत्यापित करें: वेब खोज, .SBT डोमेन, 10-अंकीय SeSID या 0x वॉलेट (100% जीरो-फ़िशिंग):",
+      spot_ph: "🔍 सब कुछ खोजें, सत्यापित करें और जोड़ें (वेब, Name.sbt, SeSID, 0x...)...",
+      spot_hint: "अपना खोज शब्द, डोमेन या SeSID लिखें या बोलें...",
+      spot_btn: "🔍 खोजें, सत्यापित करें और जोड़ें",
       soul_label: "जीवित आत्मा घड़ी:",
       soul_unit: "पृथ्वी पर मानव आत्माएँ • 🪷 स्वर्ण युग"
     },
     it: {
-      omnibar_ph: "🎯 Cerca SeSID / .sbt / Wallet o Web (NON modifica il tuo account)...",
-      omnibar_btn_full: "🔍 1. VERIFICA (SeSPCL)",
-      omnibar_btn_short: "🔍 VERIFICA",
-      drawer_hint: "🎯 RADAR OBIETTIVO (NON modifica il tuo account):",
-      spot_title: "CENTRO DI INPUT SOVRANO SeSPCL",
+      omnibar_ph: "🔍 Cerca, verifica e collega tutto (Web, Name.sbt, SeSID, 0x... – protegge il tuo account)...",
+      omnibar_btn_full: "🔍 CERCA E VERIFICA",
+      omnibar_btn_short: "🔍 CERCA",
+      drawer_hint: "🛡️ SeSPCL • SearchProof Control Labeling:",
+      spot_title: "SeSPCL • SearchProof Control Labeling",
       spot_close: "✕ CHIUDI",
-      spot_sub: "💡 Vista completa: inserisci dominio .SBT, SeSID a 10 cifre, wallet 0x o termine:",
-      spot_ph: "es. cake.sbt, 1986532195 o termine...",
-      spot_hint: "Digita o pronuncia il tuo SeSID, dominio o ricerca...",
-      spot_btn: "⚡ VERIFICA E COLLEGA",
+      spot_sub: "💡 Cerca e verifica tutto: ricerca web, dominio .SBT, SeSID a 10 cifre o wallet 0x (100% Zero-Phishing):",
+      spot_ph: "🔍 Cerca, verifica e collega tutto (Web, Name.sbt, SeSID, 0x...)...",
+      spot_hint: "Digita o pronuncia la tua ricerca, dominio o SeSID...",
+      spot_btn: "🔍 CERCA, VERIFICA E COLLEGA",
       soul_label: "OROLOGIO DELLE ANIME VIVO:",
       soul_unit: "ANIME UMANE SULLA TERRA • 🪷 ETÀ D'ORO"
     },
     pt: {
-      omnibar_ph: "🎯 Buscar SeSID / .sbt / Carteira ou Web (NÃO altera sua conta)...",
-      omnibar_btn_full: "🔍 1. VERIFICAR (SeSPCL)",
-      omnibar_btn_short: "🔍 VERIFICAR",
-      drawer_hint: "🎯 RADAR DE DESTINO (NÃO altera sua conta):",
-      spot_title: "CENTRO DE ENTRADA SOBERANO SeSPCL",
+      omnibar_ph: "🔍 Pesquisar, verificar e conectar tudo (Web, Name.sbt, SeSID, 0x... – protege sua conta)...",
+      omnibar_btn_full: "🔍 PESQUISAR E VERIFICAR",
+      omnibar_btn_short: "🔍 PESQUISAR",
+      drawer_hint: "🛡️ SeSPCL • SearchProof Control Labeling:",
+      spot_title: "SeSPCL • SearchProof Control Labeling",
       spot_close: "✕ FECHAR",
-      spot_sub: "💡 Visão completa: digite domínio .SBT, SeSID de 10 dígitos, carteira 0x ou termo:",
-      spot_ph: "ex. cake.sbt, 1986532195 ou termo...",
-      spot_hint: "Digite ou fale seu SeSID, domínio ou pesquisa...",
-      spot_btn: "⚡ VERIFICAR E CONECTAR",
+      spot_sub: "💡 Pesquise e verifique tudo: termo web, domínio .SBT, SeSID de 10 dígitos ou carteira 0x (100% Zero-Phishing):",
+      spot_ph: "🔍 Pesquisar, verificar e conectar tudo (Web, Name.sbt, SeSID, 0x...)...",
+      spot_hint: "Digite ou fale sua pesquisa, domínio ou SeSID...",
+      spot_btn: "🔍 PESQUISAR, VERIFICAR E CONECTAR",
       soul_label: "RELÓGIO VIVO DAS ALMAS:",
       soul_unit: "ALMAS HUMANAS NA TERRA • 🪷 ERA DOURADA"
     },
     tr: {
-      omnibar_ph: "🎯 Hedef SeSID / .sbt / Cüzdan veya Web ara (hesabını DEĞİŞTİRMEZ)...",
-      omnibar_btn_full: "🔍 1. DOĞRULA (SeSPCL)",
-      omnibar_btn_short: "🔍 DOĞRULA",
-      drawer_hint: "🎯 HEDEF RADARI (hesabını DEĞİŞTİRMEZ):",
-      spot_title: "SeSPCL EGEMEN GİRİŞ MERKEZİ",
+      omnibar_ph: "🔍 Her şeyi ara, doğrula ve bağlan (Web, Name.sbt, SeSID, 0x... – hesabını korur)...",
+      omnibar_btn_full: "🔍 ARA VE DOĞRULA",
+      omnibar_btn_short: "🔍 ARA",
+      drawer_hint: "🛡️ SeSPCL • SearchProof Control Labeling:",
+      spot_title: "SeSPCL • SearchProof Control Labeling",
       spot_close: "✕ KAPAT",
-      spot_sub: "💡 Tam Görünüm: .SBT alan adı, 10 haneli SeSID, 0x cüzdan veya terim girin:",
-      spot_ph: "örn. cake.sbt, 1986532195 veya terim...",
-      spot_hint: "SeSID, alan adı veya arama teriminizi yazın ya da söyleyin...",
-      spot_btn: "⚡ DOĞRULA VE BAĞLAN",
+      spot_sub: "💡 Her şeyi ara ve doğrula: web araması, .SBT alan adı, 10 haneli SeSID veya 0x cüzdan (%100 Sıfır Oltalama):",
+      spot_ph: "🔍 Her şeyi ara, doğrula ve bağlan (Web, Name.sbt, SeSID, 0x...)...",
+      spot_hint: "Arama teriminizi, alan adınızı veya SeSID'inizi yazın ya da söyleyin...",
+      spot_btn: "🔍 ARA, DOĞRULA VE BAĞLAN",
       soul_label: "CANLI RUH SAATİ:",
       soul_unit: "DÜNYADAKİ İNSAN RUHLARI • 🪷 ALTIN ÇAĞ"
     }
@@ -14742,7 +14779,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     <!-- TAB 1: ScanToCall DEPIN-TELEFON -->
     <div id="sesid-book-tab-view-call" style="display:block;">
-      <!-- 🛡️ SeSPCL INTELLIGENTE TECHNIK- & BERECHTIGUNGS-STATUSLEISTE (v1.3.1095) -->
+      <!-- 🛡️ SeSPCL INTELLIGENTE TECHNIK- & BERECHTIGUNGS-STATUSLEISTE (v1.3.1097) -->
       <div id="sespcl-seict-guard-bar" style="background:linear-gradient(135deg, rgba(10,18,36,0.96), rgba(4,12,24,0.98)); border:1.5px solid rgba(0,191,255,0.55); border-radius:14px; padding:10px 14px; margin-bottom:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; box-shadow:0 0 18px rgba(0,191,255,0.18); font-family:'Roboto Mono',monospace; text-align:left;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:0.72rem;">
           <span id="sespcl-guard-label" style="color:#FFD700; font-weight:950;">🛡️ SeSPCL Technik-Check:</span>
@@ -15242,7 +15279,7 @@ document.addEventListener("DOMContentLoaded", function() {
       </div>
     </div>
 
-    <!-- TAB 6: 🛡️ SeSPCL TECHNIK-ASSISTENT, BERECHTIGUNGEN & WISSENS-FAQ (v1.3.1095 MULTILINGUAL) -->
+    <!-- TAB 6: 🛡️ SeSPCL TECHNIK-ASSISTENT, BERECHTIGUNGEN & WISSENS-FAQ (v1.3.1097 MULTILINGUAL) -->
     <div id="sesid-book-tab-view-help" style="display:none; text-align:left; font-family:'Roboto Mono',monospace;">
       <div style="background:rgba(4,9,20,0.96); border:1.8px solid #FFD700; border-radius:18px; padding:16px; box-shadow:inset 0 0 28px rgba(255,215,0,0.12); margin-bottom:12px;">
         
@@ -15314,7 +15351,7 @@ document.addEventListener("DOMContentLoaded", function() {
             </div>
           </div>
 
-          <!-- 🔬 v1.3.1095: EINGEKLAPPTES PROFI- & SUPPORT-MENÜ (HINTERGRUND-KLINGELTEST & AUDIO-AUSGABE) -->
+          <!-- 🔬 v1.3.1097: EINGEKLAPPTES PROFI- & SUPPORT-MENÜ (HINTERGRUND-KLINGELTEST & AUDIO-AUSGABE) -->
           <details id="sespcl-deep-tests-details" style="margin-top:10px; background:rgba(0,0,0,0.45); border:1px dashed rgba(0,191,255,0.45); border-radius:10px; padding:8px 12px;">
             <summary id="sespcl-deep-tests-summary" style="cursor:pointer; color:#88DFFF; font-size:0.74rem; font-weight:bold; user-select:none;">
               🔬 Erweiterte Tiefen-Tests (Support &amp; Profis)
@@ -18656,19 +18693,19 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
     <!-- Modal Header -->
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1.5px solid rgba(0, 191, 255, 0.35); padding-bottom:10px;">
       <div style="color:#FFD700; font-weight:950; font-size:clamp(0.85rem, 2.5vw, 1.05rem); font-family:'Roboto Mono',monospace; display:flex; align-items:center; gap:8px;">
-        <span>🔍 👑</span>
-        <span>SeSPCL SOUVERÄNES EINGABEZENTRUM</span>
+        <span>🛡️</span>
+        <span>SeSPCL • SearchProof Control Labeling</span>
       </div>
       <button type="button" onclick="closeSespclMobileSpotlightModal()" style="background:rgba(255,68,68,0.22); border:1.5px solid #FF4444; color:#FF7777; border-radius:12px; padding:6px 12px; font-weight:950; font-size:0.75rem; font-family:'Roboto Mono',monospace; cursor:pointer;">✕ SCHLIESSEN</button>
     </div>
 
     <div style="color:#88DFFF; font-size:0.75rem; font-family:'Roboto Mono',monospace; margin-bottom:10px;">
-      💡 <strong>Vollansicht:</strong> .SBT Wunschdomain, 10-Digit SeSID, 0x-Wallet oder Begriff eingeben:
+      💡 <strong>Alles suchen &amp; prüfen:</strong> Web-Begriff, .SBT Wunschdomain, 10-Digit SeSID oder 0x-Wallet (100% Zero-Phishing):
     </div>
 
     <!-- Giant Input Row with Clear & Voice -->
     <div style="position:relative; width:100%; margin-bottom:12px;">
-      <input type="text" id="sespcl-spotlight-input" placeholder="z. B. cake.sbt, 1986532195 oder Begriff..." oninput="handleSespclSpotlightLiveTyping(this.value)" onkeydown="if(event.key==='Enter') executeSespclSpotlightSubmit()" style="width:100%; box-sizing:border-box; background:rgba(0,0,0,0.85); border:2.5px solid #00FF66; border-radius:16px; padding:14px 75px 14px 16px; color:#00FF66; font-size:1.15rem; font-weight:950; font-family:'Roboto Mono',monospace; outline:none; box-shadow:0 0 20px rgba(0,255,102,0.3);">
+      <input type="text" id="sespcl-spotlight-input" placeholder="🔍 Alles suchen, prüfen &amp; koppeln (Web, Name.sbt, SeSID, 0x...)..." oninput="handleSespclSpotlightLiveTyping(this.value)" onkeydown="if(event.key==='Enter') executeSespclSpotlightSubmit()" style="width:100%; box-sizing:border-box; background:rgba(0,0,0,0.85); border:2.5px solid #00FF66; border-radius:16px; padding:14px 75px 14px 16px; color:#00FF66; font-size:1.15rem; font-weight:950; font-family:'Roboto Mono',monospace; outline:none; box-shadow:0 0 20px rgba(0,255,102,0.3);">
       <div style="position:absolute; right:8px; top:50%; transform:translateY(-50%); display:flex; gap:6px; align-items:center;">
         <button type="button" id="btn-spotlight-scan" onclick="triggerSpotlightCameraScan()" title="📸 SeScan: Kamera-Scanner für QR, SeSID, .sbt &amp; Wallets" style="background:rgba(0,255,102,0.25); border:1.5px solid #00FF66; color:#00FF66; border-radius:50%; width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-size:1.05rem; margin-right:2px; transition:all 0.2s;" onmouseover="this.style.transform='scale(1.1)'; this.style.boxShadow='0 0 14px rgba(0,255,102,0.6)';" onmouseout="this.style.transform='scale(1.0)'; this.style.boxShadow='none';">📸</button>
         <button type="button" id="btn-spotlight-voice" onclick="triggerSpotlightVoice()" title="🎙️ Spracheingabe" style="background:rgba(0,191,255,0.25); border:1.5px solid #00BFFF; color:#00E5FF; border-radius:50%; width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-size:1.1rem;">🎙️</button>
@@ -18679,12 +18716,12 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
     <!-- Realtime Type Hint Badge -->
     <div id="sespcl-spotlight-type-badge" style="background:rgba(0,191,255,0.12); border:1.2px solid #00BFFF; border-radius:10px; padding:8px 12px; margin-bottom:14px; font-size:0.74rem; font-family:'Roboto Mono',monospace; color:#88DFFF; display:flex; align-items:center; gap:6px;">
       <span>💡</span>
-      <span id="sespcl-spotlight-type-text">Tippe oder sprich deine SeSID, Wunschdomain oder Suchbegriff...</span>
+      <span id="sespcl-spotlight-type-text">Tippe oder sprich deinen Suchbegriff, deine Wunschdomain oder SeSID...</span>
     </div>
 
     <!-- Big Action Button -->
     <button type="button" onclick="executeSespclSpotlightSubmit()" style="width:100%; background:linear-gradient(135deg, #FFD700 0%, #00FF66 100%); color:#000; border:none; border-radius:16px; padding:15px; font-weight:950; font-size:1.02rem; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 30px rgba(0,255,102,0.6); margin-bottom:14px;">
-      ⚡ SOUVERÄN PRÜFEN &amp; KOPPELN
+      🔍 SUCHEN, PRÜFEN &amp; KOPPELN
     </button>
 
     <!-- Fast Tap Quick Chips -->
