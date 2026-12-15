@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1099 | STAND / DATUM: 15.12.2026 | SECALL CLOUDFLARE TURN RELAY + GLOBAL STUN PHALANX + DIGAMBASE READY -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1078 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1099 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -6521,8 +6521,8 @@ html[dir="rtl"] .ltr-tech-value {
       <div style="color:#FFD700; font-weight:950; font-size:1.05rem; letter-spacing:1px; font-family:'Roboto Mono',monospace;">
         <span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span>
       </div>
-      <span style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold; background:rgba(0,255,102,0.12); padding:3px 10px; border-radius:10px; border:1px solid #00FF66;">
-        RELEASE v1.3.1071 WELTRUM
+      <span id="diag-terminal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold; background:rgba(0,255,102,0.12); padding:3px 10px; border-radius:10px; border:1px solid #00FF66;">
+        RELEASE v1.3.1099 WELTRUM
       </span>
     </div>
 
@@ -14434,7 +14434,7 @@ window.executeNftTransfer = executeNftTransfer;
       <span style="font-size:1.5rem;">🛡️</span>
       <div>
         <div style="color:#FFD700; font-weight:950; font-size:1.05rem; letter-spacing:0.5px;"><span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span></div>
-        <div style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1071 WELTRUM • Build: 31.10.2026, 03:55 UTC</div>
+        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1099 WELTRUM • Build: 15.12.2026, 13:50 UTC</div>
       </div>
     </div>
 
@@ -14778,6 +14778,19 @@ document.addEventListener("DOMContentLoaded", function() {
       </button>
     </div>
 
+    <!-- 👑 SENDER ➔ EMPFÄNGER GROSSANZEIGE IM ICT KOMMUNIKATIONSCENTER (v1.3.1099) -->
+    <div id="ict-center-sender-receiver-bar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; background:linear-gradient(135deg, rgba(8,18,36,0.96), rgba(4,10,22,0.98)); border:1.8px solid rgba(255,215,0,0.55); border-radius:16px; padding:10px 16px; margin-bottom:14px; box-shadow:0 0 22px rgba(255,215,0,0.18); font-family:'Roboto Mono',monospace;">
+      <div style="flex:1; min-width:200px; background:rgba(255,215,0,0.08); border:1.5px solid rgba(255,215,0,0.45); border-radius:12px; padding:7px 14px; text-align:center;">
+        <div style="color:#AAA; font-size:0.64rem; font-weight:900; letter-spacing:0.8px; margin-bottom:2px;">📤 SENDER (DEINE SeSID)</div>
+        <div id="ict-big-sender-sid" style="color:#FFD700; font-size:clamp(1.15rem, 2.5vw, 1.55rem); font-weight:950; letter-spacing:1.8px; text-shadow:0 0 12px rgba(255,215,0,0.35);">2464012987</div>
+      </div>
+      <div style="color:#00BFFF; font-size:1.45rem; font-weight:950; text-shadow:0 0 10px rgba(0,191,255,0.5);">➔</div>
+      <div style="flex:1; min-width:200px; background:rgba(0,255,102,0.08); border:1.5px solid rgba(0,255,102,0.45); border-radius:12px; padding:7px 14px; text-align:center;">
+        <div style="color:#AAA; font-size:0.64rem; font-weight:900; letter-spacing:0.8px; margin-bottom:2px;">📥 EMPFÄNGER (ZIEL-SeSID)</div>
+        <div id="ict-big-receiver-sid" style="color:#00FF66; font-size:clamp(1.15rem, 2.5vw, 1.55rem); font-weight:950; letter-spacing:1.8px; text-shadow:0 0 12px rgba(0,255,102,0.35);">8001002026</div>
+      </div>
+    </div>
+
     <!-- TAB 1: ScanToCall DEPIN-TELEFON -->
     <div id="sesid-book-tab-view-call" style="display:block;">
       <!-- 🛡️ SeSPCL INTELLIGENTE TECHNIK- & BERECHTIGUNGS-STATUSLEISTE (v1.3.1097) -->
@@ -14919,7 +14932,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
           <!-- RIGHT DESK: LIVE STAGE & IDLE EMPFANGS-LEITSTAND -->
           <div style="background:rgba(0,0,0,0.55); border:1.5px solid rgba(0,191,255,0.35); border-radius:16px; padding:16px; box-sizing:border-box; display:flex; flex-direction:column; gap:14px;">
-            <audio id="secall-remote-audio-player" autoplay playsinline style="display:none;"></audio>
+            <audio id="secall-remote-audio-player" autoplay playsinline style="position:fixed; bottom:0; left:0; width:1px; height:1px; opacity:0.01; pointer-events:none;"></audio>
   <div id="secall-active-call-overlay" style="display:none; background:radial-gradient(circle at center, rgba(10,24,45,0.95), rgba(4,10,22,0.98)); border:2px solid #00FF66; border-radius:18px; padding:16px; margin-top:12px; box-shadow:0 0 35px rgba(0,255,102,0.4); text-align:center; position:relative; overflow:hidden;">
           
           <!-- TOP BAR: Status & Timer -->
@@ -14941,6 +14954,7 @@ document.addEventListener("DOMContentLoaded", function() {
             <span id="secall-tx-status-badge" style="background:rgba(255,215,0,0.15); border:1px solid #FFD700; color:#FFD700; padding:3px 8px; border-radius:6px;">📤 Senden (Mic): Initialisiere...</span>
             <span id="secall-rx-status-badge" style="background:rgba(0,191,255,0.15); border:1px solid #00BFFF; color:#88DFFF; padding:3px 8px; border-radius:6px;">📥 Empfangen (Audio): Warte...</span>
             <span id="secall-ice-path-badge" style="background:rgba(255,255,255,0.08); border:1px solid #666; color:#AAA; padding:3px 8px; border-radius:6px;">🌐 Pfad: Prüfe...</span>
+            <button type="button" id="secall-audio-unblock-btn" onclick="secallForceUnblockRemoteAudio()" style="display:none; background:linear-gradient(135deg, #FFD700, #FF9900); color:#000; border:none; border-radius:6px; padding:3px 10px; font-weight:950; font-size:0.70rem; cursor:pointer; box-shadow:0 0 12px rgba(255,215,0,0.6);">🔊 Ton jetzt aktivieren</button>
           </div>
 
           <!-- 👥 DYNAMISCHER KONFERENZ-LEITSTAND & TEILNEHMER-ROSTER (v1.3.1071) -->
@@ -15143,10 +15157,10 @@ document.addEventListener("DOMContentLoaded", function() {
           <button type="button" onclick="insertSeChatEmoji('🤝')" style="background:rgba(255,215,0,0.15); border:1px solid #FFD700; border-radius:6px; padding:2px 8px; cursor:pointer; font-size:0.9rem;">🤝</button>
         </div>
 
-        <!-- Interactive Typing & Send Dock -->
-        <div style="display:flex; gap:8px; align-items:center;">
-          <input type="text" id="sechat-message-input" placeholder="💬 Nachricht an SeSID schreiben... (Enter zum Senden)" onkeydown="if(event.key==='Enter') executeSendSeChatMessage();" style="flex:1; background:#000; border:1.8px solid #00FF66; border-radius:10px; padding:10px 14px; color:#FFF; font-size:0.85rem; font-family:'Roboto Mono',monospace; outline:none; box-shadow:inset 0 0 10px rgba(0,255,102,0.25);">
-          <button type="button" id="btn-sechat-send-main" onclick="executeSendSeChatMessage()" style="background:linear-gradient(135deg, #00FF66, #00B359); color:#000; border:none; padding:10px 18px; border-radius:10px; font-weight:950; font-size:0.82rem; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 15px rgba(0,255,102,0.5); display:inline-flex; align-items:center; gap:6px;">
+        <!-- Interactive Typing & Send Dock (Mehrzeilig v1.3.1099) -->
+        <div style="display:flex; gap:8px; align-items:flex-end;">
+          <textarea id="sechat-message-input" rows="3" placeholder="💬 Nachricht an SeSID schreiben... (Enter = Senden • Shift+Enter = Neue Zeile)" oninput="this.style.height='auto'; this.style.height=Math.min(this.scrollHeight, 180)+'px';" onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); executeSendSeChatMessage(); }" style="flex:1; background:#000; border:1.8px solid #00FF66; border-radius:10px; padding:10px 14px; color:#FFF; font-size:0.85rem; font-family:'Roboto Mono',monospace; outline:none; box-shadow:inset 0 0 10px rgba(0,255,102,0.25); min-height:68px; max-height:180px; resize:vertical; line-height:1.45; box-sizing:border-box;"></textarea>
+          <button type="button" id="btn-sechat-send-main" onclick="executeSendSeChatMessage()" style="background:linear-gradient(135deg, #00FF66, #00B359); color:#000; border:none; padding:12px 18px; border-radius:10px; font-weight:950; font-size:0.82rem; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 15px rgba(0,255,102,0.5); display:inline-flex; align-items:center; gap:6px; height:46px;">
             <span>➔</span> <span>SENDEN</span>
           </button>
         </div>
@@ -20935,10 +20949,11 @@ window.initSecallPeerConnection = function(partnerSid, isCaller) {
   var pc = new RTCPeerConnection(rtcConfig);
   window.secallPeerConnection = pc;
 
-  // 1. Attach Local Audio/Video Tracks
+  // 1. Attach Local Audio/Video Tracks (v1.3.1099: Audio-Tracks explizit aktivieren)
   if (window.secallLocalMediaStream) {
     try {
       window.secallLocalMediaStream.getTracks().forEach(function(track) {
+        if (track.kind === "audio") track.enabled = true;
         try { pc.addTrack(track, window.secallLocalMediaStream); } catch(e){}
       });
     } catch(eTracks){}
@@ -20957,8 +20972,9 @@ window.initSecallPeerConnection = function(partnerSid, isCaller) {
     }
   };
 
-  // 3. Receive Remote Track (Audio & Video - Pure Separation v1.3.1098 ohne Doppel-Reset)
+  // 3. Receive Remote Track (Audio & Video - Pure Separation v1.3.1099 ohne Doppel-Reset)
   pc.ontrack = function(event) {
+    window.secallIsCallConnected = true;
     if (typeof window.secallStopRingtone === "function") {
       window.secallStopRingtone();
     }
@@ -20995,12 +21011,23 @@ window.initSecallPeerConnection = function(partnerSid, isCaller) {
             rAudio.srcObject = new MediaStream(aTracks);
             rAudio.volume = 1.0;
             rAudio.muted = false;
+            var unblockBtn = document.getElementById("secall-audio-unblock-btn");
             var tryPlayAudio = function() {
               var pPromise = rAudio.play();
-              if (pPromise && typeof pPromise.catch === "function") {
-                pPromise.catch(function(e){
+              if (pPromise && typeof pPromise.then === "function") {
+                pPromise.then(function() {
+                  if (unblockBtn) unblockBtn.style.display = "none";
+                }).catch(function(e){
                   console.warn("Remote audio play retry:", e);
-                  setTimeout(function(){ try { rAudio.play().catch(function(){}); } catch(e2){} }, 250);
+                  if (unblockBtn) unblockBtn.style.display = "inline-block";
+                  setTimeout(function(){
+                    try {
+                      var p2 = rAudio.play();
+                      if (p2 && typeof p2.then === "function") {
+                        p2.then(function(){ if (unblockBtn) unblockBtn.style.display = "none"; }).catch(function(){});
+                      }
+                    } catch(e2){}
+                  }, 300);
                 });
               }
             };
@@ -21070,6 +21097,7 @@ window.initSecallPeerConnection = function(partnerSid, isCaller) {
       sysLog("📡 WebRTC Verbindungs-Status: " + pc.connectionState);
     }
     if (pc.connectionState === "connected") {
+      window.secallIsCallConnected = true;
       if (typeof window.secallStopRingtone === "function") {
         window.secallStopRingtone();
       }
@@ -21077,6 +21105,15 @@ window.initSecallPeerConnection = function(partnerSid, isCaller) {
       if (stateBadge) {
         stateBadge.innerText = "🟢 P2P WEBRTC VERBUNDEN";
         stateBadge.style.color = "#00FF66";
+      }
+    }
+  };
+
+  pc.oniceconnectionstatechange = function() {
+    if (pc.iceConnectionState === "connected" || pc.iceConnectionState === "completed") {
+      window.secallIsCallConnected = true;
+      if (typeof window.secallStopRingtone === "function") {
+        window.secallStopRingtone();
       }
     }
   };
@@ -21111,13 +21148,29 @@ window.secallUnlockAudioContext = function() {
     rAudioPre.id = "secall-remote-audio-player";
     rAudioPre.autoplay = true;
     rAudioPre.playsInline = true;
-    rAudioPre.style.display = "none";
+    rAudioPre.style.cssText = "position:fixed;bottom:0;left:0;width:1px;height:1px;opacity:0.01;pointer-events:none;";
     document.body.appendChild(rAudioPre);
   }
   try {
     rAudioPre.volume = 1.0;
     rAudioPre.muted = false;
+    if (!rAudioPre.srcObject) {
+      rAudioPre.play().catch(function(){});
+    }
   } catch(e){}
+};
+
+window.secallForceUnblockRemoteAudio = function() {
+  window.secallUnlockAudioContext();
+  var rAudio = document.getElementById("secall-remote-audio-player");
+  var btn = document.getElementById("secall-audio-unblock-btn");
+  if (rAudio) {
+    rAudio.muted = false;
+    rAudio.volume = 1.0;
+    rAudio.play().then(function() {
+      if (btn) btn.style.display = "none";
+    }).catch(function(){});
+  }
 };
 
 // 📡 v1.3.1098: Live Senden / Empfangen & ICE-Pfad Monitor
@@ -21226,13 +21279,14 @@ window.acceptIncomingSeCall = async function() {
   var data = window.activeIncomingCallData;
   if (!data) return;
 
-  // 🔊 INSTANT USER-GESTURE AUDIO UNLOCK (v1.3.1098)
-  if (typeof window.secallUnlockAudioContext === "function") {
-    window.secallUnlockAudioContext();
-  }
-
+  window.secallIsCallConnected = true;
   if (typeof window.secallStopRingtone === "function") {
     window.secallStopRingtone();
+  }
+
+  // 🔊 INSTANT USER-GESTURE AUDIO UNLOCK (v1.3.1099)
+  if (typeof window.secallUnlockAudioContext === "function") {
+    window.secallUnlockAudioContext();
   }
   var modal = document.getElementById("secall-incoming-call-modal");
   if (modal) modal.style.display = "none";
@@ -21267,11 +21321,11 @@ window.acceptIncomingSeCall = async function() {
       var isVid = (data.mode === "video");
       var stream = null;
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: isVid ? { facingMode: 'user' } : false });
+        stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: isVid ? { facingMode: 'user' } : false });
       } catch(eVidOrMic) {
         if (isVid) {
           try {
-            stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+            stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
             isVid = false;
             if (typeof sysLog === "function") sysLog("⚠️ Kamera belegt – SeCall wechselt auf reinen Audio-Modus.");
           } catch(eMicFallback) {
@@ -21364,6 +21418,7 @@ window.rejectIncomingSeCall = function() {
 };
 
 window.onSeCallAcceptedByPartner = async function(msg) {
+  window.secallIsCallConnected = true;
   if (typeof window.secallStopRingtone === "function") {
     window.secallStopRingtone();
   }
@@ -21398,6 +21453,8 @@ window.onSeCallAcceptedByPartner = async function(msg) {
 
 window.onSeCallOfferReceived = async function(msg) {
   if (!msg || !msg.sdp) return;
+  window.secallIsCallConnected = true;
+  if (typeof window.secallStopRingtone === "function") window.secallStopRingtone();
   try {
     if (!window.secallPeerConnection) {
       window.initSecallPeerConnection(msg.callerSid, false);
@@ -21430,6 +21487,8 @@ window.onSeCallOfferReceived = async function(msg) {
 
 window.onSeCallAnswerReceived = async function(msg) {
   if (!msg || !msg.sdp || !window.secallPeerConnection) return;
+  window.secallIsCallConnected = true;
+  if (typeof window.secallStopRingtone === "function") window.secallStopRingtone();
   try {
     var pc = window.secallPeerConnection;
     await pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
@@ -21487,8 +21546,13 @@ window.onSeCallHangupByPartner = function(msg) {
 };
 
   window.secallIsRinging = false;
+  window.secallIsCallConnected = false;
   window.secallPlayRingtone = function(type) {
     try {
+      if (window.secallIsCallConnected) {
+        window.secallStopRingtone();
+        return;
+      }
       window.secallStopRingtone();
       window.secallIsRinging = true;
 
@@ -21509,7 +21573,7 @@ window.onSeCallHangupByPartner = function(msg) {
 
       const playPulse = function() {
         try {
-          if (!window.secallIsRinging || !ctx || ctx.state === 'closed' || !window.secallMasterRingtoneGain) return;
+          if (!window.secallIsRinging || window.secallIsCallConnected || !ctx || ctx.state === 'closed' || !window.secallMasterRingtoneGain) { window.secallStopRingtone(); return; }
           const osc1 = ctx.createOscillator();
           const osc2 = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -21562,6 +21626,10 @@ window.onSeCallHangupByPartner = function(msg) {
     if (window.secallRingInterval) {
       clearInterval(window.secallRingInterval);
       window.secallRingInterval = null;
+    }
+    if (window.secallRingTimeout) {
+      clearTimeout(window.secallRingTimeout);
+      window.secallRingTimeout = null;
     }
     if (window.secallMasterRingtoneGain && window.secallAudioCtx) {
       try {
@@ -22917,6 +22985,7 @@ window.triggerDonateFromTerminal = function(tabName) {
     // Also mirror to chat input if present
     const chatInp = document.getElementById("sechat-direct-target-inp");
     if (chatInp && chatInp.value !== clean) chatInp.value = clean;
+    if (typeof window.syncIctSenderReceiverBar === "function") window.syncIctSenderReceiverBar();
 
     if (!clean) {
       if (resolvedEl) resolvedEl.innerHTML = "👑 SmartEarthFamily • Bereit zur P2P-Wahl";
@@ -23081,6 +23150,7 @@ window.secallStartCall = async function(mode) {
     }
 
     // Play synthetic ringtone!
+    window.secallIsCallConnected = false;
     window.secallPlayRingtone('outgoing');
 
     // Handle Video / Audio Stream (mit Audio-Fallback & sichtbarer Warnung statt stillem null-Stream)
@@ -23092,10 +23162,10 @@ window.secallStartCall = async function(mode) {
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
           let stream = null;
           try {
-            stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+            stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
           } catch(eCam) {
             console.warn("SeCall camera init fallback to audio:", eCam);
-            stream = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
+            stream = await navigator.mediaDevices.getUserMedia({ video: false, audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
             mode = "audio";
             window.secallCurrentMode = "audio";
             if (videoStage) videoStage.style.display = "none";
@@ -23129,7 +23199,7 @@ window.secallStartCall = async function(mode) {
       if (audioWave) audioWave.style.display = "flex";
       try {
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
           window.secallLocalMediaStream = stream;
         }
       } catch(eMic) {
@@ -24297,55 +24367,66 @@ window.triggerDirectScanToCall = function(targetSid) {
     window.openSeSidBookModal("call", targetSid);
   };
 
+  window.syncIctSenderReceiverBar = function() {
+    var senderEl = document.getElementById("ict-big-sender-sid");
+    var receiverEl = document.getElementById("ict-big-receiver-sid");
+    var mySid = String(window.userSID || window.currentActiveSesid || "2464012987").trim();
+    if (senderEl) senderEl.innerText = mySid || "GAST";
+    var callInp = document.getElementById("secall-number-input");
+    var chatInp = document.getElementById("sechat-direct-target-inp");
+    var targetVal = (callInp && callInp.value.trim()) ? callInp.value.trim() : ((chatInp && chatInp.value.trim()) ? chatInp.value.trim() : (window.sechatCurrentPartnerSid || "8001002026"));
+    if (receiverEl) receiverEl.innerText = targetVal;
+  };
+
   window.switchSeSidBookTab = function(tabName) {
     const viewCall = document.getElementById("sesid-book-tab-view-call");
     const viewDirect = document.getElementById("sesid-book-tab-view-direct");
     const viewMail = document.getElementById("sesid-book-tab-view-mail");
     const viewBook = document.getElementById("sesid-book-tab-view-book");
     const viewGlobal = document.getElementById("sesid-book-tab-view-global");
+    const viewHelp = document.getElementById("sesid-book-tab-view-help");
 
     const btnCall = document.getElementById("btn-tab-secall-phone");
     const btnDirect = document.getElementById("btn-tab-sechat-direct");
     const btnMail = document.getElementById("btn-tab-semail");
     const btnBook = document.getElementById("btn-tab-sesid-book");
     const btnGlobal = document.getElementById("btn-tab-sesid-global");
+    const btnHelp = document.getElementById("btn-tab-seict-help");
 
     if (viewCall) viewCall.style.display = (tabName === "call") ? "block" : "none";
     if (viewDirect) viewDirect.style.display = (tabName === "chat") ? "block" : "none";
     if (viewMail) viewMail.style.display = (tabName === "mail") ? "block" : "none";
     if (viewBook) viewBook.style.display = (tabName === "book") ? "block" : "none";
     if (viewGlobal) viewGlobal.style.display = (tabName === "global") ? "block" : "none";
+    if (viewHelp) viewHelp.style.display = (tabName === "help") ? "block" : "none";
 
-    if (btnCall) {
-      btnCall.style.background = (tabName === "call") ? "linear-gradient(135deg, #00FF66, #00B359)" : "transparent";
-      btnCall.style.color = (tabName === "call") ? "#000" : "#AAA";
-      btnCall.style.boxShadow = (tabName === "call") ? "0 0 15px rgba(0,255,102,0.45)" : "none";
+    function styleIctTab(btn, isActive, activeBg, activeColor, activeShadow, inactiveColor, inactiveBorder) {
+      if (!btn) return;
+      if (isActive) {
+        btn.style.background = activeBg;
+        btn.style.color = activeColor;
+        btn.style.border = "2.5px solid #FFFFFF";
+        btn.style.boxShadow = activeShadow;
+        btn.style.transform = "scale(1.03)";
+        btn.style.opacity = "1";
+      } else {
+        btn.style.background = "rgba(255,255,255,0.05)";
+        btn.style.color = inactiveColor;
+        btn.style.border = "1.5px solid " + inactiveBorder;
+        btn.style.boxShadow = "none";
+        btn.style.transform = "scale(1)";
+        btn.style.opacity = "0.78";
+      }
     }
-    if (btnDirect) {
-      btnDirect.style.background = (tabName === "chat") ? "linear-gradient(135deg, #00BFFF, #0088CC)" : "transparent";
-      btnDirect.style.color = (tabName === "chat") ? "#FFF" : "#AAA";
-      btnDirect.style.boxShadow = (tabName === "chat") ? "0 0 15px rgba(0,191,255,0.4)" : "none";
-    }
-    if (btnBook) {
-      btnBook.style.background = (tabName === "book") ? "linear-gradient(135deg, #FFD700, #B8860B)" : "transparent";
-      btnBook.style.color = (tabName === "book") ? "#000" : "#AAA";
-      btnBook.style.boxShadow = (tabName === "book") ? "0 0 15px rgba(255,215,0,0.4)" : "none";
-    }
-    if (btnMail) {
-      btnMail.style.background = (tabName === "mail") ? "linear-gradient(135deg, #FFD700, #CCA000)" : "transparent";
-      btnMail.style.color = (tabName === "mail") ? "#000" : "#FFD700";
-      btnMail.style.boxShadow = (tabName === "mail") ? "0 0 15px rgba(255,215,0,0.45)" : "none";
-    }
-    if (btnBook) {
-      btnBook.style.background = (tabName === "book") ? "linear-gradient(135deg, #FFF, #AAA)" : "transparent";
-      btnBook.style.color = (tabName === "book") ? "#000" : "#DDD";
-      btnBook.style.boxShadow = (tabName === "book") ? "0 0 15px rgba(255,255,255,0.3)" : "none";
-    }
-    if (btnGlobal) {
-      btnGlobal.style.background = (tabName === "global") ? "linear-gradient(135deg, #00FF66, #00B359)" : "transparent";
-      btnGlobal.style.color = (tabName === "global") ? "#000" : "#00FF66";
-      btnGlobal.style.boxShadow = (tabName === "global") ? "0 0 15px rgba(0,255,102,0.45)" : "none";
-    }
+
+    styleIctTab(btnCall, tabName === "call", "linear-gradient(135deg, #00FF66, #00B359)", "#000", "0 0 22px rgba(0,255,102,0.7)", "#00FF66", "rgba(0,255,102,0.4)");
+    styleIctTab(btnDirect, tabName === "chat", "linear-gradient(135deg, #00BFFF, #0077CC)", "#FFF", "0 0 22px rgba(0,191,255,0.7)", "#00BFFF", "rgba(0,191,255,0.4)");
+    styleIctTab(btnMail, tabName === "mail", "linear-gradient(135deg, #FFD700, #CCA000)", "#000", "0 0 22px rgba(255,215,0,0.7)", "#FFD700", "rgba(255,215,0,0.4)");
+    styleIctTab(btnBook, tabName === "book", "linear-gradient(135deg, #FFFFFF, #CCCCCC)", "#000", "0 0 20px rgba(255,255,255,0.6)", "#DDD", "rgba(255,255,255,0.35)");
+    styleIctTab(btnGlobal, tabName === "global", "linear-gradient(135deg, #00FF66, #00B359)", "#000", "0 0 22px rgba(0,255,102,0.7)", "#00FF66", "rgba(0,255,102,0.4)");
+    styleIctTab(btnHelp, tabName === "help", "linear-gradient(135deg, #FFD700, #FF9900)", "#000", "0 0 22px rgba(255,215,0,0.7)", "#FFD700", "rgba(255,215,0,0.4)");
+
+    if (typeof window.syncIctSenderReceiverBar === "function") window.syncIctSenderReceiverBar();
 
     if (tabName === "mail") {
       if (typeof window.updateSeMailHeaderAddress === "function") window.updateSeMailHeaderAddress();
@@ -24390,6 +24471,7 @@ window.setSeChatTargetPartner = function(sid, name) {
   var nameEl = document.getElementById("sechat-active-partner-name");
   if (nameEl) nameEl.innerText = window.sechatCurrentPartnerName + " (" + (cleanSid || sid) + ")";
 
+  if (typeof window.syncIctSenderReceiverBar === "function") window.syncIctSenderReceiverBar();
   window.renderSeChatMessages();
 };
 
@@ -24456,7 +24538,7 @@ window.renderSeChatMessages = function() {
           <div style="font-size:0.64rem; color:#88DFFF; margin-bottom:2px; font-weight:bold;">
             🌸 ${m.fromName || m.from} • <span style="color:#666;">${m.time || ''}</span>
           </div>
-          <div style="background:rgba(0,191,255,0.18); border:1.2px solid #00BFFF; border-radius:12px 12px 12px 2px; padding:8px 12px; color:#FFF; font-size:0.78rem; line-height:1.4; box-shadow:0 0 10px rgba(0,191,255,0.25); word-break:break-word;">
+          <div style="background:rgba(0,191,255,0.18); border:1.2px solid #00BFFF; border-radius:12px 12px 12px 2px; padding:8px 12px; color:#FFF; font-size:0.78rem; line-height:1.4; box-shadow:0 0 10px rgba(0,191,255,0.25); word-break:break-word; white-space:pre-wrap;">
             ${m.text}
           </div>
         </div>
@@ -24508,7 +24590,7 @@ window.executeSendSeChatMessage = function() {
     localStorage.setItem(storageKey, JSON.stringify(msgs));
   } catch(e){}
 
-  if (inp) inp.value = "";
+  if (inp) { inp.value = ""; inp.style.height = "auto"; }
   window.renderSeChatMessages();
 
   // P2P Dispatch via MQTT / BroadcastChannel
@@ -31585,5 +31667,32 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 })();
 </script>
 
+
+<script>
+// 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1099)
+window.SEWWWES_GATEWAY_VERSION = "v1.3.1099";
+window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1099 WELTRUM";
+window.SEWWWES_GATEWAY_BUILD = "15.12.2026, 13:50 UTC";
+
+window.syncDiagnosticsVersionBadges = function() {
+  var footerBadge = document.getElementById("diag-terminal-version-badge");
+  if (footerBadge) {
+    footerBadge.textContent = window.SEWWWES_GATEWAY_RELEASE_LABEL;
+  }
+  var modalBadge = document.getElementById("diag-modal-version-badge");
+  if (modalBadge) {
+    modalBadge.textContent = "⚡ " + window.SEWWWES_GATEWAY_RELEASE_LABEL + " • Build: " + window.SEWWWES_GATEWAY_BUILD;
+  }
+  if (typeof window.syncIctSenderReceiverBar === "function") {
+    window.syncIctSenderReceiverBar();
+  }
+};
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", window.syncDiagnosticsVersionBadges);
+} else {
+  window.syncDiagnosticsVersionBadges();
+}
+</script>
 </body>
 </html>
