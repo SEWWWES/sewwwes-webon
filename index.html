@@ -4444,18 +4444,18 @@ window.renderPureScanQrCode = function(containerId, qrData, sizePx) {
   }
 }
 
-/* 🎴 SeREF BREITWAND-GROSSFLÄCHEN-MODAL (v1.3.1082) */
+/* 🎴 SeREF BREITWAND-GROSSFLÄCHEN-MODAL (v1.3.1098) */
 .seref-modal-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 18px;
+  gap: 14px;
   align-items: center;
   text-align: center;
 }
 @media (min-width: 768px) {
   .seref-modal-grid {
-    grid-template-columns: 1fr 1.15fr;
-    gap: 26px;
+    grid-template-columns: 340px 1fr;
+    gap: 22px;
     text-align: left;
   }
 }
@@ -14931,8 +14931,15 @@ document.addEventListener("DOMContentLoaded", function() {
             </div>
           </div>
 
-          <div id="secall-active-partner-label" style="color:#00BFFF; font-size:0.85rem; font-weight:900; margin-bottom:10px; font-family:monospace;">
+          <div id="secall-active-partner-label" style="color:#00BFFF; font-size:0.85rem; font-weight:900; margin-bottom:6px; font-family:monospace;">
             Ziel: <strong>2464012987</strong> • Dauer: <span id="secall-timer-display" style="color:#FFF;">00:00</span>
+          </div>
+
+          <!-- 📡 v1.3.1098 LIVE AUDIO-RICHTUNGS-TELEMETRIE (SENDEN / EMPFANGEN) -->
+          <div id="secall-audio-direction-bar" style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:10px; font-family:'Roboto Mono',monospace; font-size:0.68rem; font-weight:900;">
+            <span id="secall-tx-status-badge" style="background:rgba(255,215,0,0.15); border:1px solid #FFD700; color:#FFD700; padding:3px 8px; border-radius:6px;">📤 Senden (Mic): Initialisiere...</span>
+            <span id="secall-rx-status-badge" style="background:rgba(0,191,255,0.15); border:1px solid #00BFFF; color:#88DFFF; padding:3px 8px; border-radius:6px;">📥 Empfangen (Audio): Warte...</span>
+            <span id="secall-ice-path-badge" style="background:rgba(255,255,255,0.08); border:1px solid #666; color:#AAA; padding:3px 8px; border-radius:6px;">🌐 Pfad: Prüfe...</span>
           </div>
 
           <!-- 👥 DYNAMISCHER KONFERENZ-LEITSTAND & TEILNEHMER-ROSTER (v1.3.1071) -->
@@ -17250,20 +17257,28 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
   </div>
 </div>
 
-<!-- 🎴 SeREF.QR SOVEREIGN SEAL MODAL (v1.3.1082 BREITWAND-GROSSFLÄCHE) -->
-<div id="seref-qr-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:2147483647; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
-  <div style="position:relative; width:100%; max-width:920px; max-height:92vh; overflow-y:auto; background:linear-gradient(145deg, rgba(12,22,40,0.99), rgba(6,14,28,0.99)); border:2.8px solid var(--sewwwes-gold, #D4AF37); border-radius:24px; padding:26px; box-shadow:0 0 60px rgba(212,175,55,0.6), 0 0 25px rgba(0,255,102,0.35); font-family:'Roboto Mono',monospace; box-sizing:border-box;">
-    <button type="button" onclick="closeSeRefQrModal()" style="position:absolute; top:14px; right:14px; background:rgba(255,255,255,0.12); border:1.5px solid #FFD700; color:#FFD700; width:36px; height:36px; border-radius:50%; font-weight:bold; cursor:pointer; font-size:1.1rem; z-index:10; display:flex; align-items:center; justify-content:center;">✕</button>
+<!-- 🎴 SeREF.QR SOVEREIGN SEAL MODAL (v1.3.1098 EINHEITLICHE ©️MyQR.NFT MONOLITH-KARTE & BREITWAND) -->
+<div id="seref-qr-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:2147483647; align-items:center; justify-content:center; padding:12px; box-sizing:border-box;">
+  <div style="position:relative; width:100%; max-width:1040px; max-height:94vh; overflow-y:auto; background:linear-gradient(145deg, rgba(12,22,40,0.99), rgba(6,14,28,0.99)); border:2.8px solid var(--sewwwes-gold, #D4AF37); border-radius:24px; padding:18px 22px; box-shadow:0 0 60px rgba(212,175,55,0.6), 0 0 25px rgba(0,255,102,0.35); font-family:'Roboto Mono',monospace; box-sizing:border-box;">
+    <button type="button" onclick="closeSeRefQrModal()" style="position:absolute; top:12px; right:12px; background:rgba(255,255,255,0.12); border:1.5px solid #FFD700; color:#FFD700; width:34px; height:34px; border-radius:50%; font-weight:bold; cursor:pointer; font-size:1.05rem; z-index:10; display:flex; align-items:center; justify-content:center;">✕</button>
 
     <div class="seref-modal-grid">
-      <!-- LINKE SPALTE: GROSSES QR-SIEGEL + 10-DIGIT PLAKETTE -->
-      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(0,0,0,0.42); border:1.5px solid rgba(0,255,102,0.28); border-radius:20px; padding:18px;">
-        <div style="background:#FFF; border:3.5px solid #00FF66; border-radius:18px; padding:14px; display:inline-block; margin-bottom:12px; box-shadow:0 0 35px rgba(0,255,102,0.5);">
-          <div id="seref-qr-svg-wrapper" style="width:clamp(200px, 24vw, 270px); height:clamp(200px, 24vw, 270px); display:flex; align-items:center; justify-content:center; background:#FFF;"></div>
+      <!-- LINKE SPALTE: 100% IDENTISCHE ©️MyQR.NFT MONOLITH-KARTE -->
+      <div id="seref-fused-pass-card" style="background:linear-gradient(135deg, rgba(10,24,40,0.98), rgba(3,10,22,1.0)); border:3px solid #FFD700; border-radius:22px; padding:12px; box-shadow:0 0 45px rgba(212,175,55,0.5), inset 0 0 20px rgba(0,255,102,0.2); width:100%; max-width:340px; margin:0 auto; box-sizing:border-box; text-align:center;">
+        <div style="color:#00BFFF; font-size:0.68rem; font-weight:950; letter-spacing:0.8px; margin-bottom:2px;">🏛️ SmartEarthFamily • Sovereign Infrastructure</div>
+        <div style="color:#FFD700; font-size:0.95rem; font-weight:950; letter-spacing:0.8px; margin-bottom:2px; text-transform:none;">🎴 ©️MyQR.NFT SOVEREIGN SEAL</div>
+        <div style="color:#00FF66; font-size:0.62rem; font-weight:900; letter-spacing:0.4px; margin-bottom:6px;">👑 Hoheitliches Eigensiegel • ZSC Mainnet Verifiziert</div>
+        <div style="display:flex; justify-content:center; gap:4px; font-size:0.58rem; font-weight:950; font-family:'Roboto Mono',monospace; margin-bottom:8px; flex-wrap:wrap;">
+          <span style="background:rgba(0,191,255,0.20); border:1px solid #00BFFF; color:#88DFFF; padding:2px 6px; border-radius:6px;">📞 SeCall | Kontakt</span>
+          <span style="background:rgba(255,215,0,0.20); border:1px solid #FFD700; color:#FFD700; padding:2px 6px; border-radius:6px;">💸 SePay | Transfer</span>
+          <span style="background:rgba(0,255,102,0.20); border:1px solid #00FF66; color:#00FF66; padding:2px 6px; border-radius:6px;">👑 SeLogin | Freigabe</span>
         </div>
-        <div id="seref-qr-digit-plaque" class="sovereign-qr-cockpit-plaque" style="width:100%; max-width:320px; margin:4px auto 0 auto;">
+        <div style="width:100%; max-width:236px; min-height:236px; display:flex; align-items:center; justify-content:center; background:#FFFFFF; margin:0 auto; border-radius:14px; padding:6px; box-sizing:border-box; border:2px solid #00FF66;">
+          <div id="seref-qr-svg-wrapper" style="width:220px; height:220px; display:flex; align-items:center; justify-content:center; background:#FFF;"></div>
+        </div>
+        <div id="seref-qr-digit-plaque" class="sovereign-qr-cockpit-plaque" style="width:100%; max-width:280px; margin:8px auto 0 auto;">
           <div class="sovereign-qr-cockpit-plaque-hdr">
-            <span class="sovereign-qr-cockpit-plaque-title">👑 STAMM-IDENTITÄT (10-DIGIT SeSID)</span>
+            <span class="sovereign-qr-cockpit-plaque-title">👑 SOUVERÄNE IDENTITÄT (10-DIGIT SeSID)</span>
             <span class="sovereign-qr-cockpit-plaque-badge">ZSC MAINNET</span>
           </div>
           <div class="sovereign-qr-cockpit-row">
@@ -17286,36 +17301,38 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
         </div>
       </div>
 
-      <!-- RECHTE SPALTE: BESCHREIBUNG, MENTOR, LINK & AKTIONEN -->
-      <div style="display:flex; flex-direction:column; justify-content:center; gap:10px;">
-        <div style="font-size:2rem; filter:drop-shadow(0 0 12px rgba(255,215,0,0.8));">🏛️ 🎴 👑</div>
-        <div style="color:#00BFFF; font-size:0.82rem; font-weight:950; letter-spacing:1px;">SmartEarthFamily • SeWWWeS.NET</div>
-        <div style="background:rgba(255,215,0,0.10); border:1px solid rgba(255,215,0,0.45); border-radius:10px; padding:7px 10px; font-size:0.72rem; color:#FFD700; font-weight:900;">
+      <!-- RECHTE SPALTE: KOMPAKTE BREITWAND-STEUERUNG OHNE SCROLLEN -->
+      <div style="display:flex; flex-direction:column; justify-content:center; gap:8px;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span style="font-size:1.5rem; filter:drop-shadow(0 0 10px rgba(255,215,0,0.8));">🏛️ 🎴 👑</span>
+          <div>
+            <div style="color:#00BFFF; font-size:0.78rem; font-weight:950; letter-spacing:0.8px;">SmartEarthFamily • SeWWWeS.NET</div>
+            <div style="color:#00FF66; font-size:0.86rem; font-weight:950; letter-spacing:0.4px;">🤝 DEIN PERSÖNLICHES SeREF EMPFEHLUNGS-SIEGEL</div>
+          </div>
+        </div>
+        <div style="background:rgba(255,215,0,0.10); border:1px solid rgba(255,215,0,0.45); border-radius:10px; padding:6px 10px; font-size:0.70rem; color:#FFD700; font-weight:900;">
           🏛️ Original-Plattform (Stamm-Anker): Mutter SA &amp; Vater DI • Getrennt von deinem persönlichen SeREF
         </div>
-        <div style="color:var(--sewwwes-gold, #D4AF37); font-size:1.28rem; font-weight:950; letter-spacing:0.8px; text-transform:uppercase; text-shadow:0 0 15px rgba(212,175,55,0.7);">🎴 ©️MyQR.NFT SOVEREIGN SEAL</div>
-        <div style="color:#00FF66; font-size:0.78rem; font-weight:900; letter-spacing:0.4px;">👑 Hoheitliches Eigensiegel • SeREF Weitergabe</div>
-        <div style="color:#00FF66; font-size:0.85rem; font-weight:950; letter-spacing:0.4px;">🤝 DEIN PERSÖNLICHES SeREF EMPFEHLUNGS-SIEGEL</div>
-        <div style="color:#DDD; font-size:0.78rem; line-height:1.55; background:rgba(0,0,0,0.5); padding:12px 14px; border-radius:12px; border:1px solid rgba(212,175,55,0.28);">
+        <div style="color:#DDD; font-size:0.74rem; line-height:1.45; background:rgba(0,0,0,0.5); padding:9px 12px; border-radius:10px; border:1px solid rgba(212,175,55,0.28);">
           Lass neue Partner oder Familienmitglieder diesen QR-Code direkt mit dem Smartphone oder der NomoApp scannen, um sie in deinen Stammbaum einzubinden.
         </div>
-        <div id="seref-qr-guest-warning-box" style="display:none; background:rgba(255,215,0,0.12); border:1.5px solid #FFD700; border-radius:12px; padding:10px 12px; font-size:0.75rem; line-height:1.45; color:#FFE680;">
-          💡 <strong>Gast-Modus aktiv:</strong> Du bist noch nicht mit deiner eigenen Wallet verbunden. Wenn du jetzt teilst, wird die Stamm-Einladung (<strong>Mutter SA &amp; Vater DI • SeSID 2464012987</strong>) weitergegeben.<br>
-          <button type="button" onclick="closeSeRefQrModal(); if(typeof openSeLoginModal==='function'){openSeLoginModal();} else if(typeof scrollToSeLogin==='function'){scrollToSeLogin();} else { var el=document.getElementById('btn-hdr-selogin')||document.getElementById('btn-selogin-main'); if(el) el.click(); }" style="margin-top:8px; background:linear-gradient(135deg,#FFD700,#D4AF37); color:#000; border:none; border-radius:8px; padding:6px 12px; font-weight:950; font-size:0.73rem; cursor:pointer; font-family:'Roboto Mono',monospace;">🔑 Jetzt eigene Wallet per SeLogin koppeln</button>
+        <div id="seref-qr-guest-warning-box" style="display:none; background:rgba(255,215,0,0.12); border:1.5px solid #FFD700; border-radius:10px; padding:8px 10px; font-size:0.72rem; line-height:1.4; color:#FFE680;">
+          💡 <strong>Gast-Modus aktiv:</strong> Du bist noch nicht mit deiner eigenen Wallet verbunden. Wenn du jetzt teilst, wird die Stamm-Einladung (<strong>Mutter SA &amp; Vater DI • SeSID 2464012987</strong>) weitergegeben.
+          <button type="button" onclick="closeSeRefQrModal(); if(typeof openSeLoginModal==='function'){openSeLoginModal();} else if(typeof scrollToSeLogin==='function'){scrollToSeLogin();} else { var el=document.getElementById('btn-hdr-selogin')||document.getElementById('btn-selogin-main'); if(el) el.click(); }" style="margin-top:6px; display:inline-block; background:linear-gradient(135deg,#FFD700,#D4AF37); color:#000; border:none; border-radius:8px; padding:5px 10px; font-weight:950; font-size:0.70rem; cursor:pointer; font-family:'Roboto Mono',monospace;">🔑 Jetzt eigene Wallet per SeLogin koppeln</button>
         </div>
-        <div id="seref-custom-nickname-wrap" style="display:none; background:rgba(0,191,255,0.08); border:1px solid rgba(0,191,255,0.35); border-radius:12px; padding:10px 12px;">
-          <label for="seref-custom-nickname-input" style="display:block; color:#00BFFF; font-size:0.70rem; font-weight:900; margin-bottom:5px;">✍️ Mein Rufname beim Teilen (freiwillig, lokal auf deinem Gerät):</label>
+        <div id="seref-custom-nickname-wrap" style="display:none; background:rgba(0,191,255,0.08); border:1px solid rgba(0,191,255,0.35); border-radius:10px; padding:8px 10px;">
+          <label for="seref-custom-nickname-input" style="display:block; color:#00BFFF; font-size:0.68rem; font-weight:900; margin-bottom:4px;">✍️ Mein Rufname beim Teilen (freiwillig, lokal auf deinem Gerät):</label>
           <div style="display:flex; gap:6px; align-items:center;">
-            <input type="text" id="seref-custom-nickname-input" maxlength="24" placeholder="z. B. Elke" oninput="if(typeof saveSeRefLocalNickname==='function') saveSeRefLocalNickname(this.value);" style="flex:1; background:#050a14; border:1px solid #00BFFF; color:#FFF; border-radius:8px; padding:6px 10px; font-size:0.76rem; font-family:'Roboto Mono',monospace;">
+            <input type="text" id="seref-custom-nickname-input" maxlength="24" placeholder="z. B. Elke" oninput="if(typeof saveSeRefLocalNickname==='function') saveSeRefLocalNickname(this.value);" style="flex:1; background:#050a14; border:1px solid #00BFFF; color:#FFF; border-radius:8px; padding:5px 9px; font-size:0.74rem; font-family:'Roboto Mono',monospace;">
           </div>
-          <div style="color:#9FB3C8; font-size:0.65rem; margin-top:4px;">Ohne .SBT-Domain wird der Rufname transparent als „laut Link“ markiert; mit .SBT-Domain bist du on-chain verifiziert.</div>
+          <div style="color:#9FB3C8; font-size:0.62rem; margin-top:3px;">Ohne .SBT-Domain wird der Rufname transparent als „laut Link“ markiert; mit .SBT-Domain bist du on-chain verifiziert.</div>
         </div>
-        <div id="seref-qr-status-badge" style="color:#FFD700; font-size:0.78rem; font-weight:900;">🏛️ SmartEarthFamily • Mutter SA &amp; Vater DI (Stamm-Einladung)</div>
-        <div id="seref-qr-modal-link-text" style="color:#00FF66; font-size:0.82rem; word-break:break-all; background:rgba(0,0,0,0.72); padding:10px 12px; border-radius:10px; border:1px solid #444; font-family:'Roboto Mono',monospace;">https://sewwwes.net/?seref=2464012987</div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
-          <button type="button" onclick="copySeRefLink();" style="flex:1; min-width:140px; background:linear-gradient(135deg, #FFD700, #B8860B); color:#000; border:none; padding:12px; border-radius:10px; font-weight:950; font-size:0.82rem; cursor:pointer; font-family:'Roboto Mono',monospace; box-shadow:0 0 15px rgba(255,215,0,0.4);">📋 LINK KOPIEREN</button>
-          <button type="button" onclick="if(navigator.share){navigator.share({title:'SeWWWeS.NET Einladung', url:document.getElementById('seref-qr-modal-link-text').innerText}).catch(function(){});}else{copySeRefLink();}" style="flex:1; min-width:140px; background:linear-gradient(135deg, #00FF66, #00BFFF); color:#000; border:none; padding:12px; border-radius:10px; font-weight:950; font-size:0.82rem; cursor:pointer; font-family:'Roboto Mono',monospace;">📤 DIREKT TEILEN</button>
-          <button type="button" onclick="closeSeRefQrModal();" style="background:rgba(255,255,255,0.12); color:#FFF; border:1px solid #777; padding:12px 16px; border-radius:10px; font-weight:900; font-size:0.82rem; cursor:pointer; font-family:'Roboto Mono',monospace;">SCHLIESSEN</button>
+        <div id="seref-qr-status-badge" style="color:#FFD700; font-size:0.74rem; font-weight:900;">🏛️ SmartEarthFamily • Mutter SA &amp; Vater DI (Stamm-Einladung)</div>
+        <div id="seref-qr-modal-link-text" style="color:#00FF66; font-size:0.78rem; word-break:break-all; background:rgba(0,0,0,0.72); padding:8px 10px; border-radius:10px; border:1px solid #444; font-family:'Roboto Mono',monospace;">https://sewwwes.net/?seref=2464012987</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:2px;">
+          <button type="button" onclick="copySeRefLink();" style="flex:1; min-width:130px; background:linear-gradient(135deg, #FFD700, #B8860B); color:#000; border:none; padding:10px 12px; border-radius:10px; font-weight:950; font-size:0.78rem; cursor:pointer; font-family:'Roboto Mono',monospace; box-shadow:0 0 15px rgba(255,215,0,0.4);">📋 LINK KOPIEREN</button>
+          <button type="button" onclick="if(navigator.share){navigator.share({title:'SeWWWeS.NET Einladung', url:document.getElementById('seref-qr-modal-link-text').innerText}).catch(function(){});}else{copySeRefLink();}" style="flex:1; min-width:130px; background:linear-gradient(135deg, #00FF66, #00BFFF); color:#000; border:none; padding:10px 12px; border-radius:10px; font-weight:950; font-size:0.78rem; cursor:pointer; font-family:'Roboto Mono',monospace;">📤 DIREKT TEILEN</button>
+          <button type="button" onclick="closeSeRefQrModal();" style="background:rgba(255,255,255,0.12); color:#FFF; border:1px solid #777; padding:10px 14px; border-radius:10px; font-weight:900; font-size:0.78rem; cursor:pointer; font-family:'Roboto Mono',monospace;">SCHLIESSEN</button>
         </div>
       </div>
     </div>
@@ -19069,7 +19086,7 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
       <div id="scantologin-fused-pass-card" style="background:linear-gradient(135deg, rgba(10,24,40,0.98), rgba(3,10,22,1.0)); border:3px solid #FFD700; border-radius:22px; padding:12px; box-shadow:0 0 45px rgba(212,175,55,0.5), inset 0 0 20px rgba(0,255,102,0.2); width:100%; max-width:320px; margin:0 auto 12px auto; box-sizing:border-box; text-align:center;">
         <!-- SEAL KOPFZEILE -->
         <div style="color:#00BFFF; font-size:0.68rem; font-weight:950; letter-spacing:0.8px; margin-bottom:2px;">🏛️ SmartEarthFamily</div>
-        <div style="color:#FFD700; font-size:0.95rem; font-weight:950; letter-spacing:0.8px; margin-bottom:2px; text-transform:uppercase;">🎴 ©️MyQR.NFT SOVEREIGN SEAL</div>
+        <div style="color:#FFD700; font-size:0.95rem; font-weight:950; letter-spacing:0.8px; margin-bottom:2px; text-transform:none;">🎴 ©️MyQR.NFT SOVEREIGN SEAL</div>
         <div style="color:#00FF66; font-size:0.62rem; font-weight:900; letter-spacing:0.4px; margin-bottom:6px;">👑 Hoheitliches Eigensiegel • ScanToLogin</div>
         <div style="display:flex; justify-content:center; gap:4px; font-size:0.60rem; font-weight:950; font-family:'Roboto Mono',monospace; margin-bottom:8px; flex-wrap:wrap;">
           <span style="background:rgba(0,191,255,0.20); border:1px solid #00BFFF; color:#88DFFF; padding:2px 6px; border-radius:6px;">📞 SeCall</span>
@@ -19291,7 +19308,7 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
 
         <!-- PASS KOPFZEILE -->
         <div style="color:#00BFFF; font-size:0.68rem; font-weight:950; letter-spacing:0.8px; margin-bottom:2px;">🏛️ SmartEarthFamily • SmartEarthStore</div>
-        <div id="sepay-qr-sub-label" style="color:#FFD700; font-size:0.98rem; font-weight:950; letter-spacing:0.8px; margin-bottom:2px; text-transform:uppercase;">🎴 ©️MyQR.NFT SOVEREIGN SEAL</div>
+        <div id="sepay-qr-sub-label" style="color:#FFD700; font-size:0.98rem; font-weight:950; letter-spacing:0.8px; margin-bottom:2px; text-transform:none;">🎴 ©️MyQR.NFT SOVEREIGN SEAL</div>
         <div style="color:#00FF66; font-size:0.65rem; font-weight:900; letter-spacing:0.4px; margin-bottom:6px;">👑 Hoheitliches Eigensiegel • Pay &amp; Store Kasse</div>
         <div style="display:flex; justify-content:center; gap:4px; font-size:0.60rem; font-weight:950; font-family:'Roboto Mono',monospace; margin-bottom:8px; flex-wrap:wrap;">
           <span style="background:rgba(255,215,0,0.20); border:1px solid #FFD700; color:#FFD700; padding:2px 6px; border-radius:6px;">⚡ Kasse / Store</span>
@@ -20822,7 +20839,7 @@ window.initSecallPeerConnection = function(partnerSid, isCaller) {
     }
   };
 
-  // 3. Receive Remote Track (Audio & Video - Pure Separation v1.3.1071)
+  // 3. Receive Remote Track (Audio & Video - Pure Separation v1.3.1098 ohne Doppel-Reset)
   pc.ontrack = function(event) {
     if (typeof window.secallStopRingtone === "function") {
       window.secallStopRingtone();
@@ -20837,32 +20854,43 @@ window.initSecallPeerConnection = function(partnerSid, isCaller) {
       window.secallRemoteMediaStream = remoteStream;
     }
 
-    // A. Remote Audio Player (Dedicated pure-audio MediaStream)
-    var rAudio = document.getElementById("secall-remote-audio-player");
-    if (!rAudio) {
-      rAudio = document.createElement("audio");
-      rAudio.id = "secall-remote-audio-player";
-      rAudio.autoplay = true;
-      rAudio.playsInline = true;
-      rAudio.style.display = "none";
-      document.body.appendChild(rAudio);
-    }
+    // A. Remote Audio Player (Nur bei Audio-Track oder fehlendem Track binden -> verhindert Doppel-Reset durch Video-Track!)
+    if (event.track && event.track.kind === "audio") {
+      var rAudio = document.getElementById("secall-remote-audio-player");
+      if (!rAudio) {
+        rAudio = document.createElement("audio");
+        rAudio.id = "secall-remote-audio-player";
+        rAudio.autoplay = true;
+        rAudio.playsInline = true;
+        rAudio.style.display = "none";
+        document.body.appendChild(rAudio);
+      }
 
-    var aTracks = remoteStream.getAudioTracks();
-    if (aTracks && aTracks.length > 0) {
-      aTracks.forEach(function(t){ t.enabled = true; });
-      try {
-        rAudio.srcObject = new MediaStream(aTracks);
-        rAudio.volume = 1.0;
-        rAudio.muted = false;
-        var pPromise = rAudio.play();
-        if (pPromise && typeof pPromise.catch === "function") {
-          pPromise.catch(function(e){
-            console.warn("Remote audio play retry:", e);
-            setTimeout(function(){ try { rAudio.play(); } catch(e2){} }, 250);
-          });
+      var currentAudioIds = (rAudio.srcObject && typeof rAudio.srcObject.getAudioTracks === "function")
+        ? rAudio.srcObject.getAudioTracks().map(function(t){ return t.id; })
+        : [];
+      if (currentAudioIds.indexOf(event.track.id) === -1) {
+        var aTracks = remoteStream.getAudioTracks();
+        if (aTracks && aTracks.length > 0) {
+          aTracks.forEach(function(t){ t.enabled = true; });
+          try {
+            rAudio.srcObject = new MediaStream(aTracks);
+            rAudio.volume = 1.0;
+            rAudio.muted = false;
+            var tryPlayAudio = function() {
+              var pPromise = rAudio.play();
+              if (pPromise && typeof pPromise.catch === "function") {
+                pPromise.catch(function(e){
+                  console.warn("Remote audio play retry:", e);
+                  setTimeout(function(){ try { rAudio.play().catch(function(){}); } catch(e2){} }, 250);
+                });
+              }
+            };
+            tryPlayAudio();
+            event.track.onunmute = function() { tryPlayAudio(); };
+          } catch(eAudio){}
         }
-      } catch(eAudio){}
+      }
     }
 
     // B. Remote Video Player
@@ -20935,15 +20963,30 @@ window.initSecallPeerConnection = function(partnerSid, isCaller) {
     }
   };
 
+  if (typeof window.secallStartStatsMonitor === "function") {
+    window.secallStartStatsMonitor(pc);
+  }
   return pc;
 };
 
-
-window.acceptIncomingSeCall = async function() {
-  var data = window.activeIncomingCallData;
-  if (!data) return;
-
-  // 🔊 INSTANT USER-GESTURE AUDIO UNLOCK (v1.3.1071 WELTRUM)
+// 🔊 v1.3.1098: Echter AudioContext- & Media-Unlock innerhalb der User-Geste
+window.secallUnlockAudioContext = function() {
+  try {
+    var AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      if (!window.secallSharedAudioCtx) {
+        window.secallSharedAudioCtx = new AudioCtx();
+      }
+      if (window.secallSharedAudioCtx.state === "suspended") {
+        window.secallSharedAudioCtx.resume().catch(function(){});
+      }
+      var buf = window.secallSharedAudioCtx.createBuffer(1, 1, 22050);
+      var src = window.secallSharedAudioCtx.createBufferSource();
+      src.buffer = buf;
+      src.connect(window.secallSharedAudioCtx.destination);
+      src.start(0);
+    }
+  } catch(eCtx){}
   var rAudioPre = document.getElementById("secall-remote-audio-player");
   if (!rAudioPre) {
     rAudioPre = document.createElement("audio");
@@ -20956,11 +20999,118 @@ window.acceptIncomingSeCall = async function() {
   try {
     rAudioPre.volume = 1.0;
     rAudioPre.muted = false;
-    var unlockPromise = rAudioPre.play();
-    if (unlockPromise && typeof unlockPromise.catch === "function") {
-      unlockPromise.catch(function(){});
+  } catch(e){}
+};
+
+// 📡 v1.3.1098: Live Senden / Empfangen & ICE-Pfad Monitor
+window.secallStartStatsMonitor = function(pc) {
+  if (window.secallStatsInterval) {
+    clearInterval(window.secallStatsInterval);
+    window.secallStatsInterval = null;
+  }
+  var prevTxBytes = 0;
+  var prevRxBytes = 0;
+  window.secallStatsInterval = setInterval(async function() {
+    if (!window.secallPeerConnection || window.secallPeerConnection !== pc) {
+      clearInterval(window.secallStatsInterval);
+      window.secallStatsInterval = null;
+      return;
     }
-  } catch(eUnlockAudio){}
+    var txBadge = document.getElementById("secall-tx-status-badge");
+    var rxBadge = document.getElementById("secall-rx-status-badge");
+    var iceBadge = document.getElementById("secall-ice-path-badge");
+    var hasLocalAudio = !!(window.secallLocalMediaStream && window.secallLocalMediaStream.getAudioTracks().some(function(t){ return t.readyState === "live"; }));
+    try {
+      var stats = await pc.getStats();
+      var txBytes = 0;
+      var rxBytes = 0;
+      var candidateInfo = "";
+      var candidateMap = {};
+      stats.forEach(function(rep) {
+        if (rep.type === "local-candidate" || rep.type === "remote-candidate") {
+          candidateMap[rep.id] = rep;
+        }
+      });
+      stats.forEach(function(rep) {
+        if (rep.type === "outbound-rtp" && (rep.kind === "audio" || rep.mediaType === "audio")) {
+          txBytes += (rep.bytesSent || 0);
+        }
+        if (rep.type === "inbound-rtp" && (rep.kind === "audio" || rep.mediaType === "audio")) {
+          rxBytes += (rep.bytesReceived || 0);
+        }
+        if (rep.type === "candidate-pair" && rep.nominated && rep.state === "succeeded") {
+          var lCand = candidateMap[rep.localCandidateId];
+          var rCand = candidateMap[rep.remoteCandidateId];
+          if (lCand && rCand) {
+            candidateInfo = (lCand.candidateType || "?") + " ⇄ " + (rCand.candidateType || "?");
+          }
+        }
+      });
+      var txDelta = txBytes - prevTxBytes;
+      var rxDelta = rxBytes - prevRxBytes;
+      prevTxBytes = txBytes;
+      prevRxBytes = rxBytes;
+
+      if (txBadge) {
+        if (!hasLocalAudio) {
+          txBadge.innerText = "⚠️ Senden (Mic): Kein Mikrofon-Track!";
+          txBadge.style.color = "#FF5555";
+          txBadge.style.borderColor = "#FF5555";
+          txBadge.style.background = "rgba(255,68,68,0.18)";
+        } else if (window.secallIsMuted) {
+          txBadge.innerText = "🔇 Senden (Mic): Stummgeschaltet";
+          txBadge.style.color = "#FFD700";
+          txBadge.style.borderColor = "#FFD700";
+          txBadge.style.background = "rgba(255,215,0,0.15)";
+        } else if (txDelta > 0 || txBytes > 0) {
+          txBadge.innerText = "📤 Senden (Mic): Aktiv (" + Math.round(txBytes / 1024) + " KB)";
+          txBadge.style.color = "#00FF66";
+          txBadge.style.borderColor = "#00FF66";
+          txBadge.style.background = "rgba(0,255,102,0.15)";
+        } else {
+          txBadge.innerText = "📤 Senden (Mic): Bereit (0 B)";
+          txBadge.style.color = "#FFD700";
+          txBadge.style.borderColor = "#FFD700";
+        }
+      }
+      if (rxBadge) {
+        if (rxDelta > 0 || rxBytes > 0) {
+          rxBadge.innerText = "📥 Empfangen (Audio): Aktiv (" + Math.round(rxBytes / 1024) + " KB)";
+          rxBadge.style.color = "#00FF66";
+          rxBadge.style.borderColor = "#00FF66";
+          rxBadge.style.background = "rgba(0,255,102,0.15)";
+        } else {
+          rxBadge.innerText = "📥 Empfangen (Audio): 0 B";
+          rxBadge.style.color = "#88DFFF";
+          rxBadge.style.borderColor = "#00BFFF";
+        }
+      }
+      if (iceBadge) {
+        if (candidateInfo) {
+          iceBadge.innerText = "🌐 Pfad: " + candidateInfo;
+          iceBadge.style.color = "#00FF66";
+          iceBadge.style.borderColor = "#00FF66";
+        } else if (pc.iceConnectionState === "failed" || pc.iceConnectionState === "disconnected") {
+          iceBadge.innerText = "⚠️ Pfad: " + pc.iceConnectionState + " (NAT/Firewall?)";
+          iceBadge.style.color = "#FF5555";
+          iceBadge.style.borderColor = "#FF5555";
+        } else {
+          iceBadge.innerText = "🌐 Pfad: " + (pc.iceConnectionState || "Prüfe...");
+        }
+      }
+    } catch(eStats){}
+  }, 1500);
+};
+
+
+window.acceptIncomingSeCall = async function() {
+  var data = window.activeIncomingCallData;
+  if (!data) return;
+
+  // 🔊 INSTANT USER-GESTURE AUDIO UNLOCK (v1.3.1098)
+  if (typeof window.secallUnlockAudioContext === "function") {
+    window.secallUnlockAudioContext();
+  }
 
   if (typeof window.secallStopRingtone === "function") {
     window.secallStopRingtone();
@@ -20991,11 +21141,27 @@ window.acceptIncomingSeCall = async function() {
     stateBadge.style.borderColor = "#FFD700";
   }
 
-  // Acquire local microphone / camera
+  // Acquire local microphone / camera (mit Audio-Fallback & sichtbarer Warnung statt stillem null-Stream)
+  window.secallLocalMediaStream = null;
   try {
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
       var isVid = (data.mode === "video");
-      var stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: isVid ? { facingMode: 'user' } : false });
+      var stream = null;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: isVid ? { facingMode: 'user' } : false });
+      } catch(eVidOrMic) {
+        if (isVid) {
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+            isVid = false;
+            if (typeof sysLog === "function") sysLog("⚠️ Kamera belegt – SeCall wechselt auf reinen Audio-Modus.");
+          } catch(eMicFallback) {
+            throw eMicFallback;
+          }
+        } else {
+          throw eVidOrMic;
+        }
+      }
       window.secallLocalMediaStream = stream;
       if (isVid) {
         if (videoStage) videoStage.style.display = "block";
@@ -21012,6 +21178,13 @@ window.acceptIncomingSeCall = async function() {
     }
   } catch(eMedia) {
     console.warn("Local media acquisition note:", eMedia);
+    var txB = document.getElementById("secall-tx-status-badge");
+    if (txB) {
+      txB.innerText = "⚠️ Mikrofon blockiert/belegt!";
+      txB.style.color = "#FF5555";
+      txB.style.borderColor = "#FF5555";
+    }
+    if (typeof sysLog === "function") sysLog("⚠️ Mikrofon-Zugriff fehlgeschlagen (" + (eMedia.name || eMedia.message || "Berechtigung") + ") – Partner hört dich ggf. nicht!");
   }
 
   // Initialize Callee WebRTC PeerConnection
@@ -22756,24 +22929,10 @@ window.secallStartCall = async function(mode) {
     if (isDirectTv) mode = 'video';
     window.secallCurrentMode = mode || 'audio';
 
-    // 🔊 INSTANT USER-GESTURE AUDIO UNLOCK (Caller side - v1.3.1071 WELTRUM)
-    var rAudioPre = document.getElementById("secall-remote-audio-player");
-    if (!rAudioPre) {
-      rAudioPre = document.createElement("audio");
-      rAudioPre.id = "secall-remote-audio-player";
-      rAudioPre.autoplay = true;
-      rAudioPre.playsInline = true;
-      rAudioPre.style.display = "none";
-      document.body.appendChild(rAudioPre);
+    // 🔊 INSTANT USER-GESTURE AUDIO UNLOCK (Caller side - v1.3.1098)
+    if (typeof window.secallUnlockAudioContext === "function") {
+      window.secallUnlockAudioContext();
     }
-    try {
-      rAudioPre.volume = 1.0;
-      rAudioPre.muted = false;
-      var unlockPromise = rAudioPre.play();
-      if (unlockPromise && typeof unlockPromise.catch === "function") {
-        unlockPromise.catch(function(){});
-      }
-    } catch(eUnlockAudio){}
     const overlay = document.getElementById("secall-active-call-overlay");
     const partnerLabel = document.getElementById("secall-active-partner-label");
     const timerDisplay = document.getElementById("secall-timer-display");
@@ -22805,26 +22964,46 @@ window.secallStartCall = async function(mode) {
     // Play synthetic ringtone!
     window.secallPlayRingtone('outgoing');
 
-    // Handle Video Camera Stream for video call
+    // Handle Video / Audio Stream (mit Audio-Fallback & sichtbarer Warnung statt stillem null-Stream)
+    window.secallLocalMediaStream = null;
     if (mode === "video") {
       if (videoStage) videoStage.style.display = "block";
       if (audioWave) audioWave.style.display = "none";
       try {
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-          window.secallLocalMediaStream = stream;
-          const localVid = document.getElementById("secall-local-video");
-          if (localVid) {
-            localVid.srcObject = stream;
-            localVid.play().catch(function(){});
+          let stream = null;
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+          } catch(eCam) {
+            console.warn("SeCall camera init fallback to audio:", eCam);
+            stream = await navigator.mediaDevices.getUserMedia({ video: false, audio: true });
+            mode = "audio";
+            window.secallCurrentMode = "audio";
+            if (videoStage) videoStage.style.display = "none";
+            if (audioWave) audioWave.style.display = "flex";
+            if (typeof sysLog === "function") sysLog("⚠️ Kamera belegt – SeCall wechselt auf reinen Audio-Modus.");
           }
-          if (isDirectTv) {
-            // 📺 DIREKT IM SeBDR-TV STARTEN: Sofort andocken & ins Großbild springen!
-            window.activateSebdrTvCallMode(partnerName + " (" + target + ")", target);
+          window.secallLocalMediaStream = stream;
+          if (mode === "video") {
+            const localVid = document.getElementById("secall-local-video");
+            if (localVid) {
+              localVid.srcObject = stream;
+              localVid.play().catch(function(){});
+            }
+            if (isDirectTv) {
+              window.activateSebdrTvCallMode(partnerName + " (" + target + ")", target);
+            }
           }
         }
-      } catch(eCam) {
-        console.warn("SeCall camera init note:", eCam);
+      } catch(eMicFail) {
+        console.warn("SeCall audio/camera init failed:", eMicFail);
+        const txB = document.getElementById("secall-tx-status-badge");
+        if (txB) {
+          txB.innerText = "⚠️ Mikrofon blockiert/belegt!";
+          txB.style.color = "#FF5555";
+          txB.style.borderColor = "#FF5555";
+        }
+        if (typeof sysLog === "function") sysLog("⚠️ Mikrofon-Zugriff fehlgeschlagen (" + (eMicFail.name || eMicFail.message || "Berechtigung") + ") – Partner hört dich ggf. nicht!");
       }
     } else {
       if (videoStage) videoStage.style.display = "none";
@@ -22834,7 +23013,16 @@ window.secallStartCall = async function(mode) {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
           window.secallLocalMediaStream = stream;
         }
-      } catch(eMic){}
+      } catch(eMic) {
+        console.warn("SeCall mic init failed:", eMic);
+        const txB = document.getElementById("secall-tx-status-badge");
+        if (txB) {
+          txB.innerText = "⚠️ Mikrofon blockiert/belegt!";
+          txB.style.color = "#FF5555";
+          txB.style.borderColor = "#FF5555";
+        }
+        if (typeof sysLog === "function") sysLog("⚠️ Mikrofon-Zugriff fehlgeschlagen (" + (eMic.name || eMic.message || "Berechtigung") + ") – Partner hört dich ggf. nicht!");
+      }
     }
 
     // Timeout after 45s if partner does not pick up:
@@ -22918,10 +23106,23 @@ window.secallStartCall = async function(mode) {
       window.hideSeCallActiveGeoStage();
     }
 
+    if (window.secallStatsInterval) {
+      clearInterval(window.secallStatsInterval);
+      window.secallStatsInterval = null;
+    }
     if (window.secallPeerConnection) {
       try { window.secallPeerConnection.close(); } catch(e){}
       window.secallPeerConnection = null;
     }
+    if (window.secallRemoteMediaStream) {
+      try {
+        window.secallRemoteMediaStream.getTracks().forEach(function(track) {
+          track.stop();
+        });
+      } catch(e){}
+      window.secallRemoteMediaStream = null;
+    }
+    window.secallQueuedCandidates = [];
     var rAudio = document.getElementById("secall-remote-audio-player");
     if (rAudio) {
       rAudio.srcObject = null;
