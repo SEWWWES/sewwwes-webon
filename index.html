@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- VERSION: 1.3.1099 | STAND / DATUM: 15.12.2026 | SECALL CLOUDFLARE TURN RELAY + GLOBAL STUN PHALANX + DIGAMBASE READY -->
 <!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1078 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
@@ -20792,6 +20793,122 @@ window.showIncomingSeCallModal = function(data) {
 window.secallPeerConnection = null;
 window.secallQueuedCandidates = [];
 
+// 🌐 v1.3.1099: GLOBAL STUN PHALANX (Fallback) + CLOUDFLARE TURN RELAY + DIGAMBASE-HOOK
+window.SECALL_DEFAULT_STUN_SERVERS = [
+  { urls: "stun:stun.l.google.com:19302" },
+  { urls: "stun:stun1.l.google.com:19302" },
+  { urls: "stun:stun2.l.google.com:19302" },
+  { urls: "stun:stun3.l.google.com:19302" },
+  { urls: "stun:stun4.l.google.com:19302" },
+  { urls: "stun:stun.cloudflare.com:3478" },
+  { urls: "stun:global.stun.twilio.com:3478" }
+];
+window.SECALL_TURN_ENDPOINT = "https:" + "//turn.sewwwes.net/ice";
+window.SECALL_DIGAMBASE_ICE_SERVERS = null;
+window.secallCachedTurnIceServers = null;
+window.secallTurnCacheExpiresAt = 0;
+window.secallTurnFetchPromise = null;
+
+window.getSecallTurnEndpoint = function() {
+  try {
+    var customEp = localStorage.getItem("sewwwes_turn_endpoint");
+    if (customEp && customEp.indexOf("http") === 0) return customEp.trim();
+  } catch(e){}
+  return window.SECALL_TURN_ENDPOINT;
+};
+
+window.secallPrefetchTurnCredentials = function(forceRefresh) {
+  if (window.SECALL_DIGAMBASE_ICE_SERVERS && Array.isArray(window.SECALL_DIGAMBASE_ICE_SERVERS) && window.SECALL_DIGAMBASE_ICE_SERVERS.length > 0) {
+    return Promise.resolve(window.SECALL_DIGAMBASE_ICE_SERVERS);
+  }
+  var now = Date.now();
+  if (!forceRefresh && window.secallCachedTurnIceServers && now < window.secallTurnCacheExpiresAt) {
+    return Promise.resolve(window.secallCachedTurnIceServers);
+  }
+  if (window.secallTurnFetchPromise) {
+    return window.secallTurnFetchPromise;
+  }
+  var endpoint = window.getSecallTurnEndpoint();
+  if (!endpoint) return Promise.resolve(null);
+
+  window.secallTurnFetchPromise = (async function() {
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = controller ? setTimeout(function() { try { controller.abort(); } catch(e){} }, 3500) : null;
+    try {
+      var resp = await fetch(endpoint, {
+        method: "GET",
+        cache: "no-store",
+        signal: controller ? controller.signal : undefined
+      });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      var data = await resp.json();
+      var servers = Array.isArray(data && data.iceServers) ? data.iceServers : null;
+      if (servers && servers.length > 0) {
+        window.secallCachedTurnIceServers = servers;
+        var ttlSec = (data && Number(data.ttl) > 60) ? Number(data.ttl) : 86400;
+        window.secallTurnCacheExpiresAt = Date.now() + Math.floor(ttlSec * 0.75 * 1000);
+        if (typeof sysLog === "function") {
+          sysLog("🛡️ SeCall TURN Relay vorgecached (" + (data.provider || "cloudflare-turn") + ", " + servers.length + " ICE-Einträge).");
+        }
+        return servers;
+      }
+      return null;
+    } catch (err) {
+      console.warn("SeCall TURN Prefetch Fallback auf Global STUN Phalanx:", err && err.message ? err.message : err);
+      return null;
+    } finally {
+      if (timer) clearTimeout(timer);
+      window.secallTurnFetchPromise = null;
+    }
+  })();
+
+  return window.secallTurnFetchPromise;
+};
+
+window.getSecallRtcConfig = function() {
+  var iceList = [];
+  var hasRelay = false;
+
+  if (Array.isArray(window.SECALL_DIGAMBASE_ICE_SERVERS) && window.SECALL_DIGAMBASE_ICE_SERVERS.length > 0) {
+    iceList = iceList.concat(window.SECALL_DIGAMBASE_ICE_SERVERS);
+    hasRelay = true;
+  } else {
+    try {
+      var storedDigambase = localStorage.getItem("sewwwes_digambase_ice");
+      if (storedDigambase) {
+        var parsedDiga = JSON.parse(storedDigambase);
+        if (Array.isArray(parsedDiga) && parsedDiga.length > 0) {
+          iceList = iceList.concat(parsedDiga);
+          hasRelay = true;
+        }
+      }
+    } catch(e){}
+  }
+
+  if (!hasRelay && Array.isArray(window.secallCachedTurnIceServers) && window.secallCachedTurnIceServers.length > 0 && Date.now() < window.secallTurnCacheExpiresAt) {
+    iceList = iceList.concat(window.secallCachedTurnIceServers);
+    hasRelay = true;
+  }
+
+  iceList = iceList.concat(window.SECALL_DEFAULT_STUN_SERVERS);
+
+  return {
+    iceServers: iceList,
+    iceCandidatePoolSize: 10,
+    _hasTurnRelay: hasRelay
+  };
+};
+
+try {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function() {
+      setTimeout(function() { window.secallPrefetchTurnCredentials(false); }, 1200);
+    });
+  } else {
+    setTimeout(function() { window.secallPrefetchTurnCredentials(false); }, 1200);
+  }
+} catch(e){}
+
 window.initSecallPeerConnection = function(partnerSid, isCaller) {
   if (window.secallPeerConnection) {
     try { window.secallPeerConnection.close(); } catch(e){}
@@ -20800,19 +20917,20 @@ window.initSecallPeerConnection = function(partnerSid, isCaller) {
   window.secallQueuedCandidates = [];
   var mySid = window.userSID || window.currentActiveSesid || "";
 
-  // 🌐 GLOBAL STUN PHALANX (v1.3.1071 WELTRUM): Guaranteed NAT/Firewall traversal worldwide
+  if (!window.secallCachedTurnIceServers || Date.now() >= window.secallTurnCacheExpiresAt) {
+    try { window.secallPrefetchTurnCredentials(false); } catch(e){}
+  }
+
+  var rtcMeta = window.getSecallRtcConfig();
   var rtcConfig = {
-    iceServers: [
-      { urls: "stun:stun.l.google.com:19302" },
-      { urls: "stun:stun1.l.google.com:19302" },
-      { urls: "stun:stun2.l.google.com:19302" },
-      { urls: "stun:stun3.l.google.com:19302" },
-      { urls: "stun:stun4.l.google.com:19302" },
-      { urls: "stun:stun.cloudflare.com:3478" },
-      { urls: "stun:global.stun.twilio.com:3478" }
-    ],
-    iceCandidatePoolSize: 10
+    iceServers: rtcMeta.iceServers,
+    iceCandidatePoolSize: rtcMeta.iceCandidatePoolSize
   };
+  if (typeof sysLog === "function") {
+    sysLog(rtcMeta._hasTurnRelay
+      ? "🛡️ SeCall WebRTC startet mit Cloudflare TURN Relay + Global STUN Phalanx (256-Bit DTLS-SRTP)."
+      : "🌐 SeCall WebRTC startet mit Global STUN Phalanx (TURN-Cache noch nicht aktiv / Fallback).");
+  }
 
   var pc = new RTCPeerConnection(rtcConfig);
   window.secallPeerConnection = pc;
@@ -21042,7 +21160,8 @@ window.secallStartStatsMonitor = function(pc) {
           var lCand = candidateMap[rep.localCandidateId];
           var rCand = candidateMap[rep.remoteCandidateId];
           if (lCand && rCand) {
-            candidateInfo = (lCand.candidateType || "?") + " ⇄ " + (rCand.candidateType || "?");
+            var isTurnRelay = (lCand.candidateType === "relay" || rCand.candidateType === "relay");
+            candidateInfo = (lCand.candidateType || "?") + " ⇄ " + (rCand.candidateType || "?") + (isTurnRelay ? " (TURN Relay)" : "");
           }
         }
       });
