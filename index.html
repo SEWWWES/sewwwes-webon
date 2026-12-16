@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- VERSION: 1.3.1103 | STAND / DATUM: 15.12.2026 | SECALL CLOUDFLARE TURN RELAY + GLOBAL STUN PHALANX + DIGAMBASE READY -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1103 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- VERSION: 1.3.1104 | STAND / DATUM: 15.12.2026 | SECALL CLOUDFLARE TURN RELAY + GLOBAL STUN PHALANX + DIGAMBASE READY -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1104 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -2214,7 +2214,7 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
   box-shadow: 0 0 25px rgba(0, 255, 102, 0.7) !important;
 }
 
-/* 🎯 v1.3.1103: KLARE, BRILLANTE & KONTURENSCHARFE HINTERGRUND-ICONS IN DEN 10 DIGIT-BUTTONS */
+/* 🎯 v1.3.1104: KLARE, BRILLANTE & KONTURENSCHARFE HINTERGRUND-ICONS IN DEN 10 DIGIT-BUTTONS */
 .sesid-digit-bg-icon {
   position: absolute !important;
   top: 38% !important;
@@ -2230,6 +2230,7 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
   transition: opacity 0.22s ease, transform 0.22s ease, filter 0.22s ease !important;
 }
 .sesid-responsive-crown-grid .sesid-digit-card:hover .sesid-digit-bg-icon,
+.sesid-responsive-crown-grid #cockpit-card-1-tresor:hover .sesid-digit-bg-icon,
 .sesid-responsive-crown-grid #sesid-quad-0-role:hover .sesid-digit-bg-icon,
 .sesid-responsive-crown-grid .sesid-digit-card.sesid-digit-pulse-active .sesid-digit-bg-icon,
 .sesid-responsive-crown-grid #sesid-quad-0-role.sesid-digit-pulse-active .sesid-digit-bg-icon {
@@ -3362,7 +3363,7 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
   }
 }
 
-/* ✍️ 👑 WUNSCH-SeSID 10-DIGIT ANIMIERTE DIREKTEINGABE — TRANSPARENT FÜR KLARE ICONS (v1.3.1103) */
+/* ✍️ 👑 WUNSCH-SeSID 10-DIGIT ANIMIERTE DIREKTEINGABE — TRANSPARENT FÜR KLARE ICONS (v1.3.1104) */
 @keyframes crownDigitEmptyPulse {
   0%, 100% {
     border-color: #FFD700;
@@ -4886,14 +4887,17 @@ html[dir="rtl"] .ltr-tech-value {
 
         <!-- 🌟 ROW 2: DAS RESPONSIVE 14-ELEMENT SOUVERÄNITÄTS-COCKPIT (DESKTOP BREITWAND 14-GRID & SMARTPHONE 5+5 MATRIX) -->
     <div id="sesid-12digit-grid" class="sesid-responsive-crown-grid sesid-cockpit-14" style="display:grid; grid-template-columns: repeat(14, 1fr); gap:6px; width:100%; box-sizing:border-box; margin-bottom:8px; position:relative;">
-      <!-- 1. LINKER FLÜGEL 1: FREQUENZ-TRESOR -->
-      <div id="cockpit-card-1-tresor" class="cockpit-wing-card" onclick="toggleFrequencyVaultDrawer()" title="🎛️ SeSelect Dharma Mandala Tresor: Klick öffnet/schließt alle 13 kosmischen Dimensionen" style="aspect-ratio:1/1; width:100%; border-radius:10px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:space-between; background:linear-gradient(135deg, rgba(255,215,0,0.22), rgba(0,255,102,0.18)); border:2px solid #FFD700; box-shadow:0 0 14px rgba(255,215,0,0.35); transition:transform 0.22s, box-shadow 0.2s; overflow:hidden; box-sizing:border-box; padding:2px 1px 3px 1px; cursor:pointer;" onmouseover="this.style.transform='scale(1.15)'; this.style.zIndex='100';" onmouseout="this.style.transform='scale(1.0)'; this.style.zIndex='1';">
-        <div style="width:100%; height:72%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; line-height:1.05; pointer-events:none;">
-          <span style="font-size:clamp(1.1rem, 2.5vw, 1.55rem); filter:drop-shadow(0 0 8px #FFD700);">🎛️</span>
-          <span style="font-family:monospace; font-size:clamp(0.52rem, 1.15vw, 0.72rem); font-weight:950; letter-spacing:0.4px; color:#FFD700;">SeSelect</span>
+      <!-- 1. LINKER FLÜGEL 1: SeWWWeS DIGIT SELECT -->
+      <div id="cockpit-card-1-tresor" class="cockpit-wing-card" onclick="toggleFrequencyVaultDrawer()" title="🎛️ SeWWWeS DIGIT SELECT: Klick öffnet/schließt alle 13 kosmischen Dimensionen" style="aspect-ratio:1/1; width:100%; border-radius:10px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:space-between; background:radial-gradient(circle at center, rgba(16, 22, 36, 0.96), rgba(4, 10, 22, 0.98)); border:2px solid #FFD700; box-shadow:0 0 14px rgba(255,215,0,0.35), inset 0 0 8px rgba(255,215,0,0.15); transition:transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s, border-color 0.2s; overflow:hidden; box-sizing:border-box; padding:2px 1px 3px 1px; cursor:pointer;" onmouseover="this.style.transform='scale(1.15)'; this.style.zIndex='100';" onmouseout="this.style.transform='scale(1.0)'; this.style.zIndex='1';">
+        <span class="sesid-digit-bg-icon" aria-hidden="true">🎛️</span>
+        <div style="position:relative; z-index:2; width:100%; height:75%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; line-height:1.05; pointer-events:none; user-select:none;">
+          <div style="font-family:'Roboto Mono', monospace; font-size:clamp(0.56rem, 1.25vw, 0.84rem); font-weight:950; letter-spacing:0.3px; -webkit-text-stroke:1.2px rgba(4,10,22,0.95); paint-order:stroke fill; white-space:nowrap;">
+            <span style="color:#00FF66; text-shadow:0 0 10px rgba(0,255,102,0.85);">Se</span><span style="color:#FFD700; text-shadow:0 0 12px rgba(255,215,0,0.95);">WWW</span><span style="color:#00BFFF; text-shadow:0 0 10px rgba(0,191,255,0.85);">eS</span>
+          </div>
+          <div style="font-family:'Roboto Mono', monospace; font-size:clamp(0.56rem, 1.2vw, 0.78rem); font-weight:950; letter-spacing:0.8px; color:#FFFFFF; text-shadow:0 2px 5px rgba(0,0,0,0.98), 0 0 8px rgba(255,215,0,0.65); -webkit-text-stroke:1px rgba(4,10,22,0.95); paint-order:stroke fill;">DIGIT</div>
         </div>
-        <div style="width:96%; height:25%; border-radius:4px; background:rgba(0,0,0,0.68); border:1px solid #FFD700; color:#FFD700; font-size:clamp(0.48rem, 1.0vw, 0.62rem); font-weight:950; font-family:monospace; display:flex; align-items:center; justify-content:center; gap:2px; padding:0 2px; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1; pointer-events:none;">
-          <span id="cockpit-card-1-badge">13 FREQ ▾</span>
+        <div style="position:relative; z-index:2; width:96%; height:25%; border-radius:4px; background:rgba(255,215,0,0.22); border:1px solid #FFD700; color:#FFD700; font-size:clamp(0.58rem, 1.25vw, 0.78rem); font-weight:950; font-family:monospace; display:flex; align-items:center; justify-content:center; padding:0 2px; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1; pointer-events:none;">
+          <span id="cockpit-card-1-badge" style="letter-spacing:0.6px;">SELECT ▾</span>
         </div>
       </div>
       <!-- 2. LINKER FLÜGEL 2: 1-KLICK SIMULATOR -->
@@ -5008,7 +5012,7 @@ html[dir="rtl"] .ltr-tech-value {
       </div>
     </div>
 
-    <!-- ✍️ 👑 WUNSCH-SeSID DIREKTEINGABE-LEISTE DIREKT UNTER DER 12-DIGIT-KRONE (v1.3.1103) -->
+    <!-- ✍️ 👑 WUNSCH-SeSID DIREKTEINGABE-LEISTE DIREKT UNTER DER 12-DIGIT-KRONE (v1.3.1104) -->
     <div id="crown-direct-input-bar" style="display:none; width:100%; max-width:980px; margin:8px auto 4px auto; background:radial-gradient(circle at center, rgba(255,215,0,0.16), rgba(6,16,32,0.98)); border:2px solid #FFD700; border-radius:14px; padding:10px 14px; box-sizing:border-box; box-shadow:0 0 24px rgba(255,215,0,0.35); text-align:center; font-family:'Roboto Mono',monospace;">
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
         <span style="color:#FFD700; font-size:0.76rem; font-weight:950;">✍️ DEINE 10-STELLIGE WUNSCH-SeSID WÄHLEN &amp; KOPPELN</span>
@@ -6582,7 +6586,7 @@ html[dir="rtl"] .ltr-tech-value {
         <span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span>
       </div>
       <span id="diag-terminal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold; background:rgba(0,255,102,0.12); padding:3px 10px; border-radius:10px; border:1px solid #00FF66;">
-        RELEASE v1.3.1103 WELTRUM
+        RELEASE v1.3.1104 WELTRUM
       </span>
     </div>
 
@@ -14494,7 +14498,7 @@ window.executeNftTransfer = executeNftTransfer;
       <span style="font-size:1.5rem;">🛡️</span>
       <div>
         <div style="color:#FFD700; font-weight:950; font-size:1.05rem; letter-spacing:0.5px;"><span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span></div>
-        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1103 WELTRUM • Build: 15.12.2026, 13:50 UTC</div>
+        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1104 WELTRUM • Build: 15.12.2026, 13:50 UTC</div>
       </div>
     </div>
 
@@ -14838,7 +14842,7 @@ document.addEventListener("DOMContentLoaded", function() {
       </button>
     </div>
 
-    <!-- 👑 SENDER ➔ EMPFÄNGER GROSSANZEIGE IM ICT KOMMUNIKATIONSCENTER (v1.3.1103) -->
+    <!-- 👑 SENDER ➔ EMPFÄNGER GROSSANZEIGE IM ICT KOMMUNIKATIONSCENTER (v1.3.1104) -->
     <div id="ict-center-sender-receiver-bar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; background:linear-gradient(135deg, rgba(8,18,36,0.96), rgba(4,10,22,0.98)); border:1.8px solid rgba(255,215,0,0.55); border-radius:16px; padding:10px 16px; margin-bottom:14px; box-shadow:0 0 22px rgba(255,215,0,0.18); font-family:'Roboto Mono',monospace;">
       <div style="flex:1; min-width:200px; background:rgba(255,215,0,0.08); border:1.5px solid rgba(255,215,0,0.45); border-radius:12px; padding:7px 14px; text-align:center;">
         <div style="color:#AAA; font-size:0.64rem; font-weight:900; letter-spacing:0.8px; margin-bottom:2px;">📤 SENDER (DEINE SeSID)</div>
@@ -15217,7 +15221,7 @@ document.addEventListener("DOMContentLoaded", function() {
           <button type="button" onclick="insertSeChatEmoji('🤝')" style="background:rgba(255,215,0,0.15); border:1px solid #FFD700; border-radius:6px; padding:2px 8px; cursor:pointer; font-size:0.9rem;">🤝</button>
         </div>
 
-        <!-- Interactive Typing & Send Dock (Mehrzeilig v1.3.1103) -->
+        <!-- Interactive Typing & Send Dock (Mehrzeilig v1.3.1104) -->
         <div style="display:flex; gap:8px; align-items:flex-end;">
           <textarea id="sechat-message-input" rows="3" placeholder="💬 Nachricht an SeSID schreiben... (Enter = Senden • Shift+Enter = Neue Zeile)" oninput="this.style.height='auto'; this.style.height=Math.min(this.scrollHeight, 180)+'px';" onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); executeSendSeChatMessage(); }" style="flex:1; background:#000; border:1.8px solid #00FF66; border-radius:10px; padding:10px 14px; color:#FFF; font-size:0.85rem; font-family:'Roboto Mono',monospace; outline:none; box-shadow:inset 0 0 10px rgba(0,255,102,0.25); min-height:68px; max-height:180px; resize:vertical; line-height:1.45; box-sizing:border-box;"></textarea>
           <button type="button" id="btn-sechat-send-main" onclick="executeSendSeChatMessage()" style="background:linear-gradient(135deg, #00FF66, #00B359); color:#000; border:none; padding:12px 18px; border-radius:10px; font-weight:950; font-size:0.82rem; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 15px rgba(0,255,102,0.5); display:inline-flex; align-items:center; gap:6px; height:46px;">
@@ -18240,7 +18244,7 @@ window.toggleFrequencyVaultDrawer = function(forceState) {
     drawer.style.marginBottom = "14px";
     drawer.style.pointerEvents = "auto";
     if (chevron) { chevron.innerHTML = "▴ EINKLAPPEN"; chevron.style.color = "#FFD700"; }
-    if (card1Badge) { card1Badge.innerHTML = "13 FREQ ▴"; card1Badge.style.color = "#FFD700"; }
+    if (card1Badge) { card1Badge.innerHTML = "SELECT ▴"; card1Badge.style.color = "#FFD700"; }
     if (card1) {
       card1.style.boxShadow = "0 0 25px rgba(0, 255, 102, 0.7), 0 0 15px rgba(255, 215, 0, 0.5)";
       card1.style.borderColor = "#00FF66";
@@ -18253,7 +18257,7 @@ window.toggleFrequencyVaultDrawer = function(forceState) {
     drawer.style.marginBottom = "0";
     drawer.style.pointerEvents = "none";
     if (chevron) { chevron.innerHTML = "▾ AUSKLAPPEN"; chevron.style.color = "#00FF66"; }
-    if (card1Badge) { card1Badge.innerHTML = "13 FREQ ▾"; card1Badge.style.color = "#FFD700"; }
+    if (card1Badge) { card1Badge.innerHTML = "SELECT ▾"; card1Badge.style.color = "#FFD700"; }
     if (card1) {
       card1.style.boxShadow = "0 0 14px rgba(255,215,0,0.35)";
       card1.style.borderColor = "#FFD700";
@@ -18692,14 +18696,17 @@ function render12DigitSesidCrown(sidStr, isHumanVerified) {
     }
   }
 
-  // 1. LINKER FLÜGEL 1: FREQUENZ-TRESOR
-  var wing1TresorHtml = '<div id="cockpit-card-1-tresor" class="cockpit-wing-card" onclick="toggleFrequencyVaultDrawer()" title="🎛️ FREQUENZ-TRESOR: Klick öffnet/schließt die 9 kosmischen Dimensionen" style="aspect-ratio:1/1; width:100%; border-radius:10px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:space-between; background:linear-gradient(135deg, rgba(255,215,0,0.22), rgba(0,255,102,0.18)); border:2px solid #FFD700; box-shadow:0 0 14px rgba(255,215,0,0.35); transition:transform 0.22s, box-shadow 0.2s; overflow:hidden; box-sizing:border-box; padding:2px 1px 3px 1px; cursor:pointer;" onmouseover="this.style.transform=\'scale(1.15)\'; this.style.zIndex=\'100\';" onmouseout="this.style.transform=\'scale(1.0)\'; this.style.zIndex=\'1\';">' +
-    '<div style="width:100%; height:72%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; line-height:1.05; pointer-events:none;">' +
-      '<span style="font-size:clamp(1.1rem, 2.5vw, 1.55rem); filter:drop-shadow(0 0 8px #FFD700);">' + roleIcon + '</span>' +
-      '<span style="font-family:monospace; font-size:clamp(0.55rem, 1.2vw, 0.74rem); font-weight:950; letter-spacing:0.5px; color:#FFD700;">TRESOR</span>' +
+  // 1. LINKER FLÜGEL 1: SeWWWeS DIGIT SELECT (v1.3.1104)
+  var wing1TresorHtml = '<div id="cockpit-card-1-tresor" class="cockpit-wing-card" onclick="toggleFrequencyVaultDrawer()" title="🎛️ SeWWWeS DIGIT SELECT: Klick öffnet/schließt alle 13 kosmischen Dimensionen" style="aspect-ratio:1/1; width:100%; border-radius:10px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:space-between; background:radial-gradient(circle at center, rgba(16, 22, 36, 0.96), rgba(4, 10, 22, 0.98)); border:2px solid #FFD700; box-shadow:0 0 14px rgba(255,215,0,0.35), inset 0 0 8px rgba(255,215,0,0.15); transition:transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s, border-color 0.2s; overflow:hidden; box-sizing:border-box; padding:2px 1px 3px 1px; cursor:pointer;" onmouseover="this.style.transform=\'scale(1.15)\'; this.style.zIndex=\'100\';" onmouseout="this.style.transform=\'scale(1.0)\'; this.style.zIndex=\'1\';">' +
+    '<span class="sesid-digit-bg-icon" aria-hidden="true">' + roleIcon + '</span>' +
+    '<div style="position:relative; z-index:2; width:100%; height:75%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; line-height:1.05; pointer-events:none; user-select:none;">' +
+      '<div style="font-family:\'Roboto Mono\', monospace; font-size:clamp(0.56rem, 1.25vw, 0.84rem); font-weight:950; letter-spacing:0.3px; -webkit-text-stroke:1.2px rgba(4,10,22,0.95); paint-order:stroke fill; white-space:nowrap;">' +
+        '<span style="color:#00FF66; text-shadow:0 0 10px rgba(0,255,102,0.85);">Se</span><span style="color:#FFD700; text-shadow:0 0 12px rgba(255,215,0,0.95);">WWW</span><span style="color:#00BFFF; text-shadow:0 0 10px rgba(0,191,255,0.85);">eS</span>' +
+      '</div>' +
+      '<div style="font-family:\'Roboto Mono\', monospace; font-size:clamp(0.56rem, 1.2vw, 0.78rem); font-weight:950; letter-spacing:0.8px; color:#FFFFFF; text-shadow:0 2px 5px rgba(0,0,0,0.98), 0 0 8px rgba(255,215,0,0.65); -webkit-text-stroke:1px rgba(4,10,22,0.95); paint-order:stroke fill;">DIGIT</div>' +
     '</div>' +
-    '<div style="width:96%; height:25%; border-radius:4px; background:rgba(0,0,0,0.68); border:1px solid #FFD700; color:#FFD700; font-size:clamp(0.48rem, 1.0vw, 0.62rem); font-weight:950; font-family:monospace; display:flex; align-items:center; justify-content:center; gap:2px; padding:0 2px; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1; pointer-events:none;">' +
-      '<span id="cockpit-card-1-badge">13 FREQ ▾</span>' +
+    '<div style="position:relative; z-index:2; width:96%; height:25%; border-radius:4px; background:rgba(255,215,0,0.22); border:1px solid #FFD700; color:#FFD700; font-size:clamp(0.58rem, 1.25vw, 0.78rem); font-weight:950; font-family:monospace; display:flex; align-items:center; justify-content:center; padding:0 2px; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1; pointer-events:none;">' +
+      '<span id="cockpit-card-1-badge" style="letter-spacing:0.6px;">SELECT ▾</span>' +
     '</div>' +
   '</div>';
 
@@ -18727,7 +18734,7 @@ function render12DigitSesidCrown(sidStr, isHumanVerified) {
     { gate: 9, icon: "🛒", label: "SeBAZAR", shortLabel: "BAZAR", color: "#E6C200", bg: "rgba(230,194,0,0.22)" }
   ];
 
-  // 3-12. DIE EXAKT 10 SeSID ZIFFERN MIT GROSSEN HINTERGRUND-ICONS & KLAREN BUTTON-LABELS (v1.3.1103)
+  // 3-12. DIE EXAKT 10 SeSID ZIFFERN MIT GROSSEN HINTERGRUND-ICONS & KLAREN BUTTON-LABELS (v1.3.1104)
   var middle10Html = "";
   for (var i = 0; i < 10; i++) {
     var digitVal = active10Chars[i] || "";
@@ -20868,7 +20875,7 @@ window.showIncomingSeCallModal = function(data) {
 window.secallPeerConnection = null;
 window.secallQueuedCandidates = [];
 
-// 🌐 v1.3.1103: GLOBAL STUN PHALANX (Fallback) + CLOUDFLARE TURN RELAY + DIGAMBASE-HOOK
+// 🌐 v1.3.1104: GLOBAL STUN PHALANX (Fallback) + CLOUDFLARE TURN RELAY + DIGAMBASE-HOOK
 window.SECALL_DEFAULT_STUN_SERVERS = [
   { urls: "stun:stun.l.google.com:19302" },
   { urls: "stun:stun1.l.google.com:19302" },
@@ -21010,7 +21017,7 @@ window.initSecallPeerConnection = function(partnerSid, isCaller) {
   var pc = new RTCPeerConnection(rtcConfig);
   window.secallPeerConnection = pc;
 
-  // 1. Attach Local Audio/Video Tracks (v1.3.1103: Audio-Tracks explizit aktivieren)
+  // 1. Attach Local Audio/Video Tracks (v1.3.1104: Audio-Tracks explizit aktivieren)
   if (window.secallLocalMediaStream) {
     try {
       window.secallLocalMediaStream.getTracks().forEach(function(track) {
@@ -21033,7 +21040,7 @@ window.initSecallPeerConnection = function(partnerSid, isCaller) {
     }
   };
 
-  // 3. Receive Remote Track (Audio & Video - Pure Separation v1.3.1103 ohne Doppel-Reset)
+  // 3. Receive Remote Track (Audio & Video - Pure Separation v1.3.1104 ohne Doppel-Reset)
   pc.ontrack = function(event) {
     window.secallIsCallConnected = true;
     if (typeof window.secallStopRingtone === "function") {
@@ -21345,7 +21352,7 @@ window.acceptIncomingSeCall = async function() {
     window.secallStopRingtone();
   }
 
-  // 🔊 INSTANT USER-GESTURE AUDIO UNLOCK (v1.3.1103)
+  // 🔊 INSTANT USER-GESTURE AUDIO UNLOCK (v1.3.1104)
   if (typeof window.secallUnlockAudioContext === "function") {
     window.secallUnlockAudioContext();
   }
@@ -31749,9 +31756,9 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 
 
 <script>
-// 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1103)
-window.SEWWWES_GATEWAY_VERSION = "v1.3.1103";
-window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1103 WELTRUM";
+// 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1104)
+window.SEWWWES_GATEWAY_VERSION = "v1.3.1104";
+window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1104 WELTRUM";
 window.SEWWWES_GATEWAY_BUILD = "15.12.2026, 13:50 UTC";
 
 window.syncDiagnosticsVersionBadges = function() {
@@ -31775,7 +31782,7 @@ if (document.readyState === "loading") {
 }
 </script>
 <script>
-// 🎯 v1.3.1103: AUTOMATISCHE DIGIT-BUTTON ANIMATION (ALLE 2,5 SEKUNDEN HERVORHEBEN WIE BEI MAUS-HOVER)
+// 🎯 v1.3.1104: AUTOMATISCHE DIGIT-BUTTON ANIMATION (ALLE 2,5 SEKUNDEN HERVORHEBEN WIE BEI MAUS-HOVER)
 (function initSesidCrownAutoPulse() {
   if (window.__sesidCrownPulseInterval) {
     clearInterval(window.__sesidCrownPulseInterval);
@@ -31846,7 +31853,7 @@ if (document.readyState === "loading") {
 })();
 </script>
 <script>
-// 🎲 v1.3.1103: FREIE GLÜCKS-SeSID VORSCHLAGEN & AUTOMATISCH PRÜFEN
+// 🎲 v1.3.1104: FREIE GLÜCKS-SeSID VORSCHLAGEN & AUTOMATISCH PRÜFEN
 window.suggestFreeWunschSesid = async function() {
   window.__userInteractedWithCrown = true;
   var statusEl = document.getElementById("crown-direct-input-status");
@@ -31879,7 +31886,7 @@ window.suggestFreeWunschSesid = async function() {
   }
 };
 
-// 🤝 -> ✍️ v1.3.1103: 2-TAKT-START IM GAST-MODUS (ERST SeREF DES EINLADENDEN, DANN WUNSCH-SeSID EINGABE)
+// 🤝 -> ✍️ v1.3.1104: 2-TAKT-START IM GAST-MODUS (ERST SeREF DES EINLADENDEN, DANN WUNSCH-SeSID EINGABE)
 (function initTwoBeatWunschSesidOnboarding() {
   function runTwoBeatStart() {
     var hasWallet = !!(window.currentActiveWalletAddress || window.userAddress);
