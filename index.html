@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- VERSION: 1.3.1105 | STAND / DATUM: 15.12.2026 | SECALL CLOUDFLARE TURN RELAY + GLOBAL STUN PHALANX + DIGAMBASE READY -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1105 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1106 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -6586,7 +6586,7 @@ html[dir="rtl"] .ltr-tech-value {
         <span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span>
       </div>
       <span id="diag-terminal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold; background:rgba(0,255,102,0.12); padding:3px 10px; border-radius:10px; border:1px solid #00FF66;">
-        RELEASE v1.3.1105 WELTRUM
+        RELEASE v1.3.1106 WELTRUM
       </span>
     </div>
 
@@ -14498,7 +14498,7 @@ window.executeNftTransfer = executeNftTransfer;
       <span style="font-size:1.5rem;">🛡️</span>
       <div>
         <div style="color:#FFD700; font-weight:950; font-size:1.05rem; letter-spacing:0.5px;"><span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span></div>
-        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1105 WELTRUM • Build: 15.12.2026, 13:50 UTC</div>
+        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1106 WELTRUM • Build: 16.12.2026, 05:45 UTC</div>
       </div>
     </div>
 
@@ -19922,7 +19922,8 @@ window.open13FieldMandalaModal = function(targetGateIndex) {
 
 // 10-Digit Interactive Input, Auto-Advance, Paste & Lookup Engine
 window.handleSesidDigitInputChange = function(idx, val) {
-  val = String(val).replace(/[^0-9A-Za-z]/g, "").slice(-1);
+  // v1.3.1106 Kausalketten-Guard: 10-Digit-Kästchen akzeptieren ausschließlich Ziffern (0-9)
+  val = String(val).replace(/[^0-9]/g, "").slice(-1);
   const el = document.getElementById("sesid-inp-quad-" + idx);
   if (el) el.value = val;
 
@@ -19969,7 +19970,8 @@ window.handleSesidDigitInputKey = function(idx, evt) {
 window.handleSesidDigitInputPaste = function(evt) {
   evt.preventDefault();
   const pasteData = (evt.clipboardData || window.clipboardData).getData("text");
-  const clean = String(pasteData).replace(/[^0-9A-Za-z]/g, "").slice(0, 10);
+  // v1.3.1106 Kausalketten-Guard: Paste in 10-Digit-Kästchen filtert strikt auf Ziffern (0-9)
+  const clean = String(pasteData).replace(/[^0-9]/g, "").slice(0, 10);
   if (!clean) return;
 
   for (let i = 0; i < clean.length && i < 10; i++) {
@@ -19986,6 +19988,12 @@ window.handleSesidDigitInputPaste = function(evt) {
 };
 
 window.lookupAndResolveSesid = function(clean) {
+  // v1.3.1106 HARTER KAUSALKETTEN-GUARD: Niemals Buchstaben oder abgeschnittene Wörter in Krone/QR auflösen
+  clean = String(clean || "").trim();
+  if (!/^\d{10}$/.test(clean)) {
+    if (typeof sysLog === "function") sysLog("⛔ Kausalketten-Guard: '" + clean + "' ist keine 10-stellige SeSID.");
+    return;
+  }
   window.currentActiveSesid = clean;
   window.activeSesidNumber = clean;
 
@@ -20066,36 +20074,51 @@ window.lookupAndResolveSesid = function(clean) {
 
 // 🔍 SEWSSES UNIVERSAL SeSPCL 10-DIGIT SEARCH, VERIFY & COMPARE ENGINE (v1.3.1071 WELTRUM SUPREME)
 window.handleMainSearchInputChange = function(val) {
-  let raw = String(val).trim();
-  let clean = raw;
-  if (raw.startsWith("0x") && raw.length >= 10) {
-    if (typeof getUserSidFromAddress === 'function') {
-      clean = getUserSidFromAddress(raw);
+  // v1.3.1106 DETERMINISTISCHE LIVE-EINGABE (Stufe 0 Kausalkette — kein Abschneiden von Wörtern!)
+  const raw = String(val || "").trim();
+
+  // Pfad A: Vollständige 0x-Wallet (42 Zeichen) -> deterministisch auf SeSID abbilden
+  if (/^0x[0-9a-fA-F]{40}$/.test(raw)) {
+    const derivedSid = (typeof getUserSidFromAddress === "function") ? getUserSidFromAddress(raw) : "";
+    if (/^\d{10}$/.test(derivedSid)) {
+      window.sesidDirectInputValue = derivedSid;
+      lookupAndResolveSesid(derivedSid);
     }
-  } else {
-    clean = clean.replace(/[^0-9A-Za-z]/g, '').slice(0, 10);
+    return;
   }
-  const inputEl = document.getElementById("sesid-main-search-input");
-  if (!raw.startsWith("0x") && inputEl && inputEl.value !== clean) {
-    inputEl.value = clean;
-  }
-  
-  // Sync individual digit displays and inputs
-  for (let i = 0; i < 10; i++) {
-    const displayEl = document.getElementById("sesid-digit-display-" + i);
-    if (displayEl) {
-      displayEl.innerText = clean[i] || "";
-      displayEl.style.color = (clean.length === 10) ? "#00FF66" : "#FFD700";
+
+  // Pfad B: Reine Ziffern-Eingabe (SeSID) -> nur Ziffern in Krone synchronisieren
+  if (/^\d+$/.test(raw)) {
+    const cleanDigits = raw.slice(0, 10);
+    const inputEl = document.getElementById("sesid-main-search-input");
+    if (inputEl && inputEl.value !== cleanDigits) {
+      inputEl.value = cleanDigits;
     }
-    const box = document.getElementById("sesid-inp-quad-" + i);
-    if (box) {
-      if (box.tagName === 'INPUT') box.value = clean[i] || "";
-      else box.innerText = clean[i] || "";
+    for (let i = 0; i < 10; i++) {
+      const displayEl = document.getElementById("sesid-digit-display-" + i);
+      if (displayEl) {
+        displayEl.innerText = cleanDigits[i] || "";
+        displayEl.style.color = (cleanDigits.length === 10) ? "#00FF66" : "#FFD700";
+      }
+      const box = document.getElementById("sesid-inp-quad-" + i);
+      if (box) {
+        if (box.tagName === "INPUT") box.value = cleanDigits[i] || "";
+        else box.innerText = cleanDigits[i] || "";
+      }
     }
+    window.sesidDirectInputValue = cleanDigits;
+    if (cleanDigits.length === 10) {
+      lookupAndResolveSesid(cleanDigits);
+    }
+    return;
   }
-  window.sesidDirectInputValue = clean;
-  if (clean.length === 10) {
-    lookupAndResolveSesid(clean);
+
+  // Pfad C: Text / Domain-Name (z.B. "eigenspende", "smartearthworld.sbt")
+  // Niemals auf 10 Zeichen kürzen und niemals als SeSID auflösen!
+  const resolvedBox = document.getElementById("sesid-crown-resolved-text");
+  if (resolvedBox && raw.length > 0 && !raw.toLowerCase().startsWith("0x")) {
+    const safeText = raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    resolvedBox.innerHTML = '🔍 <span style="color:#00BFFF;">SeDNS / Begriff bereit:</span> <strong style="color:#FFD700;">' + safeText + '</strong> • Enter oder „Suchen &amp; Prüfen“ klicken';
   }
 };
 
@@ -25561,14 +25584,16 @@ window.getRegisteredDomainInfo = function(slug, fullInput) {
   return { isRegistered: false };
 };
 
-// 🔍 🌐 UNIVERSAL SeSPCL OMNIBAR CONTROLLER (v1.3.1071 WELTMEISTER)
+// 🔍 🌐 UNIVERSAL SeSPCL OMNIBAR CONTROLLER (v1.3.1106 DETERMINISTISCHE 5-STUFEN-KAUSALKETTE)
 window.handleUniversalOmnibarInput = function(val) {
+  const raw = String(val || "").trim();
   const mainSearchInp = document.getElementById("sesid-main-search-input");
-  if (mainSearchInp && mainSearchInp.value !== val) {
-    mainSearchInp.value = val;
-    if (typeof handleMainSearchInputChange === "function") {
-      handleMainSearchInputChange(val);
-    }
+  // Nur synchronisieren, wenn es eine reine Zahl (max 10) oder 0x-Adresse ist (niemals Domain-Wörter abschneiden!)
+  if (mainSearchInp && (/^\d{1,10}$/.test(raw) || raw.toLowerCase().startsWith("0x"))) {
+    if (mainSearchInp.value !== raw) mainSearchInp.value = raw;
+  }
+  if (typeof handleMainSearchInputChange === "function") {
+    handleMainSearchInputChange(raw);
   }
 };
 
@@ -25580,18 +25605,19 @@ window.executeUniversalOmnibarAction = function() {
     if (!rawVal) return;
     if (inp) inp.value = rawVal;
   }
-  
+
   const mainSearchInp = document.getElementById("sesid-main-search-input");
-  if (mainSearchInp && mainSearchInp !== inp) mainSearchInp.value = rawVal;
+  if (mainSearchInp && mainSearchInp !== inp && (/^\d{10}$/.test(rawVal.trim()) || rawVal.trim().toLowerCase().startsWith("0x"))) {
+    mainSearchInp.value = rawVal;
+  }
   const crownInp = document.getElementById("crown-sedns-quick-input");
   if (crownInp && crownInp !== inp) crownInp.value = rawVal;
 
   const clean = String(rawVal).toLowerCase().trim();
-  const digitsOnly = clean.replace(/[^0-9]/g, '');
 
-  if (typeof sysLog === "function") sysLog("🔍 SeSPCL Schritt 1 (Prüfen in < 1s): " + rawVal);
+  if (typeof sysLog === "function") sysLog("🔍 SeSPCL Kausalkette (v1.3.1106) gestartet für: " + rawVal);
 
-  // STUFE 1: 0x EVM Wallet Hex-Adresse & Smart Contract Guard (v1.3.1071)
+  // STUFE 1: 0x EVM Wallet Hex-Adresse & Smart Contract Guard
   if (clean.startsWith("0x") && clean.length >= 10) {
     const KNOWN_CONTRACTS = {
       "0x460c302771cb0ce9b8229a282e70922dd732ca3e": "ScanMe.NFT Contract (ERC-721)",
@@ -25636,38 +25662,43 @@ window.executeUniversalOmnibarAction = function() {
     return;
   }
 
-  // STUFE 2: Exakt 10 Ziffern (SeSID / SeFID Identität)
-  if (digitsOnly.length === 10 && !clean.includes(".")) {
-    let verifiedName = "SeSID " + digitsOnly;
+  // STUFE 2: Exakt 10 Ziffern (reine SeSID / SeFID Identität — keine Buchstaben, keine Punkte)
+  if (/^\d{10}$/.test(clean)) {
+    let verifiedName = "SeSID " + clean;
     let wallet = "";
-    if (digitsOnly === "2464012987") { verifiedName = "👑 SeWWWeS Mentor Vater Dirk (DI)"; wallet = "0x7e28cab3978baf2f5d3c5d5b58f0bf1e979f707e"; }
-    else if (digitsOnly === "8001002026") { verifiedName = "🌸 Mutter Sa (Nisarat)"; wallet = "0x8001002026000000000000000000000080010026"; }
-    else if (digitsOnly === "9999999999") { verifiedName = "SmartEarthFamily Genesis & Stamm"; wallet = "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e"; }
-    else if (digitsOnly === "7212697214") { verifiedName = "🏛️ SmartEarthWorld Eigenspenden Treasury Vault"; wallet = "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e"; }
-    else if (digitsOnly === "6198104200") { verifiedName = "🏛️ SmartEarthFamily Vollspenden Treasury Vault"; wallet = "0xa6a19ea8a2cff2e8740981afa3bbcd7e0d9342fd"; }
-    else if (digitsOnly === "7709320179") { verifiedName = "🏞️ SmartEarthLand (Realgüter & Mutterboden)"; wallet = "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e"; }
-    else if (digitsOnly === "1986532195") { verifiedName = "Phanupong Cake"; wallet = "0x9d57fc8ab21753290285f3b9d0967ce3bbe33b0b"; }
+    if (clean === "2464012987") { verifiedName = "👑 SeWWWeS Mentor Vater Dirk (DI)"; wallet = "0x7e28cab3978baf2f5d3c5d5b58f0bf1e979f707e"; }
+    else if (clean === "8001002026") { verifiedName = "🌸 Mutter Sa (Nisarat)"; wallet = "0x8001002026000000000000000000000080010026"; }
+    else if (clean === "9999999999") { verifiedName = "SmartEarthFamily Genesis & Stamm"; wallet = "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e"; }
+    else if (clean === "7212697214") { verifiedName = "🏛️ SmartEarthWorld Eigenspenden Treasury Vault"; wallet = "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e"; }
+    else if (clean === "6198104200") { verifiedName = "🏛️ SmartEarthFamily Vollspenden Treasury Vault"; wallet = "0xa6a19ea8a2cff2e8740981afa3bbcd7e0d9342fd"; }
+    else if (clean === "7709320179") { verifiedName = "🏞️ SmartEarthLand (Realgüter & Mutterboden)"; wallet = "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e"; }
+    else if (clean === "1986532195") { verifiedName = "Phanupong Cake"; wallet = "0x9d57fc8ab21753290285f3b9d0967ce3bbe33b0b"; }
 
-    let details = { sid: digitsOnly, name: verifiedName, wallet: wallet, fullDomain: digitsOnly + "." + verifiedName.split(" ")[0] + ".SBT" };
+    let details = { sid: clean, name: verifiedName, wallet: wallet, fullDomain: clean + "." + verifiedName.split(" ")[0] + ".SBT" };
     if (typeof window.showSespcl2KlickMatrix === "function") {
-      window.showSespcl2KlickMatrix("sesid", digitsOnly, rawVal, details);
+      window.showSespcl2KlickMatrix("sesid", clean, rawVal, details);
     }
     return;
   }
 
-  // STUFE 3: SeDNS Wunschdomain (.sbt) oder Genesis-Alias
-  if (clean.includes(".sbt") || clean === "dirk" || clean === "sa" || clean === "stamm" || clean === "genesis" || clean === "vault") {
-    let reg = (typeof window.getRegisteredDomainInfo === "function") ? window.getRegisteredDomainInfo(clean, rawVal) : { isRegistered: false };
-    if (reg && reg.isRegistered) {
-      let details = { sid: reg.sid, name: reg.ownerName, fullDomain: reg.fullDomain, wallet: reg.wallet };
-      if (typeof window.showSespcl2KlickMatrix === "function") {
-        window.showSespcl2KlickMatrix("domain", clean, rawVal, details);
-      }
-      return;
+  // STUFE 3: Deterministische SeDNS-Prüfung (MIT oder OHNE .sbt — immer vor Keyword-Fallback!)
+  let reg = (typeof window.getRegisteredDomainInfo === "function") ? window.getRegisteredDomainInfo(clean, rawVal) : { isRegistered: false };
+  if (reg && reg.isRegistered) {
+    let normalizedSlug = clean.replace(/\.sbt$/i, "").replace(/^\d{10}\./, "").replace(/^\d{10}/, "").replace(/[^a-z0-9_-]/g, "").trim();
+    let details = {
+      sid: reg.sid,
+      name: reg.ownerName,
+      fullDomain: reg.fullDomain,
+      wallet: reg.wallet,
+      isCorporateReserved: !!reg.isCorporateReserved
+    };
+    if (typeof window.showSespcl2KlickMatrix === "function") {
+      window.showSespcl2KlickMatrix("domain", normalizedSlug || clean, rawVal, details);
     }
+    return;
   }
 
-  // STUFE 4: Freier Begriff / Wunschdomain
+  // STUFE 4: Freier Begriff / verfügbare Wunschdomain
   if (typeof window.showSespcl2KlickMatrix === "function") {
     window.showSespcl2KlickMatrix("keyword", clean, rawVal);
   }
@@ -31757,8 +31788,8 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 
 <script>
 // 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1105)
-window.SEWWWES_GATEWAY_VERSION = "v1.3.1105";
-window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1105 WELTRUM";
+window.SEWWWES_GATEWAY_VERSION = "v1.3.1106";
+window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1106 WELTRUM";
 window.SEWWWES_GATEWAY_BUILD = "15.12.2026, 13:50 UTC";
 
 window.syncDiagnosticsVersionBadges = function() {
