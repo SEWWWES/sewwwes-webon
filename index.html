@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- VERSION: 1.3.1102 | STAND / DATUM: 15.12.2026 | SECALL CLOUDFLARE TURN RELAY + GLOBAL STUN PHALANX + DIGAMBASE READY -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1102 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- VERSION: 1.3.1103 | STAND / DATUM: 15.12.2026 | SECALL CLOUDFLARE TURN RELAY + GLOBAL STUN PHALANX + DIGAMBASE READY -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1103 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -2214,7 +2214,7 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
   box-shadow: 0 0 25px rgba(0, 255, 102, 0.7) !important;
 }
 
-/* 🎯 v1.3.1102: KLARE, BRILLANTE & KONTURENSCHARFE HINTERGRUND-ICONS IN DEN 10 DIGIT-BUTTONS */
+/* 🎯 v1.3.1103: KLARE, BRILLANTE & KONTURENSCHARFE HINTERGRUND-ICONS IN DEN 10 DIGIT-BUTTONS */
 .sesid-digit-bg-icon {
   position: absolute !important;
   top: 38% !important;
@@ -3362,41 +3362,54 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
   }
 }
 
-/* ✍️ 👑 WUNSCH-SeSID 10-DIGIT ANIMIERTE DIREKTEINGABE (v1.3.1071) */
+/* ✍️ 👑 WUNSCH-SeSID 10-DIGIT ANIMIERTE DIREKTEINGABE — TRANSPARENT FÜR KLARE ICONS (v1.3.1103) */
 @keyframes crownDigitEmptyPulse {
   0%, 100% {
     border-color: #FFD700;
-    box-shadow: 0 0 14px rgba(255, 215, 0, 0.55), inset 0 0 12px rgba(255, 215, 0, 0.22);
-    background: rgba(24, 18, 4, 0.88);
+    box-shadow: 0 0 14px rgba(255, 215, 0, 0.55), inset 0 0 12px rgba(255, 215, 0, 0.16);
   }
   50% {
     border-color: #00FF66;
-    box-shadow: 0 0 26px rgba(0, 255, 102, 0.85), inset 0 0 16px rgba(0, 255, 102, 0.32);
-    background: rgba(4, 28, 16, 0.92);
+    box-shadow: 0 0 26px rgba(0, 255, 102, 0.85), inset 0 0 16px rgba(0, 255, 102, 0.24);
   }
 }
 @keyframes crownPlaceholderBlink {
-  0%, 49% { opacity: 1; color: #FFD700; }
-  50%, 100% { opacity: 0.22; color: #00FF66; }
+  0%, 49% { opacity: 0.95; color: #FFD700; }
+  50%, 100% { opacity: 0.25; color: #00FF66; }
 }
 .crown-direct-card-pulse {
   animation: crownDigitEmptyPulse 1.35s ease-in-out infinite !important;
 }
 .crown-direct-input-empty {
+  background: transparent !important;
   animation: crownDigitEmptyPulse 1.35s ease-in-out infinite !important;
   caret-color: #00FF66 !important;
+  -webkit-text-stroke: 1.4px rgba(4, 10, 22, 0.95) !important;
+  paint-order: stroke fill !important;
 }
 .crown-direct-input-empty::placeholder {
   animation: crownPlaceholderBlink 1.0s step-end infinite !important;
   color: #FFD700 !important;
   font-weight: 950 !important;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.95) !important;
 }
 .crown-direct-input-filled {
-  background: rgba(0, 32, 18, 0.92) !important;
+  background: rgba(0, 255, 102, 0.08) !important;
   border: 2px solid #00FF66 !important;
-  box-shadow: 0 0 18px rgba(0, 255, 102, 0.65), inset 0 0 10px rgba(0, 255, 102, 0.25) !important;
+  box-shadow: 0 0 18px rgba(0, 255, 102, 0.65), inset 0 0 10px rgba(0, 255, 102, 0.18) !important;
   color: #00FF66 !important;
+  -webkit-text-stroke: 1.5px rgba(4, 10, 22, 0.95) !important;
+  paint-order: stroke fill !important;
   animation: none !important;
+}
+.sesid-digit-gate-badge {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  transition: transform 0.15s ease, filter 0.15s ease !important;
+}
+.sesid-digit-gate-badge:hover {
+  transform: scale(1.06) !important;
+  filter: brightness(1.25) !important;
 }
 
 </style>
@@ -4995,18 +5008,19 @@ html[dir="rtl"] .ltr-tech-value {
       </div>
     </div>
 
-    <!-- ✍️ 👑 WUNSCH-SeSID DIREKTEINGABE-LEISTE DIREKT UNTER DER 12-DIGIT-KRONE (v1.3.1071) -->
+    <!-- ✍️ 👑 WUNSCH-SeSID DIREKTEINGABE-LEISTE DIREKT UNTER DER 12-DIGIT-KRONE (v1.3.1103) -->
     <div id="crown-direct-input-bar" style="display:none; width:100%; max-width:980px; margin:8px auto 4px auto; background:radial-gradient(circle at center, rgba(255,215,0,0.16), rgba(6,16,32,0.98)); border:2px solid #FFD700; border-radius:14px; padding:10px 14px; box-sizing:border-box; box-shadow:0 0 24px rgba(255,215,0,0.35); text-align:center; font-family:'Roboto Mono',monospace;">
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
-        <span style="color:#FFD700; font-size:0.76rem; font-weight:950;">✍️ WUNSCH-SeSID DIREKTEINGABE IN DEN 10 KRONE-KACHELN AKTIV</span>
-        <span id="crown-direct-input-status" style="color:#00BFFF; font-size:0.72rem; font-weight:900;">💡 Tippe deine 10 Wunsch-Ziffern direkt oben in die goldenen Kacheln ein (oder füge sie ein)</span>
+        <span style="color:#FFD700; font-size:0.76rem; font-weight:950;">✍️ DEINE 10-STELLIGE WUNSCH-SeSID WÄHLEN &amp; KOPPELN</span>
+        <span id="crown-direct-input-status" style="color:#00BFFF; font-size:0.72rem; font-weight:900;">💡 Tippe deine 10 Wunsch-Ziffern direkt oben in die Kacheln (bei der 10. Ziffer wird sofort live geprüft)</span>
       </div>
       <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; align-items:center;">
         <button type="button" id="btn-crown-direct-sespcl-radar" onclick="checkCrownDirectSespclRadar()" style="display:none; background:linear-gradient(135deg,#00BFFF,#0088CC); color:#000; border:none; border-radius:8px; padding:6px 12px; font-weight:950; font-size:0.74rem; cursor:pointer;">🛡️ SeSPCL RADAR PRÜFEN</button>
-        <button type="button" onclick="checkCrownDirectWunschSesid()" style="background:linear-gradient(135deg, #00BFFF, #0088CC); color:#FFF; border:none; border-radius:9px; font-weight:950; font-size:0.72rem; padding:7px 14px; cursor:pointer; font-family:'Roboto Mono',monospace;">🔍 ZSC PRÜFEN</button>
-        <button type="button" onclick="activateCrownDirectWunschSesid()" style="background:linear-gradient(135deg, #FFD700, #00FF66); color:#000; border:none; border-radius:9px; font-weight:950; font-size:0.74rem; padding:7px 16px; cursor:pointer; font-family:'Roboto Mono',monospace; box-shadow:0 0 14px rgba(255,215,0,0.45);">⚡ ÜBERNEHMEN &amp; WALLET KOPPELN</button>
-        <button type="button" onclick="clearCrownDirectDigits()" style="background:rgba(255,215,0,0.16); border:1px solid #FFD700; color:#FFD700; border-radius:9px; font-weight:900; font-size:0.70rem; padding:7px 12px; cursor:pointer; font-family:'Roboto Mono',monospace;">🗑️ LEEREN</button>
-        <button type="button" onclick="toggleCrownDirectInputMode(false)" style="background:rgba(255,68,68,0.2); border:1px solid #FF4444; color:#FF7777; border-radius:9px; font-weight:900; font-size:0.70rem; padding:7px 12px; cursor:pointer; font-family:'Roboto Mono',monospace;">✕ BEENDEN</button>
+        <button type="button" id="btn-crown-direct-activate" onclick="activateCrownDirectWunschSesid()" style="background:linear-gradient(135deg, #FFD700, #00FF66); color:#000; border:none; border-radius:9px; font-weight:950; font-size:0.75rem; padding:8px 16px; cursor:pointer; font-family:'Roboto Mono',monospace; box-shadow:0 0 14px rgba(255,215,0,0.45);">🔐 WUNSCH-SeSID JETZT MIT WALLET KOPPELN</button>
+        <button type="button" onclick="suggestFreeWunschSesid()" style="background:rgba(0,255,102,0.14); border:1.4px solid #00FF66; color:#00FF66; border-radius:9px; font-weight:900; font-size:0.71rem; padding:7px 12px; cursor:pointer; font-family:'Roboto Mono',monospace;">🎲 GLÜCKS-SeSID</button>
+        <button type="button" onclick="checkCrownDirectWunschSesid()" style="background:linear-gradient(135deg, #00BFFF, #0088CC); color:#FFF; border:none; border-radius:9px; font-weight:950; font-size:0.71rem; padding:7px 12px; cursor:pointer; font-family:'Roboto Mono',monospace;">🔍 ZSC PRÜFEN</button>
+        <button type="button" onclick="clearCrownDirectDigits()" style="background:rgba(255,215,0,0.16); border:1px solid #FFD700; color:#FFD700; border-radius:9px; font-weight:900; font-size:0.70rem; padding:7px 11px; cursor:pointer; font-family:'Roboto Mono',monospace;">🗑️ LEEREN</button>
+        <button type="button" onclick="toggleCrownDirectInputMode(false)" style="background:rgba(255,68,68,0.2); border:1px solid #FF4444; color:#FF7777; border-radius:9px; font-weight:900; font-size:0.70rem; padding:7px 11px; cursor:pointer; font-family:'Roboto Mono',monospace;">✕ BEENDEN</button>
       </div>
     </div>
 
@@ -6568,7 +6582,7 @@ html[dir="rtl"] .ltr-tech-value {
         <span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span>
       </div>
       <span id="diag-terminal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold; background:rgba(0,255,102,0.12); padding:3px 10px; border-radius:10px; border:1px solid #00FF66;">
-        RELEASE v1.3.1102 WELTRUM
+        RELEASE v1.3.1103 WELTRUM
       </span>
     </div>
 
@@ -14480,7 +14494,7 @@ window.executeNftTransfer = executeNftTransfer;
       <span style="font-size:1.5rem;">🛡️</span>
       <div>
         <div style="color:#FFD700; font-weight:950; font-size:1.05rem; letter-spacing:0.5px;"><span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span></div>
-        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1102 WELTRUM • Build: 15.12.2026, 13:50 UTC</div>
+        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1103 WELTRUM • Build: 15.12.2026, 13:50 UTC</div>
       </div>
     </div>
 
@@ -14824,7 +14838,7 @@ document.addEventListener("DOMContentLoaded", function() {
       </button>
     </div>
 
-    <!-- 👑 SENDER ➔ EMPFÄNGER GROSSANZEIGE IM ICT KOMMUNIKATIONSCENTER (v1.3.1102) -->
+    <!-- 👑 SENDER ➔ EMPFÄNGER GROSSANZEIGE IM ICT KOMMUNIKATIONSCENTER (v1.3.1103) -->
     <div id="ict-center-sender-receiver-bar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; background:linear-gradient(135deg, rgba(8,18,36,0.96), rgba(4,10,22,0.98)); border:1.8px solid rgba(255,215,0,0.55); border-radius:16px; padding:10px 16px; margin-bottom:14px; box-shadow:0 0 22px rgba(255,215,0,0.18); font-family:'Roboto Mono',monospace;">
       <div style="flex:1; min-width:200px; background:rgba(255,215,0,0.08); border:1.5px solid rgba(255,215,0,0.45); border-radius:12px; padding:7px 14px; text-align:center;">
         <div style="color:#AAA; font-size:0.64rem; font-weight:900; letter-spacing:0.8px; margin-bottom:2px;">📤 SENDER (DEINE SeSID)</div>
@@ -15203,7 +15217,7 @@ document.addEventListener("DOMContentLoaded", function() {
           <button type="button" onclick="insertSeChatEmoji('🤝')" style="background:rgba(255,215,0,0.15); border:1px solid #FFD700; border-radius:6px; padding:2px 8px; cursor:pointer; font-size:0.9rem;">🤝</button>
         </div>
 
-        <!-- Interactive Typing & Send Dock (Mehrzeilig v1.3.1102) -->
+        <!-- Interactive Typing & Send Dock (Mehrzeilig v1.3.1103) -->
         <div style="display:flex; gap:8px; align-items:flex-end;">
           <textarea id="sechat-message-input" rows="3" placeholder="💬 Nachricht an SeSID schreiben... (Enter = Senden • Shift+Enter = Neue Zeile)" oninput="this.style.height='auto'; this.style.height=Math.min(this.scrollHeight, 180)+'px';" onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); executeSendSeChatMessage(); }" style="flex:1; background:#000; border:1.8px solid #00FF66; border-radius:10px; padding:10px 14px; color:#FFF; font-size:0.85rem; font-family:'Roboto Mono',monospace; outline:none; box-shadow:inset 0 0 10px rgba(0,255,102,0.25); min-height:68px; max-height:180px; resize:vertical; line-height:1.45; box-sizing:border-box;"></textarea>
           <button type="button" id="btn-sechat-send-main" onclick="executeSendSeChatMessage()" style="background:linear-gradient(135deg, #00FF66, #00B359); color:#000; border:none; padding:12px 18px; border-radius:10px; font-weight:950; font-size:0.82rem; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 15px rgba(0,255,102,0.5); display:inline-flex; align-items:center; gap:6px; height:46px;">
@@ -18713,7 +18727,7 @@ function render12DigitSesidCrown(sidStr, isHumanVerified) {
     { gate: 9, icon: "🛒", label: "SeBAZAR", shortLabel: "BAZAR", color: "#E6C200", bg: "rgba(230,194,0,0.22)" }
   ];
 
-  // 3-12. DIE EXAKT 10 SeSID ZIFFERN MIT GROSSEN HINTERGRUND-ICONS & KLAREN BUTTON-LABELS (v1.3.1102)
+  // 3-12. DIE EXAKT 10 SeSID ZIFFERN MIT GROSSEN HINTERGRUND-ICONS & KLAREN BUTTON-LABELS (v1.3.1103)
   var middle10Html = "";
   for (var i = 0; i < 10; i++) {
     var digitVal = active10Chars[i] || "";
@@ -18729,7 +18743,7 @@ function render12DigitSesidCrown(sidStr, isHumanVerified) {
     middle10Html += '<div class="sesid-digit-card ' + digitStateClass + '" ' + cardId + ' onclick="handleCrownDigitClick(' + i + ', event)" ondblclick="open13FieldMandalaModal(' + (gateMetas[i].gate) + ')" title="' + cardTitle + '" style="aspect-ratio:1/1; width:100%; border-radius:10px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:space-between; background:' + cardBg + '; border:2px solid ' + cardBorder + '; box-shadow:' + cardShadow + '; transition:transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s ease, border-color 0.2s; overflow:hidden; box-sizing:border-box; padding:2px 1px 3px 1px; cursor:pointer;" onmouseover="this.style.transform=\'scale(1.15)\'; this.style.zIndex=\'100\';" onmouseout="this.style.transform=\'scale(1.0)\'; this.style.zIndex=\'1\';">' +
       '<span class="sesid-digit-bg-icon" aria-hidden="true">' + meta.icon + '</span>' +
       '<div id="sesid-digit-display-' + i + '" style="position:relative; z-index:2; width:100%; height:75%; display:flex; align-items:center; justify-content:center; font-family:\'Roboto Mono\', monospace; font-size:clamp(1.55rem, 3.2vw, 2.45rem); font-weight:950; color:#FFFFFF; text-shadow:' + textAura + '; user-select:none; pointer-events:none; line-height:1; letter-spacing:0.5px;">' + digitVal + '</div>' +
-      '<div style="position:relative; z-index:2; width:96%; height:25%; border-radius:4px; background:' + badgeBg + '; border:1px solid ' + badgeBorder + '; color:' + badgeColor + '; font-size:clamp(0.58rem, 1.25vw, 0.78rem); font-weight:950; font-family:monospace; display:flex; align-items:center; justify-content:center; padding:0 2px; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1; pointer-events:none;">' +
+      '<div class="sesid-digit-gate-badge" onclick="event.stopPropagation(); if(typeof handleCrownGateBadgeClick==='function') handleCrownGateBadgeClick(' + i + ', event);" title="Tor öffnen: ' + meta.icon + ' ' + meta.label + '" style="position:relative; z-index:4; width:96%; height:25%; border-radius:4px; background:' + badgeBg + '; border:1px solid ' + badgeBorder + '; color:' + badgeColor + '; font-size:clamp(0.58rem, 1.25vw, 0.78rem); font-weight:950; font-family:monospace; display:flex; align-items:center; justify-content:center; padding:0 2px; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1; pointer-events:auto;">' +
         '<span style="letter-spacing:0.6px;">' + badgeText + '</span>' +
       '</div>' +
     '</div>';
@@ -20854,7 +20868,7 @@ window.showIncomingSeCallModal = function(data) {
 window.secallPeerConnection = null;
 window.secallQueuedCandidates = [];
 
-// 🌐 v1.3.1102: GLOBAL STUN PHALANX (Fallback) + CLOUDFLARE TURN RELAY + DIGAMBASE-HOOK
+// 🌐 v1.3.1103: GLOBAL STUN PHALANX (Fallback) + CLOUDFLARE TURN RELAY + DIGAMBASE-HOOK
 window.SECALL_DEFAULT_STUN_SERVERS = [
   { urls: "stun:stun.l.google.com:19302" },
   { urls: "stun:stun1.l.google.com:19302" },
@@ -20996,7 +21010,7 @@ window.initSecallPeerConnection = function(partnerSid, isCaller) {
   var pc = new RTCPeerConnection(rtcConfig);
   window.secallPeerConnection = pc;
 
-  // 1. Attach Local Audio/Video Tracks (v1.3.1102: Audio-Tracks explizit aktivieren)
+  // 1. Attach Local Audio/Video Tracks (v1.3.1103: Audio-Tracks explizit aktivieren)
   if (window.secallLocalMediaStream) {
     try {
       window.secallLocalMediaStream.getTracks().forEach(function(track) {
@@ -21019,7 +21033,7 @@ window.initSecallPeerConnection = function(partnerSid, isCaller) {
     }
   };
 
-  // 3. Receive Remote Track (Audio & Video - Pure Separation v1.3.1102 ohne Doppel-Reset)
+  // 3. Receive Remote Track (Audio & Video - Pure Separation v1.3.1103 ohne Doppel-Reset)
   pc.ontrack = function(event) {
     window.secallIsCallConnected = true;
     if (typeof window.secallStopRingtone === "function") {
@@ -21331,7 +21345,7 @@ window.acceptIncomingSeCall = async function() {
     window.secallStopRingtone();
   }
 
-  // 🔊 INSTANT USER-GESTURE AUDIO UNLOCK (v1.3.1102)
+  // 🔊 INSTANT USER-GESTURE AUDIO UNLOCK (v1.3.1103)
   if (typeof window.secallUnlockAudioContext === "function") {
     window.secallUnlockAudioContext();
   }
@@ -23784,7 +23798,17 @@ window.projectCurrentMandalaGateToTv = function() {
   }
 };
 
+window.handleCrownGateBadgeClick = function(digitIndex, event) {
+  window.__userInteractedWithCrown = true;
+  if (event) event.stopPropagation();
+  var targetTvIndex = (digitIndex >= 0 && digitIndex <= 9) ? (digitIndex + 1) : digitIndex;
+  if (typeof projectDigitToSebdrTv === 'function') {
+    projectDigitToSebdrTv(targetTvIndex);
+  }
+};
+
 window.handleCrownDigitClick = function(digitIndex, event) {
+  window.__userInteractedWithCrown = true;
   if (window.isCrownDirectInputMode) {
     var directInp = document.getElementById("crown-direct-digit-input-" + digitIndex);
     if (directInp) { directInp.focus(); directInp.select(); }
@@ -28881,13 +28905,22 @@ window.checkCrownDirectWunschSesid = async function() {
     ? await window.checkWunschSesidOnZsc(fullSid)
     : { status: "error" };
   if (statusEl) {
+    var actBtn = document.getElementById("btn-crown-direct-activate");
     if (res.status === "free") {
       statusEl.style.color = "#00FF66";
-      statusEl.innerText = "🟢 " + fullSid + " ist FREI & VERFÜGBAR auf ZSC Mainnet!";
+      statusEl.innerText = "🟢 " + fullSid + " ist FREI! Jetzt unten auf „Wunsch-SeSID mit Wallet koppeln“ klicken.";
+      if (actBtn) {
+        actBtn.style.background = "linear-gradient(135deg, #00FF66, #00CC52)";
+        actBtn.style.boxShadow = "0 0 22px rgba(0,255,102,0.85)";
+      }
     } else if (res.status === "taken") {
       var shortOwner = res.owner ? (res.owner.slice(0, 6) + "..." + res.owner.slice(-4)) : "andere Wallet";
-      statusEl.style.color = "#FF5555";
-      statusEl.innerText = "🔴 " + fullSid + " ist bereits vergeben an " + shortOwner + "!";
+      statusEl.style.color = "#FF7755";
+      statusEl.innerText = "🟠 " + fullSid + " ist leider schon vergeben (" + shortOwner + ") — Ziffer ändern oder 🎲 Glücks-SeSID testen!";
+      if (actBtn) {
+        actBtn.style.background = "linear-gradient(135deg, #FFD700, #D4AF37)";
+        actBtn.style.boxShadow = "0 0 12px rgba(255,215,0,0.35)";
+      }
     } else {
       statusEl.style.color = "#FFD700";
       statusEl.innerText = "🟡 ZSC-Knoten nicht erreichbar — " + fullSid + " kann lokal vorgemerkt werden.";
@@ -28970,7 +29003,7 @@ window.toggleCrownDirectInputMode = function(forceState, fromFreqSwitch) {
       disp.style.pointerEvents = "auto";
       // Start ALWAYS empty so the user sees animated empty fields ready for typing from Digit 1!
       window.crownDirectDigits[i] = "";
-      disp.innerHTML = '<input type="text" inputmode="numeric" maxlength="10" id="crown-direct-digit-input-' + i + '" class="crown-direct-input-empty" value="" placeholder="_" onclick="event.stopPropagation(); this.select();" oninput="onCrownDirectDigitInput(' + i + ', this)" onkeydown="onCrownDirectDigitKeydown(' + i + ', event, this)" style="width:100%; height:100%; background:rgba(12,16,28,0.88); border:2px solid #FFD700; border-radius:6px; color:#00FF66; font-family:\'Roboto Mono\',monospace; font-size:clamp(1.35rem, 2.8vw, 2.15rem); font-weight:950; text-align:center; outline:none; padding:0; box-sizing:border-box; text-shadow:0 0 10px rgba(0,255,102,0.8);">';
+      disp.innerHTML = '<input type="text" inputmode="numeric" maxlength="10" id="crown-direct-digit-input-' + i + '" class="crown-direct-input-empty" value="" placeholder="_" onclick="event.stopPropagation(); window.__userInteractedWithCrown=true; this.select();" oninput="onCrownDirectDigitInput(' + i + ', this)" onkeydown="onCrownDirectDigitKeydown(' + i + ', event, this)" style="width:100%; height:100%; background:transparent; border:2px solid rgba(255,215,0,0.85); border-radius:6px; color:#00FF66; font-family:\'Roboto Mono\',monospace; font-size:clamp(1.45rem, 2.9vw, 2.25rem); font-weight:950; text-align:center; outline:none; padding:0; box-sizing:border-box; text-shadow:0 2px 6px rgba(0,0,0,0.98), 0 0 12px rgba(0,255,102,0.85);">';
       if (card) {
         card.classList.add("crown-direct-card-pulse");
       }
@@ -31716,9 +31749,9 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 
 
 <script>
-// 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1102)
-window.SEWWWES_GATEWAY_VERSION = "v1.3.1102";
-window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1102 WELTRUM";
+// 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1103)
+window.SEWWWES_GATEWAY_VERSION = "v1.3.1103";
+window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1103 WELTRUM";
 window.SEWWWES_GATEWAY_BUILD = "15.12.2026, 13:50 UTC";
 
 window.syncDiagnosticsVersionBadges = function() {
@@ -31742,7 +31775,7 @@ if (document.readyState === "loading") {
 }
 </script>
 <script>
-// 🎯 v1.3.1102: AUTOMATISCHE DIGIT-BUTTON ANIMATION (ALLE 2,5 SEKUNDEN HERVORHEBEN WIE BEI MAUS-HOVER)
+// 🎯 v1.3.1103: AUTOMATISCHE DIGIT-BUTTON ANIMATION (ALLE 2,5 SEKUNDEN HERVORHEBEN WIE BEI MAUS-HOVER)
 (function initSesidCrownAutoPulse() {
   if (window.__sesidCrownPulseInterval) {
     clearInterval(window.__sesidCrownPulseInterval);
@@ -31809,6 +31842,87 @@ if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", startPulseLoop);
   } else {
     startPulseLoop();
+  }
+})();
+</script>
+<script>
+// 🎲 v1.3.1103: FREIE GLÜCKS-SeSID VORSCHLAGEN & AUTOMATISCH PRÜFEN
+window.suggestFreeWunschSesid = async function() {
+  window.__userInteractedWithCrown = true;
+  var statusEl = document.getElementById("crown-direct-input-status");
+  if (statusEl) {
+    statusEl.style.color = "#00BFFF";
+    statusEl.innerText = "🎲 Suche eine freie 10-stellige Wunsch-SeSID auf ZSC Mainnet...";
+  }
+  for (var attempt = 0; attempt < 5; attempt++) {
+    var firstDigit = String(1 + Math.floor(Math.random() * 9));
+    var rest = "";
+    for (var d = 0; d < 9; d++) rest += String(Math.floor(Math.random() * 10));
+    var candidate = firstDigit + rest;
+    var res = (typeof window.checkWunschSesidOnZsc === "function")
+      ? await window.checkWunschSesidOnZsc(candidate)
+      : { status: "free" };
+    if (res && res.status !== "taken") {
+      for (var i = 0; i < 10; i++) {
+        window.crownDirectDigits[i] = candidate[i];
+        var inp = document.getElementById("crown-direct-digit-input-" + i);
+        if (inp) {
+          inp.value = candidate[i];
+          if (typeof window.updateCrownDirectDigitVisual === "function") {
+            window.updateCrownDirectDigitVisual(i);
+          }
+        }
+      }
+      await window.checkCrownDirectWunschSesid();
+      return;
+    }
+  }
+};
+
+// 🤝 -> ✍️ v1.3.1103: 2-TAKT-START IM GAST-MODUS (ERST SeREF DES EINLADENDEN, DANN WUNSCH-SeSID EINGABE)
+(function initTwoBeatWunschSesidOnboarding() {
+  function runTwoBeatStart() {
+    var hasWallet = !!(window.currentActiveWalletAddress || window.userAddress);
+    var savedWunsch = null;
+    try { savedWunsch = localStorage.getItem("sewwwes_custom_wunsch_sesid"); } catch(e) {}
+    if (hasWallet || (savedWunsch && /^\d{10}$/.test(savedWunsch))) return;
+
+    var refSid = null;
+    try {
+      refSid = window.currentSeRefReferrer || localStorage.getItem("sewwwes_seref_referrer") || "9999999999";
+    } catch(e) {
+      refSid = "9999999999";
+    }
+    if (!/^\d{10}$/.test(String(refSid))) refSid = "9999999999";
+
+    // Takt 1: SeREF des Einladenden kurz in der 10-Digit-Krone zeigen
+    if (typeof window.render12DigitSesidCrown === "function") {
+      window.render12DigitSesidCrown(refSid, false);
+    }
+    var resolvedBox = document.getElementById("sesid-live-resolved-status");
+    if (resolvedBox) {
+      resolvedBox.innerHTML = '🤝 <strong style="color:#FFD700;">EINGELADEN VON SeSID ' + refSid + ':</strong> <span style="color:#00FF66; font-weight:950;">Gleich öffnet sich deine persönliche 10-Digit Wunsch-SeSID Wahl!</span>';
+    }
+
+    // Takt 2: Nach 2,2 Sekunden automatisch in die transparente Wunsch-SeSID Eingabe wechseln
+    setTimeout(function() {
+      var stillGuest = !(window.currentActiveWalletAddress || window.userAddress);
+      if (!stillGuest || window.__userInteractedWithCrown || window.isCrownDirectInputMode) return;
+      if (typeof window.toggleCrownDirectInputMode === "function") {
+        window.toggleCrownDirectInputMode(true);
+        var st = document.getElementById("crown-direct-input-status");
+        if (st) {
+          st.style.color = "#FFD700";
+          st.innerText = "✨ Eingeladen von " + refSid + " — tippe jetzt ab Ziffer 1 deine eigene 10-stellige Wunsch-SeSID ein!";
+        }
+      }
+    }, 2200);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function() { setTimeout(runTwoBeatStart, 350); });
+  } else {
+    setTimeout(runTwoBeatStart, 350);
   }
 })();
 </script>
