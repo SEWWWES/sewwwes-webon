@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1110 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1111 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -3632,6 +3632,7 @@ document.addEventListener("DOMContentLoaded", function() {
     
     // 2. Known Core Genesis Wallets & Vaults (ALWAYS highest priority — never overridden by stale Wunsch-SeSID)
     if (clean === "0x7e28cab3978baf2f5d3c5d5b58f0bf1e979f707e" || clean === "0x90ca10b5185bd65ebf6d6374cce232bc92dddabb") return "2464012987";
+    if (clean === "0x367ec2bb42b203bbb9cc63f70f88f12fda431626") return "9999999999";
     if (clean === "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e") return "7212697214";
     if (clean === "0xa6a19ea8a2cff2e8740981afa3bbcd7e0d9342fd") return "6198104200";
     if (clean === "0xeee15e4785bce89e393a5a73a38210ddf0b2e2db") return "3e39dbD7EE";
@@ -6586,7 +6587,7 @@ html[dir="rtl"] .ltr-tech-value {
         <span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span>
       </div>
       <span id="diag-terminal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold; background:rgba(0,255,102,0.12); padding:3px 10px; border-radius:10px; border:1px solid #00FF66;">
-        RELEASE v1.3.1110 WELTRUM
+        RELEASE v1.3.1111 WELTRUM
       </span>
     </div>
 
@@ -6869,6 +6870,7 @@ function getUserSidFromAddress(walletAddress) {
 
   // 3. Known Core Genesis Wallets & Vaults (v1.3.1071)
   if (clean === "0x7e28cab3978baf2f5d3c5d5b58f0bf1e979f707e" || clean === "0x90ca10b5185bd65ebf6d6374cce232bc92dddabb") return "2464012987";
+  if (clean === "0x367ec2bb42b203bbb9cc63f70f88f12fda431626") return "9999999999";
   if (clean === "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e") return "7212697214";
   if (clean === "0xa6a19ea8a2cff2e8740981afa3bbcd7e0d9342fd") return "6198104200";
   if (clean === "0xeee15e4785bce89e393a5a73a38210ddf0b2e2db") return "3e39dbD7EE";
@@ -14269,18 +14271,19 @@ window.toggleMyDepinHoldingsModal = toggleMyDepinHoldingsModal;
 // 🌳 SeREF.Tree, SeREF.Link & SeREF.QR CORE ENGINE (v1.3.1071 WELTRUM)
 // ============================================================================
 function getSeRefIdentityState() {
-  var isConnected = !!(window.currentActiveWalletAddress || window.userAddress || (window.userSID && window.userSID !== "9999999999") || window.currentActiveSesid || window.useRSID);
+  var hasRealWallet = !!((window.currentActiveWalletAddress && !String(window.currentActiveWalletAddress).toLowerCase().startsWith("0x000000")) || (window.userAddress && !String(window.userAddress).toLowerCase().startsWith("0x000000")));
+  var isConnected = !!(hasRealWallet || (window.userSID && window.userSID !== "9999999999") || (window.currentActiveSesid && window.currentActiveSesid !== "9999999999") || (window.useRSID && window.useRSID !== "9999999999"));
   var rawSid = window.useRSID || window.userSID || window.currentActiveSesid || (typeof getUserSidFromAddress === "function" && window.userAddress ? getUserSidFromAddress(window.userAddress) : "");
   var cleanSid = rawSid ? String(rawSid).replace(/[^0-9]/g, "").slice(0, 10) : "";
-  if (!isConnected || !cleanSid || cleanSid === "9999999999") {
+  if (!isConnected || !cleanSid || (cleanSid === "9999999999" && !hasRealWallet)) {
     return {
       isGuest: true,
-      sid: "2464012987",
-      sbtDomain: null,
+      sid: "9999999999",
+      sbtDomain: "9999999999.SeWWWeS.SBT",
       nickname: "",
-      shareUrl: "https://sewwwes.net/?seref=2464012987",
+      shareUrl: "https://sewwwes.net/?seref=9999999999.SeWWWeS.SBT",
       headerLabel: "Mein SeREF (SeLogin)",
-      statusText: "🤝 Gast-Modus • Stamm-Einladung (Mutter SA & Vater DI • 2464012987)"
+      statusText: "🤝 Gast-Modus • Stamm-Einladung (SmartEarthFamily • 9999999999.SeWWWeS.SBT)"
     };
   }
   var sbtDom = window.userPrimarySbtDomain || window.connectedSbtDomain || null;
@@ -14640,7 +14643,7 @@ window.executeNftTransfer = executeNftTransfer;
       <span style="font-size:1.5rem;">🛡️</span>
       <div>
         <div style="color:#FFD700; font-weight:950; font-size:1.05rem; letter-spacing:0.5px;"><span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span></div>
-        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1110 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
+        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1111 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
       </div>
     </div>
 
@@ -15742,7 +15745,7 @@ document.addEventListener("DOMContentLoaded", function() {
 </div>
 
 
-<!-- 💎 SeWWWeS GRAND SUCCESS CELEBRATION MODAL (v1.3.1110 96%x95vh BREITWAND) -->
+<!-- 💎 SeWWWeS GRAND SUCCESS CELEBRATION MODAL (v1.3.1111 96%x95vh BREITWAND) -->
 <div id="spcl-grand-success-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:2147483647; background:rgba(5,10,20,0.92); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); align-items:center; justify-content:center; padding:12px; box-sizing:border-box;">
   <div style="background:radial-gradient(circle at center, rgba(16,28,50,0.99), rgba(5,10,22,1.0)); border:2.5px solid var(--sewwwes-gold, #D4AF37); border-radius:24px; width:96vw; max-width:1480px; max-height:95vh; overflow-y:auto; scrollbar-width:thin; padding:18px 24px; box-shadow:0 0 70px rgba(255,215,0,0.55), 0 0 100px rgba(0,255,102,0.35); text-align:center; color:#FFF; font-family:'Roboto Mono',monospace; position:relative; box-sizing:border-box;">
     <button onclick="document.getElementById('spcl-grand-success-modal').style.display='none';" style="position:sticky; top:2px; float:right; background:rgba(255,0,0,0.25); border:1.5px solid #FFD700; color:#FFD700; width:36px; height:36px; border-radius:50%; font-weight:bold; font-size:1.1rem; cursor:pointer; z-index:100; box-shadow:0 0 12px rgba(255,215,0,0.6);" title="Fenster schließen">✕</button>
@@ -25795,8 +25798,9 @@ window.KNOWN_REGISTERED_SEDNS_DOMAINS = {
   "dirk": { sid: "2464012987", ownerName: "👑 SeWWWeS Mentor Vater Dirk (DI)", fullDomain: "2464012987.Dirk.SBT", wallet: "0x7e28cab3978baf2f5d3c5d5b58f0bf1e979f707e" },
   "sa": { sid: "8001002026", ownerName: "🌸 Mutter Sa (Nisarat)", fullDomain: "8001002026.Sa.SBT", wallet: "0x8001002026000000000000000000000080010026" },
   "nisarat": { sid: "8001002026", ownerName: "🌸 Mutter Sa (Nisarat)", fullDomain: "8001002026.Nisarat.SBT", wallet: "0x8001002026000000000000000000000080010026" },
-  "stamm": { sid: "9999999999", ownerName: "SmartEarthFamily Stamm", fullDomain: "9999999999.Stamm.SBT", wallet: "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e" },
-  "genesis": { sid: "9999999999", ownerName: "SmartEarthFamily Genesis & Stamm", fullDomain: "9999999999.Genesis.SBT", wallet: "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e" },
+  "sewwwes": { sid: "9999999999", ownerName: "🏛️ SmartEarthFamily Stamm (SA & DI)", fullDomain: "9999999999.SeWWWeS.SBT", wallet: "0x367ec2bb42b203bbb9cc63f70f88f12fda431626" },
+  "stamm": { sid: "9999999999", ownerName: "SmartEarthFamily Stamm", fullDomain: "9999999999.Stamm.SBT", wallet: "0x367ec2bb42b203bbb9cc63f70f88f12fda431626" },
+  "genesis": { sid: "9999999999", ownerName: "SmartEarthFamily Genesis & Stamm", fullDomain: "9999999999.Genesis.SBT", wallet: "0x367ec2bb42b203bbb9cc63f70f88f12fda431626" },
   "smartearthworld": { sid: "7212697214", ownerName: "🏛️ SmartEarthWorld Eigenspenden Treasury Vault", fullDomain: "SmartEarthWorld.SBT", wallet: "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e" },
   "world": { sid: "7212697214", ownerName: "🏛️ SmartEarthWorld Eigenspenden Treasury Vault", fullDomain: "World.SBT", wallet: "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e" },
   "vault": { sid: "7212697214", ownerName: "🏛️ SmartEarthWorld Eigenspenden Treasury Vault", fullDomain: "Vault.SBT", wallet: "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e" },
@@ -25931,7 +25935,7 @@ window.executeUniversalOmnibarAction = function() {
     let wallet = "";
     if (clean === "2464012987") { verifiedName = "👑 SeWWWeS Mentor Vater Dirk (DI)"; wallet = "0x7e28cab3978baf2f5d3c5d5b58f0bf1e979f707e"; }
     else if (clean === "8001002026") { verifiedName = "🌸 Mutter Sa (Nisarat)"; wallet = "0x8001002026000000000000000000000080010026"; }
-    else if (clean === "9999999999") { verifiedName = "SmartEarthFamily Genesis & Stamm"; wallet = "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e"; }
+    else if (clean === "9999999999") { verifiedName = "SmartEarthFamily Genesis & Stamm"; wallet = "0x367ec2bb42b203bbb9cc63f70f88f12fda431626"; }
     else if (clean === "7212697214") { verifiedName = "🏛️ SmartEarthWorld Eigenspenden Treasury Vault"; wallet = "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e"; }
     else if (clean === "6198104200") { verifiedName = "🏛️ SmartEarthFamily Vollspenden Treasury Vault"; wallet = "0xa6a19ea8a2cff2e8740981afa3bbcd7e0d9342fd"; }
     else if (clean === "7709320179") { verifiedName = "🏞️ SmartEarthLand (Realgüter & Mutterboden)"; wallet = "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e"; }
@@ -27666,7 +27670,7 @@ window.renderFrequencyRegisterCards = function(freqKey, filterText) {
   const records = [
     { id: 1, name: "👑 SeWWWeS Mentor Vater Dirk (DI)", sid: "2464012987", wallet: "0x7e28cab3978baf2f5d3c5d5b58f0bf1e979f707e", domain: "2464012987.DirkGampe.sbt", land: "10.0 m² Mutterboden", tree: "1 DiGaBodhiTree", gold: "0.100g Feingold", node: "1.0 AX1 Heimknoten", role: "Genesis Schöpfer", sbt: "Token #1 (Besiegelt)" },
     { id: 2, name: "🌸 Mutter Sa (Nisarat SA)", sid: "8001002026", wallet: "0x8001002026000000000000000000000080010026", domain: "8001002026.Sa.sbt", land: "10.0 m² Mutterboden", tree: "1 DiGaBodhiTree", gold: "0.100g Feingold", node: "1.0 AX1 Heimknoten", role: "Genesis Schöpferin", sbt: "Token #2 (Besiegelt)" },
-    { id: 3, name: "🏛️ SmartEarthFamily Stamm 9999", sid: "9999999999", wallet: "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e", domain: "stamm.sbt (SeROOT)", land: "10.0 m² Mutterboden", tree: "1 DiGaBodhiTree", gold: "0.100g Feingold", node: "1.0 AX1 Heimknoten", role: "Genesis Stamm-Wurzel", sbt: "Token #3 (Besiegelt)" },
+    { id: 3, name: "🏛️ SmartEarthFamily Stamm 9999", sid: "9999999999", wallet: "0x367ec2bb42b203bbb9cc63f70f88f12fda431626", domain: "9999999999.SeWWWeS.SBT", land: "10.0 m² Mutterboden", tree: "1 DiGaBodhiTree", gold: "0.100g Feingold", node: "1.0 AX1 Heimknoten", role: "Genesis Stamm-Wurzel", sbt: "Token #3 (Besiegelt)" },
     { id: 4, name: "Phanupong Cake", sid: "1986532195", wallet: "0x9d57fc8ab21753290285f3b9d0967ce3bbe33b0b", domain: "1986532195.cake.sbt", land: "10.0 m² Mutterboden", tree: "1 DiGaBodhiTree", gold: "0.100g Feingold", node: "1.0 AX1 Heimknoten", role: "Souveränes Mitglied", sbt: "Token #4 (Besiegelt)" },
     { id: 5, name: "SmartEarthLand Treasury Vault", sid: "7709320179", wallet: "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e", domain: "land.sbt (SeROOT)", land: "10.0 m² Mutterboden", tree: "1 DiGaBodhiTree", gold: "0.100g Feingold", node: "1.0 AX1 Heimknoten", role: "Realgut-Treasury", sbt: "Token #5" },
     { id: 6, name: "SmartEarthWorld Eigenspende Vault", sid: "7212697214", wallet: "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e", domain: "eigenspende.sbt (SeROOT)", land: "10.0 m² Mutterboden", tree: "1 DiGaBodhiTree", gold: "0.100g Feingold", node: "1.0 AX1 Heimknoten", role: "Genesis Eigenspende", sbt: "Token #6" },
@@ -28871,7 +28875,7 @@ window.checkWunschSesidOnZsc = async function(sid) {
   var reservedMap = {
     "2464012987": "0x7e28cab3978baf2f5d3c5d5b58f0bf1e979f707e",
     "8001002026": "0x8001002026000000000000000000000080010026",
-    "9999999999": "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e",
+    "9999999999": "0x367ec2bb42b203bbb9cc63f70f88f12fda431626",
     "7212697214": "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e",
     "6198104200": "0xa6a19ea8a2cff2e8740981afa3bbcd7e0d9342fd",
     "7709320179": "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e",
@@ -32060,8 +32064,8 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 
 <script>
 // 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1105)
-window.SEWWWES_GATEWAY_VERSION = "v1.3.1110";
-window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1110 WELTRUM";
+window.SEWWWES_GATEWAY_VERSION = "v1.3.1111";
+window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1111 WELTRUM";
 window.SEWWWES_GATEWAY_BUILD = "15.12.2026, 13:50 UTC";
 
 window.syncDiagnosticsVersionBadges = function() {
