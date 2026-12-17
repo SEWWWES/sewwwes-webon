@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1109 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1110 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -6586,7 +6586,7 @@ html[dir="rtl"] .ltr-tech-value {
         <span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span>
       </div>
       <span id="diag-terminal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold; background:rgba(0,255,102,0.12); padding:3px 10px; border-radius:10px; border:1px solid #00FF66;">
-        RELEASE v1.3.1109 WELTRUM
+        RELEASE v1.3.1110 WELTRUM
       </span>
     </div>
 
@@ -10994,172 +10994,192 @@ function showGrandRwaMintSuccessModal(type, data) {
   data = data || {};
   let txHashStr = data.txHash ? `<div style="font-size:0.65rem; color:#A0AABF; margin-top:8px; word-break:break-all;">🔗 TxHash: <span style="color:#FFD700;">${data.txHash}</span></div>` : '';
 
+  window._lastGrandSuccessPayload = { type: type, data: data, timestamp: new Date().toISOString() };
+  const emoEl = document.getElementById("spcl-grand-success-emoticons");
+  const txCard = data.txHash ? `<div style="padding:10px 12px; background:rgba(0,0,0,0.45); border:1px solid rgba(255,215,0,0.4); border-radius:10px; font-size:0.74rem; color:#A0AABF; word-break:break-all;">🔗 <strong>On-Chain TxHash:</strong> <span style="color:#FFD700;">${data.txHash}</span></div>` : '';
+
   if (type === 'EIGENSPENDE_DISTRIBUTOR' || type === 'EIGENSPENDE') {
+    if (emoEl) emoEl.innerText = "👑 🌱 💎";
     if (titleEl) titleEl.innerText = "👑 EIGENSPENDE ERFOLGREICH BESIEGELT!";
     if (subEl) subEl.innerText = "🟢 $" + (data.usdVal || "1.00") + " USD GESPENDET ➔ 1:1 REWARDS AUSGESCHÜTTET";
     const isBioVerified = (typeof window.isBdrHumanVerified !== "undefined" && window.isBdrHumanVerified) || (typeof window.bdrBiometricMatchVerified !== "undefined" && window.bdrBiometricMatchVerified);
     detailsEl.innerHTML = `
-      <div style="color:#FFD700; font-weight:950; font-size:0.92rem; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
-        <span>🏛️ VOLLAUTOMATISCHE SOUVERÄNE AUSSCHÜTTUNG:</span>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:16px; align-items:stretch;">
+        <div style="background:rgba(0,0,0,0.35); border:1.2px solid rgba(212,175,55,0.4); border-radius:14px; padding:14px 16px;">
+          <div style="color:#FFD700; font-weight:950; font-size:0.94rem; margin-bottom:10px; display:flex; align-items:center; gap:6px; border-bottom:1.5px solid rgba(212,175,55,0.3); padding-bottom:6px;">
+            <span>🏛️ VOLLAUTOMATISCHE SOUVERÄNE AUSSCHÜTTUNG:</span>
+          </div>
+          <div style="font-size:0.85rem; color:#FFF; line-height:1.7; display:flex; flex-direction:column; gap:5px;">
+            <div>💎 <strong>Spende:</strong> <span style="color:#00FF66; font-weight:bold;">${data.stkNum || "74.00"} ${data.symbol || "ZENIQ"}</span> (~ $${data.usdVal || "1.00"} USD)</div>
+            <div>🩵 <strong>Erhaltene $WWW Rewards:</strong> <span style="color:#FFD700; font-weight:950; font-size:0.95rem;">+${data.wwwReward || data.usdVal || "1.00"} $WWW</span> (1:1 Wertgarantie)</div>
+            <div>🛡️ <strong>$KYC Zündschlüssel Status:</strong> <span style="color:#00FF66; font-weight:bold;">${isBioVerified ? "AKTIVIERT & ON-CHAIN BESIEGELT (1.00 $KYC)" : "Bereit (wird bei SeBDR-Kamera Scan aktiviert)"}</span></div>
+            <div>🏛️ <strong>Ziel Master-Vault:</strong> <span style="color:#00BFFF; font-size:0.75rem; word-break:break-all;">0x3e39dbD7EE545904E428E6f624d9FFEA507Ae11E</span></div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div style="padding:14px 16px; background:linear-gradient(135deg, rgba(0,255,102,0.12), rgba(0,191,255,0.10)); border:1.4px solid rgba(0,255,102,0.45); border-radius:14px; font-size:0.82rem; color:#E0FFE0; line-height:1.55;">
+            🌟 <strong>Herzlichen Glückwunsch! Damit kannst du jetzt:</strong><br>
+            • Am dezentralen <strong>SeREF.Tree</strong> Empfehlungs-Netzwerk teilnehmen<br>
+            • Deine souveräne <strong>MyDePIN SeSID</strong> mit der Wallet koppeln<br>
+            • Dein fälschungssicheres <strong>©️ScanMe.NFT Eigensiegel</strong> prägen<br>
+            • Verbriefte <strong>$RWA-Realgüter</strong> (Gold, Land, Bäume, Nodelinks) schöpfen!
+          </div>
+          ${txCard}
+        </div>
       </div>
-      <div style="font-size:0.85rem; color:#FFF; line-height:1.6; display:flex; flex-direction:column; gap:5px;">
-        <div>💎 <strong>Spende:</strong> <span style="color:#00FF66; font-weight:bold;">${data.stkNum || "74.00"} ${data.symbol || "ZENIQ"}</span> (~ $${data.usdVal || "1.00"} USD)</div>
-        <div>🩵 <strong>Erhaltene $WWW Rewards:</strong> <span style="color:#FFD700; font-weight:950; font-size:0.95rem;">+${data.wwwReward || data.usdVal || "1.00"} $WWW</span> (1:1 Wertgarantie)</div>
-        <div>🛡️ <strong>$KYC Zündschlüssel Status:</strong> <span style="color:#00FF66; font-weight:bold;">${isBioVerified ? "AKTIVIERT & ON-CHAIN BESIEGELT (1.00 $KYC)" : "Bereit (wird bei SeBDR-Kamera Scan aktiviert)"}</span></div>
-        <div>🏛️ <strong>Ziel Master-Vault:</strong> <span style="color:#00BFFF; font-size:0.75rem;">0x3e39dbD7EE545904E428E6f624d9FFEA507Ae11E (Master Vault)</span></div>
-      </div>
-      <div style="margin-top:10px; padding:10px; background:linear-gradient(135deg, rgba(0,255,102,0.1), rgba(0,191,255,0.08)); border:1px solid rgba(0,255,102,0.4); border-radius:8px; font-size:0.78rem; color:#E0FFE0; line-height:1.5;">
-        🌟 <strong>Herzlichen Glückwunsch! Damit kannst du jetzt:</strong><br>
-        • Am dezentralen <strong>SeREF.Tree</strong> Empfehlungs-Netzwerk teilnehmen<br>
-        • Deine souveräne <strong>MyDePIN SeSID</strong> mit der Wallet koppeln<br>
-        • Dein fälschungssicheres <strong>©️ScanMe.NFT Eigensiegel</strong> prägen<br>
-        • Verbriefte <strong>$RWA-Realgüter</strong> (Gold, Land, Bäume, Nodelinks) schöpfen!
-      </div>
-      ${txHashStr}
     `;
   } else if (type === 'RWA' || type === 'RE_EIGENSPENDE') {
+    if (emoEl) emoEl.innerText = "🎉 🌿 🪙";
     if (titleEl) titleEl.innerText = "🎉 REALGÜTER-WANDLUNG & PRÄGUNG ERFOLGREICH!";
-    if (subEl) subEl.innerText = "🟢 " + (data.wwwAmount || "10") + " $WWW RE-EIGENSPENDE ERFOLGREICH VERBRIEFT";
+    if (subEl) subEl.innerText = "🟢 " + (data.wwwAmount || "100") + " $WWW RE-EIGENSPENDE ERFOLGREICH VERBRIEFT";
     detailsEl.innerHTML = `
-      <div style="color:#FFD700; font-weight:950; font-size:0.90rem; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
-        <span>🏛️ FRISCH GEPRÄGTE REALWERTE-ZUWEISUNG:</span>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:16px; align-items:stretch;">
+        <div style="background:rgba(0,0,0,0.35); border:1.2px solid rgba(212,175,55,0.4); border-radius:14px; padding:14px 16px;">
+          <div style="color:#FFD700; font-weight:950; font-size:0.94rem; margin-bottom:10px; display:flex; align-items:center; gap:6px; border-bottom:1.5px solid rgba(212,175,55,0.3); padding-bottom:6px;">
+            <span>🏛️ FRISCH GEPRÄGTE REALWERTE-ZUWEISUNG:</span>
+          </div>
+          <div style="font-size:0.86rem; color:#FFF; line-height:1.7; display:flex; flex-direction:column; gap:5px;">
+            <div>💎 <strong>+${data.rwaToken || "1.00"} $RWA Token</strong> (Digitale Realgut-Verbriefung)</div>
+            <div>🏞️ <strong>+${data.landQm || "10.0"} m²</strong> SmartEarthLand (Grund &amp; Boden)</div>
+            <div>🌳 <strong>+${data.trees || "1.00"}</strong> DiGaBodhiTree (Baumpatenschaft)</div>
+            <div>🪙 <strong>+${data.goldGrams || "0.100"} g</strong> SmartEarthGold (Vertraglich hinterlegt)</div>
+            <div>⚡ <strong>+${data.nodelinks || "1.000"}</strong> DigaMbase (AX1/NX1 Nodelink)</div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div style="padding:14px 16px; background:linear-gradient(135deg, rgba(212,175,55,0.14), rgba(0,255,102,0.10)); border:1.4px solid #FFD700; border-radius:14px; font-size:0.83rem; color:#E0FFE0; line-height:1.55;">
+            <div style="color:#FFD700; font-weight:950; margin-bottom:6px;">📐 100:10:1:0.1 QUINTIGA REALGUT-NORM</div>
+            Deine $WWW Community Rewards wurden atomar auf der ZENIQ Smart Chain in echte, vertraglich hinterlegte Substanzwerte gewandelt. Du kannst nun dein <strong>©️ScanMe.NFT</strong> &amp; <strong>©️MySoulbound.NFT</strong> besiegeln!
+          </div>
+          ${txCard}
+        </div>
       </div>
-      <div style="font-size:0.85rem; color:#FFF; line-height:1.6; display:flex; flex-direction:column; gap:4px;">
-        <div>💎 <strong>+${data.rwaToken || "1.00"} $RWA Token</strong> (Digitale Realgut-Verbriefung)</div>
-        <div>🏞️ <strong>+${data.landQm || "10.0"} m²</strong> SmartEarthLand (Grund & Boden)</div>
-        <div>🌳 <strong>+${data.trees || "1.00"}</strong> DiGaBodhiTree (Baumpatenschaft)</div>
-        <div>🪙 <strong>+${data.goldGrams || "0.100"} g</strong> SmartEarthGold (Vertraglich hinterlegt)</div>
-        <div>⚡ <strong>+${data.nodelinks || "0.100"}</strong> DigaMbase (AX1/NX1 Nodelink)</div>
-      </div>
-      ${txHashStr}
     `;
   } else if (type === 'MARKETPLACE_BUY') {
-    const emoEl = document.getElementById("spcl-grand-success-emoticons");
     if (emoEl) emoEl.innerText = "🛒 💎 👑";
     if (titleEl) titleEl.innerText = "🎉 ©️ScanMe.NFT IM P2P BASAR ERWORBEN!";
     if (subEl) subEl.innerText = "🟢 EIGENTUMS-ÜBERGANG & REALGÜTER-ZUWEISUNG ERFOLGREICH BESIEGELT";
     detailsEl.innerHTML = `
-      <div style="text-align:center; margin-bottom:12px;">
-        <div style="display:inline-block; border-radius:12px; overflow:hidden; border:2px solid #FFD700; box-shadow:0 0 25px rgba(255,215,0,0.5); max-width:210px; width:100%; background:#000;">
-          <img src="assets/images/scanme_nft_3d_holographic_certificate.png" alt="ScanMe.NFT 3D Holographic Certificate" style="width:100%; height:auto; display:block;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:16px; align-items:stretch;">
+        <div style="background:rgba(0,0,0,0.35); border:1.2px solid rgba(212,175,55,0.4); border-radius:14px; padding:14px 16px;">
+          <div style="color:#FFD700; font-weight:950; font-size:0.94rem; margin-bottom:10px; display:flex; align-items:center; gap:6px; border-bottom:1.5px solid rgba(212,175,55,0.3); padding-bottom:6px;">
+            <span>🏛️ VERBRIEFTER EIGENTUMS-ÜBERGANG (P2P ESCROW):</span>
+          </div>
+          <div style="font-size:0.84rem; color:#FFF; line-height:1.68; display:flex; flex-direction:column; gap:5px;">
+            <div>🔢 <strong>Erworbene Siegel-Nr.:</strong> <span style="color:#00FF66; font-weight:950; background:rgba(0,255,102,0.15); padding:2px 8px; border-radius:6px; border:1px solid #00FF66;">Token ID #${data.tokenId}</span></div>
+            <div>💵 <strong>Wertanker (USD):</strong> <span style="color:#00FF66; font-weight:950;">$${data.priceUsd ? Number(data.priceUsd).toFixed(2) : "100.00"} USD</span> • <span style="color:#FFD700; font-weight:950;">${data.priceZeniq} ZENIQ</span></div>
+            <div>💎 <strong>Verbriefte Realgüter:</strong> <span style="color:#00FF66;">10.0 m² Land • 1 DiGaBodhiTree • 0.100 g Feingold • 1.0 Node</span></div>
+            <div>🔑 <strong>Käufer-Wallet:</strong> <span style="color:#00BFFF; font-size:0.75rem; word-break:break-all;">${data.buyerWallet || "ON-CHAIN DOKUMENTIERT"}</span></div>
+            <div>👤 <strong>Vorbesitzer:</strong> <span style="color:#AAA; font-size:0.75rem; word-break:break-all;">${data.sellerWallet || "0x..."}</span></div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div style="display:flex; gap:12px; align-items:center; padding:12px; background:linear-gradient(135deg, rgba(0,191,255,0.14), rgba(0,255,102,0.10)); border:1.4px solid #00BFFF; border-radius:14px;">
+            <img src="assets/images/scanme_nft_3d_holographic_certificate.png" alt="ScanMe.NFT 3D Holographic Certificate" style="width:92px; height:auto; border-radius:10px; border:1.5px solid #FFD700; flex-shrink:0;">
+            <div style="font-size:0.78rem; color:#E0F4FF; line-height:1.5;">
+              🌟 <strong>Herzlichen Glückwunsch zum Erwerb!</strong><br>
+              Dieses ©️ScanMe.NFT Eigensiegel &amp; die geerbte IdentityDNA (SeSID ${data.sid || "2464012987"}) gehören nun offiziell zu deiner Wallet!
+            </div>
+          </div>
+          ${txCard}
         </div>
       </div>
-      <div style="color:#FFD700; font-weight:950; font-size:0.92rem; margin-bottom:10px; display:flex; align-items:center; gap:6px; border-bottom:1.5px solid rgba(212,175,55,0.3); padding-bottom:6px;">
-        <span>🏛️ VERBRIEFTER EIGENTUMS-ÜBERGANG (P2P ESCROW):</span>
-      </div>
-      <div style="font-size:0.84rem; color:#FFF; line-height:1.7; display:flex; flex-direction:column; gap:5px;">
-        <div>🔢 <strong>Erworbene Siegel-Nr.:</strong> <span style="color:#00FF66; font-weight:950; background:rgba(0,255,102,0.15); padding:2px 8px; border-radius:6px; border:1px solid #00FF66;">Token ID #${data.tokenId}</span></div>
-        <div>💵 <strong>Wertanker (USD):</strong> <span style="color:#00FF66; font-weight:950;">$${data.priceUsd ? Number(data.priceUsd).toFixed(2) : "100.00"} USD</span></div>
-        <div>⚡ <strong>Realtime ZENIQ Abrechnung:</strong> <span style="color:#FFD700; font-weight:950;">${data.priceZeniq} ZENIQ Coins</span></div>
-        <div>💎 <strong>Verbriefte Realgüter:</strong> <span style="color:#00FF66;">10.0 m² Land • 1 DiGaBodhiTree • 0.100 g Feingold • 1.0 Node</span></div>
-        <div>🔑 <strong>Käufer-Wallet:</strong> <span style="color:#00BFFF; font-size:0.75rem; word-break:break-all;">${data.buyerWallet || "ON-CHAIN DOKUMENTIERT"}</span></div>
-        <div>👤 <strong>Vorbesitzer:</strong> <span style="color:#AAA; font-size:0.75rem; word-break:break-all;">${data.sellerWallet || "0x..."}</span></div>
-        <div>📜 <strong>Smart Contract:</strong> <span style="color:#A0AABF; font-size:0.72rem;">0x460C302771CB0ce9B8229A282E70922Dd732cA3E (ZEN-721)</span></div>
-        <div style="margin-top:8px; padding:8px 10px; background:rgba(0,191,255,0.1); border:1px solid #00BFFF; border-radius:8px;">
-          💎 <strong>DUAL-TOKEN SEELEN-SIEGELLOGIK:</strong><br>
-          • <strong>©️MySoulbound.NFT Contract:</strong> <span style="color:#FFD700; font-size:0.72rem;">0x27eF0A7CE72a3963c02837408bc50E7549926a34</span><br>
-          • <strong>Geerbte IdentityDNA:</strong> SeSID ${data.sid || "2464012987"} | SeFID ${data.fid || "9999999999"}<br>
-          • <strong>Status:</strong> Ewig unübertragbar fest an deine Wallet gebunden!
-        </div>
-      </div>
-      <div style="margin-top:12px; padding:10px; background:linear-gradient(135deg, rgba(0,191,255,0.15), rgba(0,255,102,0.12)); border:1.2px solid #00BFFF; border-radius:10px; font-size:0.78rem; color:#E0F4FF; line-height:1.5;">
-        🌟 <strong>Herzlichen Glückwunsch zum Erwerb!</strong><br>
-        Dieses ©️ScanMe.NFT Eigensiegel gehört nun offiziell zu deinem Wallet-Bestand. Alle Realgüter-Rechte sind unwiderruflich an dich übergegangen!
-      </div>
-      ${txHashStr}
     `;
   } else if (type === 'MARKETPLACE_LIST') {
-    const emoEl = document.getElementById("spcl-grand-success-emoticons");
     if (emoEl) emoEl.innerText = "🚀 🏷️ 💎";
-    if (titleEl) titleEl.innerText = "🚀 DEIN ©️ScanMe.NFT WURDE IM BASAR GELINKT!";
+    if (titleEl) titleEl.innerText = "🚀 DEIN ©️ScanMe.NFT WURDE IM BASAR GELISTET!";
     if (subEl) subEl.innerText = "🟢 DEIN ANGEBOT IST NUN FÜR ALLE MENSCHEN WELTWEIT VERFÜGBAR";
     detailsEl.innerHTML = `
-      <div style="text-align:center; margin-bottom:12px;">
-        <div style="display:inline-block; border-radius:12px; overflow:hidden; border:2px solid #FFD700; box-shadow:0 0 25px rgba(255,215,0,0.5); max-width:210px; width:100%; background:#000;">
-          <img src="assets/images/scanme_nft_3d_holographic_certificate.png" alt="ScanMe.NFT 3D Holographic Certificate" style="width:100%; height:auto; display:block;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:16px; align-items:stretch;">
+        <div style="background:rgba(0,0,0,0.35); border:1.2px solid rgba(212,175,55,0.4); border-radius:14px; padding:14px 16px;">
+          <div style="color:#FFD700; font-weight:950; font-size:0.94rem; margin-bottom:10px; display:flex; align-items:center; gap:6px; border-bottom:1.5px solid rgba(212,175,55,0.3); padding-bottom:6px;">
+            <span>🏛️ AKTIVES P2P ANGEBOT:</span>
+          </div>
+          <div style="font-size:0.85rem; color:#FFF; line-height:1.7; display:flex; flex-direction:column; gap:5px;">
+            <div>🔢 <strong>Gelistete Siegel-Nr.:</strong> <span style="color:#00FF66; font-weight:950; background:rgba(0,255,102,0.15); padding:2px 8px; border-radius:6px; border:1px solid #00FF66;">Token ID #${data.tokenId}</span></div>
+            <div>💵 <strong>Wertanker (USD):</strong> <span style="color:#00FF66; font-weight:950;">$${data.priceUsd ? Number(data.priceUsd).toFixed(2) : "100.00"} USD</span> (~ ${data.priceZeniq} ZENIQ)</div>
+            <div>🌐 <strong>Abrechnungs-Währung:</strong> <span style="color:#00BFFF; font-weight:bold;">Reiner nativer ZENIQ Coin</span></div>
+            <div>🔑 <strong>Verkäufer-Wallet:</strong> <span style="color:#AAA; font-size:0.75rem; word-break:break-all;">${data.sellerWallet}</span></div>
+          </div>
         </div>
-      </div>
-      <div style="color:#FFD700; font-weight:950; font-size:0.92rem; margin-bottom:10px; display:flex; align-items:center; gap:6px; border-bottom:1.5px solid rgba(212,175,55,0.3); padding-bottom:6px;">
-        <span>🏛️ AKTIVES P2P ANGEBOT:</span>
-      </div>
-      <div style="font-size:0.84rem; color:#FFF; line-height:1.7; display:flex; flex-direction:column; gap:5px;">
-        <div>🔢 <strong>Gelistete Siegel-Nr.:</strong> <span style="color:#00FF66; font-weight:950; background:rgba(0,255,102,0.15); padding:2px 8px; border-radius:6px; border:1px solid #00FF66;">Token ID #${data.tokenId}</span></div>
-        <div>💵 <strong>Wertanker (USD):</strong> <span style="color:#00FF66; font-weight:950;">$${data.priceUsd ? Number(data.priceUsd).toFixed(2) : "100.00"} USD</span></div>
-        <div>⚡ <strong>Realtime-Gegenwert:</strong> <span style="color:#FFD700; font-weight:950;">~ ${data.priceZeniq} ZENIQ Coins</span></div>
-        <div>🌐 <strong>Abrechnungs-Währung:</strong> <span style="color:#00BFFF; font-weight:bold;">Reiner nativer ZENIQ Coin</span></div>
-        <div>🔑 <strong>Verkäufer-Wallet:</strong> <span style="color:#AAA; font-size:0.75rem; word-break:break-all;">${data.sellerWallet}</span></div>
-      </div>
-      <div style="margin-top:12px; padding:10px; background:linear-gradient(135deg, rgba(212,175,55,0.15), rgba(0,191,255,0.10)); border:1.2px solid #FFD700; border-radius:10px; font-size:0.78rem; color:#FFF; line-height:1.5;">
-        💡 <strong>Souveräner P2P-Schutz:</strong> Sobald ein Käufer im Basar zugreift, wird der Betrag von ${data.priceZeniq} ZENIQ automatisch und ohne Umwege in deine Wallet transferiert!
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div style="display:flex; gap:12px; align-items:center; padding:12px; background:linear-gradient(135deg, rgba(212,175,55,0.15), rgba(0,191,255,0.10)); border:1.4px solid #FFD700; border-radius:14px;">
+            <img src="assets/images/scanme_nft_3d_holographic_certificate.png" alt="ScanMe.NFT 3D Holographic Certificate" style="width:92px; height:auto; border-radius:10px; border:1.5px solid #FFD700; flex-shrink:0;">
+            <div style="font-size:0.79rem; color:#FFF; line-height:1.5;">
+              💡 <strong>Souveräner P2P-Schutz:</strong><br>
+              Sobald ein Käufer im Basar zugreift, wird der Betrag von ${data.priceZeniq} ZENIQ automatisch und ohne Umwege in deine Wallet transferiert!
+            </div>
+          </div>
+          ${txCard}
+        </div>
       </div>
     `;
   } else if (type === 'SCANME_NFT') {
-    const emoEl = document.getElementById("spcl-grand-success-emoticons");
-    if (emoEl) emoEl.innerText = "🎉 🛡️ 👑";
-    if (titleEl) titleEl.innerText = "🎉 ©️ScanMe.NFT EIGENSIEGEL ERFOLGREICH GEPRÄGT!";
+    if (emoEl) emoEl.innerText = data.sbtTxHash ? "🎉 🛡️ 💎" : "🎉 🛡️ 👑";
+    if (titleEl) titleEl.innerText = data.sbtTxHash ? "🎉 ©️ScanMe.NFT & ©️MySoulbound.NFT BESIEGELT!" : "🎉 ©️ScanMe.NFT EIGENSIEGEL ERFOLGREICH GEPRÄGT!";
     if (subEl) subEl.innerText = "🟢 DEIN UNBESTECHLICHER ON-CHAIN PASS AUF DER ZENIQ SMART CHAIN";
+    const sbtDualCard = data.sbtTxHash ? `<div style="padding:10px 12px; background:rgba(0,255,102,0.12); border:1.4px solid #00FF66; border-radius:10px; font-size:0.76rem; color:#E0FFE0; word-break:break-all;">💎 <strong>©️MySoulbound.NFT Dual-Zündung aktiv!</strong><br>Seelen-Anker TxHash: <span style="color:#00FF66;">${data.sbtTxHash}</span></div>` : '';
     detailsEl.innerHTML = `
-      <div style="text-align:center; margin-bottom:12px;">
-        <div style="display:inline-block; border-radius:12px; overflow:hidden; border:2px solid #FFD700; box-shadow:0 0 25px rgba(255,215,0,0.5); max-width:210px; width:100%; background:#000;">
-          <img src="assets/images/scanme_nft_3d_holographic_certificate.png" alt="ScanMe.NFT 3D Holographic Certificate" style="width:100%; height:auto; display:block;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:16px; align-items:stretch;">
+        <div style="background:rgba(0,0,0,0.35); border:1.2px solid rgba(212,175,55,0.4); border-radius:14px; padding:14px 16px;">
+          <div style="color:#FFD700; font-weight:950; font-size:0.94rem; margin-bottom:10px; display:flex; align-items:center; gap:6px; border-bottom:1.5px solid rgba(212,175,55,0.3); padding-bottom:6px;">
+            <span>🏛️ VERBRIEFTE SIEGEL- &amp; STAMMDATEN:</span>
+          </div>
+          <div style="font-size:0.84rem; color:#FFF; line-height:1.68; display:flex; flex-direction:column; gap:5px;">
+            <div>🆔 <strong>Souveräne MyDePIN SeSID:</strong> <span style="color:#00FF66; font-weight:950;">${data.sid || "2464012987"} (Lebendiger Mensch)</span></div>
+            <div>👑 <strong>Familien-Stamm (SeFID):</strong> <span style="color:#FFD700; font-weight:950;">${data.fid || "9999999999"} (SmartEarthFamily)</span></div>
+            <div>🔢 <strong>Fortlaufende Siegel-Nr.:</strong> <span style="color:#00FF66; font-weight:950; background:rgba(0,255,102,0.15); padding:2px 8px; border-radius:6px; border:1px solid #00FF66;">Token ID #${data.tokenId || "8"} (ZSC Unikat)</span></div>
+            <div>🔑 <strong>Souveräne Eigner-Wallet:</strong> <span style="color:#00BFFF; font-size:0.75rem; word-break:break-all;">${data.wallet || "ON-CHAIN BESIEGELT"}</span></div>
+            <div>📜 <strong>Smart Contract:</strong> <span style="color:#A0AABF; font-size:0.72rem;">0x460C302771CB0ce9B8229A282E70922Dd732cA3E (ZEN-721)</span></div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div style="display:flex; gap:12px; align-items:center; padding:12px 14px; background:linear-gradient(135deg, rgba(212,175,55,0.14), rgba(0,255,102,0.10)); border:1.4px solid #FFD700; border-radius:14px;">
+            <img src="assets/images/scanme_nft_3d_holographic_certificate.png" alt="ScanMe.NFT 3D Holographic Certificate" style="width:98px; height:auto; border-radius:10px; border:1.5px solid #FFD700; flex-shrink:0;">
+            <div style="font-size:0.79rem; color:#E0FFE0; line-height:1.5;">
+              🛡️ <strong>©️ScanMe.NFT Eigensiegel aktiv!</strong><br>
+              Dein unbestechliches On-Chain Siegel schützt deine Identität, verbrieft deine Realgüter-Bestände nach der 100:10:1:0.1 Quintiga-Norm und öffnet alle Tore im SeWWWeS.NET!
+            </div>
+          </div>
+          ${sbtDualCard}
+          ${txCard}
         </div>
       </div>
-      <div style="color:#FFD700; font-weight:950; font-size:0.92rem; margin-bottom:10px; display:flex; align-items:center; gap:6px; border-bottom:1.5px solid rgba(212,175,55,0.3); padding-bottom:6px;">
-        <span>🏛️ VERBRIEFTE SIEGEL- & STAMMDATEN:</span>
-      </div>
-      <div style="font-size:0.84rem; color:#FFF; line-height:1.7; display:flex; flex-direction:column; gap:5px;">
-        <div>🆔 <strong>Souveräne MyDePIN SeSID:</strong> <span style="color:#00FF66; font-weight:950;">${data.sid || "2464012987"} (Lebendiger Mensch)</span></div>
-        <div>👑 <strong>Familien-Stamm (SeFID):</strong> <span style="color:#FFD700; font-weight:950;">${data.fid || "9999999999"} (SmartEarthFamily)</span></div>
-        <div>🔢 <strong>Fortlaufende Siegel-Nr.:</strong> <span style="color:#00FF66; font-weight:950; background:rgba(0,255,102,0.15); padding:2px 8px; border-radius:6px; border:1px solid #00FF66;">Token ID #${data.tokenId || "8"} (Offizielles ZSC Unikat)</span></div>
-        <div>🔑 <strong>Souveräne Eigner-Wallet:</strong> <span style="color:#00BFFF; font-size:0.75rem; word-break:break-all;">${data.wallet || "ON-CHAIN BESIEGELT"}</span></div>
-        <div>📜 <strong>Smart Contract:</strong> <span style="color:#A0AABF; font-size:0.72rem;">0x460C302771CB0ce9B8229A282E70922Dd732cA3E (ZEN-721)</span></div>
-        <div style="margin-top:8px; padding:8px 10px; background:rgba(0,191,255,0.1); border:1px solid #00BFFF; border-radius:8px;">
-          💎 <strong>DUAL-TOKEN SEELEN-SIEGELLOGIK:</strong><br>
-          • <strong>©️MySoulbound.NFT Contract:</strong> <span style="color:#FFD700; font-size:0.72rem;">0x27eF0A7CE72a3963c02837408bc50E7549926a34</span><br>
-          • <strong>Geerbte IdentityDNA:</strong> SeSID ${data.sid || "2464012987"} | SeFID ${data.fid || "9999999999"}<br>
-          • <strong>Status:</strong> Ewig unübertragbar fest an deine Wallet gebunden!
-        </div>
-      </div>
-      <div style="margin-top:12px; padding:10px; background:linear-gradient(135deg, rgba(212,175,55,0.12), rgba(0,255,102,0.10)); border:1.2px solid #FFD700; border-radius:10px; font-size:0.78rem; color:#E0FFE0; line-height:1.5;">
-        🛡️ <strong>©️ ScanMe.NFT Eigensiegel aktiv!</strong><br>
-        Dein unbestechliches On-Chain Siegel schützt deine Identität, verifiziert deine verbrieften Realgüter-Bestände und öffnet alle Tore im SeWWWeS.NET!
-      </div>
-      ${txHashStr}
     `;
   } else if (type === 'MYSOULBOUND_NFT') {
-    const emoEl = document.getElementById("spcl-grand-success-emoticons");
     if (emoEl) emoEl.innerText = "🎉 💎 👑";
     if (titleEl) titleEl.innerText = "🎉 ©️MySoulbound.NFT SEELEN-SIEGEL BESIEGELT!";
     if (subEl) subEl.innerText = "🟢 DEIN UNÜBERTRAGBARER IDENTITÄTS-ANKER AUF DER ZENIQ SMART CHAIN";
     detailsEl.innerHTML = `
-      <div style="text-align:center; margin-bottom:12px;">
-        <div style="display:inline-block; border-radius:12px; overflow:hidden; border:2px solid #FFD700; box-shadow:0 0 25px rgba(255,215,0,0.5); max-width:210px; width:100%; background:#000;">
-          <img src="assets/images/scanme_nft_3d_holographic_certificate.png" alt="MySoulbound.NFT Holographic Seal" style="width:100%; height:auto; display:block;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:16px; align-items:stretch;">
+        <div style="background:rgba(0,0,0,0.35); border:1.2px solid rgba(0,255,102,0.45); border-radius:14px; padding:14px 16px;">
+          <div style="color:#FFD700; font-weight:950; font-size:0.94rem; margin-bottom:10px; display:flex; align-items:center; gap:6px; border-bottom:1.5px solid rgba(212,175,55,0.3); padding-bottom:6px;">
+            <span>🏛️ VERBRIEFTE SEELEN- &amp; IDENTITÄTS-DNA:</span>
+          </div>
+          <div style="font-size:0.85rem; color:#FFF; line-height:1.7; display:flex; flex-direction:column; gap:5px;">
+            <div>🆔 <strong>Souveräne MyDePIN SeSID:</strong> <span style="color:#00FF66; font-weight:950;">${data.sid || "1986532195"} (Echter Mensch)</span></div>
+            <div>👑 <strong>Familien-Stamm (SeFID):</strong> <span style="color:#FFD700; font-weight:950;">${data.fid || "9999999999"} (SmartEarthFamily)</span></div>
+            <div>🔢 <strong>Gekoppeltes ScanMe.NFT:</strong> <span style="color:#00FF66; font-weight:950; background:rgba(0,255,102,0.15); padding:2px 8px; border-radius:6px; border:1px solid #00FF66;">Token ID #${data.scanMeTokenId || data.tokenId || "7"}</span></div>
+            <div>🔑 <strong>Souveräne Eigner-Wallet:</strong> <span style="color:#00BFFF; font-size:0.75rem; word-break:break-all;">${data.wallet || "ON-CHAIN BESIEGELT"}</span></div>
+            <div>📜 <strong>Smart Contract:</strong> <span style="color:#A0AABF; font-size:0.72rem; word-break:break-all;">0x27eF0A7CE72a3963c02837408bc50E7549926a34 (ERC-721 Soulbound)</span></div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div style="display:flex; gap:12px; align-items:center; padding:12px 14px; background:linear-gradient(135deg, rgba(212,175,55,0.15), rgba(0,255,102,0.12)); border:1.4px solid #00FF66; border-radius:14px;">
+            <img src="assets/images/scanme_nft_3d_holographic_certificate.png" alt="MySoulbound.NFT Holographic Seal" style="width:98px; height:auto; border-radius:10px; border:1.5px solid #00FF66; flex-shrink:0;">
+            <div style="font-size:0.80rem; color:#E0FFE0; line-height:1.55;">
+              🌟 <strong>100% Unübertragbarer Seelen-Anker!</strong><br>
+              Dein ©️MySoulbound.NFT ist für immer fest mit deiner Wallet verschmolzen und berechtigt dich ab sofort, deine persönliche <strong>.SBT Wunschdomain</strong> auf der ZENIQ Smart Chain zu prägen!
+            </div>
+          </div>
+          ${txCard}
         </div>
       </div>
-      <div style="color:#FFD700; font-weight:950; font-size:0.92rem; margin-bottom:10px; display:flex; align-items:center; gap:6px; border-bottom:1.5px solid rgba(212,175,55,0.3); padding-bottom:6px;">
-        <span>🏛️ VERBRIEFTE SEELEN- &amp; IDENTITÄTS-DNA:</span>
-      </div>
-      <div style="font-size:0.84rem; color:#FFF; line-height:1.7; display:flex; flex-direction:column; gap:5px;">
-        <div>🆔 <strong>Souveräne MyDePIN SeSID:</strong> <span style="color:#00FF66; font-weight:950;">${data.sid || "1986532195"} (Echter Mensch)</span></div>
-        <div>👑 <strong>Familien-Stamm (SeFID):</strong> <span style="color:#FFD700; font-weight:950;">${data.fid || "9999999999"} (SmartEarthFamily)</span></div>
-        <div>🔢 <strong>Gekoppeltes ScanMe.NFT:</strong> <span style="color:#00FF66; font-weight:950; background:rgba(0,255,102,0.15); padding:2px 8px; border-radius:6px; border:1px solid #00FF66;">Token ID #${data.scanMeTokenId || data.tokenId || "7"}</span></div>
-        <div>🔑 <strong>Souveräne Eigner-Wallet:</strong> <span style="color:#00BFFF; font-size:0.75rem; word-break:break-all;">${data.wallet || "ON-CHAIN BESIEGELT"}</span></div>
-        <div>📜 <strong>Smart Contract:</strong> <span style="color:#A0AABF; font-size:0.72rem;">0x27eF0A7CE72a3963c02837408bc50E7549926a34 (ERC-721 Soulbound)</span></div>
-        <div>🛡️ <strong>Unveräußerlichkeit:</strong> <span style="color:#00FF66; font-weight:900;">100% Unübertragbar • Lebenslanger Identitäts-Schutz</span></div>
-      </div>
-      <div style="margin-top:12px; padding:10px; background:linear-gradient(135deg, rgba(212,175,55,0.15), rgba(0,255,102,0.12)); border:1.2px solid #FFD700; border-radius:10px; font-size:0.78rem; color:#E0FFE0; line-height:1.5;">
-        🌟 <strong>Herzlichen Glückwunsch zur Besiegelung!</strong><br>
-        Dein ©️MySoulbound.NFT ist der unzerstörbare Seelen-Anker deiner Existenz auf der ZENIQ Smart Chain. Es berechtigt dich ab sofort, deine persönliche <strong>.SBT Wunschdomain</strong> zu prägen!
-      </div>
-      ${txHashStr}
     `;
   } else if (type === 'SEDNS_DOMAIN') {
-    const emoEl = document.getElementById("spcl-grand-success-emoticons");
     if (emoEl) emoEl.innerText = "🎉 🌐 👑";
     if (titleEl) titleEl.innerText = "🎉 SeDNS .SBT WUNSCHDOMAIN ERFOLGREICH GEPRÄGT!";
     if (subEl) subEl.innerText = "🟢 DEINE UNÜBERTRAGBARE WEB3-ADRESSE AUF DER ZENIQ SMART CHAIN";
-    const txCard = data.txHash ? `<div style="padding:10px 12px; background:rgba(0,0,0,0.45); border:1px solid rgba(255,215,0,0.4); border-radius:10px; font-size:0.74rem; color:#A0AABF; word-break:break-all;">🔗 <strong>On-Chain TxHash:</strong> <span style="color:#FFD700;">${data.txHash}</span></div>` : '';
     detailsEl.innerHTML = `
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:16px; align-items:stretch;">
         <div style="background:rgba(0,0,0,0.35); border:1.2px solid rgba(212,175,55,0.4); border-radius:14px; padding:14px 16px;">
@@ -11184,18 +11204,50 @@ function showGrandRwaMintSuccessModal(type, data) {
         </div>
       </div>
     `;
+  } else if (type === 'ROOT_DOMAIN') {
+    if (emoEl) emoEl.innerText = "👑 🏛️ 🌐";
+    if (titleEl) titleEl.innerText = "👑 HOHEITLICHE ROOT-DOMAIN (.SBT) BESIEGELT!";
+    if (subEl) subEl.innerText = "🟢 GENESIS- &amp; CORPORATE-WURZEL AUF DER ZENIQ SMART CHAIN VERANKERT";
+    detailsEl.innerHTML = `
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:16px; align-items:stretch;">
+        <div style="background:rgba(0,0,0,0.35); border:1.2px solid rgba(255,215,0,0.55); border-radius:14px; padding:14px 16px;">
+          <div style="color:#FFD700; font-weight:950; font-size:0.94rem; margin-bottom:10px; display:flex; align-items:center; gap:6px; border-bottom:1.5px solid rgba(212,175,55,0.3); padding-bottom:6px;">
+            <span>🏛️ REGISTRIERTE ROOT-WURZEL-DATEN:</span>
+          </div>
+          <div style="font-size:0.86rem; color:#FFF; line-height:1.75; display:flex; flex-direction:column; gap:6px;">
+            <div>🌐 <strong>Hoheitliche Root-Domain:</strong> <span style="color:#FFD700; font-weight:950; font-size:1.14rem; background:rgba(255,215,0,0.16); padding:3px 12px; border-radius:8px; border:1px solid #FFD700;">${data.domain}</span></div>
+            <div>🏷️ <strong>Klassifizierung:</strong> <span style="color:#00FF66; font-weight:bold;">${data.isCorp ? "Corporate / Allianz Root-Wurzel" : "Souveräne Genesis Root-Wurzel"}</span></div>
+            <div>🔑 <strong>Inhaber Treasury-Wallet:</strong> <span style="color:#00BFFF; font-size:0.78rem; word-break:break-all;">${data.wallet || "0x3e39dbD7EE545904E428E6f624d9FFEA507Ae11E"}</span></div>
+            <div>💵 <strong>Prägegebühr:</strong> <span style="color:#00FF66; font-weight:bold;">20 ZENIQ</span> (auf ZSC Mainnet)</div>
+            <div>📜 <strong>SeDNSRootRegistryV3:</strong> <span style="color:#A0AABF; font-size:0.74rem; word-break:break-all;">0xf561ba8A836793dAEdb1f8a9DbDB479a52916044</span></div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div style="padding:14px 16px; background:linear-gradient(135deg, rgba(255,215,0,0.16), rgba(0,255,102,0.10)); border:1.4px solid #FFD700; border-radius:14px; font-size:0.84rem; color:#FFF; line-height:1.6;">
+            <div style="color:#FFD700; font-weight:950; font-size:0.94rem; margin-bottom:6px;">👑 UNANTASTBARE WURZEL-URKUNDE</div>
+            Die reine Root-Domain <strong style="color:#FFD700;">${data.domain}</strong> ist dauerhaft im <strong>SeDNSRootRegistryV3</strong> Smart Contract verankert – mietfrei, unübertragbar und weltweit sofort auflösbar!
+          </div>
+          ${txCard}
+        </div>
+      </div>
+    `;
   } else {
+    if (emoEl) emoEl.innerText = "🌱 💎 👑";
     if (titleEl) titleEl.innerText = "🌱 EIGENSPENDE ERFOLGREICH ÜBERGEBEN!";
     if (subEl) subEl.innerText = "🟢 " + (data.usdVal || "100.00") + " USD BASIS-TRANSFER INITIALISIERT";
     detailsEl.innerHTML = `
-      <div style="color:#FFD700; font-weight:950; font-size:0.90rem; margin-bottom:8px;">
-        ⚡ EXAKTER TRANSAKTIONS-TRANSFER:
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:16px; align-items:stretch;">
+        <div style="background:rgba(0,0,0,0.35); border:1.2px solid rgba(212,175,55,0.4); border-radius:14px; padding:14px 16px;">
+          <div style="color:#FFD700; font-weight:950; font-size:0.92rem; margin-bottom:8px;">⚡ EXAKTER TRANSAKTIONS-TRANSFER:</div>
+          <div style="font-size:0.88rem; color:#FFF; line-height:1.7;">
+            <div>💎 <strong>Transfer-Menge:</strong> <span style="color:#00FF66;">${data.stkNum || "2000.00"} ${data.symbol || "ZENIQ"}</span></div>
+            <div>🏛️ <strong>Ziel Vault:</strong> <span style="color:#00BFFF;">0x3e39dbD7EE545904E428E6f624d9FFEA507Ae11E</span></div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          ${txCard}
+        </div>
       </div>
-      <div style="font-size:0.88rem; color:#FFF; line-height:1.6;">
-        <div>💎 <strong>Transfer-Menge:</strong> <span style="color:#00FF66;">${data.stkNum || "2000.00"} ${data.symbol || "ZENIQ"}</span></div>
-        <div>🏛️ <strong>Ziel Vault:</strong> <span style="color:#00BFFF;">0x3e39...11E (Master Vault)</span></div>
-      </div>
-      ${txHashStr}
     `;
   }
 
@@ -14588,7 +14640,7 @@ window.executeNftTransfer = executeNftTransfer;
       <span style="font-size:1.5rem;">🛡️</span>
       <div>
         <div style="color:#FFD700; font-weight:950; font-size:1.05rem; letter-spacing:0.5px;"><span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span></div>
-        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1109 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
+        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1110 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
       </div>
     </div>
 
@@ -15690,7 +15742,7 @@ document.addEventListener("DOMContentLoaded", function() {
 </div>
 
 
-<!-- 💎 SeWWWeS GRAND SUCCESS CELEBRATION MODAL (v1.3.1109 96%x95vh BREITWAND) -->
+<!-- 💎 SeWWWeS GRAND SUCCESS CELEBRATION MODAL (v1.3.1110 96%x95vh BREITWAND) -->
 <div id="spcl-grand-success-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:2147483647; background:rgba(5,10,20,0.92); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); align-items:center; justify-content:center; padding:12px; box-sizing:border-box;">
   <div style="background:radial-gradient(circle at center, rgba(16,28,50,0.99), rgba(5,10,22,1.0)); border:2.5px solid var(--sewwwes-gold, #D4AF37); border-radius:24px; width:96vw; max-width:1480px; max-height:95vh; overflow-y:auto; scrollbar-width:thin; padding:18px 24px; box-shadow:0 0 70px rgba(255,215,0,0.55), 0 0 100px rgba(0,255,102,0.35); text-align:center; color:#FFF; font-family:'Roboto Mono',monospace; position:relative; box-sizing:border-box;">
     <button onclick="document.getElementById('spcl-grand-success-modal').style.display='none';" style="position:sticky; top:2px; float:right; background:rgba(255,0,0,0.25); border:1.5px solid #FFD700; color:#FFD700; width:36px; height:36px; border-radius:50%; font-weight:bold; font-size:1.1rem; cursor:pointer; z-index:100; box-shadow:0 0 12px rgba(255,215,0,0.6);" title="Fenster schließen">✕</button>
@@ -15714,11 +15766,105 @@ document.addEventListener("DOMContentLoaded", function() {
       🛡️ ©️ ScanMe.NFT &amp; MyDePIN SeSID: Alle verbrieften Substanzwerte &amp; Zertifikate wurden direkt Ihrer souveränen Web3-Wallet zugewiesen.
     </div>
     
-    <button onclick="document.getElementById('spcl-grand-success-modal').style.display='none';" style="background:linear-gradient(135deg, #FFD700 0%, #D4AF37 50%, #00FF66 100%); color:#000; border:none; padding:12px 34px; border-radius:14px; font-weight:950; font-size:0.95rem; font-family:'Roboto Mono',monospace; cursor:pointer; text-transform:none; box-shadow:0 0 25px rgba(255,215,0,0.6); transition:all 0.2s ease;" onmouseover="this.style.transform='scale(1.04)';" onmouseout="this.style.transform='scale(1.0)';">
-      ✅ BESTÄTIGEN &amp; SCHLIESSEN
-    </button>
+    <div class="spcl-grand-no-print" style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; align-items:center; margin-top:6px;">
+      <button type="button" onclick="if(typeof window.printGrandSuccessCertificate==='function') window.printGrandSuccessCertificate();" style="background:linear-gradient(135deg, rgba(0,191,255,0.22), rgba(0,120,255,0.28)); color:#00BFFF; border:1.8px solid #00BFFF; padding:11px 22px; border-radius:14px; font-weight:950; font-size:0.86rem; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 18px rgba(0,191,255,0.35); transition:all 0.2s ease;" onmouseover="this.style.transform='scale(1.04)';" onmouseout="this.style.transform='scale(1.0)';">
+        🖨️ URKUNDE DRUCKEN / ALS PDF SPEICHERN
+      </button>
+      <button type="button" onclick="if(typeof window.downloadGrandSuccessCertificate==='function') window.downloadGrandSuccessCertificate();" style="background:linear-gradient(135deg, rgba(0,255,102,0.20), rgba(212,175,55,0.22)); color:#00FF66; border:1.8px solid #00FF66; padding:11px 22px; border-radius:14px; font-weight:950; font-size:0.86rem; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 18px rgba(0,255,102,0.35); transition:all 0.2s ease;" onmouseover="this.style.transform='scale(1.04)';" onmouseout="this.style.transform='scale(1.0)';">
+        💾 URKUNDE SPEICHERN (.HTML)
+      </button>
+      <button type="button" onclick="document.getElementById('spcl-grand-success-modal').style.display='none';" style="background:linear-gradient(135deg, #FFD700 0%, #D4AF37 50%, #00FF66 100%); color:#000; border:none; padding:12px 34px; border-radius:14px; font-weight:950; font-size:0.95rem; font-family:'Roboto Mono',monospace; cursor:pointer; text-transform:none; box-shadow:0 0 25px rgba(255,215,0,0.6); transition:all 0.2s ease;" onmouseover="this.style.transform='scale(1.04)';" onmouseout="this.style.transform='scale(1.0)';">
+        ✅ BESTÄTIGEN &amp; SCHLIESSEN
+      </button>
+    </div>
   </div>
 </div>
+<style>
+@media print {
+  body > *:not(#spcl-grand-success-modal) { display: none !important; }
+  #spcl-grand-success-modal {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    background: #050A16 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  #spcl-grand-success-modal > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+  }
+  .spcl-grand-no-print, #spcl-grand-success-modal button[title="Fenster schließen"] {
+    display: none !important;
+  }
+}
+</style>
+<script>
+window.buildGrandSuccessCertificateHtml = function() {
+  const emo = (document.getElementById("spcl-grand-success-emoticons") || {}).innerText || "🎉 🏛️ 💎";
+  const title = (document.getElementById("spcl-grand-success-title") || {}).innerText || "SeWWWeS.NET ON-CHAIN URKUNDE";
+  const sub = (document.getElementById("spcl-grand-success-subtitle") || {}).innerText || "ON-CHAIN VERIFIZIERT AUF ZENIQ SMART CHAIN";
+  const details = (document.getElementById("spcl-grand-success-details-box") || {}).innerHTML || "";
+  const nowStr = new Date().toLocaleString("de-DE", { dateStyle: "full", timeStyle: "medium" });
+  return `<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>${title} — SeWWWeS.NET</title>
+  <style>
+    @page { size: landscape; margin: 12mm; }
+    body { margin:0; padding:24px; background:#050A16; color:#FFF; font-family:'Roboto Mono',monospace,sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .cert { max-width:1120px; margin:0 auto; border:3px solid #D4AF37; border-radius:22px; padding:28px 32px; background:radial-gradient(circle at center, #101C32, #050A16); box-shadow:0 0 40px rgba(212,175,55,0.4); }
+    .head { text-align:center; margin-bottom:18px; }
+    .emo { font-size:2.2rem; margin-bottom:6px; }
+    .ttl { color:#FFD700; font-size:1.45rem; font-weight:900; margin-bottom:6px; }
+    .sub { color:#00FF66; font-size:0.9rem; font-weight:800; }
+    .box { background:rgba(0,255,102,0.06); border:1.8px solid #00FF66; border-radius:16px; padding:18px 20px; margin:16px 0; }
+    .foot { text-align:center; font-size:0.75rem; color:#A0AABF; margin-top:14px; border-top:1px solid rgba(212,175,55,0.3); padding-top:10px; }
+  </style></head><body>
+    <div class="cert">
+      <div class="head"><div class="emo">${emo}</div><div class="ttl">${title}</div><div class="sub">${sub}</div></div>
+      <div class="box">${details}</div>
+      <div class="foot">🛡️ SeWWWeS.NET • SmartEarthWorldWideWebEcoSystem • Ausgestellt am ${nowStr} • ZENIQ Smart Chain (Chain-ID 38341)</div>
+    </div>
+  </body></html>`;
+};
+window.printGrandSuccessCertificate = function() {
+  try {
+    const htmlStr = window.buildGrandSuccessCertificateHtml();
+    const w = window.open("", "_blank", "width=1180,height=820");
+    if (w) {
+      w.document.open();
+      w.document.write(htmlStr);
+      w.document.close();
+      setTimeout(function(){ try { w.focus(); w.print(); } catch(e){ window.print(); } }, 350);
+      return;
+    }
+  } catch(e){}
+  window.print();
+};
+window.downloadGrandSuccessCertificate = function() {
+  try {
+    const htmlStr = window.buildGrandSuccessCertificateHtml();
+    const payload = window._lastGrandSuccessPayload || {};
+    const t = String(payload.type || "URKUNDE").toLowerCase().replace(/[^a-z0-9_-]+/g, "_");
+    const ts = new Date().toISOString().slice(0,19).replace(/[:T]/g, "-");
+    const fname = `SeWWWeS_Urkunde_${t}_${ts}.html`;
+    const blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
+    if (typeof sysLog === "function") sysLog("💾 Urkunde gespeichert: " + fname);
+  } catch(e) {
+    alert("Hinweis beim Speichern der Urkunde: " + (e.message || e));
+  }
+};
+</script>
 
 
 <!-- 📂 1:1 VOLLSTÄNDIGE REFERENZ-WEBSEITE OVERLAY MODAL (v1.3.1071 WELTRUM SUPREME) -->
@@ -16485,16 +16631,8 @@ async function executeScanMeMint() {
               }
             }
             if (sbtTxHash) {
+              window._lastDualMintSbtTxHash = sbtTxHash;
               if (typeof sysLog === "function") sysLog("🎉 ©️MySoulbound.NFT (SBT) Seelen-Eigensiegel erfolgreich besiegelt! TxHash: " + sbtTxHash);
-              if (typeof showGrandRwaMintSuccessModal === "function") {
-                showGrandRwaMintSuccessModal("MYSOULBOUND_NFT", {
-                  sid: activeSid,
-                  fid: fid,
-                  scanMeTokenId: assignedId,
-                  wallet: cleanRecipient,
-                  txHash: sbtTxHash
-                });
-              }
             }
           }
         } catch(eSbt) {
@@ -16508,8 +16646,10 @@ async function executeScanMeMint() {
           fid: fid,
           wallet: cleanRecipient,
           txHash: txHash,
+          sbtTxHash: window._lastDualMintSbtTxHash || null,
           tokenId: assignedId
         });
+        window._lastDualMintSbtTxHash = null;
       }
       if (typeof runLiveWalletInventoryCheck === "function") await runLiveWalletInventoryCheck(cleanRecipient);
     }
@@ -27271,7 +27411,16 @@ window.executeRootStudioMint = async function() {
   } catch(e){}
 
   if (typeof sysLog === "function") sysLog(`🎉 Root-Domain ${fullDomain} ERFOLGREICH BESIEGELT! Tx: ${txHash || "OK"}`);
-  alert(`👑 HOHEITLICHE BESIEGELUNG VOLLBRACHT!\n\nDie Root-Domain ${fullDomain} wurde soeben erfolgreich auf der ZENIQ Smart Chain verankert!\n\nContract: ${SEDNS_ROOT_REGISTRY_V3_ADDR}\nInhaber: ${TREASURY_VAULT_ADDR}\nTxHash: ${txHash || "Bestätigt"}`);
+  if (typeof showGrandRwaMintSuccessModal === "function") {
+    showGrandRwaMintSuccessModal("ROOT_DOMAIN", {
+      domain: fullDomain,
+      isCorp: isCorp,
+      wallet: TREASURY_VAULT_ADDR,
+      txHash: txHash || ""
+    });
+  } else {
+    alert(`👑 HOHEITLICHE BESIEGELUNG VOLLBRACHT!\n\nDie Root-Domain ${fullDomain} wurde soeben erfolgreich auf der ZENIQ Smart Chain verankert!\n\nContract: ${SEDNS_ROOT_REGISTRY_V3_ADDR}\nInhaber: ${TREASURY_VAULT_ADDR}\nTxHash: ${txHash || "Bestätigt"}`);
+  }
 
   window.onRootStudioInputChanged();
 };
@@ -31911,8 +32060,8 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 
 <script>
 // 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1105)
-window.SEWWWES_GATEWAY_VERSION = "v1.3.1109";
-window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1109 WELTRUM";
+window.SEWWWES_GATEWAY_VERSION = "v1.3.1110";
+window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1110 WELTRUM";
 window.SEWWWES_GATEWAY_BUILD = "15.12.2026, 13:50 UTC";
 
 window.syncDiagnosticsVersionBadges = function() {
