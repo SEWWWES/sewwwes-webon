@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1106 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1107 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -6586,7 +6586,7 @@ html[dir="rtl"] .ltr-tech-value {
         <span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span>
       </div>
       <span id="diag-terminal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold; background:rgba(0,255,102,0.12); padding:3px 10px; border-radius:10px; border:1px solid #00FF66;">
-        RELEASE v1.3.1106 WELTRUM
+        RELEASE v1.3.1107 WELTRUM
       </span>
     </div>
 
@@ -9001,6 +9001,49 @@ async function resolveScanMeTokenIds(ownerAddr) {
 }
 window.resolveScanMeTokenIds = resolveScanMeTokenIds;
 
+// 🛡️ ON-CHAIN ERSTPRÄGER-PRÜFUNG (getIdentityDNA) FÜR $RWA-KONTINGENT & MYSOULBOUND
+async function countOwnMintedScanMeIds(ownerAddr, heldIds) {
+  if (!ownerAddr || !Array.isArray(heldIds) || heldIds.length === 0) return [];
+  const cleanAddr = ownerAddr.toLowerCase().trim();
+  const rpcEndpoints = ["https://api.zeniq.network", "https://smart.zeniq.network:8545"];
+  const ownIds = [];
+  for (let idx = 0; idx < heldIds.length; idx++) {
+    const tid = Number(heldIds[idx]);
+    if (!tid || isNaN(tid)) continue;
+    const tokenParam = BigInt(tid).toString(16).padStart(64, "0");
+    let matched = false;
+    for (let r = 0; r < rpcEndpoints.length; r++) {
+      try {
+        const resDna = await fetch(rpcEndpoints[r], {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 700 + tid,
+            method: "eth_call",
+            params: [{ to: SCANME_NFT_ADDR, data: "0x2ffe653e" + tokenParam }, "latest"]
+          })
+        });
+        if (resDna.ok) {
+          const jDna = await resDna.json();
+          if (jDna && jDna.result && jDna.result.length >= 258) {
+            const raw = jDna.result.replace("0x", "");
+            const originHex = "0x" + raw.substring(128, 192).slice(-40).toLowerCase();
+            if (originHex === cleanAddr) {
+              matched = true;
+            }
+            break;
+          }
+        }
+      } catch(eDna) {}
+    }
+    if (matched) ownIds.push(tid);
+  }
+  window.currentOwnMintedScanMeIds = ownIds;
+  return ownIds;
+}
+window.countOwnMintedScanMeIds = countOwnMintedScanMeIds;
+
 async function verifyOnChainPrerequisites(targetAddr) {
   window.verifyOnChainPrerequisites = verifyOnChainPrerequisites;
   let activeAddr = targetAddr || (typeof userAddress !== "undefined" ? userAddress : "") || (typeof window.currentActiveWalletAddress !== "undefined" ? window.currentActiveWalletAddress : "");
@@ -9098,8 +9141,9 @@ async function verifyOnChainPrerequisites(targetAddr) {
     window.currentRwaBalance = rwaNum;
     const kycNum = Number(kycWei) / 1e18;
 
-    // 🛡️ BERECHNUNG DES SOUVERÄNEN PRÄGE-POTENZIALS (100:10:1:0.1 Norm)
-    const immediateMintable = Math.floor(rwaNum);
+    // 🛡️ BERECHNUNG DES SOUVERÄNEN PRÄGE-POTENZIALS (100:10:1:0.1 Norm, abzüglich bereits selbst geprägter ScanMe.NFTs)
+    const ownMintedIds = await countOwnMintedScanMeIds(cleanAddr, tokenData.tokenIds);
+    const immediateMintable = Math.max(0, Math.floor(rwaNum) - ownMintedIds.length);
     const wwwReservable = Math.floor(wwwNum / 100);
     const totalEligible = scanmeCount + immediateMintable + wwwReservable;
     const remainingPotential = immediateMintable + wwwReservable;
@@ -9285,8 +9329,8 @@ async function verifyOnChainPrerequisites(targetAddr) {
       overallBanner.innerHTML = `<span>🟢 ON-CHAIN VERIFIKATION ABGESCHLOSSEN: ZENIQ Coin=${nativeZeniqNum.toFixed(2)} | ZEN20=${zen20Num.toFixed(2)} | ScanMe.NFT=${scanmeCount} Stk</span> <button onclick="runLiveWalletInventoryCheck()" style="background:linear-gradient(135deg, #00FF66, #00b347); color:#000; border:none; padding:6px 14px; border-radius:10px; font-weight:950; font-size:0.75rem; cursor:pointer;">🔄 DATEN AKTUALISIEREN</button>`;
     }
 
-    const treesCnt = rwaNum * 0.1;
-    const goldGrams = rwaNum * 0.01;
+    const treesCnt = rwaNum * 1.0;
+    const goldGrams = rwaNum * 0.1;
     const landQm = rwaNum * 10.0;
     const mbaseVal = rwaNum * 1.0;
     const nftNum = scanmeCount;
@@ -14498,7 +14542,7 @@ window.executeNftTransfer = executeNftTransfer;
       <span style="font-size:1.5rem;">🛡️</span>
       <div>
         <div style="color:#FFD700; font-weight:950; font-size:1.05rem; letter-spacing:0.5px;"><span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span></div>
-        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1106 WELTRUM • Build: 16.12.2026, 05:45 UTC</div>
+        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1107 WELTRUM • Build: 16.12.2026, 18:25 UTC</div>
       </div>
     </div>
 
@@ -16199,6 +16243,36 @@ async function executeScanMeMint() {
 
   let cleanRecipient = activeFrom.toLowerCase().trim();
 
+  // 🛡️ HARTER $RWA-KONTINGENT-GUARD (v1.3.1107): Verhindert ungedeckte Endlos-Prägungen ohne freies $RWA!
+  let freshRwaAvail = (typeof window.currentRwaBalance === "number" ? window.currentRwaBalance : 0);
+  try {
+    if (typeof checkErc20BalanceOnChain === "function" && typeof RWA_TOKEN_ADDR !== "undefined") {
+      const rwaWeiLive = await checkErc20BalanceOnChain(RWA_TOKEN_ADDR, cleanRecipient);
+      freshRwaAvail = Number(rwaWeiLive) / 1e18;
+      window.currentRwaBalance = freshRwaAvail;
+    }
+  } catch(eRwaCheck){}
+  const maxRwaSlots = Math.floor(freshRwaAvail);
+  if (maxRwaSlots < 1) {
+    alert("⚠️ Kein freies $RWA-Guthaben verfügbar (aktuell " + freshRwaAvail.toFixed(2) + " $RWA).\n\nUm ein ©️ScanMe.NFT Eigensiegel zu prägen, benötigst du mindestens 1.00 $RWA (durch 100 $WWW Re-Eigenspende in Tab 2).");
+    window.isMintPending = false;
+    return;
+  }
+  try {
+    const freshTokens = (typeof resolveScanMeTokenIds === "function") ? await resolveScanMeTokenIds(cleanRecipient) : { tokenIds: [] };
+    if (freshTokens && freshTokens.tokenIds) {
+      window.currentScanMeTokenIds = freshTokens.tokenIds;
+      const ownMintedList = (typeof countOwnMintedScanMeIds === "function")
+        ? await countOwnMintedScanMeIds(cleanRecipient, freshTokens.tokenIds)
+        : [];
+      if (ownMintedList.length >= maxRwaSlots) {
+        alert("🛡️ Realgüter-Kontingent bereits vollständig verbrieft!\n\nDeine Wallet besitzt " + freshRwaAvail.toFixed(2) + " $RWA (= " + maxRwaSlots + " Anspruch) und hat bereits " + ownMintedList.length + " eigene(s) ©️ScanMe.NFT (#" + ownMintedList.join(", #") + ") auf der ZENIQ Smart Chain geprägt.\n\nFür ein weiteres ©️ScanMe.NFT wandle bitte zuerst weitere 100 $WWW in 1.00 $RWA um (Tab 2).");
+        window.isMintPending = false;
+        return;
+      }
+    }
+  } catch(eOwnCheck){}
+
   // 🛡️ AUTO-MINT SeSBT SEELENSIEGEL NUR WENN BEREITS EIN SCANME.NFT EXISTIERT (SONST DUAL-MINT DANACH)
   try {
     if (window.currentScanMeTokenIds && window.currentScanMeTokenIds.length > 0) {
@@ -16567,47 +16641,21 @@ async function executeSoulboundRetroMint() {
   const sbtBal = await (typeof checkErc20BalanceOnChain === "function" ? checkErc20BalanceOnChain(SEMYSOULBOUND_NFT_ADDR, cleanAddr) : Promise.resolve(0n));
   if (sbtBal > 0n) {
     alert("💎 Dein unübertragbares ©️MySoulbound.NFT Seelen-Siegel ist auf der ZENIQ Smart Chain bereits aktiv besiegelt!");
-    return;
+    return true;
   }
 
   const tokenData = (typeof resolveScanMeTokenIds === "function") ? await resolveScanMeTokenIds(cleanAddr) : { tokenIds: [] };
-  const heldIds = (window.currentScanMeTokenIds && window.currentScanMeTokenIds.length > 0) ? window.currentScanMeTokenIds : tokenData.tokenIds;
+  // 🛡️ v1.3.1107 FIX: Immer frische On-Chain Token-IDs bevorzugen (nicht den alten Cache)!
+  const heldIds = (tokenData && tokenData.tokenIds && tokenData.tokenIds.length > 0)
+    ? tokenData.tokenIds
+    : (window.currentScanMeTokenIds || []);
+  if (heldIds.length > 0) window.currentScanMeTokenIds = heldIds;
 
   // 🔍 Prüfe alle gehaltenen ScanMe.NFTs on-chain via getIdentityDNA(tokenId), ob diese Wallet der Original-Schöpfer (Erstpräger) ist
-  let originMatchedId = null;
-  if (heldIds && heldIds.length > 0) {
-    const rpcEndpoints = ["https://api.zeniq.network", "https://smart.zeniq.network:8545"];
-    for (let idx = heldIds.length - 1; idx >= 0; idx--) {
-      const tid = heldIds[idx];
-      const tokenParam = BigInt(tid).toString(16).padStart(64, "0");
-      for (let r = 0; r < rpcEndpoints.length; r++) {
-        try {
-          const resDna = await fetch(rpcEndpoints[r], {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              jsonrpc: "2.0",
-              id: 700 + tid,
-              method: "eth_call",
-              params: [{ to: SCANME_NFT_ADDR, data: "0x2ffe653e" + tokenParam }, "latest"]
-            })
-          });
-          if (resDna.ok) {
-            const jDna = await resDna.json();
-            if (jDna && jDna.result && jDna.result.length >= 258) {
-              const raw = jDna.result.replace("0x", "");
-              const originHex = "0x" + raw.substring(128, 192).slice(-40).toLowerCase();
-              if (originHex === cleanAddr) {
-                originMatchedId = tid;
-                break;
-              }
-            }
-          }
-        } catch(eDna) {}
-      }
-      if (originMatchedId !== null) break;
-    }
-  }
+  const ownIds = (typeof countOwnMintedScanMeIds === "function")
+    ? await countOwnMintedScanMeIds(cleanAddr, heldIds)
+    : [];
+  const originMatchedId = ownIds.length > 0 ? ownIds[ownIds.length - 1] : null;
 
   if (originMatchedId !== null) {
     const targetTokenId = originMatchedId;
@@ -16648,20 +16696,35 @@ async function executeSoulboundRetroMint() {
             alert("🎉 ©️MySoulbound.NFT (SBT) Seelen-Eigensiegel erfolgreich besiegelt!\n\nTxHash: " + sbtTxHash);
           }
           if (typeof verifyOnChainPrerequisites === "function") await verifyOnChainPrerequisites(cleanAddr);
+          return true;
         }
       } catch(errSbt) {
         alert("Hinweis (Soulbound Mint): " + (errSbt.message || errSbt));
       }
     }
-    return;
+    return false;
   }
 
-  const rwaAvail = (typeof window.currentRwaBalance === "number" ? window.currentRwaBalance : 0);
+  let rwaAvail = (typeof window.currentRwaBalance === "number" ? window.currentRwaBalance : 0);
+  try {
+    if (typeof checkErc20BalanceOnChain === "function" && typeof RWA_TOKEN_ADDR !== "undefined") {
+      const rwaWeiLive = await checkErc20BalanceOnChain(RWA_TOKEN_ADDR, cleanAddr);
+      rwaAvail = Number(rwaWeiLive) / 1e18;
+      window.currentRwaBalance = rwaAvail;
+    }
+  } catch(eRwaRetro){}
+
+  if (Math.floor(rwaAvail) < 1) {
+    alert("⚠️ ©️MySoulbound.NFT Seelen-Siegel erfordert ein selbst geprägtes ©️ScanMe.NFT:\n\nAuf deiner Wallet wurde kein eigenes (erstgeprägtes) ©️ScanMe.NFT gefunden und dein aktuelles $RWA-Guthaben beträgt " + rwaAvail.toFixed(2) + " $RWA.\n\nBitte wandle zuerst 100 $WWW in 1.00 $RWA um (Tab 2) und präge dann dein erstes eigenes ©️ScanMe.NFT (Tab 4).");
+    return false;
+  }
+
   const doMintFresh = confirm(`💎 ©️MySoulbound.NFT Seelen-Siegel Besiegelung:\n\nDer Smart Contract (0x27eF0A7C...26a34) verlangt, dass deine Wallet als Original-Schöpfer (Erstpräger) auf der Blockchain eingetragen ist.\n\nDu besitzt aktuell ${rwaAvail.toFixed(2)} $RWA Realgüter-Bestände.\n\nMöchtest du jetzt 1 neues ©️ScanMe.NFT prägen, um dein ©️MySoulbound.NFT Seelen-Siegel sofort auf der ZENIQ Smart Chain zu besiegeln?`);
 
   if (doMintFresh) {
-    executeScanMeMint();
+    await executeScanMeMint();
   }
+  return false;
 }
 window.executeSoulboundRetroMint = executeSoulboundRetroMint;
 
@@ -20074,7 +20137,7 @@ window.lookupAndResolveSesid = function(clean) {
 
 // 🔍 SEWSSES UNIVERSAL SeSPCL 10-DIGIT SEARCH, VERIFY & COMPARE ENGINE (v1.3.1071 WELTRUM SUPREME)
 window.handleMainSearchInputChange = function(val) {
-  // v1.3.1106 DETERMINISTISCHE LIVE-EINGABE (Stufe 0 Kausalkette — kein Abschneiden von Wörtern!)
+  // v1.3.1107 DETERMINISTISCHE LIVE-EINGABE (Stufe 0 Kausalkette — kein Abschneiden von Wörtern!)
   const raw = String(val || "").trim();
 
   // Pfad A: Vollständige 0x-Wallet (42 Zeichen) -> deterministisch auf SeSID abbilden
@@ -25166,13 +25229,18 @@ window.openNomoMessengerForActivePartner = function() {
     }
 
     // 🛡️ PREREQUISITE CHECK: balanceOf(caller) > 0 on MySoulbound.NFT!
-    const sbtBal = await (typeof checkErc20BalanceOnChain === "function" ? checkErc20BalanceOnChain(SEMYSOULBOUND_NFT_ADDR, activeAddr) : Promise.resolve(0n));
+    let sbtBal = await (typeof checkErc20BalanceOnChain === "function" ? checkErc20BalanceOnChain(SEMYSOULBOUND_NFT_ADDR, activeAddr) : Promise.resolve(0n));
     if (sbtBal === 0n) {
       const doSbtFirst = confirm("💎 Voraussetzung für .SBT Wunschdomain:\n\nDer ZSC Domain-Registrar (0x05e7...Ac02) verlangt, dass zuerst dein unübertragbares ©️MySoulbound.NFT Seelensiegel in deiner Wallet besiegelt ist.\n\nMöchtest du dein ©️MySoulbound.NFT Seelen-Siegel JETZT besiegeln?");
       if (doSbtFirst && typeof executeSoulboundRetroMint === "function") {
-        await executeSoulboundRetroMint();
+        const sealedNow = await executeSoulboundRetroMint();
+        if (sealedNow && typeof checkErc20BalanceOnChain === "function") {
+          sbtBal = await checkErc20BalanceOnChain(SEMYSOULBOUND_NFT_ADDR, activeAddr);
+        }
       }
-      return;
+      if (sbtBal === 0n) return;
+      const continueDomain = confirm("✅ ©️MySoulbound.NFT ist jetzt besiegelt!\n\nMöchtest du nun direkt deine Souveräne Eigendomain '" + activeSid + "." + cleanName + ".SBT' (20 ZENIQ) auf der ZENIQ Smart Chain prägen?");
+      if (!continueDomain) return;
     }
 
     // ABI Encoding for mintCustomSubdomain(string sesid, string customName)
@@ -25584,7 +25652,7 @@ window.getRegisteredDomainInfo = function(slug, fullInput) {
   return { isRegistered: false };
 };
 
-// 🔍 🌐 UNIVERSAL SeSPCL OMNIBAR CONTROLLER (v1.3.1106 DETERMINISTISCHE 5-STUFEN-KAUSALKETTE)
+// 🔍 🌐 UNIVERSAL SeSPCL OMNIBAR CONTROLLER (v1.3.1107 DETERMINISTISCHE 5-STUFEN-KAUSALKETTE)
 window.handleUniversalOmnibarInput = function(val) {
   const raw = String(val || "").trim();
   const mainSearchInp = document.getElementById("sesid-main-search-input");
@@ -25615,7 +25683,7 @@ window.executeUniversalOmnibarAction = function() {
 
   const clean = String(rawVal).toLowerCase().trim();
 
-  if (typeof sysLog === "function") sysLog("🔍 SeSPCL Kausalkette (v1.3.1106) gestartet für: " + rawVal);
+  if (typeof sysLog === "function") sysLog("🔍 SeSPCL Kausalkette (v1.3.1107) gestartet für: " + rawVal);
 
   // STUFE 1: 0x EVM Wallet Hex-Adresse & Smart Contract Guard
   if (clean.startsWith("0x") && clean.length >= 10) {
@@ -31788,8 +31856,8 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 
 <script>
 // 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1105)
-window.SEWWWES_GATEWAY_VERSION = "v1.3.1106";
-window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1106 WELTRUM";
+window.SEWWWES_GATEWAY_VERSION = "v1.3.1107";
+window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1107 WELTRUM";
 window.SEWWWES_GATEWAY_BUILD = "15.12.2026, 13:50 UTC";
 
 window.syncDiagnosticsVersionBadges = function() {
