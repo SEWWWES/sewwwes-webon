@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1111 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1112 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -6587,7 +6587,7 @@ html[dir="rtl"] .ltr-tech-value {
         <span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span>
       </div>
       <span id="diag-terminal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold; background:rgba(0,255,102,0.12); padding:3px 10px; border-radius:10px; border:1px solid #00FF66;">
-        RELEASE v1.3.1111 WELTRUM
+        RELEASE v1.3.1112 WELTRUM
       </span>
     </div>
 
@@ -14643,7 +14643,7 @@ window.executeNftTransfer = executeNftTransfer;
       <span style="font-size:1.5rem;">🛡️</span>
       <div>
         <div style="color:#FFD700; font-weight:950; font-size:1.05rem; letter-spacing:0.5px;"><span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span></div>
-        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1111 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
+        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1112 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
       </div>
     </div>
 
@@ -15745,7 +15745,7 @@ document.addEventListener("DOMContentLoaded", function() {
 </div>
 
 
-<!-- 💎 SeWWWeS GRAND SUCCESS CELEBRATION MODAL (v1.3.1111 96%x95vh BREITWAND) -->
+<!-- 💎 SeWWWeS GRAND SUCCESS CELEBRATION MODAL (v1.3.1112 96%x95vh BREITWAND) -->
 <div id="spcl-grand-success-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:2147483647; background:rgba(5,10,20,0.92); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); align-items:center; justify-content:center; padding:12px; box-sizing:border-box;">
   <div style="background:radial-gradient(circle at center, rgba(16,28,50,0.99), rgba(5,10,22,1.0)); border:2.5px solid var(--sewwwes-gold, #D4AF37); border-radius:24px; width:96vw; max-width:1480px; max-height:95vh; overflow-y:auto; scrollbar-width:thin; padding:18px 24px; box-shadow:0 0 70px rgba(255,215,0,0.55), 0 0 100px rgba(0,255,102,0.35); text-align:center; color:#FFF; font-family:'Roboto Mono',monospace; position:relative; box-sizing:border-box;">
     <button onclick="document.getElementById('spcl-grand-success-modal').style.display='none';" style="position:sticky; top:2px; float:right; background:rgba(255,0,0,0.25); border:1.5px solid #FFD700; color:#FFD700; width:36px; height:36px; border-radius:50%; font-weight:bold; font-size:1.1rem; cursor:pointer; z-index:100; box-shadow:0 0 12px rgba(255,215,0,0.6);" title="Fenster schließen">✕</button>
@@ -27046,7 +27046,7 @@ window.addEventListener("load", function() {
   if (typeof window.updateCreatorRootStudioVisibility === "function") window.updateCreatorRootStudioVisibility();
 });
 
-window.openCreatorRootStudioModal = function(initialSlug) {
+window.openCreatorRootStudioModal = function(initialSlug, initialMode) {
   if (typeof closeSpendenModal === 'function') closeSpendenModal();
   const spendenCont = document.getElementById("spenden-modal-container");
   if (spendenCont) spendenCont.style.display = "none";
@@ -27078,23 +27078,28 @@ window.openCreatorRootStudioModal = function(initialSlug) {
       badgeEl.style.borderColor = "#00FF66";
       badgeEl.style.color = "#00FF66";
     } else if (curMode === "citizen") {
-      badgeEl.innerHTML = "🟢 SOUVERÄNER MENSCH VERBUNDEN (Eigendomain aktiv)";
-      badgeEl.style.background = "rgba(0,255,102,0.15)";
-      badgeEl.style.borderColor = "#00FF66";
-      badgeEl.style.color = "#00FF66";
+      badgeEl.innerHTML = "🟢 BEREIT FÜR DEINEN PERSÖNLICHEN NAMEN";
+      badgeEl.style.background = "rgba(0,191,255,0.15)";
+      badgeEl.style.borderColor = "#00BFFF";
+      badgeEl.style.color = "#00BFFF";
     } else {
-      badgeEl.innerHTML = "⚪ GAST-WALLET (Nur Lesezugriff für SeROOT)";
+      badgeEl.innerHTML = "🟡 HAUPT-DOMAIN / WURZEL (Anfrage an SmartEarthFamily)";
       badgeEl.style.background = "rgba(255,215,0,0.15)";
       badgeEl.style.borderColor = "#FFD700";
       badgeEl.style.color = "#FFD700";
     }
   };
-  window.updateRootStudioAuthBadge(window.currentSeDnsStudioMode || "citizen");
 
+  const targetMode = initialMode || (initialSlug ? "root" : "citizen");
   const inp = document.getElementById("root-studio-name-input");
   if (inp && initialSlug) inp.value = initialSlug;
-  
-  window.onRootStudioInputChanged();
+
+  if (typeof window.switchSeDnsStudioMode === "function") {
+    window.switchSeDnsStudioMode(targetMode);
+  } else {
+    window.updateRootStudioAuthBadge(targetMode);
+    window.onRootStudioInputChanged();
+  }
 };
 
 window.closeCreatorRootStudioModal = function() {
@@ -27313,22 +27318,51 @@ window.onRootStudioInputChanged = function() {
       };
     }
   } else {
-    // Domain is free or reserved for creator, READY TO MINT!
+    // Check whether active wallet is an authorized Creator/Treasury wallet
+    const activeAddr = String(window.currentActiveWalletAddress || window.userAddress || (window.ethereum && window.ethereum.selectedAddress) || "").trim().toLowerCase();
+    const isCreatorAuth = (typeof window.isCreatorWalletActive === "function" && window.isCreatorWalletActive()) || activeAddr === "0x3e39dbd7ee545904e428e6f624d9ffea507ae11e";
     const isReserved = ["eigenspende", "smartearthfamily"].includes(val);
     const nextTokenId = 4;
-    if (ind) {
-      ind.innerHTML = isReserved ? "🟡 HOHEITLICH RESERVIERT • BEREIT ZUR PRÄGUNG" : "⚪ FREI ZUR PRÄGUNG AUF ZSC MAINNET";
-      ind.style.color = isReserved ? "#FFD700" : "#00FF66";
-    }
-    if (desc) {
-      desc.innerHTML = `Die Root-Domain <strong style="color:#00FF66;">${full}</strong> ist ${isReserved ? '<span style="color:#FFD700;">für die Schöpfer-Treasury reserviert</span>' : 'noch frei'}. Klicke unten, um die 20 ZENIQ Transaktion an MetaMask / Nomo zu übergeben und als <strong>Token-ID #${nextTokenId}</strong> auf ZSC zu prägen!`;
-    }
-    if (actBtn) {
-      actBtn.innerHTML = `⚡ 20 ZENIQ: ${full.toUpperCase()} JETZT AUF ZSC BESIEGELN`;
-      actBtn.style.background = "linear-gradient(135deg, #00FF66, #00B359)";
-      actBtn.onclick = function() {
-        if (typeof window.executeRootStudioMint === "function") window.executeRootStudioMint();
-      };
+
+    if (isCreatorAuth) {
+      if (ind) {
+        ind.innerHTML = isReserved ? "🟡 HOHEITLICH RESERVIERT • BEREIT ZUR PRÄGUNG" : "⚪ FREI ZUR PRÄGUNG AUF ZSC MAINNET";
+        ind.style.color = isReserved ? "#FFD700" : "#00FF66";
+      }
+      if (desc) {
+        desc.innerHTML = `Die Haupt-Domain (Wurzel) <strong style="color:#00FF66;">${full}</strong> ist ${isReserved ? '<span style="color:#FFD700;">für die Schöpfer-Treasury reserviert</span>' : 'noch frei'}. Klicke unten, um die 20 ZENIQ Transaktion an MetaMask / Nomo zu übergeben und als <strong>Token-ID #${nextTokenId}</strong> auf ZSC zu prägen!`;
+      }
+      if (actBtn) {
+        actBtn.innerHTML = `⚡ 20 ZENIQ: ${full.toUpperCase()} JETZT AUF ZSC BESIEGELN`;
+        actBtn.style.background = "linear-gradient(135deg, #00FF66, #00B359)";
+        actBtn.style.color = "#000";
+        actBtn.onclick = function() {
+          if (typeof window.executeRootStudioMint === "function") window.executeRootStudioMint();
+        };
+      }
+    } else {
+      if (ind) {
+        ind.innerHTML = isReserved ? "🟡 SCHÖPFER-WURZEL RESERVIERT" : "🟢 FREI • AUF ANFRAGE RESERVIERBAR";
+        ind.style.color = "#FFD700";
+      }
+      if (desc) {
+        desc.innerHTML = isReserved
+          ? `Die Haupt-Domain <strong style="color:#FFD700;">${full}</strong> gehört zum geschützten Kern der SmartEarthFamily. Für deinen persönlichen Namen wechselst du einfach oben links in den blauen Tab <strong>„💎 1. Mein persönlicher Name“</strong>.`
+          : `Die Haupt-Domain (Wurzel) <strong style="color:#00FF66;">${full}</strong> ist noch frei! Zum Schutz vor Namens- und Markenmissbrauch werden reine Wurzel-Domains ohne Nummer davor direkt über die SmartEarthFamily vergeben. Du kannst sie hier sofort unverbindlich anfragen.`;
+      }
+      if (actBtn) {
+        actBtn.innerHTML = `📩 HAUPT-DOMAIN ${full.toUpperCase()} JETZT ANFRAGEN`;
+        actBtn.style.background = "linear-gradient(135deg, #FFD700, #FFA500)";
+        actBtn.style.color = "#000";
+        actBtn.onclick = function() {
+          if (typeof window.openSeMailCompose === "function") {
+            window.closeCreatorRootStudioModal();
+            window.openSeMailCompose("9999999999", "Anfrage Haupt-Domain (SeROOT): " + full);
+          } else {
+            alert("📩 Anfrage für Haupt-Domain " + full + ":\n\nBitte sende uns deinen Wunsch einfach per SeMail oder SeChat an 9999999999.SeWWWeS.SBT.");
+          }
+        };
+      }
     }
   }
 };
@@ -27493,28 +27527,39 @@ window.showChristmasBlessingMessage = function() {
 
 <script>
 // 🌐 👑 SeDNS DUAL-STUDIO CONTROLLER (SOUVERÄNE EIGENDOMAIN vs. SeROOT-WURZEL • v1.3.1071 WELTRUM)
-window.currentSeDnsStudioMode = 'root';
+window.currentSeDnsStudioMode = 'citizen';
 
 window.switchSeDnsStudioMode = function(mode) {
-  window.currentSeDnsStudioMode = mode || 'citizen';
+  mode = mode || 'citizen';
+  window.currentSeDnsStudioMode = mode;
   const btnCit = document.getElementById("btn-sedns-tab-citizen");
   const btnRoot = document.getElementById("btn-sedns-tab-root");
   const vCit = document.getElementById("sedns-view-citizen");
   const vRoot = document.getElementById("sedns-view-root");
+  const shell = document.getElementById("creator-root-studio-shell");
+  const selectorBar = document.getElementById("sedns-studio-selector-bar");
 
-  const activeSid = window.userSID || window.currentActiveSesid || "2464012987";
+  const activeSid = window.userSID || window.currentActiveSesid || "9999999999";
   const prefixEl = document.getElementById("sedns-citizen-sesid-prefix");
   if (prefixEl) prefixEl.innerText = activeSid + ".";
 
   if (mode === 'citizen') {
+    if (shell) {
+      shell.style.borderColor = "#00BFFF";
+      shell.style.boxShadow = "0 0 80px rgba(0,191,255,0.42)";
+    }
+    if (selectorBar) {
+      selectorBar.style.borderColor = "#00BFFF";
+      selectorBar.style.boxShadow = "0 0 25px rgba(0,191,255,0.35)";
+    }
     if (btnCit) {
       btnCit.style.background = "linear-gradient(135deg, #00BFFF, #0088CC)";
       btnCit.style.color = "#FFF";
       btnCit.style.borderColor = "#00BFFF";
-      btnCit.style.boxShadow = "0 0 18px rgba(0,191,255,0.5)";
+      btnCit.style.boxShadow = "0 0 18px rgba(0,191,255,0.55)";
     }
     if (btnRoot) {
-      btnRoot.style.background = "rgba(255,215,0,0.15)";
+      btnRoot.style.background = "rgba(255,215,0,0.12)";
       btnRoot.style.color = "#FFD700";
       btnRoot.style.borderColor = "#FFD700";
       btnRoot.style.boxShadow = "none";
@@ -27523,20 +27568,29 @@ window.switchSeDnsStudioMode = function(mode) {
     if (vRoot) vRoot.style.display = "none";
     window.onCitizenDomainInputChanged();
   } else {
+    if (shell) {
+      shell.style.borderColor = "#FFD700";
+      shell.style.boxShadow = "0 0 80px rgba(255,215,0,0.55)";
+    }
+    if (selectorBar) {
+      selectorBar.style.borderColor = "#FFD700";
+      selectorBar.style.boxShadow = "0 0 25px rgba(212,175,55,0.35)";
+    }
     if (btnRoot) {
       btnRoot.style.background = "linear-gradient(135deg, #FFD700, #FFA500)";
       btnRoot.style.color = "#000";
       btnRoot.style.borderColor = "#FFD700";
-      btnRoot.style.boxShadow = "0 0 18px rgba(255,215,0,0.5)";
+      btnRoot.style.boxShadow = "0 0 18px rgba(255,215,0,0.55)";
     }
     if (btnCit) {
-      btnCit.style.background = "rgba(0,191,255,0.15)";
+      btnCit.style.background = "rgba(0,191,255,0.12)";
       btnCit.style.color = "#88DFFF";
       btnCit.style.borderColor = "#00BFFF";
       btnCit.style.boxShadow = "none";
     }
     if (vCit) vCit.style.display = "none";
     if (vRoot) vRoot.style.display = "block";
+    if (typeof window.onRootStudioInputChanged === "function") window.onRootStudioInputChanged();
   }
   if (typeof window.updateRootStudioAuthBadge === "function") {
     window.updateRootStudioAuthBadge(window.currentSeDnsStudioMode);
@@ -27782,7 +27836,7 @@ window.filterFrequencyRegisterCards = function(val) {
 
 <!-- 👑 🏛️ SCHÖPFER ROOT-DOMAIN STUDIO MODAL (v1.3.1071 SOUVERÄNE ALLIANZ EDITION) -->
 <div id="creator-root-studio-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(2,6,16,0.97); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); z-index:2147483647; justify-content:center; align-items:center; padding:16px; box-sizing:border-box;">
-  <div style="background:radial-gradient(circle at center, rgba(18,28,48,0.99), rgba(4,8,18,1.0)); border:2.5px solid #FFD700; border-radius:28px; padding:28px; width:98%; max-width:1540px; max-height:94vh; overflow-y:auto; box-shadow:0 0 80px rgba(255,215,0,0.55); position:relative; font-family:'Roboto Mono',monospace; box-sizing:border-box; color:#FFF;">
+  <div id="creator-root-studio-shell" style="background:radial-gradient(circle at center, rgba(18,28,48,0.99), rgba(4,8,18,1.0)); border:2.5px solid #00BFFF; border-radius:28px; padding:28px; width:98%; max-width:1540px; max-height:94vh; overflow-y:auto; box-shadow:0 0 80px rgba(0,191,255,0.42); position:relative; font-family:'Roboto Mono',monospace; box-sizing:border-box; color:#FFF; transition:border-color 0.25s, box-shadow 0.25s;">
     
     <!-- CLOSE BUTTON -->
     <button type="button" onclick="closeCreatorRootStudioModal()" style="position:absolute; top:18px; right:20px; background:rgba(255,68,68,0.22); color:#FF6666; border:1.5px solid #FF4444; border-radius:12px; padding:6px 14px; font-weight:950; font-size:0.85rem; font-family:monospace; cursor:pointer; transition:0.2s; z-index:10;" onmouseover="this.style.background='rgba(255,68,68,0.45)'; this.style.color='#FFF';" onmouseout="this.style.background='rgba(255,68,68,0.22)'; this.style.color='#FF6666';">
@@ -27791,13 +27845,13 @@ window.filterFrequencyRegisterCards = function(val) {
 
     <!-- HEADER TITLE & ROYAL CROWN BADGE -->
     <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; border-bottom:1.5px solid rgba(255,215,0,0.3); padding-bottom:12px;">
-      <div style="font-size:1.8rem; filter:drop-shadow(0 0 10px #FFD700);">👑</div>
+      <div style="font-size:1.8rem; filter:drop-shadow(0 0 10px #00BFFF);">🌐</div>
       <div>
-        <div style="color:#FFD700; font-weight:950; font-size:clamp(1.1rem, 2vw, 1.35rem); letter-spacing:0.8px; text-shadow:0 0 14px rgba(255,215,0,0.6);">
-          SCHÖPFER ROOT-DOMAIN STUDIO (.SBT)
+        <div style="color:#00BFFF; font-weight:950; font-size:clamp(1.1rem, 2vw, 1.35rem); letter-spacing:0.8px; text-shadow:0 0 14px rgba(0,191,255,0.5);">
+          DEIN SOUVERÄNES NAMENS- &amp; DOMAIN-STUDIO (.SBT)
         </div>
         <div style="color:#00FF66; font-size:0.75rem; font-weight:900; letter-spacing:0.5px;">
-          ZENIQ SMART CHAIN MAINNET • REGISTRAR V3 HOHEITLICH
+          DER KRÖNENDE ABSCHLUSS DEINER PRÄGEREISE • DEINE SeSID FÜR IMMER MIETFREI AUF DER ZENIQ SMART CHAIN
         </div>
       </div>
     </div>
@@ -27815,26 +27869,26 @@ window.filterFrequencyRegisterCards = function(val) {
     <!-- 🌟 RESPONSIVE 2-COLUMN DESK LAYOUT (BREITWAND-COCKPIT) -->
     
     <!-- 🌐 👑 SOUVERÄNER ZWEI-WEGE SELEKTOR: SOUVERÄNE EIGENDOMAIN vs. SeROOT-WURZEL (v1.3.1071 WELTRUM) -->
-    <div style="display:flex; justify-content:center; gap:10px; margin:0 auto 18px auto; max-width:860px; background:rgba(0,0,0,0.65); padding:6px; border-radius:18px; border:1.8px solid #FFD700; box-shadow:0 0 25px rgba(212,175,55,0.35); flex-wrap:wrap;">
-      <button type="button" id="btn-sedns-tab-citizen" onclick="switchSeDnsStudioMode('citizen')" style="flex:1; min-width:250px; background:rgba(0,191,255,0.18); border:1.5px solid #00BFFF; color:#88DFFF; padding:10px 16px; border-radius:14px; font-weight:950; font-size:clamp(0.72rem, 1.1vw, 0.85rem); font-family:'Roboto Mono',monospace; cursor:pointer; transition:all 0.22s;" onmouseover="this.style.transform='scale(1.02)';" onmouseout="this.style.transform='scale(1.0)';">
-        👑 1. SOUVERÄNE EIGENDOMAIN [SeSID].[Wunschname].SBT
+    <div id="sedns-studio-selector-bar" style="display:flex; justify-content:center; gap:10px; margin:0 auto 18px auto; max-width:920px; background:rgba(0,0,0,0.65); padding:6px; border-radius:18px; border:1.8px solid #00BFFF; box-shadow:0 0 25px rgba(0,191,255,0.35); flex-wrap:wrap; transition:border-color 0.25s, box-shadow 0.25s;">
+      <button type="button" id="btn-sedns-tab-citizen" onclick="switchSeDnsStudioMode('citizen')" style="flex:1; min-width:260px; background:linear-gradient(135deg, #00BFFF, #0088CC); border:1.8px solid #00BFFF; color:#FFF; padding:11px 16px; border-radius:14px; font-weight:950; font-size:clamp(0.72rem, 1.1vw, 0.85rem); font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 18px rgba(0,191,255,0.55); transition:all 0.22s;" onmouseover="this.style.transform='scale(1.02)';" onmouseout="this.style.transform='scale(1.0)';">
+        💎 1. MEIN PERSÖNLICHER NAME ([SeSID].[Wunschname].SBT)
       </button>
-      <button type="button" id="btn-sedns-tab-root" onclick="switchSeDnsStudioMode('root')" style="flex:1; min-width:250px; background:linear-gradient(135deg, #FFD700, #FFA500); border:1.8px solid #FFD700; color:#000; padding:10px 16px; border-radius:14px; font-weight:950; font-size:clamp(0.72rem, 1.1vw, 0.85rem); font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 18px rgba(255,215,0,0.5); transition:all 0.22s;" onmouseover="this.style.transform='scale(1.02)';" onmouseout="this.style.transform='scale(1.0)';">
-        🏛️ 2. GENESIS &amp; CORPORATE SeROOT [Wunschname].SBT
+      <button type="button" id="btn-sedns-tab-root" onclick="switchSeDnsStudioMode('root')" style="flex:1; min-width:260px; background:rgba(255,215,0,0.12); border:1.5px solid #FFD700; color:#FFD700; padding:11px 16px; border-radius:14px; font-weight:950; font-size:clamp(0.72rem, 1.1vw, 0.85rem); font-family:'Roboto Mono',monospace; cursor:pointer; transition:all 0.22s;" onmouseover="this.style.transform='scale(1.02)';" onmouseout="this.style.transform='scale(1.0)';">
+        👑 2. EIGENE HAUPT-DOMAIN / WURZEL (.SBT ohne Nummer)
       </button>
     </div>
 
-    <!-- 👑 ANSICHT 1: SOUVERÄNE EIGENDOMAIN WUNSCHNAME-STUDIO (SOULBOUND ZUR SeSID) -->
-    <div id="sedns-view-citizen" style="display:none;">
+    <!-- 💎 ANSICHT 1: MEIN PERSÖNLICHER NAME (START IM BLAUEN MODUS • SOULBOUND ZUR SeSID) -->
+    <div id="sedns-view-citizen" style="display:block;">
       <div class="creator-root-desk-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(420px, 1fr)); gap:20px; align-items:start; margin-bottom:16px;">
         
         <!-- COLUMN 1: EIGENDOMAIN EINGABE -->
-        <div style="background:rgba(5,12,24,0.75); border:1.5px solid rgba(0,191,255,0.4); border-radius:18px; padding:18px; box-sizing:border-box;">
-          <div style="font-size:0.85rem; color:#00BFFF; font-weight:950; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
-            <span>👑 SOUVERÄNE EIGENDOMAIN PRÄGEN (.SBT)</span>
+        <div style="background:rgba(5,12,24,0.75); border:1.5px solid rgba(0,191,255,0.45); border-radius:18px; padding:18px; box-sizing:border-box;">
+          <div style="font-size:0.88rem; color:#00BFFF; font-weight:950; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+            <span>💎 DEIN PERSÖNLICHER NAME AUF DER BLOCKCHAIN (.SBT)</span>
           </div>
-          <div style="font-size:0.75rem; color:#AAA; margin-bottom:12px; line-height:1.45;">
-            Deine Souveräne Eigendomain ist unübertragbar (Soulbound) an deine 10-stellige SeSID gekoppelt. Sie dient als abhörsichere globale P2P-Rufnummer, Web3-Profil und unantastbarer Namens-Anker der SmartEarthFamily!
+          <div style="font-size:0.76rem; color:#CFE8FF; margin-bottom:14px; line-height:1.55; background:rgba(0,191,255,0.08); border:1px solid rgba(0,191,255,0.28); border-radius:12px; padding:10px 12px;">
+            <strong style="color:#00FF66;">Der wichtigste Schritt deiner Reise:</strong> Hier schreibst du deine 10-stellige <strong>SeSID</strong> für immer auf dich fest. Dein persönlicher Name <strong style="color:#FFD700;">[SeSID].[Wunschname].SBT</strong> ist dein lebenslang mietfreier, unverkäuflicher Anker für <strong>SeCall</strong>-Anrufe, <strong>SePay</strong>-Zahlungen, <strong>SeMail</strong> und deinen <strong>©️MyQR.NFT</strong>. Weil deine SeSID immer ganz links steht, kann dich niemand verwechseln oder per QR-Code täuschen.
           </div>
 
           <div style="margin-bottom:14px;">
@@ -27868,30 +27922,33 @@ window.filterFrequencyRegisterCards = function(val) {
           <div style="font-size:0.75rem; color:#A0AABF; font-weight:bold; margin-bottom:8px;">STATUS AUF ZENIQ SMART CHAIN:</div>
           <div style="background:rgba(0,0,0,0.65); border:1.8px solid #00FF66; border-radius:14px; padding:14px; margin-bottom:16px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <span style="color:#00FF66; font-weight:950; font-size:0.80rem;">🟢 EIGENDOMAIN-REGISTRAR BEREIT</span>
-              <span style="color:#FFD700; font-weight:900; font-size:0.72rem;">20 ZENIQ</span>
+              <span style="color:#00FF66; font-weight:950; font-size:0.80rem;">🟢 PERSÖNLICHER NAMENS-ANKER BEREIT</span>
+              <span style="color:#FFD700; font-weight:900; font-size:0.72rem;">20 ZENIQ (~1 USD)</span>
             </div>
-            <div style="color:#DDD; font-size:0.76rem; line-height:1.5;">
-              • ZSC Eigendomain-Registrar: <span style="color:#00BFFF; font-weight:bold;">0x05e7155473660ee3518cd9e8001bf6a90d61ac02</span><br>
-              • Unübertragbar (Soulbound) &amp; lebenslang mietfrei auf ZSC Mainnet.<br>
-              • Sofort verknüpft mit 📞 SeCall, 💸 SePay und 🎴 ©️MyQR.NFT!
+            <div style="color:#DDD; font-size:0.76rem; line-height:1.6;">
+              • <strong style="color:#00BFFF;">Für immer deine SeSID:</strong> Fest mit deiner Wallet verankert (<span style="color:#00BFFF;">0x05e7...Ac02</span>).<br>
+              • <strong style="color:#00FF66;">Lebenslang mietfrei:</strong> Einmalig 20 ZENIQ — nie wieder Jahresgebühren.<br>
+              • <strong style="color:#FFD700;">Sofort aktiv:</strong> Gilt automatisch für 📞 SeCall, 💸 SePay, ✉️ SeMail und 🎴 ©️MyQR.NFT!
             </div>
           </div>
 
-          <button type="button" id="btn-sedns-citizen-mint" onclick="executeCitizenDomainMint()" style="width:100%; background:linear-gradient(135deg, #00FF66, #00B359); color:#000; border:none; padding:16px; border-radius:16px; font-weight:950; font-size:clamp(0.85rem, 1.2vw, 1.02rem); font-family:monospace; cursor:pointer; box-shadow:0 0 25px rgba(0,255,102,0.5); transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.02)';" onmouseout="this.style.transform='scale(1.0)';">
-            ⚡ 20 ZENIQ: SOUVERÄNE EIGENDOMAIN JETZT AUF ZSC BESIEGELN
+          <button type="button" id="btn-sedns-citizen-mint" onclick="executeCitizenDomainMint()" style="width:100%; background:linear-gradient(135deg, #00BFFF, #00FF66); color:#000; border:none; padding:16px; border-radius:16px; font-weight:950; font-size:clamp(0.85rem, 1.2vw, 1.02rem); font-family:monospace; cursor:pointer; box-shadow:0 0 25px rgba(0,191,255,0.45); transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.02)';" onmouseout="this.style.transform='scale(1.0)';">
+            💎 20 ZENIQ: MEINEN PERSÖNLICHEN NAMEN JETZT BESIEGELN
           </button>
         </div>
 
       </div>
     </div>
 
-    <!-- 🏛️ ANSICHT 2: SeROOT WURZEL-STUDIO (REINE ROOT-DOMAINS OHNE SeSID) -->
-    <div id="sedns-view-root" style="display:block;">
+    <!-- 👑 ANSICHT 2: EIGENE HAUPT-DOMAIN / WURZEL (GOLDENER MODUS • OHNE SeSID DAVOR) -->
+    <div id="sedns-view-root" style="display:none;">
 <div class="creator-root-desk-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(420px, 1fr)); gap:20px; align-items:start; margin-bottom:16px;">
       
       <!-- COLUMN 1: EINGABE & B2B GENESIS-VORSCHLÄGE -->
-      <div style="background:rgba(5,12,24,0.75); border:1.5px solid rgba(255,215,0,0.35); border-radius:18px; padding:18px; box-sizing:border-box;">
+      <div style="background:rgba(5,12,24,0.75); border:1.5px solid rgba(255,215,0,0.45); border-radius:18px; padding:18px; box-sizing:border-box;">
+        <div style="font-size:0.75rem; color:#FFE699; margin-bottom:14px; line-height:1.5; background:rgba(255,215,0,0.08); border:1px solid rgba(255,215,0,0.28); border-radius:12px; padding:10px 12px;">
+          <strong style="color:#FFD700;">👑 Für Unternehmen, Marken &amp; Menschen mit eigenem Hauptnamen:</strong> Du möchtest eine kurze <strong>Haupt-Adresse ohne deine 10-stellige Nummer davor</strong> — z. B. <span style="color:#00FF66;">deinname.sbt</span> oder <span style="color:#00FF66;">deinefirma.sbt</span>? Das ist die übergeordnete <strong>Wurzel-Ebene (SeROOT)</strong> auf der ZENIQ Smart Chain.
+        </div>
         
         <!-- QUICK SELECT CHIPS (GENESIS ROOT-DOMAINS) -->
         <div style="margin-bottom:16px;">
@@ -27911,7 +27968,7 @@ window.filterFrequencyRegisterCards = function(val) {
         <!-- INPUT BOX -->
         <div>
           <label style="display:block; font-size:0.75rem; color:#A0AABF; margin-bottom:6px; font-weight:bold;">
-            ✍️ REINER ROOT-WUNSCHNAME (OHNE SeSID DAVOR):
+            ✍️ GEWÜNSCHTE HAUPT-DOMAIN / WURZEL (OHNE SeSID DAVOR):
           </label>
           <div style="display:flex; align-items:center; gap:8px;">
             <input type="text" id="root-studio-name-input" value="eigenspende" oninput="onRootStudioInputChanged()" placeholder="z. B. eigenspende, bmw, tesla..." style="flex:1; background:#000; border:2px solid #FFD700; color:#FFD700; font-family:monospace; font-size:1.2rem; font-weight:950; padding:12px 16px; border-radius:12px; outline:none; text-shadow:0 0 10px rgba(255,215,0,0.3); box-shadow:inset 0 0 12px rgba(255,215,0,0.15);">
@@ -29223,6 +29280,13 @@ window.checkCrownDirectWunschSesid = async function() {
     if (res.status === "free") {
       statusEl.style.color = "#00FF66";
       statusEl.innerText = "🟢 " + fullSid + " ist FREI! Jetzt unten auf „Wunsch-SeSID mit Wallet koppeln“ klicken.";
+      if (actBtn) {
+        actBtn.style.background = "linear-gradient(135deg, #00FF66, #00CC52)";
+        actBtn.style.boxShadow = "0 0 22px rgba(0,255,102,0.85)";
+      }
+    } else if (res.status === "owned") {
+      statusEl.style.color = "#00FF66";
+      statusEl.innerText = "🟢 " + fullSid + " gehört bereits DEINER verbundenen Wallet! Alles perfekt aktiv.";
       if (actBtn) {
         actBtn.style.background = "linear-gradient(135deg, #00FF66, #00CC52)";
         actBtn.style.boxShadow = "0 0 22px rgba(0,255,102,0.85)";
@@ -32064,8 +32128,8 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 
 <script>
 // 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1105)
-window.SEWWWES_GATEWAY_VERSION = "v1.3.1111";
-window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1111 WELTRUM";
+window.SEWWWES_GATEWAY_VERSION = "v1.3.1112";
+window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1112 WELTRUM";
 window.SEWWWES_GATEWAY_BUILD = "15.12.2026, 13:50 UTC";
 
 window.syncDiagnosticsVersionBadges = function() {
