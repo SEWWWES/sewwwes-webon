@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1113 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1114 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -4804,7 +4804,7 @@ html[dir="rtl"] .ltr-tech-value {
 </style>
 
 <style id="sewwwes-nav-action-norm-css">
-/* 🧭 SeWWWeS.NET EINHEITLICHE AKTIONS- & SCHLIESSEN-NORM (v1.3.1113) */
+/* 🧭 SeWWWeS.NET EINHEITLICHE AKTIONS- & SCHLIESSEN-NORM (v1.3.1114) */
 .se-btn-next, .se-btn-done, .se-btn-back, .se-btn-home, .se-btn-close {
   display: inline-flex;
   align-items: center;
@@ -4916,6 +4916,40 @@ html[dir="rtl"] .ltr-tech-value {
   font-size: 0.76rem;
   color: #00FF66;
 }
+
+/* ✨ KÖNIGSGOLD-WEITERGEH-SIGNAL (v1.3.1114)
+   Alle 4 Grundfarben der Lebensbereiche bleiben im Ruhezustand unberührt!
+   Sobald ein Element weiterführt (Hover / Focus / Aktiv), leuchtet sein Rahmen & Akzent in Königsgold (#FFD700). */
+[id^="mandala-sec-"]:not(#mandala-sec-0-center),
+.sewwwes-3way-card,
+.stargate-step-card,
+.se-go-card,
+.se-go-link {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+[id^="mandala-sec-"]:not(#mandala-sec-0-center):hover,
+[id^="mandala-sec-"]:not(#mandala-sec-0-center):focus-visible,
+.sewwwes-3way-card:hover,
+.sewwwes-3way-card:focus-within,
+.stargate-step-card:hover,
+.stargate-step-card:focus-visible,
+.se-go-card:hover,
+.se-go-card:focus-visible {
+  border-color: #FFD700 !important;
+  box-shadow: 0 0 22px rgba(255, 215, 0, 0.55) !important;
+}
+button[onclick]:not(.se-btn-close):not(.se-modal-close-x):not(.se-btn-back):not(.se-btn-home):not(.se-btn-done):hover,
+button[onclick]:not(.se-btn-close):not(.se-modal-close-x):not(.se-btn-back):not(.se-btn-home):not(.se-btn-done):focus-visible,
+a[href]:not(.se-btn-close):not(.se-btn-back):not(.se-btn-home):not(.se-btn-done):hover,
+a[href]:not(.se-btn-close):not(.se-btn-back):not(.se-btn-home):not(.se-btn-done):focus-visible {
+  outline: 1.5px solid #FFD700;
+  outline-offset: 2px;
+  box-shadow: 0 0 16px rgba(255, 215, 0, 0.45) !important;
+}
+.sovereign-qr-digit-quad:hover {
+  border-color: #FFD700 !important;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.65) !important;
+}
 </style>
 <script id="sewwwes-nav-action-norm-js">
 (function() {
@@ -4952,8 +4986,14 @@ html[dir="rtl"] .ltr-tech-value {
   window.seCloseAllOpenModals = function() {
     var fns = [
       "closeCreatorRootStudioModal",
+      "closeFrequencyOnChainRegisterModal",
+      "closeSewwwesTvKinoModal",
+      "closeSmartEarthPhoneShortcutModal",
       "closeSePayTerminalModal",
       "closeSeSidBookModal",
+      "closeScanToLoginModal",
+      "closeSespclMobileSpotlightModal",
+      "closePwaUniversalInstallModal",
       "closeScanMeBdrModal",
       "closeDharmaMandalaModal",
       "close13FieldMandalaModal",
@@ -4964,7 +5004,11 @@ html[dir="rtl"] .ltr-tech-value {
       "closeSoulboundSanctuaryModal",
       "closeStammAnchorModal",
       "closeSeRefQrModal",
-      "closeNftTransferModal"
+      "closeNftTransferModal",
+      "closeSupportRpcModal",
+      "closeMyDepinHoldingsModal",
+      "closeNomoWalletVideoModal",
+      "closeMoreReferenceModal"
     ];
     fns.forEach(function(fn) {
       try { if (typeof window[fn] === "function") window[fn](); } catch(e) {}
@@ -4973,12 +5017,29 @@ html[dir="rtl"] .ltr-tech-value {
   document.addEventListener("keydown", function(e) {
     if (e.key !== "Escape") return;
     var modalChecks = [
+      ["smartearthphone-shortcut-modal", "closeSmartEarthPhoneShortcutModal"],
+      ["sewwwes-tv-kino-theater-modal", "closeSewwwesTvKinoModal"],
+      ["frequency-onchain-register-modal", "closeFrequencyOnChainRegisterModal"],
       ["creator-root-studio-modal", "closeCreatorRootStudioModal"],
+      ["sewwwes-trustproxy-modal", "closeTrustProxyModal"],
+      ["sewwwes-trustshield-corporate-modal", "closeTrustShieldModal"],
       ["sepay-terminal-modal", "closeSePayTerminalModal"],
+      ["scantologin-modal", "closeScanToLoginModal"],
+      ["pwa-universal-install-modal", "closePwaUniversalInstallModal"],
+      ["sespcl-mobile-spotlight-modal", "closeSespclMobileSpotlightModal"],
       ["sesid-book-sechat-modal", "closeSeSidBookModal"],
+      ["soulbound-sanctuary-modal", "closeSoulboundSanctuaryModal"],
+      ["seref-qr-modal", "closeSeRefQrModal"],
+      ["stamm-anchor-modal", "closeStammAnchorModal"],
+      ["transfer-nft-modal", "closeNftTransferModal"],
+      ["nomo-wallet-video-modal", "closeNomoWalletVideoModal"],
+      ["sewwwes-more-reference-modal", "closeMoreReferenceModal"],
+      ["mydepin-holdings-modal", "closeMyDepinHoldingsModal"],
+      ["support-rpc-modal", "closeSupportRpcModal"],
       ["spenden-modal-container", "closeSpendenModal"],
-      ["13-field-mandala-modal", "close13FieldMandalaModal"],
+      ["sewwwes-mandala-system-modal", "close13FieldMandalaModal"],
       ["dharma-mandala-modal", "closeDharmaMandalaModal"],
+      ["sewwwes-mode-info-modal", "closeOperationalModeInfoModal"],
       ["scanme-bdr-modal", "closeScanMeBdrModal"]
     ];
     for (var i = 0; i < modalChecks.length; i++) {
@@ -6776,7 +6837,7 @@ html[dir="rtl"] .ltr-tech-value {
         <span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span>
       </div>
       <span id="diag-terminal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold; background:rgba(0,255,102,0.12); padding:3px 10px; border-radius:10px; border:1px solid #00FF66;">
-        RELEASE v1.3.1113 WELTRUM
+        RELEASE v1.3.1114 WELTRUM
       </span>
     </div>
 
@@ -7314,10 +7375,10 @@ window.executeSovereignUncouple = function() {
   </style>
 <div id="sewwwes-mode-info-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.92); z-index:999999; align-items:center; justify-content:center; backdrop-filter:blur(10px); padding:16px;">
   <div style="background:linear-gradient(135deg, rgba(15,20,35,0.98), rgba(5,8,15,0.99)); border:2.5px solid var(--sewwwes-gold, #D4AF37); border-radius:24px; max-width:540px; width:100%; padding:24px; box-shadow:0 0 50px rgba(212,175,55,0.5); text-align:center; position:relative;">
-    <button onclick="closeOperationalModeInfoModal()" style="position:absolute; top:14px; right:16px; background:rgba(255,0,0,0.2); border:1px solid #FF4444; color:#FF4444; font-size:1.2rem; font-weight:900; border-radius:50%; width:36px; height:36px; cursor:pointer; display:flex; align-items:center; justify-content:center;">✕</button>
+    <button type="button" onclick="closeOperationalModeInfoModal()" class="se-modal-close-x" title="Schließen (ESC)">✕</button>
     <div id="mode-info-title" style="color:#D4AF37; font-size:1.15rem; font-weight:950; text-transform:none; margin-bottom:12px; letter-spacing:1px; border-bottom:1px solid rgba(212,175,55,0.3); padding-bottom:8px;">🟢 PUBLIC ON-CHAIN READ-ONLY LIVE</div>
     <div id="mode-info-body" style="margin-bottom:20px;"></div>
-    <button onclick="closeOperationalModeInfoModal()" style="background:linear-gradient(135deg, #D4AF37, #b89628); color:#000; border:none; padding:10px 24px; border-radius:12px; font-weight:950; font-size:0.85rem; cursor:pointer; text-transform:none;">✓ VERSTANDEN & SCHLIESSEN</button>
+    <button type="button" onclick="closeOperationalModeInfoModal()" class="se-btn-done">✓ Verstanden &amp; Schließen</button>
   </div>
 </div>
 
@@ -14842,13 +14903,13 @@ window.executeNftTransfer = executeNftTransfer;
 <!-- 🛡️ ELEGANT SUPPORT & RPC DIAGNOSTICS SUITE MODAL (v1.3.1071 WELTRUM) -->
 <div id="support-rpc-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(3,5,10,0.88); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); z-index:999999; justify-content:center; align-items:center; padding:16px; box-sizing:border-box;">
   <div style="width:100%; max-width:540px; background:radial-gradient(circle at center, rgba(16,24,40,0.98) 0%, rgba(8,12,22,0.99) 100%); border:2px solid #D4AF37; border-radius:24px; padding:22px; text-align:left; box-shadow:0 0 40px rgba(212,175,55,0.35); box-sizing:border-box; position:relative; color:#FFF;">
-    <button onclick="closeSupportRpcModal()" style="position:absolute; top:16px; right:16px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:#FFF; border-radius:50%; width:32px; height:32px; font-weight:900; cursor:pointer;">✕</button>
+    <button type="button" onclick="closeSupportRpcModal()" class="se-modal-close-x" title="Schließen (ESC)">✕</button>
     
     <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px; border-bottom:1px solid rgba(212,175,55,0.3); padding-bottom:10px;">
       <span style="font-size:1.5rem;">🛡️</span>
       <div>
         <div style="color:#FFD700; font-weight:950; font-size:1.05rem; letter-spacing:0.5px;"><span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span></div>
-        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1113 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
+        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1114 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
       </div>
     </div>
 
@@ -15843,7 +15904,7 @@ document.addEventListener("DOMContentLoaded", function() {
       </div>
     </div>
 
-    <!-- 🧭 EINHEITLICHE FUSSZEILE (v1.3.1113) -->
+    <!-- 🧭 EINHEITLICHE FUSSZEILE (v1.3.1114) -->
     <div class="se-modal-footer">
       <div class="se-modal-footer-left">
         <button type="button" onclick="closeSeSidBookModal()" class="se-btn-home">⏮ Zum Cockpit</button>
@@ -15953,7 +16014,7 @@ document.addEventListener("DOMContentLoaded", function() {
 </div>
 
 
-<!-- 💎 SeWWWeS GRAND SUCCESS CELEBRATION MODAL (v1.3.1113 96%x95vh BREITWAND) -->
+<!-- 💎 SeWWWeS GRAND SUCCESS CELEBRATION MODAL (v1.3.1114 96%x95vh BREITWAND) -->
 <div id="spcl-grand-success-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:2147483647; background:rgba(5,10,20,0.92); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); align-items:center; justify-content:center; padding:12px; box-sizing:border-box;">
   <div style="background:radial-gradient(circle at center, rgba(16,28,50,0.99), rgba(5,10,22,1.0)); border:2.5px solid var(--sewwwes-gold, #D4AF37); border-radius:24px; width:96vw; max-width:1480px; max-height:95vh; overflow-y:auto; scrollbar-width:thin; padding:18px 24px; box-shadow:0 0 70px rgba(255,215,0,0.55), 0 0 100px rgba(0,255,102,0.35); text-align:center; color:#FFF; font-family:'Roboto Mono',monospace; position:relative; box-sizing:border-box;">
     <button onclick="document.getElementById('spcl-grand-success-modal').style.display='none';" style="position:sticky; top:2px; float:right; background:rgba(255,0,0,0.25); border:1.5px solid #FFD700; color:#FFD700; width:36px; height:36px; border-radius:50%; font-weight:bold; font-size:1.1rem; cursor:pointer; z-index:100; box-shadow:0 0 12px rgba(255,215,0,0.6);" title="Fenster schließen">✕</button>
@@ -17395,7 +17456,7 @@ window.setDexMaxAmount = setDexMaxAmount;
 <div id="nomo-wallet-video-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.92); z-index:999999; align-items:center; justify-content:center; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); padding:16px; box-sizing:border-box;">
   <div style="background:linear-gradient(135deg, rgba(16,24,40,0.98), rgba(8,12,22,0.99)); border:2.5px solid #00BFFF; border-radius:24px; max-width:860px; width:95%; max-height:92vh; overflow-y:auto; padding:22px; text-align:center; box-shadow:0 0 50px rgba(0,191,255,0.5), 0 0 80px rgba(212,175,55,0.3); color:#FFF; font-family:'Roboto Mono',monospace; position:relative;">
     
-    <button onclick="closeNomoWalletVideoModal()" style="position:absolute; top:14px; right:16px; background:rgba(255,255,255,0.1); border:1px solid #FF5252; color:#FF5252; width:36px; height:36px; border-radius:50%; font-weight:950; cursor:pointer; font-size:1.1rem; display:flex; align-items:center; justify-content:center; transition:0.2s;" title="Schließen">✕</button>
+    <button type="button" onclick="closeNomoWalletVideoModal()" class="se-modal-close-x" title="Schließen (ESC)">✕</button>
 
     <div style="display:inline-block; background:rgba(0,191,255,0.15); border:1.5px solid #00BFFF; color:#00BFFF; padding:4px 14px; border-radius:20px; font-size:0.75rem; font-weight:950; letter-spacing:1px; text-transform:none; margin-bottom:8px;">
       📱 DIE NOMOAPP WALLET — WERTE- & INFORMATIONS-AUSTAUSCH-PLATTFORM DES SeWWWeS
@@ -17679,7 +17740,7 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
 <!-- SeREF & REALGÜTER-DEPOT: SCANME.NFT TRANSFER MODAL -->
 <div id="transfer-nft-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); z-index:999999; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
   <div style="position:relative; width:100%; max-width:540px; background:rgba(12,16,28,0.98); border:2.5px solid var(--sewwwes-gold, #D4AF37); border-radius:22px; padding:20px; box-shadow:0 0 45px rgba(212,175,55,0.5); text-align:center; font-family:'Roboto Mono',monospace;">
-    <button onclick="closeNftTransferModal()" style="position:absolute; top:14px; right:14px; background:rgba(255,255,255,0.1); border:1px solid #FFD700; color:#FFD700; width:32px; height:32px; border-radius:50%; font-weight:bold; cursor:pointer;">✕</button>
+    <button type="button" onclick="closeNftTransferModal()" class="se-modal-close-x" title="Schließen (ESC)">✕</button>
     <div style="color:var(--sewwwes-gold, #D4AF37); font-size:1.0rem; font-weight:950; text-transform:none; margin-bottom:8px;">
       🛡️ ©️ScanMe.NFT <span id="transfer-modal-token-title">#1</span> WEITERGEBEN / VERSENDEN
     </div>
@@ -17726,7 +17787,7 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
 <!-- 🏛️ STAMM-ANKER DER SICHERHEIT MODAL (MUTTER SA & VATER DI + NOMOAPP HUB • v1.3.1091) -->
 <div id="stamm-anchor-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:2147483647; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
   <div style="position:relative; width:100%; max-width:940px; max-height:92vh; overflow-y:auto; background:linear-gradient(145deg, rgba(14,22,38,0.99), rgba(6,12,24,0.99)); border:2.5px solid #FFD700; border-radius:22px; padding:22px; box-shadow:0 0 55px rgba(255,215,0,0.45); font-family:'Roboto Mono',monospace; color:#FFF; box-sizing:border-box;">
-    <button type="button" onclick="closeStammAnchorModal()" style="position:absolute; top:14px; right:14px; background:rgba(255,255,255,0.12); border:1.5px solid #FFD700; color:#FFD700; width:34px; height:34px; border-radius:50%; font-weight:bold; cursor:pointer; font-size:1rem; z-index:10;">✕</button>
+    <button type="button" onclick="closeStammAnchorModal()" class="se-modal-close-x" title="Schließen (ESC)">✕</button>
 
     <div style="text-align:center; margin-bottom:14px;">
       <div style="font-size:1.85rem; margin-bottom:2px;">🏛️ 🛡️ 👑</div>
@@ -17795,7 +17856,7 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
 
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
       <button type="button" onclick="closeStammAnchorModal(); if(typeof openSeRefQrModal==='function') openSeRefQrModal();" style="flex:1; min-width:180px; background:linear-gradient(135deg,#00FF66,#00BFFF); color:#000; border:none; border-radius:10px; padding:10px 14px; font-weight:950; font-size:0.76rem; cursor:pointer; font-family:'Roboto Mono',monospace;">🤝 Mein eigenes SeREF öffnen</button>
-      <button type="button" onclick="closeStammAnchorModal()" style="background:rgba(255,255,255,0.12); color:#FFF; border:1px solid #777; border-radius:10px; padding:10px 18px; font-weight:900; font-size:0.76rem; cursor:pointer; font-family:'Roboto Mono',monospace;">SCHLIESSEN</button>
+      <button type="button" onclick="closeStammAnchorModal()" class="se-btn-close">✕ Schließen</button>
     </div>
   </div>
 </div>
@@ -17803,7 +17864,7 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
 <!-- 🎴 SeREF.QR SOVEREIGN SEAL MODAL (v1.3.1098 EINHEITLICHE ©️MyQR.NFT MONOLITH-KARTE & BREITWAND) -->
 <div id="seref-qr-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:2147483647; align-items:center; justify-content:center; padding:12px; box-sizing:border-box;">
   <div style="position:relative; width:100%; max-width:1040px; max-height:94vh; overflow-y:auto; background:linear-gradient(145deg, rgba(12,22,40,0.99), rgba(6,14,28,0.99)); border:2.8px solid var(--sewwwes-gold, #D4AF37); border-radius:24px; padding:18px 22px; box-shadow:0 0 60px rgba(212,175,55,0.6), 0 0 25px rgba(0,255,102,0.35); font-family:'Roboto Mono',monospace; box-sizing:border-box;">
-    <button type="button" onclick="closeSeRefQrModal()" style="position:absolute; top:12px; right:12px; background:rgba(255,255,255,0.12); border:1.5px solid #FFD700; color:#FFD700; width:34px; height:34px; border-radius:50%; font-weight:bold; cursor:pointer; font-size:1.05rem; z-index:10; display:flex; align-items:center; justify-content:center;">✕</button>
+    <button type="button" onclick="closeSeRefQrModal()" class="se-modal-close-x" title="Schließen (ESC)">✕</button>
 
     <div class="seref-modal-grid">
       <!-- LINKE SPALTE: 100% IDENTISCHE ©️MyQR.NFT MONOLITH-KARTE -->
@@ -17875,7 +17936,7 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:2px;">
           <button type="button" onclick="copySeRefLink();" style="flex:1; min-width:130px; background:linear-gradient(135deg, #FFD700, #B8860B); color:#000; border:none; padding:10px 12px; border-radius:10px; font-weight:950; font-size:0.78rem; cursor:pointer; font-family:'Roboto Mono',monospace; box-shadow:0 0 15px rgba(255,215,0,0.4);">📋 LINK KOPIEREN</button>
           <button type="button" onclick="if(navigator.share){navigator.share({title:'SeWWWeS.NET Einladung', url:document.getElementById('seref-qr-modal-link-text').innerText}).catch(function(){});}else{copySeRefLink();}" style="flex:1; min-width:130px; background:linear-gradient(135deg, #00FF66, #00BFFF); color:#000; border:none; padding:10px 12px; border-radius:10px; font-weight:950; font-size:0.78rem; cursor:pointer; font-family:'Roboto Mono',monospace;">📤 DIREKT TEILEN</button>
-          <button type="button" onclick="closeSeRefQrModal();" style="background:rgba(255,255,255,0.12); color:#FFF; border:1px solid #777; padding:10px 14px; border-radius:10px; font-weight:900; font-size:0.78rem; cursor:pointer; font-family:'Roboto Mono',monospace;">SCHLIESSEN</button>
+          <button type="button" onclick="closeSeRefQrModal();" class="se-btn-close">✕ Schließen</button>
         </div>
       </div>
     </div>
@@ -17940,7 +18001,7 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
 <div id="soulbound-sanctuary-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.92); z-index:9999999; align-items:center; justify-content:center; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); padding:16px; box-sizing:border-box;">
   <div style="background:linear-gradient(135deg, rgba(20,28,48,0.98), rgba(10,14,24,0.99)); border:2.5px solid #FFD700; border-radius:26px; max-width:680px; width:95%; max-height:90vh; overflow-y:auto; padding:24px; box-shadow:0 0 60px rgba(212,175,55,0.6); text-align:center; position:relative; font-family:'Roboto Mono',monospace; color:#FFF; box-sizing:border-box;">
     
-    <button onclick="closeSoulboundSanctuaryModal()" style="position:absolute; top:14px; right:16px; background:rgba(255,0,0,0.2); border:1.5px solid #FF4444; color:#FF4444; font-size:1.2rem; font-weight:900; border-radius:50%; width:36px; height:36px; cursor:pointer; display:flex; align-items:center; justify-content:center; z-index:10;">✕</button>
+    <button type="button" onclick="closeSoulboundSanctuaryModal()" class="se-modal-close-x" title="Schließen (ESC)">✕</button>
 
     <div style="font-size:2.8rem; margin-bottom:6px; filter:drop-shadow(0 0 20px rgba(255,215,0,0.8));">💎 👑 🏛️</div>
 
@@ -19260,7 +19321,7 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
         <span>🛡️</span>
         <span>SeSPCL • SearchProof Control Labeling</span>
       </div>
-      <button type="button" onclick="closeSespclMobileSpotlightModal()" style="background:rgba(255,68,68,0.22); border:1.5px solid #FF4444; color:#FF7777; border-radius:12px; padding:6px 12px; font-weight:950; font-size:0.75rem; font-family:'Roboto Mono',monospace; cursor:pointer;">✕ SCHLIESSEN</button>
+      <button type="button" onclick="closeSespclMobileSpotlightModal()" class="se-btn-close" style="padding:6px 12px; font-size:0.75rem;">✕ Schließen</button>
     </div>
 
     <div style="color:#88DFFF; font-size:0.75rem; font-family:'Roboto Mono',monospace; margin-bottom:10px;">
@@ -19314,7 +19375,7 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
           100% Zensurfrei, blitzschnell &amp; ständige SeCall-Rufbereitschaft
         </div>
       </div>
-      <button type="button" onclick="closePwaUniversalInstallModal()" style="background:rgba(255,68,68,0.22); border:1.2px solid #FF4444; color:#FFF; border-radius:50%; width:34px; height:34px; cursor:pointer; font-size:1.1rem; display:flex; align-items:center; justify-content:center; transition:all 0.2s;" onmouseover="this.style.background='rgba(255,68,68,0.5)'" onmouseout="this.style.background='rgba(255,68,68,0.22)'">✕</button>
+      <button type="button" onclick="closePwaUniversalInstallModal()" class="se-modal-close-x" style="position:static;" title="Schließen (ESC)">✕</button>
     </div>
 
     <!-- NATIVE 1-KLICK BUTTON (WENN VOM BROWSER UNTERSTÜTZT) -->
@@ -19415,7 +19476,7 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
 <div id="scantologin-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(2,6,16,0.96); backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px); z-index:9999999; justify-content:center; align-items:center; padding:8px; box-sizing:border-box;">
   <div style="background:radial-gradient(circle at center, rgba(16,28,48,0.99), rgba(5,8,16,1.0)); border:2.5px solid #FFD700; border-radius:22px; padding:14px 18px; width:98vw; max-width:1520px; max-height:96vh; overflow-y:auto; scrollbar-width:thin; box-shadow:0 0 70px rgba(212,175,55,0.6); position:relative; font-family:'Roboto Mono',monospace; text-align:center; box-sizing:border-box;">
     
-    <button type="button" onclick="closeScanToLoginModal()" style="position:absolute; top:16px; right:16px; background:rgba(255,255,255,0.1); border:1px solid #FFD700; color:#FFD700; width:36px; height:36px; border-radius:50%; font-weight:900; cursor:pointer; font-size:1.1rem; z-index:10; transition:all 0.2s;" onmouseover="this.style.background='rgba(255,68,68,0.4)';" onmouseout="this.style.background='rgba(255,255,255,0.1)';">✕</button>
+    <button type="button" onclick="closeScanToLoginModal()" class="se-modal-close-x" title="Schließen (ESC)">✕</button>
     
     <!-- HEADER -->
     <div style="color:#00BFFF; font-size:0.75rem; font-weight:950; letter-spacing:0.8px; margin-bottom:2px;">🏛️ SmartEarthFamily • Sovereign Identity Gateway</div>
@@ -20000,7 +20061,7 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
 <div id="sewwwes-trustshield-corporate-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(2,6,16,0.96); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); z-index:99999999; justify-content:center; align-items:center; padding:8px; box-sizing:border-box;">
   <div style="background:radial-gradient(circle at center, rgba(16,28,48,0.99), rgba(5,8,16,1.0)); border:2.5px solid #FFD700; border-radius:22px; padding:14px 20px; width:98%; max-width:1560px; max-height:96vh; overflow-y:auto; scrollbar-width:thin; box-shadow:0 0 70px rgba(255,215,0,0.5), 0 0 30px rgba(0,255,102,0.3); position:relative; font-family:'Roboto Mono',monospace; text-align:center; box-sizing:border-box;">
     
-    <button type="button" onclick="closeTrustShieldModal()" style="position:absolute; top:16px; right:16px; background:rgba(255,255,255,0.1); border:1px solid #FFD700; color:#FFD700; width:36px; height:36px; border-radius:50%; font-weight:900; cursor:pointer; font-size:1.1rem; z-index:10; transition:all 0.2s;" onmouseover="this.style.background='rgba(255,68,68,0.4)';" onmouseout="this.style.background='rgba(255,255,255,0.1)';">✕</button>
+    <button type="button" onclick="closeTrustShieldModal()" class="se-modal-close-x" title="Schließen (ESC)">✕</button>
 
     <!-- HEADER TITLE & PROTOCOL BADGE -->
     <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(255,215,0,0.18); border:1.5px solid #FFD700; color:#FFD700; padding:4px 16px; border-radius:20px; font-size:clamp(0.72rem, 1.2vw, 0.82rem); font-weight:950; letter-spacing:0.8px; margin-bottom:6px;">
@@ -20108,20 +20169,20 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
       
       <!-- LEFT COLUMN SECTORS (1-4) -->
       <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
-        <div onclick="openSePayTerminalModal('pay')" id="mandala-sec-1-pay" style="background:rgba(255,215,0,0.10); border:1.5px solid #FFD700; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align:left; box-shadow:0 0 12px rgba(255,215,0,0.15);" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#00FF66'; this.style.boxShadow='0 0 20px rgba(0,255,102,0.4)';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#FFD700'; this.style.boxShadow='0 0 12px rgba(255,215,0,0.15)';">
+        <div onclick="openSePayTerminalModal('pay')" id="mandala-sec-1-pay" style="background:rgba(255,215,0,0.10); border:1.5px solid #FFD700; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align:left; box-shadow:0 0 12px rgba(255,215,0,0.15);" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#FFD700'; this.style.boxShadow='0 0 20px rgba(255,215,0,0.55)';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#FFD700'; this.style.boxShadow='0 0 12px rgba(255,215,0,0.15)';">
           <div style="color:#FFD700; font-size:clamp(0.82rem, 1.2vw, 0.92rem); font-weight:950;">💸 1. ScanToPay (SePay)</div>
           <div style="color:#A0AABF; font-size:clamp(0.64rem, 1.0vw, 0.72rem); margin-top:2px;">Wertübertragung &amp; Spende • Direkter P2P Transfer</div>
         </div>
-        <div onclick="triggerDirectScanToCall()" id="mandala-sec-2-call" style="background:rgba(0,191,255,0.10); border:1.5px solid #00BFFF; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align:left; box-shadow:0 0 12px rgba(0,191,255,0.15);" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#00FF66'; this.style.boxShadow='0 0 20px rgba(0,255,102,0.4)';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#00BFFF'; this.style.boxShadow='0 0 12px rgba(0,191,255,0.15)';">
+        <div onclick="triggerDirectScanToCall()" id="mandala-sec-2-call" style="background:rgba(0,191,255,0.10); border:1.5px solid #00BFFF; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align:left; box-shadow:0 0 12px rgba(0,191,255,0.15);" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#FFD700'; this.style.boxShadow='0 0 20px rgba(255,215,0,0.55)';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#00BFFF'; this.style.boxShadow='0 0 12px rgba(0,191,255,0.15)';">
           <div style="color:#00BFFF; font-size:clamp(0.82rem, 1.2vw, 0.92rem); font-weight:950;">📞 2. ScanToCall (SeCall)</div>
           <div style="color:#A0AABF; font-size:clamp(0.64rem, 1.0vw, 0.72rem); margin-top:2px;">SeChat Messenger Anruf • Abhörsichere P2P Telefonie</div>
         </div>
-        <div onclick="openSbtDomainMintModal()" id="mandala-sec-3-dns" style="background:rgba(0,255,102,0.10); border:1.5px solid #00FF66; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align:left; box-shadow:0 0 12px rgba(0,255,102,0.15);" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#FFD700'; this.style.boxShadow='0 0 20px rgba(255,215,0,0.4)';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#00FF66'; this.style.boxShadow='0 0 12px rgba(0,255,102,0.15)';">
+        <div onclick="openSbtDomainMintModal()" id="mandala-sec-3-dns" style="background:rgba(0,255,102,0.10); border:1.5px solid #00FF66; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align:left; box-shadow:0 0 12px rgba(0,255,102,0.15);" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#FFD700'; this.style.boxShadow='0 0 20px rgba(255,215,0,0.4)';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#FFD700'; this.style.boxShadow='0 0 12px rgba(0,255,102,0.15)';">
           <div style="color:#00FF66; font-size:clamp(0.82rem, 1.2vw, 0.92rem); font-weight:950;">🌐 3. ScanToDomain (SeDNS)</div>
           <div id="mandala-domain-preview-subtext" style="color:#00E5FF; font-size:clamp(0.68rem, 1.05vw, 0.78rem); font-weight:950; font-family:'Roboto Mono',monospace; margin-top:2px;">[SeSID].[Wunschname].SBT</div>
           <div style="color:#A0AABF; font-size:clamp(0.62rem, 0.95vw, 0.70rem); margin-top:1px;">Serverlose Web3-Wunschdomain Prägen (Mietfrei)</div>
         </div>
-        <div onclick="openSovereignCameraScanner('biometric')" id="mandala-sec-4-bdr" style="background:rgba(255,0,255,0.10); border:1.5px solid #FF00FF; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align:left; box-shadow:0 0 12px rgba(255,0,255,0.15);" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#00FF66'; this.style.boxShadow='0 0 20px rgba(0,255,102,0.4)';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#FF00FF'; this.style.boxShadow='0 0 12px rgba(255,0,255,0.15)';">
+        <div onclick="openSovereignCameraScanner('biometric')" id="mandala-sec-4-bdr" style="background:rgba(255,0,255,0.10); border:1.5px solid #FF00FF; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align:left; box-shadow:0 0 12px rgba(255,0,255,0.15);" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#FFD700'; this.style.boxShadow='0 0 20px rgba(255,215,0,0.55)';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#FF00FF'; this.style.boxShadow='0 0 12px rgba(255,0,255,0.15)';">
           <div style="color:#FF00FF; font-size:clamp(0.82rem, 1.2vw, 0.92rem); font-weight:950;">📸 4. SeBDR 3D-Proof</div>
           <div style="color:#A0AABF; font-size:clamp(0.64rem, 1.0vw, 0.72rem); margin-top:2px;">Proof-of-Humanity Scan • 100% Serverlose Biometrie</div>
         </div>
@@ -20170,19 +20231,19 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
 
       <!-- RIGHT COLUMN SECTORS (5-8) -->
       <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
-        <div onclick="openTab('vault')" id="mandala-sec-5-vault" style="background:rgba(255,215,0,0.10); border:1.5px solid #FFD700; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align:left; box-shadow:0 0 12px rgba(255,215,0,0.15);" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#00FF66'; this.style.boxShadow='0 0 20px rgba(0,255,102,0.4)';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#FFD700'; this.style.boxShadow='0 0 12px rgba(255,215,0,0.15)';">
+        <div onclick="openTab('vault')" id="mandala-sec-5-vault" style="background:rgba(255,215,0,0.10); border:1.5px solid #FFD700; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align:left; box-shadow:0 0 12px rgba(255,215,0,0.15);" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#FFD700'; this.style.boxShadow='0 0 20px rgba(255,215,0,0.55)';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#FFD700'; this.style.boxShadow='0 0 12px rgba(255,215,0,0.15)';">
           <div style="color:#FFD700; font-size:clamp(0.82rem, 1.2vw, 0.92rem); font-weight:950;">🏛️ 5. SeVault $KYC</div>
           <div style="color:#A0AABF; font-size:clamp(0.64rem, 1.0vw, 0.72rem); margin-top:2px;">Zündschlüssel &amp; $WWW Rewards (1:1 Deckung)</div>
         </div>
-        <div onclick="openTab('scanme')" id="mandala-sec-6-scanme" style="background:rgba(0,255,102,0.10); border:1.5px solid #00FF66; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align:left; box-shadow:0 0 12px rgba(0,255,102,0.15);" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#FFD700'; this.style.boxShadow='0 0 20px rgba(255,215,0,0.4)';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#00FF66'; this.style.boxShadow='0 0 12px rgba(0,255,102,0.15)';">
+        <div onclick="openTab('scanme')" id="mandala-sec-6-scanme" style="background:rgba(0,255,102,0.10); border:1.5px solid #00FF66; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align:left; box-shadow:0 0 12px rgba(0,255,102,0.15);" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#FFD700'; this.style.boxShadow='0 0 20px rgba(255,215,0,0.4)';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#FFD700'; this.style.boxShadow='0 0 12px rgba(0,255,102,0.15)';">
           <div style="color:#00FF66; font-size:clamp(0.82rem, 1.2vw, 0.92rem); font-weight:950;">🛡️ 6. ScanMe.NFT</div>
           <div style="color:#A0AABF; font-size:clamp(0.64rem, 1.0vw, 0.72rem); margin-top:2px;">Hoheitliches Eigensiegel • Unübertragbare Urkunde</div>
         </div>
-        <div onclick="openTab('rwa')" id="mandala-sec-7-rwa" style="background:rgba(0,191,255,0.10); border:1.5px solid #00BFFF; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align:left; box-shadow:0 0 12px rgba(0,191,255,0.15);" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#00FF66'; this.style.boxShadow='0 0 20px rgba(0,255,102,0.4)';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#00BFFF'; this.style.boxShadow='0 0 12px rgba(0,191,255,0.15)';">
+        <div onclick="openTab('rwa')" id="mandala-sec-7-rwa" style="background:rgba(0,191,255,0.10); border:1.5px solid #00BFFF; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align:left; box-shadow:0 0 12px rgba(0,191,255,0.15);" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#FFD700'; this.style.boxShadow='0 0 20px rgba(255,215,0,0.55)';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#00BFFF'; this.style.boxShadow='0 0 12px rgba(0,191,255,0.15)';">
           <div style="color:#00BFFF; font-size:clamp(0.82rem, 1.2vw, 0.92rem); font-weight:950;">🌿 7. Realgüter $RWA</div>
           <div style="color:#A0AABF; font-size:clamp(0.64rem, 1.0vw, 0.72rem); margin-top:2px;">Quintiga-Norm 100:10:1 (Boden, Bäume, Gold)</div>
         </div>
-        <div onclick="openTab('bazar')" id="mandala-sec-8-bazar" style="background:rgba(255,0,255,0.10); border:1.5px solid #FF00FF; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align:left; box-shadow:0 0 12px rgba(255,0,255,0.15);" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#00FF66'; this.style.boxShadow='0 0 20px rgba(0,255,102,0.4)';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#FF00FF'; this.style.boxShadow='0 0 12px rgba(255,0,255,0.15)';">
+        <div onclick="openTab('bazar')" id="mandala-sec-8-bazar" style="background:rgba(255,0,255,0.10); border:1.5px solid #FF00FF; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275); text-align:left; box-shadow:0 0 12px rgba(255,0,255,0.15);" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#FFD700'; this.style.boxShadow='0 0 20px rgba(255,215,0,0.55)';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#FF00FF'; this.style.boxShadow='0 0 12px rgba(255,0,255,0.15)';">
           <div style="color:#FF00FF; font-size:clamp(0.82rem, 1.2vw, 0.92rem); font-weight:950;">🏪 8. SeBAZAR</div>
           <div style="color:#A0AABF; font-size:clamp(0.64rem, 1.0vw, 0.72rem); margin-top:2px;">Dezentraler P2P Markt • Reiner ZENIQ Coin Handel</div>
         </div>
@@ -20192,19 +20253,19 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
 
     <!-- BOTTOM ROW SECTORS (9-12) -->
     <div class="mandala-bottom-grid" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:12px;">
-      <div onclick="openSeSidBookModal('call')" id="mandala-sec-9-chat" style="background:rgba(0,191,255,0.12); border:1.5px solid #00BFFF; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.2s;" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#00FF66';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#00BFFF';">
+      <div onclick="openSeSidBookModal('call')" id="mandala-sec-9-chat" style="background:rgba(0,191,255,0.12); border:1.5px solid #00BFFF; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.2s;" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#FFD700';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#00BFFF';">
         <div style="color:#00BFFF; font-size:clamp(0.78rem, 1.1vw, 0.88rem); font-weight:950;">📞 9. SeCall • SmartEarthPhone</div>
         <div style="color:#A0AABF; font-size:0.64rem; margin-top:2px;">P2P Video &amp; Sprachanruf</div>
       </div>
-      <div onclick="openSeRefTreeModal()" id="mandala-sec-10-ref" style="background:rgba(255,0,255,0.12); border:1.5px solid #FF00FF; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.2s;" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#00FF66';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#FF00FF';">
+      <div onclick="openSeRefTreeModal()" id="mandala-sec-10-ref" style="background:rgba(255,0,255,0.12); border:1.5px solid #FF00FF; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.2s;" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#FFD700';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#FF00FF';">
         <div style="color:#FF00FF; font-size:clamp(0.78rem, 1.1vw, 0.88rem); font-weight:950;">🌐 10. SeREF Empfehlungs-Netz</div>
         <div style="color:#A0AABF; font-size:0.64rem; margin-top:2px;">Familienstammbaum Anbindung</div>
       </div>
-      <div onclick="openSoulboundSanctuaryModal()" id="mandala-sec-11-sbt" style="background:rgba(0,255,102,0.12); border:1.5px solid #00FF66; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.2s;" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#FFD700';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#00FF66';">
+      <div onclick="openSoulboundSanctuaryModal()" id="mandala-sec-11-sbt" style="background:rgba(0,255,102,0.12); border:1.5px solid #00FF66; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.2s;" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#FFD700';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#FFD700';">
         <div style="color:#00FF66; font-size:clamp(0.78rem, 1.1vw, 0.88rem); font-weight:950;">💎 11. SeSBT Seelen-Siegel</div>
         <div style="color:#A0AABF; font-size:0.64rem; margin-top:2px;">Unübertragbare Existenz</div>
       </div>
-      <div onclick="pushSesidToSpclSearch()" id="mandala-sec-12-spcl" style="background:rgba(255,215,0,0.12); border:1.5px solid #FFD700; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.2s;" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#00FF66';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#FFD700';">
+      <div onclick="pushSesidToSpclSearch()" id="mandala-sec-12-spcl" style="background:rgba(255,215,0,0.12); border:1.5px solid #FFD700; border-radius:14px; padding:12px 14px; cursor:pointer; transition:all 0.2s;" onmouseover="this.style.transform='scale(1.03)'; this.style.borderColor='#FFD700';" onmouseout="this.style.transform='scale(1.0)'; this.style.borderColor='#FFD700';">
         <div style="color:#FFD700; font-size:clamp(0.78rem, 1.1vw, 0.88rem); font-weight:950;">⚡ 12. SeSPCL Schutz-Radar</div>
         <div style="color:#A0AABF; font-size:0.64rem; margin-top:2px;">Anti-Quishing &amp; On-Chain Scan</div>
       </div>
@@ -20226,7 +20287,7 @@ window.render10DigitSesidCrown = render12DigitSesidCrown;
 <div id="sewwwes-trustproxy-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(2,6,16,0.96); backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px); z-index:99999999; justify-content:center; align-items:center; padding:15px; box-sizing:border-box;">
   <div style="background:radial-gradient(circle at center, rgba(16,28,48,0.99), rgba(5,8,16,1.0)); border:2.5px solid #FFD700; border-radius:28px; padding:22px; width:100%; max-width:680px; max-height:92vh; overflow-y:auto; scrollbar-width:thin; box-shadow:0 0 70px rgba(0,255,102,0.4); position:relative; font-family:'Roboto Mono',monospace; text-align:center; box-sizing:border-box;">
     
-    <button type="button" onclick="closeTrustProxyModal()" style="position:absolute; top:16px; right:16px; background:rgba(255,255,255,0.1); border:1px solid #FFD700; color:#FFD700; width:36px; height:36px; border-radius:50%; font-weight:900; cursor:pointer; font-size:1.1rem; z-index:10; transition:all 0.2s;" onmouseover="this.style.background='rgba(255,68,68,0.4)';" onmouseout="this.style.background='rgba(255,255,255,0.1)';">✕</button>
+    <button type="button" onclick="closeTrustProxyModal()" class="se-modal-close-x" title="Schließen (ESC)">✕</button>
 
     <!-- HEADER TITLE & PROTOCOL BADGE -->
     <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(0,191,255,0.18); border:1.5px solid #00BFFF; color:#00BFFF; padding:3px 14px; border-radius:18px; font-size:0.72rem; font-weight:950; letter-spacing:0.8px; margin-bottom:6px;">
@@ -28256,7 +28317,7 @@ window.filterFrequencyRegisterCards = function(val) {
     </div>
 </div>
 
-    <!-- 🧭 EINHEITLICHE FUSSZEILE (v1.3.1113) -->
+    <!-- 🧭 EINHEITLICHE FUSSZEILE (v1.3.1114) -->
     <div id="studio-autoclose-bar" class="se-autoclose-bar" style="display:none;"></div>
     <div class="se-modal-footer">
       <div class="se-modal-footer-left">
@@ -28276,9 +28337,7 @@ window.filterFrequencyRegisterCards = function(val) {
   <div style="background:radial-gradient(circle at center, rgba(16,28,48,0.99), rgba(4,9,20,1.0)); border:2.5px solid #FFD700; border-radius:28px; padding:24px; width:98%; max-width:1540px; max-height:94vh; overflow-y:auto; scrollbar-width:thin; box-shadow:0 0 85px rgba(0,255,102,0.45); position:relative; font-family:'Roboto Mono',monospace; box-sizing:border-box; color:#FFF;">
     
     <!-- CLOSE BUTTON -->
-    <button type="button" onclick="closeFrequencyOnChainRegisterModal()" style="position:absolute; top:18px; right:20px; background:rgba(255,68,68,0.22); color:#FF6666; border:1.5px solid #FF4444; border-radius:12px; padding:6px 14px; font-weight:950; font-size:0.85rem; font-family:monospace; cursor:pointer; transition:0.2s; z-index:10;" onmouseover="this.style.background='rgba(255,68,68,0.45)'; this.style.color='#FFF';" onmouseout="this.style.background='rgba(255,68,68,0.22)'; this.style.color='#FF6666';">
-      ✕ SCHLIESSEN
-    </button>
+    <button type="button" onclick="closeFrequencyOnChainRegisterModal()" class="se-modal-close-x" title="Schließen (ESC)">✕</button>
 
     <!-- HEADER TITLE & PROTOCOL BADGE -->
     <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; border-bottom:1.5px solid rgba(255,215,0,0.3); padding-bottom:12px;">
@@ -28340,9 +28399,7 @@ window.filterFrequencyRegisterCards = function(val) {
       <button type="button" onclick="toggleTvKinoFullscreen()" id="btn-tv-kino-fullscreen" style="background:linear-gradient(135deg, rgba(255,215,0,0.3), rgba(212,175,55,0.45)); border:1.5px solid #FFD700; color:#FFD700; border-radius:12px; padding:6px 14px; font-weight:950; font-size:0.80rem; font-family:'Roboto Mono',monospace; cursor:pointer; transition:0.2s; box-shadow:0 0 12px rgba(255,215,0,0.4); display:flex; align-items:center; gap:5px;" title="100% Monitor-Vollbild umschalten">
         <span>⛶</span> <span>Vollbild</span>
       </button>
-      <button type="button" onclick="closeSewwwesTvKinoModal()" style="background:rgba(255,68,68,0.22); color:#FF6666; border:1.5px solid #FF4444; border-radius:12px; padding:6px 14px; font-weight:950; font-size:0.80rem; font-family:'Roboto Mono',monospace; cursor:pointer; transition:0.2s;" onmouseover="this.style.background='rgba(255,68,68,0.45)'; this.style.color='#FFF';" onmouseout="this.style.background='rgba(255,68,68,0.22)'; this.style.color='#FF6666';" title="Kino schließen">
-        ✕ SCHLIESSEN
-      </button>
+      <button type="button" onclick="closeSewwwesTvKinoModal()" class="se-btn-close" style="padding:6px 14px; font-size:0.80rem;" title="Kino schließen (ESC)">✕ Schließen</button>
     </div>
 
     <!-- THEATER HEADER -->
@@ -32368,8 +32425,8 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 
 <script>
 // 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1105)
-window.SEWWWES_GATEWAY_VERSION = "v1.3.1113";
-window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1113 WELTRUM";
+window.SEWWWES_GATEWAY_VERSION = "v1.3.1114";
+window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1114 WELTRUM";
 window.SEWWWES_GATEWAY_BUILD = "15.12.2026, 13:50 UTC";
 
 window.syncDiagnosticsVersionBadges = function() {
