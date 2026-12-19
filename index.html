@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1118 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1119 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -2214,7 +2214,7 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
   box-shadow: 0 0 25px rgba(0, 255, 102, 0.7) !important;
 }
 
-/* 👑 v1.3.1118: SeDISA 14-DIGIT KRONEN-RAHMEN (SMART EARTH DEZENTRALES INTERNET SOUVERÄNER ACCESS) */
+/* 👑 v1.3.1119: SeDISA 14-DIGIT KRONEN-RAHMEN (SMART EARTH DEZENTRALES INTERNET SOUVERÄNER ACCESS) */
 .sedisa-crown-frame {
   width: 100%;
   box-sizing: border-box;
@@ -3438,11 +3438,16 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
   paint-order: stroke fill !important;
 }
 .crown-direct-input-empty::placeholder {
-  animation: crownPlaceholderBlink 1.8s ease-in-out infinite !important;
   color: #FFD700 !important;
+  opacity: 1 !important;
   font-weight: 950 !important;
   letter-spacing: 0px !important;
-  text-shadow: 0 2px 6px rgba(0,0,0,0.95), 0 0 10px rgba(255,215,0,0.55) !important;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.98), 0 0 12px rgba(255,215,0,0.72) !important;
+  -webkit-text-stroke: 1.1px rgba(4, 10, 22, 0.95) !important;
+}
+.crown-direct-input-empty.crown-direct-input-sespcl::placeholder {
+  color: #00E5FF !important;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.98), 0 0 12px rgba(0,229,255,0.72) !important;
 }
 .crown-direct-input-filled {
   background: rgba(0, 255, 102, 0.08) !important;
@@ -4857,7 +4862,7 @@ html[dir="rtl"] .ltr-tech-value {
 </style>
 
 <style id="sewwwes-nav-action-norm-css">
-/* 🧭 SeWWWeS.NET EINHEITLICHE AKTIONS- & SCHLIESSEN-NORM (v1.3.1118) */
+/* 🧭 SeWWWeS.NET EINHEITLICHE AKTIONS- & SCHLIESSEN-NORM (v1.3.1119) */
 .se-btn-next, .se-btn-done, .se-btn-back, .se-btn-home, .se-btn-close {
   display: inline-flex;
   align-items: center;
@@ -4970,7 +4975,7 @@ html[dir="rtl"] .ltr-tech-value {
   color: #00FF66;
 }
 
-/* ✨ KÖNIGSGOLD-WEITERGEH-SIGNAL (v1.3.1118)
+/* ✨ KÖNIGSGOLD-WEITERGEH-SIGNAL (v1.3.1119)
    Alle 4 Grundfarben der Lebensbereiche bleiben im Ruhezustand unberührt!
    Sobald ein Element weiterführt (Hover / Focus / Aktiv), leuchtet sein Rahmen & Akzent in Königsgold (#FFD700). */
 [id^="mandala-sec-"]:not(#mandala-sec-0-center),
@@ -5347,8 +5352,50 @@ a[href]:not(.se-btn-close):not(.se-btn-back):not(.se-btn-home):not(.se-btn-done)
         <button type="button" onclick="suggestFreeWunschSesid()" style="background:rgba(0,255,102,0.14); border:1.4px solid #00FF66; color:#00FF66; border-radius:9px; font-weight:900; font-size:0.71rem; padding:7px 12px; cursor:pointer; font-family:'Roboto Mono',monospace;">🎲 GLÜCKS-NUMMER</button>
         <button type="button" onclick="checkCrownDirectWunschSesid()" style="background:linear-gradient(135deg, #00BFFF, #0088CC); color:#FFF; border:none; border-radius:9px; font-weight:950; font-size:0.71rem; padding:7px 12px; cursor:pointer; font-family:'Roboto Mono',monospace;">🔍 ZSC PRÜFEN</button>
         <button type="button" id="btn-crown-switch-to-sespcl" onclick="switchCrownFrequency('sespcl')" style="background:rgba(0,191,255,0.16); border:1.4px solid #00BFFF; color:#00BFFF; border-radius:9px; font-weight:900; font-size:0.70rem; padding:7px 11px; cursor:pointer; font-family:'Roboto Mono',monospace;" title="Statt eigener Wunschnummer eine Empfänger Ziel-SeSID per SeSPCL eingeben">🎯 ZIEL-SeSID (SeSPCL)</button>
+        <button type="button" id="btn-crown-sesid-info" onclick="openSesidAllInOneInfoModal()" style="background:rgba(255,215,0,0.16); border:1.4px solid #FFD700; color:#FFD700; border-radius:9px; font-weight:950; font-size:0.70rem; padding:7px 11px; cursor:pointer; font-family:'Roboto Mono',monospace;" title="Erklärung öffnen: Was die 10-Digit SeSID als All-in-One Nummer alles kann">ℹ️ WAS KANN DIE SeSID?</button>
         <button type="button" onclick="clearCrownDirectDigits()" style="background:rgba(255,215,0,0.16); border:1px solid #FFD700; color:#FFD700; border-radius:9px; font-weight:900; font-size:0.70rem; padding:7px 11px; cursor:pointer; font-family:'Roboto Mono',monospace;">🗑️ LEEREN</button>
         <button type="button" onclick="toggleCrownDirectInputMode(false)" style="background:rgba(255,68,68,0.2); border:1px solid #FF4444; color:#FF7777; border-radius:9px; font-weight:900; font-size:0.70rem; padding:7px 11px; cursor:pointer; font-family:'Roboto Mono',monospace;">✕ BEENDEN</button>
+      </div>
+    </div>
+
+    <!-- ℹ️ 👑 SeSID ALL-IN-ONE INFO-POPUP MODAL (v1.3.1119) -->
+    <div id="sesid-allinone-info-modal" onclick="if(event.target===this) closeSesidAllInOneInfoModal();" style="display:none; position:fixed; inset:0; z-index:99999; background:rgba(4,8,16,0.86); backdrop-filter:blur(8px); align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
+      <div style="width:100%; max-width:680px; max-height:90vh; overflow-y:auto; background:radial-gradient(circle at top, rgba(22,32,52,0.98), rgba(6,12,24,0.99)); border:2px solid #FFD700; border-radius:18px; padding:20px 22px; box-shadow:0 0 40px rgba(255,215,0,0.35), inset 0 0 18px rgba(0,255,102,0.08); font-family:'Roboto Mono',monospace; color:#FFFFFF; position:relative; text-align:left;">
+        <button type="button" onclick="closeSesidAllInOneInfoModal()" style="position:sticky; float:right; top:0; background:rgba(255,68,68,0.22); border:1px solid #FF5555; color:#FF8888; border-radius:8px; padding:4px 10px; font-weight:950; font-size:0.78rem; cursor:pointer;">✕ SCHLIESSEN</button>
+        <div style="color:#FFD700; font-size:1.05rem; font-weight:950; margin-bottom:6px; letter-spacing:0.3px;">👑 DIE 10-DIGIT SeSID — DEINE ALL-IN-ONE NUMMER</div>
+        <div style="color:#B8D4E8; font-size:0.78rem; line-height:1.45; margin-bottom:14px;">
+          Die <b style="color:#FFD700;">10-stellige SeSID</b> im Herzen der <b style="color:#00E5FF;">SeDISA 14-Digit Krone</b> ist zugleich <b style="color:#00FF66;">Quelle (dein Ursprung)</b> und <b style="color:#00E5FF;">Mündung (dein Ziel)</b> — komplett serverlos, passwortlos und auf der ZENIQ Smart Chain verankert:
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:10px; margin-bottom:16px; font-size:0.74rem; line-height:1.4;">
+          <div style="background:rgba(255,215,0,0.08); border:1px solid rgba(255,215,0,0.35); border-radius:10px; padding:10px;">
+            <div style="color:#FFD700; font-weight:950; margin-bottom:3px;">🆔 1. Souveräne Identität (Quelle)</div>
+            <div style="color:#DCE8F5;">Ersetzt unlesbare <code style="color:#00FF66;">0x...</code>-Adressen durch deine 10 persönlichen Wunsch-Ziffern als lebenslanger Web3-Schlüssel.</div>
+          </div>
+          <div style="background:rgba(0,229,255,0.08); border:1px solid rgba(0,229,255,0.35); border-radius:10px; padding:10px;">
+            <div style="color:#00E5FF; font-weight:950; margin-bottom:3px;">📞 2. SmartEarthPhone (SeCall)</div>
+            <div style="color:#DCE8F5;">Deine weltweite, abhörsichere P2P-Telefonnummer für 1:1 HD-Sprach- &amp; Videoanrufe sowie SeConference.</div>
+          </div>
+          <div style="background:rgba(0,255,102,0.08); border:1px solid rgba(0,255,102,0.35); border-radius:10px; padding:10px;">
+            <div style="color:#00FF66; font-weight:950; margin-bottom:3px;">💸 3. SePay (Senden &amp; Empfangen)</div>
+            <div style="color:#DCE8F5;">Weltweite P2P-Zahlungen (ScanToPay) &amp; Eigenspende (ScanToDonate) einfach über deine 10-Digit SeSID.</div>
+          </div>
+          <div style="background:rgba(212,80,255,0.08); border:1px solid rgba(212,80,255,0.35); border-radius:10px; padding:10px;">
+            <div style="color:#E899FF; font-weight:950; margin-bottom:3px;">💬 4. SeChat &amp; ✉️ SeMail</div>
+            <div style="color:#DCE8F5;">Ende-zu-Ende verschlüsselter P2P-Chat &amp; souveränes Postfach (<code style="color:#FFD700;">[Name]@[SeSID].sbt</code>).</div>
+          </div>
+          <div style="background:rgba(255,183,0,0.08); border:1px solid rgba(255,183,0,0.35); border-radius:10px; padding:10px;">
+            <div style="color:#FFB700; font-weight:950; margin-bottom:3px;">🛡️ 5. SeSPCL &amp; ©️MyQR.NFT</div>
+            <div style="color:#DCE8F5;">Prüft jede Ziel-SeSID in unter 1 Sekunde live auf der ZENIQ Smart Chain — Schutz vor Quishing &amp; Fake-Codes.</div>
+          </div>
+          <div style="background:rgba(0,191,255,0.08); border:1px solid rgba(0,191,255,0.35); border-radius:10px; padding:10px;">
+            <div style="color:#00BFFF; font-weight:950; margin-bottom:3px;">🌐 6. SeDNS .SBT &amp; 🌾 $RWA</div>
+            <div style="color:#DCE8F5;">Basis für deine Wunschdomain (<code style="color:#00FF66;">[SeSID].[Name].sbt</code>), <code style="color:#FFD700;">©️ScanMe.NFT</code> &amp; <code style="color:#FFD700;">©️MySoulbound.NFT</code>.</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+          <button type="button" onclick="closeSesidAllInOneInfoModal(); if(typeof switchCrownFrequency==='function') switchCrownFrequency('wunsch_sesid'); var f0=document.getElementById('crown-direct-digit-input-0'); if(f0) f0.focus();" style="background:linear-gradient(135deg,#FFD700,#00FF66); color:#000; border:none; border-radius:10px; padding:9px 16px; font-weight:950; font-size:0.75rem; cursor:pointer; font-family:'Roboto Mono',monospace;">✍️ JETZT WUNSCH-SeSID EINGEBEN</button>
+          <button type="button" onclick="closeSesidAllInOneInfoModal(); if(typeof switchCrownFrequency==='function') switchCrownFrequency('sespcl'); var f0=document.getElementById('crown-direct-digit-input-0'); if(f0) f0.focus();" style="background:linear-gradient(135deg,#00BFFF,#0088CC); color:#FFF; border:none; border-radius:10px; padding:9px 16px; font-weight:950; font-size:0.75rem; cursor:pointer; font-family:'Roboto Mono',monospace;">🎯 ZIEL-SeSID (EMPFÄNGER) EINGEBEN</button>
+        </div>
       </div>
     </div>
 
@@ -6910,7 +6957,7 @@ a[href]:not(.se-btn-close):not(.se-btn-back):not(.se-btn-home):not(.se-btn-done)
         <span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span>
       </div>
       <span id="diag-terminal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold; background:rgba(0,255,102,0.12); padding:3px 10px; border-radius:10px; border:1px solid #00FF66;">
-        RELEASE v1.3.1118 WELTRUM
+        RELEASE v1.3.1119 WELTRUM
       </span>
     </div>
 
@@ -14982,7 +15029,7 @@ window.executeNftTransfer = executeNftTransfer;
       <span style="font-size:1.5rem;">🛡️</span>
       <div>
         <div style="color:#FFD700; font-weight:950; font-size:1.05rem; letter-spacing:0.5px;"><span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span></div>
-        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1118 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
+        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1119 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
       </div>
     </div>
 
@@ -15977,7 +16024,7 @@ document.addEventListener("DOMContentLoaded", function() {
       </div>
     </div>
 
-    <!-- 🧭 EINHEITLICHE FUSSZEILE (v1.3.1118) -->
+    <!-- 🧭 EINHEITLICHE FUSSZEILE (v1.3.1119) -->
     <div class="se-modal-footer">
       <div class="se-modal-footer-left">
         <button type="button" onclick="closeSeSidBookModal()" class="se-btn-home">⏮ Zum Cockpit</button>
@@ -16087,7 +16134,7 @@ document.addEventListener("DOMContentLoaded", function() {
 </div>
 
 
-<!-- 💎 SeWWWeS GRAND SUCCESS CELEBRATION MODAL (v1.3.1118 96%x95vh BREITWAND) -->
+<!-- 💎 SeWWWeS GRAND SUCCESS CELEBRATION MODAL (v1.3.1119 96%x95vh BREITWAND) -->
 <div id="spcl-grand-success-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:2147483647; background:rgba(5,10,20,0.92); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); align-items:center; justify-content:center; padding:12px; box-sizing:border-box;">
   <div style="background:radial-gradient(circle at center, rgba(16,28,50,0.99), rgba(5,10,22,1.0)); border:2.5px solid var(--sewwwes-gold, #D4AF37); border-radius:24px; width:96vw; max-width:1480px; max-height:95vh; overflow-y:auto; scrollbar-width:thin; padding:18px 24px; box-shadow:0 0 70px rgba(255,215,0,0.55), 0 0 100px rgba(0,255,102,0.35); text-align:center; color:#FFF; font-family:'Roboto Mono',monospace; position:relative; box-sizing:border-box;">
     <button onclick="document.getElementById('spcl-grand-success-modal').style.display='none';" style="position:sticky; top:2px; float:right; background:rgba(255,0,0,0.25); border:1.5px solid #FFD700; color:#FFD700; width:36px; height:36px; border-radius:50%; font-weight:bold; font-size:1.1rem; cursor:pointer; z-index:100; box-shadow:0 0 12px rgba(255,215,0,0.6);" title="Fenster schließen">✕</button>
@@ -28390,7 +28437,7 @@ window.filterFrequencyRegisterCards = function(val) {
     </div>
 </div>
 
-    <!-- 🧭 EINHEITLICHE FUSSZEILE (v1.3.1118) -->
+    <!-- 🧭 EINHEITLICHE FUSSZEILE (v1.3.1119) -->
     <div id="studio-autoclose-bar" class="se-autoclose-bar" style="display:none;"></div>
     <div class="se-modal-footer">
       <div class="se-modal-footer-left">
@@ -29554,6 +29601,9 @@ window.clearCrownDirectDigits = function() {
     st.style.color = "#00BFFF";
     st.innerText = "✨ Alle 10 Felder geleert — tippe jetzt Ziffer 1 bis 10 direkt oben ein (0/10)";
   }
+  if (typeof window.startCrownDirectMarquee === "function") {
+    window.startCrownDirectMarquee(window.currentCrownFrequency);
+  }
   var firstInp = document.getElementById("crown-direct-digit-input-0");
   if (firstInp) {
     firstInp.focus();
@@ -29592,6 +29642,11 @@ window.onCrownDirectDigitInput = function(idx, el) {
     }
   }
   var fullSid = window.getCrownDirectSidString();
+  if (fullSid.length > 0 && typeof window.stopCrownDirectMarquee === "function") {
+    window.stopCrownDirectMarquee(true);
+  } else if (fullSid.length === 0 && typeof window.startCrownDirectMarquee === "function") {
+    window.startCrownDirectMarquee(window.currentCrownFrequency);
+  }
   var statusEl = document.getElementById("crown-direct-input-status");
   if (fullSid.length === 10) {
     window.checkCrownDirectWunschSesid();
@@ -29796,16 +29851,19 @@ window.toggleCrownDirectInputMode = function(forceState, fromFreqSwitch, skipScr
         try { grid.scrollIntoView({ behavior: "smooth", block: "center" }); } catch(e) {}
       }
     }
-    var st = document.getElementById("crown-direct-input-status");
-    if (st) {
-      st.style.color = "#FFD700";
-      st.innerText = "✨ Schritt 1 bereit: Tippe jetzt ab Feld 1 („H“) deine 10-stellige Wunschnummer ein! (0/10)";
+    if (typeof window.updateCrownDirectInputModeLabels === "function") {
+      window.updateCrownDirectInputModeLabels(window.currentCrownFrequency || "wunsch_sesid");
+    } else if (typeof window.startCrownDirectMarquee === "function") {
+      window.startCrownDirectMarquee(window.currentCrownFrequency || "wunsch_sesid");
     }
     if (!skipScroll) {
       var firstInp = document.getElementById("crown-direct-digit-input-0");
       if (firstInp) setTimeout(function() { firstInp.focus(); firstInp.select(); }, 90);
     }
   } else {
+    if (typeof window.stopCrownDirectMarquee === "function") {
+      window.stopCrownDirectMarquee(false);
+    }
     if (typeof render12DigitSesidCrown === "function") {
       render12DigitSesidCrown(window.userSID || null, !!window.isBdrHumanVerified);
     }
@@ -29890,6 +29948,74 @@ window.updateSeSelectDimensionActionBar = function(k) {
   }
 };
 
+window.openSesidAllInOneInfoModal = function() {
+  var m = document.getElementById("sesid-allinone-info-modal");
+  if (m) m.style.display = "flex";
+};
+window.closeSesidAllInOneInfoModal = function() {
+  var m = document.getElementById("sesid-allinone-info-modal");
+  if (m) m.style.display = "none";
+};
+
+window._crownMarqueeTimer = null;
+window._crownMarqueeOffset = 0;
+
+window.stopCrownDirectMarquee = function(setCleanPlaceholder) {
+  if (window._crownMarqueeTimer) {
+    clearInterval(window._crownMarqueeTimer);
+    window._crownMarqueeTimer = null;
+  }
+  if (setCleanPlaceholder) {
+    for (var i = 0; i < 10; i++) {
+      var inp = document.getElementById("crown-direct-digit-input-" + i);
+      if (inp && !inp.value) inp.placeholder = "·";
+    }
+  }
+};
+
+window.startCrownDirectMarquee = function(modeKey) {
+  window.stopCrownDirectMarquee(false);
+  if (!window.isCrownDirectInputMode) return;
+  var curSid = (typeof window.getCrownDirectSidString === "function") ? window.getCrownDirectSidString() : "";
+  if (curSid.length > 0) return;
+
+  var k = modeKey || window.currentCrownFrequency || "wunsch_sesid";
+  var isSespcl = (k === "sespcl");
+  var text = isSespcl
+    ? "   ZIEL-SeSID · WUNSCHNUMMER DES EMPFÄNGERS HIER EINGEBEN • SeCall · SePay · SeChat •   "
+    : "   HIER DEINE 10-DIGIT SeSID WUNSCHNUMMER VERGEBEN · EINGEBEN · EINTRAGEN • ALL-IN-ONE •   ";
+  window._crownMarqueeOffset = 0;
+
+  function renderTick() {
+    if (!window.isCrownDirectInputMode) {
+      window.stopCrownDirectMarquee(false);
+      return;
+    }
+    var typed = (typeof window.getCrownDirectSidString === "function") ? window.getCrownDirectSidString() : "";
+    if (typed.length > 0) {
+      window.stopCrownDirectMarquee(true);
+      return;
+    }
+    for (var i = 0; i < 10; i++) {
+      var inp = document.getElementById("crown-direct-digit-input-" + i);
+      if (!inp) continue;
+      if (isSespcl) {
+        inp.classList.add("crown-direct-input-sespcl");
+      } else {
+        inp.classList.remove("crown-direct-input-sespcl");
+      }
+      if (!inp.value) {
+        var ch = text[(window._crownMarqueeOffset + i) % text.length];
+        inp.placeholder = (ch === " ") ? " " : ch;
+      }
+    }
+    window._crownMarqueeOffset = (window._crownMarqueeOffset + 1) % text.length;
+  }
+
+  renderTick();
+  window._crownMarqueeTimer = setInterval(renderTick, 240);
+};
+
 window.updateCrownDirectInputModeLabels = function(k) {
   var titleEl = document.getElementById("crown-direct-input-title");
   var st = document.getElementById("crown-direct-input-status");
@@ -29897,13 +30023,6 @@ window.updateCrownDirectInputModeLabels = function(k) {
   var targetBtn = document.getElementById("btn-crown-direct-sespcl-connect");
   var switchSespclBtn = document.getElementById("btn-crown-switch-to-sespcl");
   var actBtn = document.getElementById("btn-crown-direct-activate");
-  var phChars = (k === "sespcl")
-    ? ["Z", "I", "E", "L", "·", "S", "e", "S", "I", "D"]
-    : ["H", "I", "E", "R", "·", "R", "E", "I", "N", "!"];
-  for (var i = 0; i < 10; i++) {
-    var inp = document.getElementById("crown-direct-digit-input-" + i);
-    if (inp && !inp.value) inp.placeholder = phChars[i] || "_";
-  }
   if (radarBtn) radarBtn.style.display = (k === "sespcl") ? "inline-block" : "none";
   if (targetBtn) targetBtn.style.display = (k === "sespcl") ? "inline-block" : "none";
   if (switchSespclBtn) switchSespclBtn.style.display = (k === "sespcl") ? "none" : "inline-block";
@@ -29913,13 +30032,16 @@ window.updateCrownDirectInputModeLabels = function(k) {
       ? '🎯 SeSPCL ZIEL-SeSID / EMPFÄNGER EINGEBEN <span style="color:#00BFFF; font-weight:800;">(Verbindung aufbauen: SeCall · SePay · SeChat)</span>'
       : '👑 SCHRITT 1: 10-STELLIGE WUNSCHNUMMER EINGEBEN <span style="color:#B8D4E8; font-weight:800;">(deine persönliche SeSID)</span>';
   }
+  if (window.isCrownDirectInputMode) {
+    window.startCrownDirectMarquee(k);
+  }
   if (!st) return;
   if (k === "sespcl") {
     st.style.color = "#00BFFF";
-    st.innerText = "🛡️ SeSPCL EMPFÄNGER-MODUS: Tippe die 10-stellige Ziel-SeSID oben in „Z I E L · S e S I D“, um direkt dorthin zu verbinden!";
+    st.innerText = "🛡️ SeSPCL EMPFÄNGER-MODUS: Tippe oben in das Laufband die 10-stellige Ziel-SeSID des Empfängers ein!";
   } else {
     st.style.color = "#FFD700";
-    st.innerText = "✨ Schritt 1 bereit: Tippe jetzt ab Feld 1 („H“) deine 10-stellige Wunschnummer ein! (0/10)";
+    st.innerText = "✨ Schritt 1 bereit: Tippe oben in die 10 Kacheln deine persönliche 10-Digit Wunschnummer ein! (0/10)";
   }
 };
 
@@ -32568,8 +32690,8 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 
 <script>
 // 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1105)
-window.SEWWWES_GATEWAY_VERSION = "v1.3.1118";
-window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1118 WELTRUM";
+window.SEWWWES_GATEWAY_VERSION = "v1.3.1119";
+window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1119 WELTRUM";
 window.SEWWWES_GATEWAY_BUILD = "15.12.2026, 13:50 UTC";
 
 window.syncDiagnosticsVersionBadges = function() {
