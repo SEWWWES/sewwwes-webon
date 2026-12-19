@@ -2,9 +2,9 @@
   "nomo_manifest_version": "1.2.0",
   "webon_id": "sewwwes.net",
   "webon_name": "👑 ©️SeWWWeS.NET MyDePIN",
-  "webon_version": "1.3.1120",
+  "webon_version": "1.3.1121",
   "webon_url": "https://sewwwes.net",
-  "webon_description": "MyQR ©️ ScanMe.NFT – Souveränes Web3-Portal der SmartEarthFamily (v1.3.1120): Ruhige, für Erstbesucher mühelos lesbare 10-Digit Laufband-Geschwindigkeit (520 ms) sowie vollständig genutzte SeDISA 14-Digit-Kronen-Kopfzeile mit prägnanter Human-Centric & Dezentral-Aussage.",
+  "webon_description": "MyQR ©️ ScanMe.NFT – Souveränes Web3-Portal der SmartEarthFamily (v1.3.1121): Ruhige 660 ms Laufband-Geschwindigkeit, Kachel 2 als direkter Quelle/Wunsch ⇋ Ziel-Umschalter, um ~50 % erweiterte verständliche Digit-Hover-Infos sowie ✕-Ausblendung des Mandala-Mittel-QRs mit automatischem 4×3-Kachelraster für alle 12 Tore.",
   "tar_gz_url": "https://sewwwes.net/nomo.tar.gz",
   "webon_icon": "assets/images/sewwwes-logo.png",
   "webon_card": "assets/images/sewwwes-logo.png",
@@ -24,5 +24,5 @@
     "nomo.permission.SIGN_EVM_MESSAGE",
     "nomo.permission.GET_INSTALLED_WEBONS"
   ],
-  "version": "1.3.1120"
+  "version": "1.3.1121"
 }
