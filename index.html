@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1129 WELTRUM (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1130 WELTRUM (14-Digit-Krone Direct-Input-Persistenz Fix) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -7058,7 +7058,7 @@ a[href]:not(.se-btn-close):not(.se-btn-back):not(.se-btn-home):not(.se-btn-done)
         <span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span>
       </div>
       <span id="diag-terminal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold; background:rgba(0,255,102,0.12); padding:3px 10px; border-radius:10px; border:1px solid #00FF66;">
-        RELEASE v1.3.1129 WELTRUM
+        RELEASE v1.3.1130 WELTRUM
       </span>
     </div>
 
@@ -15130,7 +15130,7 @@ window.executeNftTransfer = executeNftTransfer;
       <span style="font-size:1.5rem;">🛡️</span>
       <div>
         <div style="color:#FFD700; font-weight:950; font-size:1.05rem; letter-spacing:0.5px;"><span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span></div>
-        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1129 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
+        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1130 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
       </div>
     </div>
 
@@ -19643,7 +19643,7 @@ window.switchCrownFrequency = function(k) {
   }
 
   if (k === "wunsch_sesid" || k === "sespcl") {
-    if (!window.isCrownDirectInputMode && typeof window.toggleCrownDirectInputMode === "function") {
+    if ((!window.isCrownDirectInputMode || !document.getElementById("crown-direct-digit-input-0")) && typeof window.toggleCrownDirectInputMode === "function") {
       window.toggleCrownDirectInputMode(true, true);
     } else if (typeof window.updateCrownDirectInputModeLabels === "function") {
       window.updateCrownDirectInputModeLabels(k);
@@ -20079,6 +20079,9 @@ function render12DigitSesidCrown(sidStr, isHumanVerified) {
   '</div>';
 
   grid.innerHTML = wing1TresorHtml + wing2SimHtml + middle10Html + wing3QrHtml + wing4VideoHtml;
+  if (window.isCrownDirectInputMode && typeof window.mountCrownDirectInputs === "function") {
+    window.mountCrownDirectInputs(true);
+  }
 }
 window.render12DigitSesidCrown = render12DigitSesidCrown;
 window.render10DigitSesidCrown = render12DigitSesidCrown;
@@ -30739,6 +30742,29 @@ window.activateCrownDirectWunschSesid = async function() {
   }
 };
 
+window.mountCrownDirectInputs = function(preserveValues) {
+  var phChars = (window.currentCrownFrequency === "sespcl")
+    ? ["Z", "I", "E", "L", "·", "S", "e", "S", "I", "D"]
+    : ["H", "I", "E", "R", "·", "R", "E", "I", "N", "!"];
+  for (var i = 0; i < 10; i++) {
+    var disp = document.getElementById("sesid-digit-display-" + i);
+    if (!disp) continue;
+    var card = disp.parentElement;
+    disp.style.pointerEvents = "auto";
+    var val = (preserveValues && window.crownDirectDigits && window.crownDirectDigits[i]) ? String(window.crownDirectDigits[i]).replace(/[^0-9]/g, "").slice(0, 1) : "";
+    if (!preserveValues) window.crownDirectDigits[i] = "";
+    var phChar = phChars[i] || "_";
+    var cls = val ? "crown-direct-input-filled" : "crown-direct-input-empty";
+    disp.innerHTML = '<input type="text" inputmode="numeric" maxlength="10" id="crown-direct-digit-input-' + i + '" class="' + cls + '" value="' + val + '" placeholder="' + phChar + '" onclick="event.stopPropagation(); window.__userInteractedWithCrown=true; this.select();" oninput="onCrownDirectDigitInput(' + i + ', this)" onkeydown="onCrownDirectDigitKeydown(' + i + ', event, this)" style="width:100%; height:100%; background:transparent; border:2px solid rgba(255,215,0,0.85); border-radius:6px; color:#00FF66; font-family:\'Roboto Mono\',monospace; font-size:clamp(1.45rem, 2.9vw, 2.25rem); font-weight:950; text-align:center; outline:none; padding:0; box-sizing:border-box; text-shadow:0 2px 6px rgba(0,0,0,0.98), 0 0 12px rgba(0,255,102,0.85);">';
+    if (typeof window.updateCrownDirectDigitVisual === "function") {
+      window.updateCrownDirectDigitVisual(i);
+    }
+    if (card) {
+      card.classList.add("crown-direct-card-pulse");
+    }
+  }
+};
+
 window.toggleCrownDirectInputMode = function(forceState, fromFreqSwitch, skipScroll) {
   var nextState = (typeof forceState === "boolean") ? forceState : !window.isCrownDirectInputMode;
   window.isCrownDirectInputMode = nextState;
@@ -30754,23 +30780,13 @@ window.toggleCrownDirectInputMode = function(forceState, fromFreqSwitch, skipScr
     btn.style.borderColor = nextState ? "#00FF66" : "#FFD700";
   }
 
-  for (var i = 0; i < 10; i++) {
-    var disp = document.getElementById("sesid-digit-display-" + i);
-    if (!disp) continue;
-    var card = disp.parentElement;
-    if (nextState) {
-      disp.style.pointerEvents = "auto";
-      // Start ALWAYS empty with inviting 10-tile placeholder: H I E R · R E I N !
-      window.crownDirectDigits[i] = "";
-      var phChars = (window.currentCrownFrequency === "sespcl")
-        ? ["Z", "I", "E", "L", "·", "S", "e", "S", "I", "D"]
-        : ["H", "I", "E", "R", "·", "R", "E", "I", "N", "!"];
-      var phChar = phChars[i] || "_";
-      disp.innerHTML = '<input type="text" inputmode="numeric" maxlength="10" id="crown-direct-digit-input-' + i + '" class="crown-direct-input-empty" value="" placeholder="' + phChar + '" onclick="event.stopPropagation(); window.__userInteractedWithCrown=true; this.select();" oninput="onCrownDirectDigitInput(' + i + ', this)" onkeydown="onCrownDirectDigitKeydown(' + i + ', event, this)" style="width:100%; height:100%; background:transparent; border:2px solid rgba(255,215,0,0.85); border-radius:6px; color:#00FF66; font-family:\'Roboto Mono\',monospace; font-size:clamp(1.45rem, 2.9vw, 2.25rem); font-weight:950; text-align:center; outline:none; padding:0; box-sizing:border-box; text-shadow:0 2px 6px rgba(0,0,0,0.98), 0 0 12px rgba(0,255,102,0.85);">';
-      if (card) {
-        card.classList.add("crown-direct-card-pulse");
-      }
-    } else {
+  if (nextState) {
+    window.mountCrownDirectInputs(false);
+  } else {
+    for (var i = 0; i < 10; i++) {
+      var disp = document.getElementById("sesid-digit-display-" + i);
+      if (!disp) continue;
+      var card = disp.parentElement;
       disp.style.pointerEvents = "none";
       if (card) {
         card.classList.remove("crown-direct-card-pulse");
@@ -30922,6 +30938,9 @@ window.toggleCrownSourceTargetMode = function() {
   var nextMode = (window.currentCrownFrequency === "sespcl") ? "wunsch_sesid" : "sespcl";
   if (typeof window.switchCrownFrequency === "function") {
     window.switchCrownFrequency(nextMode);
+  }
+  if (typeof window.render12DigitSesidCrown === "function") {
+    window.render12DigitSesidCrown();
   }
   if (typeof window.render12DigitCockpit === "function") {
     window.render12DigitCockpit();
@@ -33697,8 +33716,8 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 
 <script>
 // 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1105)
-window.SEWWWES_GATEWAY_VERSION = "v1.3.1129";
-window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1129 WELTRUM";
+window.SEWWWES_GATEWAY_VERSION = "v1.3.1130";
+window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1130 WELTRUM";
 window.SEWWWES_GATEWAY_BUILD = "15.12.2026, 13:50 UTC";
 
 window.syncDiagnosticsVersionBadges = function() {
