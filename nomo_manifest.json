@@ -2,9 +2,9 @@
   "nomo_manifest_version": "1.2.0",
   "webon_id": "sewwwes.net",
   "webon_name": "👑 ©️SeWWWeS.NET MyDePIN",
-  "webon_version": "1.3.1127",
+  "webon_version": "1.3.1128",
   "webon_url": "https://sewwwes.net",
-  "webon_description": "MyQR ©️ ScanMe.NFT – Souveränes Web3-Portal der SmartEarthFamily (v1.3.1127): Kritischer Script-Struktur-Bugfix für $RWA-Flurkarten & DigaMbase-Zoomkarte behoben sowie DigaMbase- & SmartEarthLand-Pins auf der Equal-Earth-Weltkarte ergänzt.",
+  "webon_description": "MyQR ©️ ScanMe.NFT – Souveränes Web3-Portal der SmartEarthFamily (v1.3.1128): Hotfix für alle 3 Vollbild-Geo-Ansichten (3D-Erde, Equal-Earth-Weltkarte & $RWA-Flurkarten-Zoomkarte) mit korrekter projEqualEarth-Pin-Darstellung.",
   "tar_gz_url": "https://sewwwes.net/nomo.tar.gz",
   "webon_icon": "assets/images/sewwwes-logo.png",
   "webon_card": "assets/images/sewwwes-logo.png",
@@ -24,5 +24,5 @@
     "nomo.permission.SIGN_EVM_MESSAGE",
     "nomo.permission.GET_INSTALLED_WEBONS"
   ],
-  "version": "1.3.1127"
+  "version": "1.3.1128"
 }
