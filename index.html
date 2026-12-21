@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1132 WELTRUM (SeREF + SeCall Social-Media Direkt-Einladungslink) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1133 WELTRUM (Kollisionsfreie automatische Gast-SeSID für SeCall Social-Media Direkt-Anrufer) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -7070,7 +7070,7 @@ a[href]:not(.se-btn-close):not(.se-btn-back):not(.se-btn-home):not(.se-btn-done)
         <span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span>
       </div>
       <span id="diag-terminal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold; background:rgba(0,255,102,0.12); padding:3px 10px; border-radius:10px; border:1px solid #00FF66;">
-        RELEASE v1.3.1132 WELTRUM
+        RELEASE v1.3.1133 WELTRUM
       </span>
     </div>
 
@@ -15142,7 +15142,7 @@ window.executeNftTransfer = executeNftTransfer;
       <span style="font-size:1.5rem;">🛡️</span>
       <div>
         <div style="color:#FFD700; font-weight:950; font-size:1.05rem; letter-spacing:0.5px;"><span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span></div>
-        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1132 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
+        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1133 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
       </div>
     </div>
 
@@ -15545,6 +15545,9 @@ document.addEventListener("DOMContentLoaded", function() {
               <button type="button" onclick="openSeCallMyQrModal()" style="background:linear-gradient(135deg, rgba(0,255,102,0.25), rgba(0,191,255,0.3)); border:1.5px solid #00FF66; color:#00FF66; padding:3px 8px; border-radius:8px; font-size:0.66rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 10px rgba(0,255,102,0.3); display:inline-flex; align-items:center; gap:4px;" title="👉 Öffnet dein persönliches ©️MyQR.NFT SOVEREIGN SEAL (ScanToCall)">🎴 ScanToCall Siegel</button>
             </div>
             <span style="color:#00FF66; font-weight:950; font-size:0.65rem; background:rgba(0,255,102,0.15); border:1px solid #00FF66; padding:2px 8px; border-radius:6px;">🟢 RUFBEREIT (P2P)</span>
+          </div>
+          <div id="secall-guest-sesid-notice" style="display:none; background:rgba(255,215,0,0.12); border:1px solid #FFD700; border-radius:8px; padding:6px 10px; margin-bottom:8px; font-size:0.68rem; line-height:1.45; color:#FFE680; font-family:'Roboto Mono',monospace;">
+            🌟 <strong>Gast-Modus aktiv:</strong> Du hast noch keine eigene SeSID gekoppelt — das System hat dir automatisch eine kollisionsfreie <strong>Gast-SeSID (<span id="secall-guest-sesid-badge">9000000000</span>)</strong> zugewiesen, damit du <strong>sofort kostenlos anrufen</strong> kannst!
           </div>
 
           <!-- 👥 📞 SECALL TELEFONANLAGE: 1:1 DIREKT vs. GRUPPEN-KONFERENZ (v1.3.1071) -->
@@ -21924,17 +21927,43 @@ window.seCallPresenceSockets = window.seCallPresenceSockets || { emqx: null, hiv
 window.seCallPingIntervals = window.seCallPingIntervals || { emqx: null, hive: null };
 window.handledSignalingMsgIds = window.handledSignalingMsgIds || new Set();
 
+window.getOrCreateSeCallCallerSid = function() {
+  var realSid = String(window.userSID || window.currentActiveSesid || "").replace(/[^0-9]/g, "");
+  if (/^\d{10}$/.test(realSid) && (!window.secallGuestSid || realSid !== window.secallGuestSid)) {
+    return { sid: realSid, isGuest: false };
+  }
+  var guestSid = "";
+  try {
+    guestSid = sessionStorage.getItem("sewwwes_secall_guest_sid") || "";
+  } catch (e) {}
+  if (!/^\d{10}$/.test(guestSid)) {
+    var rand8 = String(Math.floor(10000000 + Math.random() * 90000000));
+    guestSid = "90" + rand8;
+    try {
+      sessionStorage.setItem("sewwwes_secall_guest_sid", guestSid);
+    } catch (e) {}
+  }
+  window.secallGuestSid = guestSid;
+  return { sid: guestSid, isGuest: true };
+};
+
+window.getSeCallOwnSid = function() {
+  return window.getOrCreateSeCallCallerSid().sid;
+};
+
 window.initSeCallPresenceListener = function(mySid) {
   if (!mySid || !/^\d{10}$/.test(mySid)) return;
   window.currentPresenceSid = mySid;
-  window.userSID = mySid;
-  window.currentActiveSesid = mySid;
-  window.activeSesidNumber = mySid;
+  if (!window.secallGuestSid || mySid !== window.secallGuestSid) {
+    window.userSID = mySid;
+    window.currentActiveSesid = mySid;
+    window.activeSesidNumber = mySid;
+  }
 
   // Live update own reception number in SeCall UI
   const ownDisp = document.getElementById("secall-own-sid-display");
   if (ownDisp) {
-    ownDisp.innerText = mySid;
+    ownDisp.innerText = (window.secallGuestSid && mySid === window.secallGuestSid) ? (mySid + " (GAST)") : mySid;
   }
   var topic = "sewwwes/call/" + mySid;
 
@@ -22396,7 +22425,7 @@ window.initSecallPeerConnection = function(partnerSid, isCaller) {
     window.secallPeerConnection = null;
   }
   window.secallQueuedCandidates = [];
-  var mySid = window.userSID || window.currentActiveSesid || "";
+  var mySid = (typeof window.getSeCallOwnSid === "function") ? window.getSeCallOwnSid() : (window.userSID || window.currentActiveSesid || "");
 
   if (!window.secallCachedTurnIceServers || Date.now() >= window.secallTurnCacheExpiresAt) {
     try { window.secallPrefetchTurnCredentials(false); } catch(e){}
@@ -23071,7 +23100,7 @@ window.rejectIncomingSeCall = function() {
   if (modal) modal.style.display = "none";
 
   if (data && data.callerSid) {
-    var mySid = window.userSID || window.currentActiveSesid || "8001002026";
+    var mySid = (typeof window.getSeCallOwnSid === "function") ? window.getSeCallOwnSid() : (window.userSID || window.currentActiveSesid || "8001002026");
     window.sendP2pCallMessage(data.callerSid, {
       action: "SECALL_REJECT",
       callerSid: mySid,
@@ -23100,7 +23129,7 @@ window.onSeCallAcceptedByPartner = async function(msg) {
 
   // Caller creates WebRTC Offer
   try {
-    var mySid = window.userSID || window.currentActiveSesid || "";
+    var mySid = (typeof window.getSeCallOwnSid === "function") ? window.getSeCallOwnSid() : (window.userSID || window.currentActiveSesid || "");
     var pc = window.initSecallPeerConnection(msg.callerSid, true);
     var offer = await pc.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: (window.secallCurrentMode === 'video') });
     await pc.setLocalDescription(offer);
@@ -23138,7 +23167,7 @@ window.onSeCallOfferReceived = async function(msg) {
     var answer = await pc.createAnswer();
     await pc.setLocalDescription(answer);
 
-    var mySid = window.userSID || window.currentActiveSesid || "";
+    var mySid = (typeof window.getSeCallOwnSid === "function") ? window.getSeCallOwnSid() : (window.userSID || window.currentActiveSesid || "");
     window.sendP2pCallMessage(msg.callerSid, {
       action: "SECALL_ANSWER",
       sdp: answer,
@@ -24914,16 +24943,24 @@ window.secallStartCall = async function(mode) {
     // Send P2P Call signaling invite over MQTT Dual-Broker
     try {
       window.currentActiveCallTargetSid = target;
-      const mySid = window.userSID || window.currentActiveSesid || "2464012987";
+      const callerInfo = (typeof window.getOrCreateSeCallCallerSid === "function")
+        ? window.getOrCreateSeCallCallerSid()
+        : { sid: (window.userSID || window.currentActiveSesid || "2464012987"), isGuest: false };
+      const mySid = callerInfo.sid;
       if (typeof window.initSeCallPresenceListener === "function") {
         window.initSeCallPresenceListener(mySid);
       }
-      const isCallerKyc = !!(window.isBdrHumanVerified || window.bdrBiometricMatchVerified || window.bdrUnlocked || (typeof window.displayKycBalance === 'number' && window.displayKycBalance > 0) || window.hasKycToken || mySid === "2464012987" || mySid === "8001002026" || mySid === "9999999999");
+      const isCallerKyc = !callerInfo.isGuest && !!(window.isBdrHumanVerified || window.bdrBiometricMatchVerified || window.bdrUnlocked || (typeof window.displayKycBalance === 'number' && window.displayKycBalance > 0) || window.hasKycToken || mySid === "2464012987" || mySid === "8001002026" || mySid === "9999999999");
+      const storedCallerName = (typeof getStoredVorname === 'function' ? getStoredVorname() : "");
+      const effectiveCallerName = callerInfo.isGuest
+        ? ("Gast-Anrufer (" + mySid + ")")
+        : (storedCallerName || "SeWWWeS.NFT");
       const callInvite = {
         action: "SECALL_INVITE",
         callerSid: mySid,
+        isGuestCaller: callerInfo.isGuest,
         callerAddr: window.userAddress || window.currentActiveWalletAddress || "",
-        callerName: (typeof getStoredVorname === 'function' ? getStoredVorname() : "SeWWWeS.NFT"),
+        callerName: effectiveCallerName,
         isKycVerified: isCallerKyc,
         targetSid: target,
         mode: mode,
@@ -26193,9 +26230,21 @@ window.projectDigitToSebdrTv = function(digitIndex) {
 
   // --- 2. Modal Open / Close & Tab Switcher ---
   window.openSeSidBookModal = function(initialTab, targetSid) {
-    const activeSid = (window.userSID || window.currentActiveSesid || "2464012987");
+    const callerInfo = (typeof window.getOrCreateSeCallCallerSid === "function")
+      ? window.getOrCreateSeCallCallerSid()
+      : { sid: (window.userSID || window.currentActiveSesid || "2464012987"), isGuest: false };
+    const activeSid = callerInfo.sid;
+    const guestNotice = document.getElementById("secall-guest-sesid-notice");
+    const guestBadge = document.getElementById("secall-guest-sesid-badge");
+    if (guestNotice) guestNotice.style.display = callerInfo.isGuest ? "block" : "none";
+    if (guestBadge) guestBadge.innerText = activeSid;
+    const ownDispModal = document.getElementById("secall-own-sid-display");
+    if (ownDispModal) ownDispModal.innerText = callerInfo.isGuest ? (activeSid + " (GAST)") : activeSid;
+    if (callerInfo.isGuest && typeof window.initSeCallPresenceListener === "function" && window.currentPresenceSid !== activeSid) {
+      window.initSeCallPresenceListener(activeSid);
+    }
     const idleSidEl = document.getElementById("secall-idle-sid-number");
-    if (idleSidEl) idleSidEl.innerText = activeSid;
+    if (idleSidEl) idleSidEl.innerText = callerInfo.isGuest ? (activeSid + " (GAST)") : activeSid;
     const inviteUrl = (typeof window.buildSeRefSeCallInviteUrl === "function")
       ? window.buildSeRefSeCallInviteUrl(activeSid)
       : (window.location.origin + "/?seref=" + activeSid + "&call=1&sid=" + activeSid);
@@ -28325,7 +28374,7 @@ window.secallAddParticipantFromInput = function() {
 
 window.secallInviteParticipantToRoom = function(targetSid) {
   var activeRoom = window.secallCurrentConferenceRoom || window.currentActiveCallTargetSid || (window.userSID || '2464012987');
-  var mySid = window.userSID || window.currentActiveSesid || '2464012987';
+  var mySid = (typeof window.getSeCallOwnSid === 'function') ? window.getSeCallOwnSid() : (window.userSID || window.currentActiveSesid || '2464012987');
   var myName = (typeof getStoredVorname === 'function' && getStoredVorname()) ? getStoredVorname() : 'Mentor Dirk';
   var inviteData = {
     action: 'SECALL_INVITE',
@@ -34056,8 +34105,8 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 
 <script>
 // 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1105)
-window.SEWWWES_GATEWAY_VERSION = "v1.3.1132";
-window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1132 WELTRUM";
+window.SEWWWES_GATEWAY_VERSION = "v1.3.1133";
+window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1133 WELTRUM";
 window.SEWWWES_GATEWAY_BUILD = "15.12.2026, 13:50 UTC";
 
 window.syncDiagnosticsVersionBadges = function() {
