@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1130 WELTRUM (14-Digit-Krone Direct-Input-Persistenz Fix) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1131 WELTRUM (SeSPCL Direkt-Telefonhörer + SmartEarthPhone Selbstanruf-Standleitung) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -3390,6 +3390,14 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
 }
 
 
+@keyframes secallVerifiedPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(0,255,102,0.55), 0 0 22px rgba(0,255,102,0.25); transform: scale(1); }
+  50% { box-shadow: 0 0 18px rgba(0,255,102,0.95), 0 0 32px rgba(0,255,102,0.5); transform: scale(1.06); }
+}
+.omnibar-secall-verified {
+  animation: secallVerifiedPulse 1.8s ease-in-out infinite;
+}
+
 /* ☸️ 13-FELDER ASTROLOGISCHES DHARMA MANDALA KOORDINATEN SYSTEM BREITWAND & SMARTPHONE RESPONSIVE (v1.3.1129) */
 #sewwwes-mandala-system-modal.mandala-qr-hidden .mandala-geometric-grid {
   grid-template-columns: 1fr !important;
@@ -5817,6 +5825,10 @@ a[href]:not(.se-btn-close):not(.se-btn-back):not(.se-btn-home):not(.se-btn-done)
           <button type="button" id="btn-omnibar-scan" onclick="triggerOmnibarCameraScan(event)" title="📸 SeScan: Kamera-Scanner für QR-Codes, SeSID, .sbt Domains &amp; Wallets" style="background:rgba(0,255,102,0.20); border:1.2px solid #00FF66; color:#00FF66; border-radius:50%; width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-size:0.95rem; margin:0 2px; transition:all 0.22s ease; box-shadow:0 0 10px rgba(0,255,102,0.3); flex-shrink:0;" onmouseover="this.style.transform='scale(1.1)'; this.style.boxShadow='0 0 16px rgba(0,255,102,0.6)';" onmouseout="this.style.transform='scale(1.0)'; this.style.boxShadow='0 0 10px rgba(0,255,102,0.3)';">
             <span id="omnibar-scan-icon">📸</span>
           </button>
+          <!-- 📞 SeCall DIREKT-TELEFONHÖRER AN SeSPCL (OHNE UMWEGE TELEFONIEREN / GEPRÜFTES ZIEL ANRUFEN) -->
+          <button type="button" id="btn-omnibar-secall" onclick="triggerOmnibarSeCall(event)" title="📞 SmartEarthPhone (SeCall) direkt öffnen &amp; sofort telefonieren" style="background:rgba(0,191,255,0.20); border:1.4px solid #00BFFF; color:#00E5FF; border-radius:50%; width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-size:0.95rem; margin:0 2px; transition:all 0.22s ease; box-shadow:0 0 12px rgba(0,191,255,0.42); flex-shrink:0;" onmouseover="this.style.transform='scale(1.1)';" onmouseout="this.style.transform='scale(1.0)';">
+            <span id="omnibar-secall-icon">📞</span>
+          </button>
           <button type="button" id="btn-omnibar-action-main" class="omnibar-action-btn" onclick="executeUniversalOmnibarAction()" style="background:linear-gradient(135deg, #FFD700 0%, #00FF66 100%); color:#000; border:none; border-radius:22px; padding:6px 16px; font-weight:950; font-size:clamp(0.70rem, 1.1vw, 0.82rem); font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 18px rgba(0,255,102,0.55); transition:transform 0.18s, box-shadow 0.18s; white-space:nowrap; margin-left:4px;" onmouseover="this.style.transform='scale(1.04)'; this.style.boxShadow='0 0 26px rgba(0,255,102,0.85)';" onmouseout="this.style.transform='scale(1.0)'; this.style.boxShadow='0 0 18px rgba(0,255,102,0.55)';">
             <span class="omnibar-action-btn-text-full">🔍 SUCHEN &amp; PRÜFEN</span>
             <span class="omnibar-action-btn-text-short">🔍 SUCHEN</span>
@@ -7058,7 +7070,7 @@ a[href]:not(.se-btn-close):not(.se-btn-back):not(.se-btn-home):not(.se-btn-done)
         <span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span>
       </div>
       <span id="diag-terminal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold; background:rgba(0,255,102,0.12); padding:3px 10px; border-radius:10px; border:1px solid #00FF66;">
-        RELEASE v1.3.1130 WELTRUM
+        RELEASE v1.3.1131 WELTRUM
       </span>
     </div>
 
@@ -15130,7 +15142,7 @@ window.executeNftTransfer = executeNftTransfer;
       <span style="font-size:1.5rem;">🛡️</span>
       <div>
         <div style="color:#FFD700; font-weight:950; font-size:1.05rem; letter-spacing:0.5px;"><span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span></div>
-        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1130 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
+        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1131 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
       </div>
     </div>
 
@@ -15625,6 +15637,9 @@ document.addEventListener("DOMContentLoaded", function() {
             📲 Homescreen (?call=1)
           </button>
         </div>
+        <button type="button" id="btn-secall-self-loopback" onclick="triggerSeCallSelfLoopback()" style="width:100%; margin-top:6px; background:linear-gradient(135deg, rgba(0,191,255,0.18), rgba(0,255,102,0.14)); border:1.2px solid #00BFFF; color:#88DFFF; padding:8px 10px; border-radius:11px; font-weight:950; font-size:0.74rem; font-family:'Roboto Mono',monospace; cursor:pointer; transition:all 0.2s;" onmouseover="this.style.background='linear-gradient(135deg, rgba(0,191,255,0.32), rgba(0,255,102,0.24))'; this.style.color='#FFF';" onmouseout="this.style.background='linear-gradient(135deg, rgba(0,191,255,0.18), rgba(0,255,102,0.14))'; this.style.color='#88DFFF';" title="🔁 Eigene aktive SeSID selbst anrufen (Standleitung): Mikrofon, Lautsprecher &amp; WebRTC-Pegel sofort vor einem echten Gespräch testen">
+          🔁 Selbstanruf-Standleitung (Eigene SeSID testen)
+        </button>
 
         
           </div>
@@ -24757,6 +24772,14 @@ window.secallStartCall = async function(mode) {
     if (isDirectTv) mode = 'video';
     window.secallCurrentMode = mode || 'audio';
 
+    const ownSidCheck = String(window.userSID || window.currentActiveSesid || "").trim();
+    if (ownSidCheck && /^\d{10}$/.test(ownSidCheck) && String(target).trim() === ownSidCheck && window.secallCurrentDialerMode !== 'conference') {
+      if (typeof window.startSeCallSelfLoopback === "function") {
+        await window.startSeCallSelfLoopback(ownSidCheck, window.secallCurrentMode, isDirectTv);
+        return;
+      }
+    }
+
     // 🔊 INSTANT USER-GESTURE AUDIO UNLOCK (Caller side - v1.3.1098)
     if (typeof window.secallUnlockAudioContext === "function") {
       window.secallUnlockAudioContext();
@@ -24904,6 +24927,175 @@ window.secallStartCall = async function(mode) {
     }
   };
 
+  window.triggerSeCallSelfLoopback = function(mode) {
+    const mySid = String(window.userSID || window.currentActiveSesid || "9999999999").trim();
+    const inp = document.getElementById("secall-number-input");
+    if (inp) {
+      inp.value = mySid;
+      if (typeof window.secallOnInputChange === "function") {
+        window.secallOnInputChange(mySid);
+      }
+    }
+    window.secallStartCall(mode || "audio");
+  };
+
+  window.startSeCallSelfLoopback = async function(ownSid, mode, isDirectTv) {
+    window.secallIsSelfLoopback = true;
+    if (typeof window.secallUnlockAudioContext === "function") {
+      window.secallUnlockAudioContext();
+    }
+    const overlay = document.getElementById("secall-active-call-overlay");
+    const partnerLabel = document.getElementById("secall-active-partner-label");
+    const stateBadge = document.getElementById("secall-call-state-badge");
+    const modeIcon = document.getElementById("secall-active-mode-icon");
+    const videoStage = document.getElementById("secall-video-stage");
+    const audioWave = document.getElementById("secall-audio-waveform");
+
+    if (overlay) overlay.style.display = "block";
+    if (modeIcon) modeIcon.innerText = (mode === "video") ? "📹" : "🔁";
+    if (stateBadge) {
+      stateBadge.innerText = "🔁 SELBSTANRUF-STANDLEITUNG (WEBRTC LOOPBACK)";
+      stateBadge.style.color = "#00E5FF";
+      stateBadge.style.borderColor = "#00BFFF";
+    }
+    if (partnerLabel) {
+      partnerLabel.innerHTML = "Standleitung: <strong>" + ownSid + " ⇄ " + ownSid + "</strong> • Dauer: <span id='secall-timer-display' style='color:#FFF;'>00:00</span>";
+    }
+
+    window.secallLocalMediaStream = null;
+    if (mode === "video") {
+      if (videoStage) videoStage.style.display = "block";
+      if (audioWave) audioWave.style.display = "none";
+      try {
+        let stream = null;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+        } catch(eCam) {
+          stream = await navigator.mediaDevices.getUserMedia({ video: false, audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+          mode = "audio";
+          window.secallCurrentMode = "audio";
+          if (videoStage) videoStage.style.display = "none";
+          if (audioWave) audioWave.style.display = "flex";
+        }
+        window.secallLocalMediaStream = stream;
+        if (mode === "video") {
+          const localVid = document.getElementById("secall-local-video");
+          if (localVid) { localVid.srcObject = stream; localVid.play().catch(function(){}); }
+          if (isDirectTv && typeof window.activateSebdrTvCallMode === "function") {
+            window.activateSebdrTvCallMode("Standleitung (" + ownSid + ")", ownSid);
+          }
+        }
+      } catch(eMicFail) {
+        const txB = document.getElementById("secall-tx-status-badge");
+        if (txB) { txB.innerText = "⚠️ Mikrofon blockiert/belegt!"; txB.style.color = "#FF5555"; txB.style.borderColor = "#FF5555"; }
+      }
+    } else {
+      if (videoStage) videoStage.style.display = "none";
+      if (audioWave) audioWave.style.display = "flex";
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+        window.secallLocalMediaStream = stream;
+      } catch(eMic) {
+        const txB = document.getElementById("secall-tx-status-badge");
+        if (txB) { txB.innerText = "⚠️ Mikrofon blockiert/belegt!"; txB.style.color = "#FF5555"; txB.style.borderColor = "#FF5555"; }
+      }
+    }
+
+    window.secallCallSeconds = 0;
+    if (window.secallActiveCallTimer) clearInterval(window.secallActiveCallTimer);
+    window.secallActiveCallTimer = setInterval(function() {
+      window.secallCallSeconds++;
+      const mins = String(Math.floor(window.secallCallSeconds / 60)).padStart(2, '0');
+      const secs = String(window.secallCallSeconds % 60).padStart(2, '0');
+      const timerEl = document.getElementById("secall-timer-display");
+      if (timerEl) timerEl.innerText = mins + ":" + secs;
+      const tvHudTimer = document.getElementById("sebdr-tv-hud-timer");
+      if (tvHudTimer) tvHudTimer.innerText = mins + ":" + secs;
+    }, 1000);
+
+    try {
+      if (window.secallPeerConnection) { try { window.secallPeerConnection.close(); } catch(e){} }
+      if (window.secallLoopbackPeerConnection) { try { window.secallLoopbackPeerConnection.close(); } catch(e){} }
+      const pcA = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+      const pcB = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+      window.secallPeerConnection = pcA;
+      window.secallLoopbackPeerConnection = pcB;
+
+      pcA.onicecandidate = function(ev) {
+        if (ev.candidate && pcB.signalingState !== "closed") {
+          pcB.addIceCandidate(ev.candidate).catch(function(){});
+        }
+      };
+      pcB.onicecandidate = function(ev) {
+        if (ev.candidate && pcA.signalingState !== "closed") {
+          pcA.addIceCandidate(ev.candidate).catch(function(){});
+        }
+      };
+
+      const remoteStream = new MediaStream();
+      window.secallRemoteMediaStream = remoteStream;
+      pcB.ontrack = function(ev) {
+        if (ev.streams && ev.streams[0]) {
+          ev.streams[0].getTracks().forEach(function(t) { remoteStream.addTrack(t); });
+        } else if (ev.track) {
+          remoteStream.addTrack(ev.track);
+        }
+        const rAudio = document.getElementById("secall-remote-audio-player");
+        if (rAudio) {
+          rAudio.srcObject = remoteStream;
+          rAudio.muted = false;
+          rAudio.volume = 1.0;
+          rAudio.play().catch(function() {
+            const unb = document.getElementById("secall-audio-unblock-btn");
+            if (unb) unb.style.display = "inline-block";
+          });
+        }
+        const rVid = document.getElementById("secall-remote-video");
+        if (rVid && mode === "video") {
+          rVid.srcObject = remoteStream;
+          rVid.play().catch(function(){});
+        }
+      };
+
+      if (window.secallLocalMediaStream) {
+        window.secallLocalMediaStream.getTracks().forEach(function(track) {
+          pcA.addTrack(track, window.secallLocalMediaStream);
+        });
+      }
+
+      pcA.onconnectionstatechange = function() {
+        if (pcA.connectionState === "connected") {
+          window.secallIsCallConnected = true;
+          if (stateBadge) {
+            stateBadge.innerText = "🟢 STANDLEITUNG AKTIV (DU HÖRST DICH LIVE)";
+            stateBadge.style.color = "#00FF66";
+            stateBadge.style.borderColor = "#00FF66";
+          }
+        }
+      };
+
+      const offer = await pcA.createOffer();
+      await pcA.setLocalDescription(offer);
+      await pcB.setRemoteDescription(offer);
+      const answer = await pcB.createAnswer();
+      await pcB.setLocalDescription(answer);
+      await pcA.setRemoteDescription(answer);
+
+      if (typeof window.secallStartStatsMonitor === "function") {
+        window.secallStartStatsMonitor(pcA);
+      }
+      if (typeof sysLog === "function") {
+        sysLog("🔁 Selbstanruf-Standleitung aktiv für SeSID " + ownSid + " (" + mode + ").");
+      }
+    } catch(eLoop) {
+      console.warn("Self-loopback error:", eLoop);
+      if (stateBadge) {
+        stateBadge.innerText = "⚠️ Standleitung-Fehler: " + (eLoop.message || eLoop);
+        stateBadge.style.color = "#FF5555";
+      }
+    }
+  };
+
   window.secallEndCall = function() {
     window.secallStopRingtone();
     const lastPartnerSid = window.currentActiveCallTargetSid || (window.activeIncomingCallData ? window.activeIncomingCallData.callerSid : null);
@@ -24946,6 +25138,11 @@ window.secallStartCall = async function(mode) {
       try { window.secallPeerConnection.close(); } catch(e){}
       window.secallPeerConnection = null;
     }
+    if (window.secallLoopbackPeerConnection) {
+      try { window.secallLoopbackPeerConnection.close(); } catch(e){}
+      window.secallLoopbackPeerConnection = null;
+    }
+    window.secallIsSelfLoopback = false;
     if (window.secallRemoteMediaStream) {
       try {
         window.secallRemoteMediaStream.getTracks().forEach(function(track) {
@@ -27078,6 +27275,9 @@ window.showSespcl2KlickMatrix = function(type, clean, rawVal, extra) {
   }
 
   if (type === "sesid" || type === "domain" || type === "wallet") {
+    if (sid && /^\d{10}$/.test(String(sid)) && typeof window.updateOmnibarSeCallButtonState === "function") {
+      window.updateOmnibarSeCallButtonState(String(sid), name);
+    }
     if (typeTag) typeTag.innerHTML = (type === "sesid" ? "👑 10-DIGIT SeSID" : (type === "domain" ? "🌐 SeDNS .SBT DOMAIN" : "🪙 0x EVM WALLET")) + " • VERIFIZIERT";
     if (dTitle) dTitle.innerHTML = "🟢 1. SCHRITT: ON-CHAIN PRÜF-ERGEBNIS (< 1s auf ZSC Mainnet)";
     if (dDesc) dDesc.innerHTML = "Inhaber: <strong style='color:#FFD700; font-size:0.86rem;'>" + name + "</strong><br><span style='color:#00FF66;'>SeSID: " + (sid || "Berechnet") + "</span>" + (fullDomain ? " • <span style='color:#88DFFF;'>" + fullDomain + "</span>" : "") + "<br><span style='color:#AAA; font-size:0.65rem;'>100% DePIN Self-Custody • Abhörsicher &amp; P2P-bereit</span>";
@@ -27177,8 +27377,69 @@ window.getRegisteredDomainInfo = function(slug, fullInput) {
 };
 
 // 🔍 🌐 UNIVERSAL SeSPCL OMNIBAR CONTROLLER (v1.3.1107 DETERMINISTISCHE 5-STUFEN-KAUSALKETTE)
+window.updateOmnibarSeCallButtonState = function(verifiedSid, verifiedLabel) {
+  const btn = document.getElementById("btn-omnibar-secall");
+  const inp = document.getElementById("crown-sedns-quick-input");
+  const rawVal = inp ? inp.value.trim() : "";
+  if (typeof verifiedSid === "string" && /^\d{10}$/.test(verifiedSid)) {
+    window.sespclVerifiedCallSid = verifiedSid;
+    window.sespclVerifiedCallInput = rawVal;
+    window.sespclVerifiedCallLabel = verifiedLabel || ("SeSID " + verifiedSid);
+  } else if (verifiedSid === null) {
+    window.sespclVerifiedCallSid = null;
+    window.sespclVerifiedCallInput = "";
+    window.sespclVerifiedCallLabel = "";
+  }
+  if (!btn) return;
+  const activeSid = window.sespclVerifiedCallSid;
+  if (activeSid && (!rawVal || rawVal === window.sespclVerifiedCallInput)) {
+    btn.classList.add("omnibar-secall-verified");
+    btn.style.background = "linear-gradient(135deg, rgba(0,255,102,0.35), rgba(0,179,89,0.45))";
+    btn.style.borderColor = "#00FF66";
+    btn.style.color = "#00FF66";
+    btn.style.boxShadow = "0 0 16px rgba(0,255,102,0.75)";
+    btn.title = "📞 Geprüftes Ziel (" + (window.sespclVerifiedCallLabel || activeSid) + " • " + activeSid + ") jetzt direkt anrufen!";
+  } else if (rawVal.length > 0) {
+    btn.classList.remove("omnibar-secall-verified");
+    btn.style.background = "rgba(255,215,0,0.20)";
+    btn.style.borderColor = "#FFD700";
+    btn.style.color = "#FFD700";
+    btn.style.boxShadow = "0 0 10px rgba(255,215,0,0.38)";
+    btn.title = "📞 SmartEarthPhone direkt öffnen (Tipp: Erst 🔍 SUCHEN & PRÜFEN klicken für 1-Klick-Zielanruf)";
+  } else {
+    btn.classList.remove("omnibar-secall-verified");
+    btn.style.background = "rgba(0,191,255,0.20)";
+    btn.style.borderColor = "#00BFFF";
+    btn.style.color = "#00E5FF";
+    btn.style.boxShadow = "0 0 12px rgba(0,191,255,0.42)";
+    btn.title = "📞 SmartEarthPhone (SeCall) direkt öffnen & sofort telefonieren";
+  }
+};
+
+window.triggerOmnibarSeCall = function(ev) {
+  if (ev) ev.stopPropagation();
+  const inp = document.getElementById("crown-sedns-quick-input");
+  const rawVal = inp ? inp.value.trim() : "";
+  if (window.sespclVerifiedCallSid && /^\d{10}$/.test(window.sespclVerifiedCallSid) && (!rawVal || rawVal === window.sespclVerifiedCallInput)) {
+    if (typeof window.startDirectCallToSid === "function") {
+      window.startDirectCallToSid(window.sespclVerifiedCallSid, "audio");
+      return;
+    }
+  }
+  if (typeof window.openSeSidBookModal === "function") {
+    window.openSeSidBookModal("call");
+  }
+};
+
 window.handleUniversalOmnibarInput = function(val) {
   const raw = String(val || "").trim();
+  if (typeof window.updateOmnibarSeCallButtonState === "function") {
+    if (raw !== window.sespclVerifiedCallInput) {
+      window.updateOmnibarSeCallButtonState(null);
+    } else {
+      window.updateOmnibarSeCallButtonState();
+    }
+  }
   const mainSearchInp = document.getElementById("sesid-main-search-input");
   // Nur synchronisieren, wenn es eine reine Zahl (max 10) oder 0x-Adresse ist (niemals Domain-Wörter abschneiden!)
   if (mainSearchInp && (/^\d{1,10}$/.test(raw) || raw.toLowerCase().startsWith("0x"))) {
@@ -33716,8 +33977,8 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 
 <script>
 // 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1105)
-window.SEWWWES_GATEWAY_VERSION = "v1.3.1130";
-window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1130 WELTRUM";
+window.SEWWWES_GATEWAY_VERSION = "v1.3.1131";
+window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1131 WELTRUM";
 window.SEWWWES_GATEWAY_BUILD = "15.12.2026, 13:50 UTC";
 
 window.syncDiagnosticsVersionBadges = function() {
