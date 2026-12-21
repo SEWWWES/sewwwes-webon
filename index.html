@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1131 WELTRUM (SeSPCL Direkt-Telefonhörer + SmartEarthPhone Selbstanruf-Standleitung) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1132 WELTRUM (SeREF + SeCall Social-Media Direkt-Einladungslink) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -7070,7 +7070,7 @@ a[href]:not(.se-btn-close):not(.se-btn-back):not(.se-btn-home):not(.se-btn-done)
         <span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span>
       </div>
       <span id="diag-terminal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold; background:rgba(0,255,102,0.12); padding:3px 10px; border-radius:10px; border:1px solid #00FF66;">
-        RELEASE v1.3.1131 WELTRUM
+        RELEASE v1.3.1132 WELTRUM
       </span>
     </div>
 
@@ -15142,7 +15142,7 @@ window.executeNftTransfer = executeNftTransfer;
       <span style="font-size:1.5rem;">🛡️</span>
       <div>
         <div style="color:#FFD700; font-weight:950; font-size:1.05rem; letter-spacing:0.5px;"><span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span></div>
-        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1131 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
+        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1132 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
       </div>
     </div>
 
@@ -15640,6 +15640,14 @@ document.addEventListener("DOMContentLoaded", function() {
         <button type="button" id="btn-secall-self-loopback" onclick="triggerSeCallSelfLoopback()" style="width:100%; margin-top:6px; background:linear-gradient(135deg, rgba(0,191,255,0.18), rgba(0,255,102,0.14)); border:1.2px solid #00BFFF; color:#88DFFF; padding:8px 10px; border-radius:11px; font-weight:950; font-size:0.74rem; font-family:'Roboto Mono',monospace; cursor:pointer; transition:all 0.2s;" onmouseover="this.style.background='linear-gradient(135deg, rgba(0,191,255,0.32), rgba(0,255,102,0.24))'; this.style.color='#FFF';" onmouseout="this.style.background='linear-gradient(135deg, rgba(0,191,255,0.18), rgba(0,255,102,0.14))'; this.style.color='#88DFFF';" title="🔁 Eigene aktive SeSID selbst anrufen (Standleitung): Mikrofon, Lautsprecher &amp; WebRTC-Pegel sofort vor einem echten Gespräch testen">
           🔁 Selbstanruf-Standleitung (Eigene SeSID testen)
         </button>
+        <div style="display:grid; grid-template-columns:1.25fr 1fr; gap:8px; margin-top:6px;">
+          <button type="button" id="btn-secall-seref-copy" onclick="copySeRefSeCallInviteUrl()" style="background:linear-gradient(135deg, rgba(255,215,0,0.20), rgba(0,255,102,0.16)); border:1.2px solid #FFD700; color:#FFD700; padding:8px 8px; border-radius:11px; font-weight:950; font-size:0.71rem; font-family:'Roboto Mono',monospace; cursor:pointer; transition:all 0.2s;" onmouseover="this.style.background='linear-gradient(135deg, rgba(255,215,0,0.34), rgba(0,255,102,0.26))'; this.style.color='#FFF';" onmouseout="this.style.background='linear-gradient(135deg, rgba(255,215,0,0.20), rgba(0,255,102,0.16))'; this.style.color='#FFD700';" title="🔗 Persönlichen SeREF + SeCall Direkt-Anruflink kopieren">
+            🔗 SeREF+SeCall Link
+          </button>
+          <button type="button" id="btn-secall-seref-share" onclick="shareSeRefSeCallInviteUrl()" style="background:linear-gradient(135deg, rgba(0,255,102,0.22), rgba(0,191,255,0.18)); border:1.2px solid #00FF66; color:#00FF66; padding:8px 8px; border-radius:11px; font-weight:950; font-size:0.71rem; font-family:'Roboto Mono',monospace; cursor:pointer; transition:all 0.2s;" onmouseover="this.style.background='linear-gradient(135deg, rgba(0,255,102,0.35), rgba(0,191,255,0.28))'; this.style.color='#FFF';" onmouseout="this.style.background='linear-gradient(135deg, rgba(0,255,102,0.22), rgba(0,191,255,0.18))'; this.style.color='#00FF66';" title="📤 Direkt teilen — Empfänger landet im SmartEarthPhone zu dir &amp; im SeREF-Stammbaum">
+            📤 Teilen (Social)
+          </button>
+        </div>
 
         
           </div>
@@ -15808,6 +15816,9 @@ document.addEventListener("DOMContentLoaded", function() {
             <div style="display:inline-flex; align-items:center; gap:6px; background:#000; border:1.8px solid #00FF66; border-radius:10px; padding:4px 14px; box-shadow:0 0 10px rgba(0,255,102,0.3);">
               <span style="color:#FFD700; font-size:0.72rem; font-weight:950;">👑 DEINE SeSID:</span>
               <span id="secall-idle-sid-number" style="color:#00FF66; font-size:1.15rem; font-weight:950; font-family:'Roboto Mono',monospace; letter-spacing:1.2px;">2464012987</span>
+            </div>
+            <div onclick="copySeRefSeCallInviteUrl()" style="margin-top:8px; background:rgba(0,0,0,0.75); border:1px solid rgba(255,215,0,0.45); border-radius:8px; padding:5px 8px; font-size:0.62rem; font-family:'Roboto Mono',monospace; color:#FFD700; cursor:pointer; word-break:break-all;" title="Klicken zum Kopieren deines persönlichen SeREF + SeCall Links">
+              🔗 <span id="secall-seref-invite-url-preview">SeREF + SeCall Direktlink</span>
             </div>
           </div>
 
@@ -26185,10 +26196,15 @@ window.projectDigitToSebdrTv = function(digitIndex) {
     const activeSid = (window.userSID || window.currentActiveSesid || "2464012987");
     const idleSidEl = document.getElementById("secall-idle-sid-number");
     if (idleSidEl) idleSidEl.innerText = activeSid;
+    const inviteUrl = (typeof window.buildSeRefSeCallInviteUrl === "function")
+      ? window.buildSeRefSeCallInviteUrl(activeSid)
+      : (window.location.origin + "/?seref=" + activeSid + "&call=1&sid=" + activeSid);
+    const previewEl = document.getElementById("secall-seref-invite-url-preview");
+    if (previewEl) previewEl.innerText = inviteUrl;
     const idleQr = document.getElementById("secall-idle-qr-container");
     if (idleQr && typeof window.renderPureScanQrCode === "function") {
       try {
-        window.renderPureScanQrCode("secall-idle-qr-container", "https://sewwwes.net/?sid=" + activeSid + "&call=1", 170);
+        window.renderPureScanQrCode("secall-idle-qr-container", inviteUrl, 170);
       } catch(eQr){}
     }
     const modal = document.getElementById("sesid-book-sechat-modal");
@@ -30430,6 +30446,9 @@ window.projectCurrentMandalaGateToTv = function() {
       <button type="button" onclick="copySmartEarthPhoneDirectUrl()" style="flex:1; min-width:190px; background:linear-gradient(135deg, #00BFFF, #0088CC); color:#FFF; border:none; border-radius:12px; padding:10px 14px; font-weight:950; font-size:0.78rem; cursor:pointer; box-shadow:0 0 16px rgba(0,191,255,0.4);">
         📋 ?call=1 LINK KOPIEREN
       </button>
+      <button type="button" onclick="copySeRefSeCallInviteUrl()" style="flex:1; min-width:190px; background:linear-gradient(135deg, #FFD700, #FFA500); color:#000; border:none; border-radius:12px; padding:10px 14px; font-weight:950; font-size:0.78rem; cursor:pointer; box-shadow:0 0 16px rgba(255,215,0,0.45);">
+        🔗 MEIN SeREF+SeCall LINK
+      </button>
       <button type="button" onclick="triggerSmartEarthPhonePwaInstall()" style="flex:1; min-width:190px; background:linear-gradient(135deg, #00FF66, #00B359); color:#000; border:none; border-radius:12px; padding:10px 14px; font-weight:950; font-size:0.78rem; cursor:pointer; box-shadow:0 0 16px rgba(0,255,102,0.45);">
         📲 JETZT ALS APP INSTALLIEREN
       </button>
@@ -30498,17 +30517,77 @@ window.triggerSmartEarthPhonePwaInstall = function() {
   }
 };
 
+window.buildSeRefSeCallInviteUrl = function(customSid) {
+  var sid = String(customSid || window.userSID || window.currentActiveSesid || "2464012987").replace(/[^0-9]/g, "").slice(0, 10);
+  if (!/^\d{10}$/.test(sid)) sid = "2464012987";
+  var baseOrigin = (typeof window !== "undefined" && window.location && window.location.origin && /^https?:\/\//i.test(window.location.origin))
+    ? window.location.origin
+    : ("https://" + "sewwwes.net");
+  var url = baseOrigin + "/?seref=" + encodeURIComponent(sid) + "&call=1&sid=" + encodeURIComponent(sid);
+  try {
+    var vorname = (typeof getStoredVorname === "function") ? String(getStoredVorname() || "").trim() : "";
+    vorname = vorname.replace(/[^a-zA-Z0-9äöüÄÖÜß _-]/g, "").slice(0, 24).trim();
+    if (vorname && vorname !== "SeWWWeS.NFT") {
+      url += "&from=" + encodeURIComponent(vorname);
+    }
+  } catch (e) {}
+  return url;
+};
+
+window.copySeRefSeCallInviteUrl = function(customSid) {
+  var url = window.buildSeRefSeCallInviteUrl(customSid);
+  try {
+    if (typeof copyTextFallback === "function") {
+      copyTextFallback(url);
+      if (typeof sysLog === "function") {
+        sysLog("🔗 SeREF + SeCall Einladungslink kopiert: " + url);
+      }
+      alert("✅ Dein persönlicher SeREF + SeCall Direkt-Anruflink wurde kopiert:\n\n" + url + "\n\n📲 Wer diesen Link anklickt, wird mit deinem SeREF-Stammbaum verknüpft und landet direkt anrufbereit in deinem SmartEarthPhone!");
+      return;
+    }
+  } catch (e) {}
+  prompt("Dein persönlicher SeREF + SeCall Direkt-Anruflink:", url);
+};
+
+window.shareSeRefSeCallInviteUrl = async function(customSid) {
+  var url = window.buildSeRefSeCallInviteUrl(customSid);
+  var sid = String(customSid || window.userSID || window.currentActiveSesid || "2464012987").replace(/[^0-9]/g, "").slice(0, 10);
+  var shareText = "📞 Ruf mich direkt, kostenlos & abhörsicher über mein SmartEarthPhone (SeCall • SeSID " + sid + ") an:";
+  if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+    try {
+      await navigator.share({
+        title: "SeWWWeS.NET • SmartEarthPhone Direkt-Anruf (" + sid + ")",
+        text: shareText,
+        url: url
+      });
+      if (typeof sysLog === "function") {
+        sysLog("📤 SeREF + SeCall Einladungslink geteilt: " + url);
+      }
+      return;
+    } catch (eShare) {
+      if (eShare && eShare.name === "AbortError") return;
+    }
+  }
+  window.copySeRefSeCallInviteUrl(customSid);
+};
+
 window.checkUrlForSmartEarthPhoneDirectLaunch = function() {
   try {
     var urlParams = new URLSearchParams(window.location.search);
     var callParam = urlParams.get("call") || urlParams.get("secall") || urlParams.get("phone");
     if (callParam === "1" || callParam === "true" || callParam === "direct") {
-      var targetSid = urlParams.get("sid") || urlParams.get("target") || "";
+      var rawTarget = urlParams.get("sid") || urlParams.get("target") || urlParams.get("seref") || urlParams.get("ref") || urlParams.get("fid") || "";
+      var sbtMatch = String(rawTarget).trim().match(/^(\d{10})\./);
+      var targetSid = sbtMatch ? sbtMatch[1] : String(rawTarget).replace(/[^0-9]/g, "").slice(0, 10);
+      var fromName = urlParams.get("from") ? String(urlParams.get("from")).replace(/[^a-zA-Z0-9äöüÄÖÜß _-]/g, "").slice(0, 24) : "";
       setTimeout(function() {
         if (typeof window.openSeSidBookModal === "function") {
           window.openSeSidBookModal("call", targetSid);
+          if (targetSid && typeof window.secallSetNumber === "function") {
+            window.secallSetNumber(targetSid, fromName || ("SeSID " + targetSid));
+          }
           if (typeof sysLog === "function") {
-            sysLog("📞 SmartEarthPhone Direktstart (?call=1) aktiv!");
+            sysLog("📞 SmartEarthPhone Direktstart (?call=1) aktiv" + (targetSid ? (" • Ziel-SeSID vorbefüllt: " + targetSid) : "") + (fromName ? (" (" + fromName + ")") : "") + "!");
           }
         }
       }, 450);
@@ -33977,8 +34056,8 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 
 <script>
 // 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1105)
-window.SEWWWES_GATEWAY_VERSION = "v1.3.1131";
-window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1131 WELTRUM";
+window.SEWWWES_GATEWAY_VERSION = "v1.3.1132";
+window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1132 WELTRUM";
 window.SEWWWES_GATEWAY_BUILD = "15.12.2026, 13:50 UTC";
 
 window.syncDiagnosticsVersionBadges = function() {
