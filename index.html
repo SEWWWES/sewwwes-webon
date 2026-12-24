@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1136 WELTRUM (Moschu Energieverstärker & Ablaufwissen) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1137 WELTRUM (Weihnachts-Update: SeREF .SBT-Wunschdomain-Umschalter) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -1712,7 +1712,7 @@ window.nomo = nomoBridge;
 <link rel="icon" type="image/png" href="assets/images/sewwwes-logo.png">
 
 
-<title>SeWWWeS.NET | Human-Centric DePIN, SeBDR 3D-Biometrie, .SBT Subdomains & Realgüter (ZSC) v1.3.1136 WELTRUM (Moschu Energieverstärker & Ablaufwissen)</title>
+<title>SeWWWeS.NET | Human-Centric DePIN, SeBDR 3D-Biometrie, .SBT Subdomains & Realgüter (ZSC) v1.3.1137 WELTRUM (SeREF .SBT-Umschalter)</title>
 <style>
 :root {
 
@@ -7131,7 +7131,7 @@ window.addEventListener("DOMContentLoaded", function() {
         <span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span>
       </div>
       <span id="diag-terminal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold; background:rgba(0,255,102,0.12); padding:3px 10px; border-radius:10px; border:1px solid #00FF66;">
-        RELEASE v1.3.1136 WELTRUM
+        RELEASE v1.3.1137 WELTRUM
       </span>
     </div>
 
@@ -15011,6 +15011,12 @@ function openSeRefQrModal() {
   if (nickInp && !st.isGuest) {
     nickInp.value = st.nickname || "";
   }
+  if (typeof window.renderSeRefSbtSwitcher === "function") {
+    window.renderSeRefSbtSwitcher();
+  }
+  if (!st.isGuest && st.sid && typeof window.ensureUserSbtDomainsLoaded === "function") {
+    window.ensureUserSbtDomainsLoaded(st.sid, window.currentActiveWalletAddress || window.userAddress || "");
+  }
 
   if (digitBoxes) {
     if (typeof window.renderSovereignQrDigitBoxes === 'function') {
@@ -15203,7 +15209,7 @@ window.executeNftTransfer = executeNftTransfer;
       <span style="font-size:1.5rem;">🛡️</span>
       <div>
         <div style="color:#FFD700; font-weight:950; font-size:1.05rem; letter-spacing:0.5px;"><span id="diag-terminal-title-text">SYSTEM DIAGNOSTIK & SUPPORT TERMINAL</span></div>
-        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1136 WELTRUM • Build: 17.12.2026, 09:05 UTC</div>
+        <div id="diag-modal-version-badge" style="color:#00FF66; font-size:0.75rem; font-family:'Roboto Mono',monospace; font-weight:bold;">⚡ RELEASE v1.3.1137 WELTRUM • Build: 24.12.2026 (SeREF .SBT-Umschalter)</div>
       </div>
     </div>
 
@@ -16450,6 +16456,316 @@ window.buildGrandSuccessCertificateHtml = function() {
       <div class="foot">🛡️ SeWWWeS.NET • SmartEarthWorldWideWebEcoSystem • Ausgestellt am ${nowStr} • ZENIQ Smart Chain (Chain-ID 38341)</div>
     </div>
   
+
+<script>
+// ============================================================================
+// 🌐 👑 SeREF .SBT-WUNSCHDOMAIN-UMSCHALTER & ON-CHAIN LOADER (v1.3.1137)
+// ============================================================================
+(function() {
+  var SEDNS_REGISTRY_ADDR = "0x05e7155473660ee3518Cd9E8001bF6a90d61Ac02";
+  var ZSC_RPCS = ["https://api.zeniq.network", "https://smart2.zeniq.network:8545"];
+  window._seRefSbtLoadingBySid = window._seRefSbtLoadingBySid || {};
+  window._seRefSbtLoadedBySid = window._seRefSbtLoadedBySid || {};
+  window.userMintedSbtDomainsBySid = window.userMintedSbtDomainsBySid || {};
+
+  function cleanSidStr(raw) {
+    return String(raw || "").replace(/[^0-9]/g, "").slice(0, 10);
+  }
+
+  function getCachedDomainsForSid(sid) {
+    var list = [];
+    if (window.userMintedSbtDomainsBySid[sid] && Array.isArray(window.userMintedSbtDomainsBySid[sid])) {
+      list = list.concat(window.userMintedSbtDomainsBySid[sid]);
+    }
+    try {
+      if (typeof localStorage !== "undefined") {
+        var rawArr = localStorage.getItem("sewwwes_sedns_all_" + sid);
+        if (rawArr) {
+          var parsed = JSON.parse(rawArr);
+          if (Array.isArray(parsed)) list = list.concat(parsed);
+        }
+        var single = localStorage.getItem("sewwwes_sedns_minted_" + sid);
+        if (single) list.push(single);
+      }
+    } catch (e) {}
+    if (window.userPrimarySbtDomain) list.push(window.userPrimarySbtDomain);
+    if (window.connectedSbtDomain) list.push(window.connectedSbtDomain);
+
+    var seen = {};
+    var unique = [];
+    for (var i = 0; i < list.length; i++) {
+      var d = String(list[i] || "").trim();
+      if (!d) continue;
+      var low = d.toLowerCase();
+      if (low.indexOf(sid) !== 0 && low.indexOf(".sbt") === -1) continue;
+      if (!seen[low]) {
+        seen[low] = true;
+        unique.push(d);
+      }
+    }
+    return unique;
+  }
+
+  function saveDomainsForSid(sid, domains) {
+    window.userMintedSbtDomainsBySid[sid] = domains.slice();
+    try {
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem("sewwwes_sedns_all_" + sid, JSON.stringify(domains));
+      }
+    } catch (e) {}
+  }
+
+  async function zscEthCall(toAddr, dataHex) {
+    for (var r = 0; r < ZSC_RPCS.length; r++) {
+      try {
+        var res = await fetch(ZSC_RPCS[r], {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 1,
+            method: "eth_call",
+            params: [{ to: toAddr, data: dataHex }, "latest"]
+          })
+        });
+        if (res.ok) {
+          var json = await res.json();
+          if (json && json.result && json.result !== "0x") return json.result;
+        }
+      } catch (e) {}
+    }
+    if (window.ethereum && typeof window.ethereum.request === "function") {
+      try {
+        var ethRes = await window.ethereum.request({
+          method: "eth_call",
+          params: [{ to: toAddr, data: dataHex }, "latest"]
+        });
+        if (ethRes && ethRes !== "0x") return ethRes;
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  function decodeAbiStringAtOffset(hexBody, byteOffset) {
+    try {
+      var charStart = byteOffset * 2;
+      if (charStart + 64 > hexBody.length) return "";
+      var len = parseInt(hexBody.slice(charStart, charStart + 64), 16);
+      if (!len || len > 512) return "";
+      var dataStart = charStart + 64;
+      var dataEnd = dataStart + len * 2;
+      if (dataEnd > hexBody.length) return "";
+      var bytes = new Uint8Array(len);
+      for (var i = 0; i < len; i++) {
+        bytes[i] = parseInt(hexBody.slice(dataStart + i * 2, dataStart + i * 2 + 2), 16);
+      }
+      return new TextDecoder("utf-8").decode(bytes);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function parseSubdomainStructResult(resultHex) {
+    if (!resultHex || resultHex.length < 130) return null;
+    var body = resultHex.startsWith("0x") ? resultHex.slice(2) : resultHex;
+    // Detect candidate dynamic string offsets & address slots in the first 8 32-byte words
+    var strings = [];
+    var ownerAddr = "";
+    var maxWords = Math.min(8, Math.floor(body.length / 64));
+    for (var w = 0; w < maxWords; w++) {
+      var word = body.slice(w * 64, (w + 1) * 64);
+      if (/^0{24}[0-9a-fA-F]{40}$/.test(word) && !/^0{64}$/.test(word)) {
+        ownerAddr = "0x" + word.slice(24).toLowerCase();
+      }
+      var val = parseInt(word, 16);
+      if (val >= 64 && val < body.length / 2 && val % 32 === 0) {
+        var s = decodeAbiStringAtOffset(body, val);
+        if (s) strings.push(s);
+      }
+    }
+    var sesid = "";
+    var fullDomain = "";
+    for (var i = 0; i < strings.length; i++) {
+      var st = strings[i].trim();
+      if (!sesid && /^\d{10}$/.test(st)) sesid = st;
+      if (!fullDomain && /\.sbt$/i.test(st)) fullDomain = st;
+    }
+    if (!fullDomain && sesid && strings.length >= 2) {
+      for (var j = 0; j < strings.length; j++) {
+        if (strings[j] !== sesid && /^[a-zA-Z0-9_-]+$/.test(strings[j])) {
+          fullDomain = sesid + "." + strings[j] + ".SBT";
+          break;
+        }
+      }
+    }
+    return { sesid: sesid, fullDomain: fullDomain, ownerAddress: ownerAddr };
+  }
+
+  window.renderSeRefSbtSwitcher = function() {
+    var wrap = document.getElementById("seref-sbt-switcher-wrap");
+    var sel = document.getElementById("seref-sbt-domain-select");
+    var syncEl = document.getElementById("seref-sbt-sync-status");
+    if (!wrap || !sel || typeof getSeRefIdentityState !== "function") return;
+
+    var st = getSeRefIdentityState();
+    if (st.isGuest || !st.sid) {
+      wrap.style.display = "none";
+      return;
+    }
+
+    var domains = getCachedDomainsForSid(st.sid);
+    var isLoading = !!window._seRefSbtLoadingBySid[st.sid];
+
+    if (domains.length === 0 && !isLoading) {
+      wrap.style.display = "none";
+      return;
+    }
+
+    wrap.style.display = "block";
+    if (syncEl) {
+      syncEl.innerText = isLoading
+        ? "⏳ Lade alle .SBT von ZSC..."
+        : ("🟢 " + domains.length + " " + (domains.length === 1 ? "Domain" : "Domains") + " gefunden");
+    }
+
+    var activeLow = (st.sbtDomain || "").toLowerCase();
+    sel.innerHTML = "";
+    if (domains.length === 0) {
+      var optLoad = document.createElement("option");
+      optLoad.value = "";
+      optLoad.textContent = "⏳ Prüfe deine geprägten .SBT-Wunschdomains...";
+      sel.appendChild(optLoad);
+      return;
+    }
+
+    for (var i = 0; i < domains.length; i++) {
+      var dom = domains[i];
+      var opt = document.createElement("option");
+      opt.value = dom;
+      opt.textContent = "🌐 " + dom;
+      if (dom.toLowerCase() === activeLow) {
+        opt.selected = true;
+      }
+      sel.appendChild(opt);
+    }
+  };
+
+  window.switchActiveSbtDomain = function(selectedDomain) {
+    var dom = String(selectedDomain || "").trim();
+    if (!dom || typeof getSeRefIdentityState !== "function") return;
+    var st = getSeRefIdentityState();
+    if (st.isGuest || !st.sid) return;
+
+    window.userPrimarySbtDomain = dom;
+    window.connectedSbtDomain = dom;
+    try {
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem("sewwwes_sedns_minted_" + st.sid, dom);
+      }
+    } catch (e) {}
+
+    if (typeof updateHeaderSerefBadge === "function") updateHeaderSerefBadge();
+    if (typeof window.updateGlobeIdentityDisplay === "function") {
+      window.updateGlobeIdentityDisplay(dom);
+    }
+
+    var updated = getSeRefIdentityState();
+    var input = document.getElementById("seref-link-input");
+    var linkText = document.getElementById("seref-qr-modal-link-text");
+    var statusBadge = document.getElementById("seref-qr-status-badge");
+    var wrapper = document.getElementById("seref-qr-svg-wrapper");
+    var nickWrap = document.getElementById("seref-custom-nickname-wrap");
+
+    if (nickWrap) nickWrap.style.display = "none";
+    if (input) input.value = updated.shareUrl;
+    if (linkText) linkText.innerText = updated.shareUrl;
+    if (statusBadge) statusBadge.innerText = updated.statusText;
+    if (wrapper && typeof qrcodegen !== "undefined" && qrcodegen.QrCode) {
+      try {
+        var qr = qrcodegen.QrCode.encodeText(updated.shareUrl, qrcodegen.QrCode.Ecc.MEDIUM);
+        wrapper.innerHTML = qr.toSvgString(2);
+        var svgEl = wrapper.querySelector("svg");
+        if (svgEl) {
+          svgEl.style.width = "100%";
+          svgEl.style.height = "100%";
+          svgEl.style.display = "block";
+        }
+      } catch (eQr) {}
+    }
+    if (typeof sysLog === "function") {
+      sysLog("🌐 Aktive SeREF .SBT-Domain gewechselt auf: " + dom);
+    }
+  };
+
+  window.ensureUserSbtDomainsLoaded = async function(rawSid, rawWallet, quietMode) {
+    var sid = cleanSidStr(rawSid);
+    if (!sid || sid === "9999999999") return;
+    if (window._seRefSbtLoadingBySid[sid] || window._seRefSbtLoadedBySid[sid]) return;
+
+    window._seRefSbtLoadingBySid[sid] = true;
+    if (!quietMode) window.renderSeRefSbtSwitcher();
+
+    var walletLow = String(rawWallet || "").trim().toLowerCase();
+    try {
+      // totalSupply() -> 0x18160ddd
+      var totalHex = await zscEthCall(SEDNS_REGISTRY_ADDR, "0x18160ddd");
+      var total = totalHex ? parseInt(totalHex, 16) : 0;
+      if (!total || isNaN(total) || total > 5000) total = 0;
+
+      var found = getCachedDomainsForSid(sid);
+      var seen = {};
+      for (var k = 0; k < found.length; k++) seen[found[k].toLowerCase()] = true;
+
+      var BATCH = 10;
+      for (var start = 1; start <= total; start += BATCH) {
+        var jobs = [];
+        for (var id = start; id < start + BATCH && id <= total; id++) {
+          var idHex = id.toString(16).padStart(64, "0");
+          jobs.push(zscEthCall(SEDNS_REGISTRY_ADDR, "0xa031cfdc" + idHex));
+        }
+        var results = await Promise.all(jobs);
+        for (var r = 0; r < results.length; r++) {
+          if (!results[r]) continue;
+          var parsed = parseSubdomainStructResult(results[r]);
+          if (!parsed || !parsed.fullDomain) continue;
+          var matchSid = (parsed.sesid === sid);
+          var matchWallet = (walletLow && parsed.ownerAddress === walletLow);
+          if (matchSid || matchWallet) {
+            var domLow = parsed.fullDomain.toLowerCase();
+            if (!seen[domLow]) {
+              seen[domLow] = true;
+              found.push(parsed.fullDomain);
+            }
+          }
+        }
+      }
+
+      saveDomainsForSid(sid, found);
+      window._seRefSbtLoadedBySid[sid] = true;
+
+      if (found.length > 0) {
+        var savedPrimary = null;
+        try {
+          if (typeof localStorage !== "undefined") {
+            savedPrimary = localStorage.getItem("sewwwes_sedns_minted_" + sid);
+          }
+        } catch (e) {}
+        var currentActive = window.userPrimarySbtDomain || window.connectedSbtDomain || savedPrimary;
+        var stillValid = currentActive && found.some(function(d) { return d.toLowerCase() === currentActive.toLowerCase(); });
+        var targetDom = stillValid ? currentActive : found[0];
+        if (!window.userPrimarySbtDomain || window.userPrimarySbtDomain.toLowerCase() !== targetDom.toLowerCase()) {
+          window.switchActiveSbtDomain(targetDom);
+        }
+      }
+    } catch (err) {
+      if (typeof sysLog === "function") sysLog("Notice (ensureUserSbtDomainsLoaded): " + (err.message || err));
+    } finally {
+      window._seRefSbtLoadingBySid[sid] = false;
+      window.renderSeRefSbtSwitcher();
+    }
+  };
+})();
+</script>
 </body></html>`;
 };
 window.printGrandSuccessCertificate = function() {
@@ -18783,6 +19099,14 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
             <input type="text" id="seref-custom-nickname-input" maxlength="24" placeholder="z. B. Elke" oninput="if(typeof saveSeRefLocalNickname==='function') saveSeRefLocalNickname(this.value);" style="flex:1; background:#050a14; border:1px solid #00BFFF; color:#FFF; border-radius:8px; padding:5px 9px; font-size:0.74rem; font-family:'Roboto Mono',monospace;">
           </div>
           <div style="color:#9FB3C8; font-size:0.62rem; margin-top:3px;">Ohne .SBT-Domain wird der Rufname transparent als „laut Link“ markiert; mit .SBT-Domain bist du on-chain verifiziert.</div>
+        </div>
+        <div id="seref-sbt-switcher-wrap" style="display:none; background:rgba(212,175,55,0.10); border:1.5px solid rgba(255,215,0,0.48); border-radius:10px; padding:8px 10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
+            <label for="seref-sbt-domain-select" style="color:#FFD700; font-size:0.69rem; font-weight:950;">🌐 Aktive .SBT-Wunschdomain für SeREF &amp; Webseite wählen:</label>
+            <span id="seref-sbt-sync-status" style="color:#00BFFF; font-size:0.62rem; font-weight:900;"></span>
+          </div>
+          <select id="seref-sbt-domain-select" onchange="if(typeof window.switchActiveSbtDomain==='function') window.switchActiveSbtDomain(this.value);" style="width:100%; background:#050a14; border:1.5px solid #00FF66; color:#00FF66; border-radius:8px; padding:7px 9px; font-size:0.76rem; font-weight:900; font-family:'Roboto Mono',monospace; cursor:pointer;"></select>
+          <div style="color:#9FB3C8; font-size:0.62rem; margin-top:4px; line-height:1.35;">Alle deine geprägten .SBT-Wunschdomains gehören fest zu deiner SeSID – wähle per Klick deinen passenden Ref-Link (z. B. Klarname, Verein, Projekt).</div>
         </div>
         <div id="seref-qr-status-badge" style="color:#FFD700; font-size:0.74rem; font-weight:900;">🏛️ SmartEarthFamily • Mutter SA &amp; Vater DI (Stamm-Einladung)</div>
         <div id="seref-qr-modal-link-text" style="color:#00FF66; font-size:0.78rem; word-break:break-all; background:rgba(0,0,0,0.72); padding:8px 10px; border-radius:10px; border:1px solid #444; font-family:'Roboto Mono',monospace;">https://sewwwes.net/?seref=2464012987</div>
@@ -31548,6 +31872,9 @@ window.checkCrownDirectSespclRadar = async function() {
 window.updateAllOriginTargetDisplays = function(customTarget, customOwnSbt) {
   var isConnected = !!(window.currentActiveWalletAddress || window.userAddress || (window.userSID && window.userSID !== "9999999999") || window.currentActiveSesid);
   var ownSid = window.userSID || window.currentActiveSesid || "";
+  if (isConnected && ownSid && typeof window.ensureUserSbtDomainsLoaded === "function") {
+    window.ensureUserSbtDomainsLoaded(ownSid, window.currentActiveWalletAddress || window.userAddress || "", true);
+  }
   var ownSbt = customOwnSbt || window.userPrimarySbtDomain || window.connectedSbtDomain || "";
 
   var originText = "GAST-MODUS";
@@ -34176,8 +34503,8 @@ try { window.updateAllOriginTargetDisplays(); } catch(e) {}
 
 <script>
 // 👑 CENTRAL SINGLE-SOURCE-OF-TRUTH RELEASE VERSION SYNC (v1.3.1105)
-window.SEWWWES_GATEWAY_VERSION = "v1.3.1136";
-window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1136 WELTRUM";
+window.SEWWWES_GATEWAY_VERSION = "v1.3.1137";
+window.SEWWWES_GATEWAY_RELEASE_LABEL = "RELEASE v1.3.1137 WELTRUM";
 window.SEWWWES_GATEWAY_BUILD = "15.12.2026, 13:50 UTC";
 
 window.syncDiagnosticsVersionBadges = function() {
