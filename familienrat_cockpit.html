@@ -1,0 +1,3057 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="aurora">
+  <title>SeWWWeS.NET — Internes Familienrats-Kontroll-Cockpit (ZSC Mainnet 38341)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Aurora mineral dark surface tiers adapted to Samtschwarz #0A0E17 */
+      --background: #0A0E17;
+      --surface-container-low: #0F1624;
+      --surface-container: #131C2E;
+      --surface-container-high: #1A263D;
+
+      /* Text */
+      --on-surface: #EDF3F5;
+      --on-surface-variant: #9EB3C9;
+
+      /* Borders */
+      --outline: #364E73;
+      --outline-variant: #1F2F4A;
+
+      /* 2. User-requested SeWWWeS.NET taxonomy: Königsgold, Smaragdgrün, Himmelblau */
+      --se-gold: #FFD700;
+      --se-gold-dark: #D4AF37;
+      --se-green: #00FF66;
+      --se-blue: #00BFFF;
+      --se-copper: #D98B48;
+
+      /* Semantic & Aurora mappings */
+      --primary: var(--se-gold);
+      --on-primary: #0A0E17;
+      --primary-container: #2B2410;
+      --on-primary-container: #FFF3B0;
+      --secondary: #68809E;
+      --tertiary: var(--se-green);
+      --sky: var(--se-blue);
+      --positive: var(--se-green);
+      --warning: var(--se-gold);
+      --error: #FF6B6B;
+      --on-error: #1A0606;
+      --focus: var(--se-blue);
+
+      /* Data series */
+      --data-1: var(--se-blue);
+      --data-2: var(--se-green);
+      --data-3: var(--se-gold);
+      --data-4: var(--se-copper);
+      --data-context: #3D5270;
+
+      /* Fonts */
+      --font-headline: 'Instrument Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162136 0%, #0F1624 100%);
+      --panel-gradient-gold: linear-gradient(180deg, rgba(255, 215, 0, 0.08) 0%, #0F1624 100%);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.06em;
+      --gold-tint: rgba(255, 215, 0, 0.13);
+      --gold-border: rgba(255, 215, 0, 0.42);
+      --green-tint: rgba(0, 255, 102, 0.12);
+      --green-border: rgba(0, 255, 102, 0.38);
+      --blue-tint: rgba(0, 191, 255, 0.13);
+      --blue-border: rgba(0, 191, 255, 0.40);
+      --copper-tint: rgba(217, 139, 72, 0.14);
+      --copper-border: rgba(217, 139, 72, 0.40);
+      --error-tint: rgba(255, 107, 107, 0.13);
+      --error-border: rgba(255, 107, 107, 0.42);
+      --row-hover: rgba(0, 191, 255, 0.06);
+      --row-selected: rgba(255, 215, 0, 0.09);
+      --backdrop-scrim: rgba(10, 14, 23, 0.85);
+      --shadow-focus: 0 0 0 2px var(--background), 0 0 0 4px var(--focus);
+
+      /* Type scale (Dashboard) */
+      --display-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.2rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1420px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Brand 3-color signature */
+    .brand-se { color: var(--se-green); font-weight: 700; }
+    .brand-www { color: var(--se-gold); font-weight: 700; }
+    .brand-es { color: var(--se-blue); font-weight: 700; }
+    .brand-net { color: var(--on-surface); font-weight: 700; }
+
+    .text-gold { color: var(--se-gold); }
+    .text-gold-dark { color: var(--se-gold-dark); }
+    .text-green { color: var(--se-green); }
+    .text-blue { color: var(--se-blue); }
+    .text-copper { color: var(--se-copper); }
+    .text-muted { color: var(--on-surface-variant); }
+    .text-error { color: var(--error); }
+
+    /* Header */
+    .cockpit-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .header-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 72ch;
+    }
+    .cockpit-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+    }
+    .cockpit-subtitle {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--se-gold-dark);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .btn-blue {
+      background-color: var(--blue-tint);
+      color: var(--se-blue);
+      border-color: var(--blue-border);
+    }
+    .btn-blue:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--se-blue);
+    }
+    .btn-green {
+      background-color: var(--green-tint);
+      color: var(--se-green);
+      border-color: var(--green-border);
+    }
+    .btn-green:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--se-green);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .btn-compact-touch {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    /* Panels & Aurora cards */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-gold {
+      background: var(--panel-gradient-gold);
+      border: 1px solid var(--gold-border);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Context & Contract reference strip */
+    .context-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .context-meta-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .context-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .mono-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Collapsible drawers (Contracts & ZSC Live/Import) */
+    .drawer-panel {
+      display: none;
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .drawer-panel.is-open {
+      display: block;
+    }
+    .contract-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .contract-card {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .contract-addr {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--se-blue);
+      word-break: break-all;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      container-type: inline-size;
+    }
+    .kpi-card.kpi-warn {
+      border-color: var(--gold-border);
+      background: var(--panel-gradient-gold);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.55rem, 1.3rem + 0.8vw, 2rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .kpi-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Analytics & Quintiga Norm Grid */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .pipeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .pipeline-row {
+      display: grid;
+      grid-template-columns: minmax(160px, 1.2fr) minmax(120px, 2fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .pipeline-row:hover {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .pipeline-row.is-active {
+      box-shadow: 0 0 0 1.5px var(--se-blue);
+      background: var(--surface-container);
+    }
+    .pipeline-track {
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      overflow: hidden;
+    }
+    .pipeline-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .fill-error { background-color: var(--error); }
+    .fill-gold { background-color: var(--se-gold); }
+    .fill-blue { background-color: var(--se-blue); }
+    .fill-green { background-color: var(--se-green); }
+
+    /* Quintiga calculator */
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .calc-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .quintiga-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .quintiga-cell {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .input-control, .select-control, .textarea-control {
+      min-height: 44px;
+      width: 100%;
+      background-color: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+    .textarea-control {
+      min-height: 92px;
+      resize: vertical;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .input-control:focus-visible, .select-control:focus-visible, .textarea-control:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus);
+    }
+
+    /* Filter Toolbar */
+    .toolbar-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .toolbar-row {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr) auto auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--hairline-strong);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .filter-chip:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .filter-chip.is-active {
+      background-color: var(--blue-tint);
+      color: var(--se-blue);
+      box-shadow: 0 0 0 1px var(--se-blue);
+    }
+    .filter-chip.is-active-gold {
+      background-color: var(--gold-tint);
+      color: var(--se-gold);
+      box-shadow: 0 0 0 1px var(--se-gold);
+    }
+    .filter-chip.is-active-green {
+      background-color: var(--green-tint);
+      color: var(--se-green);
+      box-shadow: 0 0 0 1px var(--se-green);
+    }
+    .chip-count {
+      padding: 1px var(--space-xs);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-size: 0.7rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Status & Domain Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      line-height: 1.35;
+      border: 1px solid transparent;
+      max-width: 100%;
+      word-break: break-word;
+    }
+    .badge-gold {
+      background-color: var(--gold-tint);
+      color: var(--se-gold);
+      border-color: var(--gold-border);
+    }
+    .badge-green {
+      background-color: var(--green-tint);
+      color: var(--se-green);
+      border-color: var(--green-border);
+    }
+    .badge-blue {
+      background-color: var(--blue-tint);
+      color: var(--se-blue);
+      border-color: var(--blue-border);
+    }
+    .badge-copper {
+      background-color: var(--copper-tint);
+      color: var(--se-copper);
+      border-color: var(--copper-border);
+    }
+    .badge-error {
+      background-color: var(--error-tint);
+      color: var(--error);
+      border-color: var(--error-border);
+    }
+    .badge-neutral {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+
+    /* Main Workspace Layout: Table + Inspector */
+    .workspace-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .workspace-split.has-inspector {
+      grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+    table.cockpit-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .cockpit-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background-color: var(--surface-container);
+      border-bottom: var(--hairline-strong);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+    .cockpit-table tbody tr {
+      border-bottom: var(--hairline);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .cockpit-table tbody tr:last-child {
+      border-bottom: none;
+    }
+    .cockpit-table tbody tr:hover {
+      background-color: var(--row-hover);
+    }
+    .cockpit-table tbody tr.is-selected {
+      background-color: var(--row-selected);
+    }
+    .cockpit-table td {
+      padding: var(--space-md);
+      vertical-align: top;
+    }
+
+    .sort-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .sort-btn:hover {
+      color: var(--on-surface);
+    }
+
+    /* Cell structured grids */
+    .identity-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .wallet-addr-line {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .domain-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .domain-group-label {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .holdings-grid {
+      display: grid;
+      grid-template-columns: auto minmax(78px, auto);
+      gap: 3px var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      align-items: center;
+    }
+    .holdings-val {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    /* Mentoring column */
+    .mentoring-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-width: 280px;
+    }
+    .mentoring-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+    .mentoring-box.box-warn {
+      border-color: var(--gold-border);
+      background-color: var(--gold-tint);
+    }
+    .mentoring-box.box-kyc {
+      border-color: var(--error-border);
+      background-color: var(--error-tint);
+    }
+    .mentoring-box.box-potential {
+      border-color: var(--blue-border);
+      background-color: var(--blue-tint);
+    }
+    .mentoring-box.box-used {
+      border-color: var(--green-border);
+      background-color: var(--green-tint);
+    }
+
+    .row-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-width: 155px;
+    }
+
+    /* Inspector panel */
+    .inspector-panel {
+      display: none;
+      position: sticky;
+      top: var(--space-md);
+      background: var(--panel-gradient);
+      border: 1px solid var(--blue-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .inspector-panel.is-open {
+      display: flex;
+    }
+
+    /* Inline status banner */
+    .inline-status {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background-color: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .inline-status.is-visible {
+      display: flex;
+    }
+    .inline-status.status-success {
+      border-color: var(--green-border);
+      background-color: var(--green-tint);
+      color: var(--se-green);
+    }
+    .inline-status.status-warn {
+      border-color: var(--gold-border);
+      background-color: var(--gold-tint);
+      color: var(--se-gold);
+    }
+
+    /* Empty state */
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+
+    /* Mobile card view */
+    .mobile-cards {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .mobile-wallet-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* Add/Edit Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .two-col-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Footer */
+    .cockpit-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 1080px) {
+      .analytics-grid {
+        grid-template-columns: 1fr;
+      }
+      .workspace-split.has-inspector {
+        grid-template-columns: 1fr;
+      }
+      .inspector-panel {
+        position: static;
+      }
+      .toolbar-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .table-wrap { display: none; }
+      .mobile-cards { display: flex; }
+      .pipeline-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .toolbar-row {
+        grid-template-columns: 1fr;
+      }
+      .quintiga-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-actions {
+        width: 100%;
+      }
+      .header-actions .btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* === FAMILIENRAT SELOGIN GATE === */
+    #mentor-auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: radial-gradient(circle at top, rgba(212, 175, 55, 0.14), rgba(10, 14, 23, 0.98) 60%);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #mentor-auth-gate.is-unlocked {
+      display: none !important;
+    }
+    .mentor-gate-card {
+      width: 100%;
+      max-width: 560px;
+      background: #0F1624;
+      border: 1.5px solid rgba(255, 215, 0, 0.45);
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75), 0 0 36px rgba(255, 215, 0, 0.15);
+      text-align: center;
+    }
+    .mentor-gate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      color: #FFD700;
+      font-family: var(--font-mono, monospace);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .mentor-gate-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 16px 0 20px;
+      text-align: left;
+    }
+    .mentor-gate-member {
+      background: rgba(19, 28, 46, 0.9);
+      border: 1px solid #1F2F4A;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.80rem;
+    }
+    .mentor-gate-member strong {
+      color: #FFD700;
+      display: block;
+    }
+    .mentor-gate-member span {
+      color: #00BFFF;
+      font-family: var(--font-mono, monospace);
+      font-size: 0.75rem;
+    }
+    .mentor-gate-status {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      background: rgba(0, 191, 255, 0.08);
+      border: 1px solid rgba(0, 191, 255, 0.3);
+      color: #DCE9F5;
+      display: none;
+    }
+    .mentor-gate-status.is-visible { display: block; }
+    .mentor-gate-status.is-error {
+      background: rgba(255, 107, 107, 0.10);
+      border-color: rgba(255, 107, 107, 0.45);
+      color: #FFB3B3;
+    }
+    .mentor-gate-status.is-ok {
+      background: rgba(0, 255, 102, 0.10);
+      border-color: rgba(0, 255, 102, 0.45);
+      color: #A7FFD0;
+    }
+    main.page-grid.is-locked {
+      filter: blur(12px);
+      pointer-events: none;
+      user-select: none;
+    }
+    .active-mentor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 255, 102, 0.12);
+      border: 1px solid rgba(0, 255, 102, 0.45);
+      color: #00FF66;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: var(--font-mono, monospace);
+    }
+  </style>
+
+</head>
+<body>
+  <!-- 🛡️ SeLogin Familienrats-Gate (ZSC Mainnet On-Chain & Signatur-Schutz) -->
+  <div id="mentor-auth-gate" role="dialog" aria-modal="true" aria-labelledby="mentor-gate-title">
+    <div class="mentor-gate-card">
+      <div class="mentor-gate-badge">🛡️ SeLogin • Familienrat &amp; Mentoring-Schutz</div>
+      <h2 id="mentor-gate-title" style="margin:0 0 8px; font-size:1.35rem; color:#EDF3F5;">
+        Internes Familienrats-Kontroll-Cockpit
+      </h2>
+      <p style="margin:0; font-size:0.88rem; color:#9EB3C9; line-height:1.5;">
+        Diese tiefere Asset- &amp; Mentoring-Diagnostik ist ausschließlich für die <strong style="color:#FFD700;">4 autorisierten Familienrats-SeSIDs</strong> auf der ZENIQ Smart Chain (ZSC 38341) freigeschaltet:
+      </p>
+      <div class="mentor-gate-list">
+        <div class="mentor-gate-member"><strong>Dirk (DI)</strong><span>SeSID: 9999999999</span></div>
+        <div class="mentor-gate-member"><strong>Nisarat (SA)</strong><span>SeSID: 4668757040</span></div>
+        <div class="mentor-gate-member"><strong>Andrea</strong><span>SeSID: 8888888888</span></div>
+        <div class="mentor-gate-member"><strong>Mama Ute</strong><span>SeSID: 1419071026</span></div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <button type="button" class="btn btn-primary" id="btn-mentor-gate-login" onclick="authenticateMentorStandalone()" style="padding:11px 20px; font-weight:700;">
+          🔐 Mit SeLogin / Wallet entsperren
+        </button>
+      </div>
+      <div id="mentor-gate-status" class="mentor-gate-status"></div>
+    </div>
+  </div>
+
+  <main class="page-grid is-locked" id="cockpit-main-grid">
+
+    <!-- 1. HEADER -->
+    <header class="cockpit-header">
+      <div class="header-title-block">
+        <h1 class="cockpit-title">
+          <span class="brand-se">Se</span><span class="brand-www">WWW</span><span class="brand-es">eS</span><span class="brand-net">.NET</span> — Familienrats-Kontroll-Cockpit
+        </h1>
+        <p class="cockpit-subtitle">
+          Eigenständige ZSC-Analyse für die <strong class="text-gold">ZENIQ Smart Chain (ZSC Mainnet, Chain-ID 38341)</strong> — strikt getrennt vom öffentlichen Welt-Kassenbuch. Aufschlüsselung nach Wallet, 10-stelliger <span class="text-blue">SeSID</span>, <span class="text-blue">.SBT</span>-Wunschdomains, <span class="text-gold">SeROOT</span>-Domains, Beständen und Quintiga-Mentoring.
+        </p>
+      </div>
+      <div class="header-actions">
+        <span id="active-mentor-pill" class="active-mentor-pill" style="display:none;">👑 Mentor aktiv</span>
+        <button type="button" class="btn" id="btn-mentor-lock" onclick="lockMentorCockpit()" style="display:none; border-color:rgba(255,107,107,0.45); color:#FFB3B3;">🔒 Sperren</button>
+        <button type="button" class="btn btn-blue" onclick="toggleDrawer('drawer-zsc')" id="btn-toggle-zsc">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <span>ZSC Live &amp; Import</span>
+        </button>
+        <button type="button" class="btn" onclick="toggleDrawer('drawer-contracts')" id="btn-toggle-contracts">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+          <span>Contracts (38341)</span>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="exportFilteredCsv()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>1-Klick CSV-Export</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. CONTEXT & STATUS STRIP -->
+    <section class="context-strip" aria-label="Netzwerk- und Datenstatus">
+      <div class="context-meta-list">
+        <span class="context-item"><span class="data-label">Netzwerk:</span> <strong class="text-gold">ZSC Mainnet (38341 / 0x95C5)</strong></span>
+        <span class="context-item"><span class="data-label">RPC-Host:</span> <span class="mono-val text-blue">api.zeniq.network</span></span>
+        <span class="context-item"><span class="data-label">Quintiga-Norm:</span> <span class="mono-val text-green">100 $WWW = 1 $RWA (10 m² • 1 Baum • 0,1 g Gold • 0,1 AX1)</span></span>
+        <span class="context-item"><span class="data-label">Datenquelle:</span> <span id="data-mode-badge" class="badge badge-blue">Referenz- &amp; Prüfszenarien (8 Wallets)</span></span>
+      </div>
+      <div class="context-meta-list">
+        <span class="context-item"><span class="data-label">Letzter Abgleich:</span> <span id="last-sync-label" class="mono-val">Initial-Stand</span></span>
+      </div>
+    </section>
+
+    <!-- Inline notification bar (no alert/confirm) -->
+    <div id="global-status-bar" class="inline-status" role="status" aria-live="polite">
+      <span id="global-status-text"></span>
+      <button type="button" class="btn btn-sm" onclick="hideGlobalStatus()">Schließen</button>
+    </div>
+
+    <!-- 3A. DRAWER: VERIFIED CONTRACTS -->
+    <section id="drawer-contracts" class="drawer-panel" aria-label="Verifizierte Smart Contracts auf ZSC Mainnet">
+      <div class="panel-header">
+        <div>
+          <span class="data-label">ZENIQ Smart Chain • Chain-ID 38341</span>
+          <h2 class="panel-title">Verifizierte Smart Contracts &amp; Treasury-Adressen</h2>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="toggleDrawer('drawer-contracts')">Schließen</button>
+      </div>
+      <div class="contract-grid">
+        <div class="contract-card">
+          <span class="data-label text-blue">SeWWWeSSovereignDomainRegistryV21 (.SBT)</span>
+          <span class="contract-addr">0x05e7155473660ee3518Cd9E8001bF6a90d61Ac02</span>
+          <span class="text-muted">Prägegebühr: 20 ZENIQ • Format: [SeSID].[Wunschname].SBT • Soulbound (erfordert ©️MySoulbound.NFT)</span>
+        </div>
+        <div class="contract-card">
+          <span class="data-label text-gold">SeDNSRootRegistryV3 (SeROOT)</span>
+          <span class="contract-addr">Hoheitliches .SBT Root-Register (Symbol: SeROOT)</span>
+          <span class="text-muted">Exklusives Schöpfer- &amp; Marken-Register für Root-Domains (z. B. dirk.sbt, cake.sbt)</span>
+        </div>
+        <div class="contract-card">
+          <span class="data-label text-green">©️MySoulbound.NFT (©️SeSBT)</span>
+          <span class="contract-addr">0x27eF0A7C…6a34 (ERC-721 Non-Transferable)</span>
+          <span class="text-muted">Unübertragbarer Identitätsanker (1x pro Mensch) mit 10-stelliger SeSID &amp; SeFID</span>
+        </div>
+        <div class="contract-card">
+          <span class="data-label text-gold">©️ScanMe.NFT (©️SeRWA) &amp; SmartEarthLandRWA</span>
+          <span class="contract-addr">NFT: 0xf0c50Be74969E6c07b5C5D5AE31294e6a4a14881 • Minter: 0xF1A5D0bAd2375d202A1BDCE4505dBceD929F7c22</span>
+          <span class="text-muted">100 $WWW = 1 $RWA = 1 ©️ScanMe.NFT ($100 USD Sachwert nach Quintiga-Norm)</span>
+        </div>
+        <div class="contract-card">
+          <span class="data-label text-blue">$WWW Token ($1.00 Peg) &amp; $KYC Zündschlüssel</span>
+          <span class="contract-addr">$WWW: 0xD979C1DA93EA9013a010CAA31C71D7f04FfA0497 • $KYC: 0xeeE15e47440A0Ed4bdC21a0988f2120923718192</span>
+          <span class="text-muted">$KYC wird einmalig auf Lebenszeit bei Weg-B-Eigenspende mit SeBDR.Proof freigeschaltet</span>
+        </div>
+        <div class="contract-card">
+          <span class="data-label text-copper">SeVaultDistributor &amp; Master Treasury Vault</span>
+          <span class="contract-addr">Treasury: 0x3e39dbD7EE545904E428E6f624d9FFEA507Ae11E • Vault: 0xa6a19eA8a2cFf2e8740981AfA3BbCd7E0D9342Fd</span>
+          <span class="text-muted">SeVaultDistributor_ZENIQ_v1.4: Weg A (1:1 $WWW) • Weg B (+ SeBDR.Proof ab 0,01 USD → + 1x $KYC)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3B. DRAWER: ZSC LIVE SCANNER & WALLET MANAGEMENT -->
+    <section id="drawer-zsc" class="drawer-panel" aria-label="ZSC Live-Abfrage, Wallet-Hinzufügung und Batch-Import">
+      <div class="panel-header">
+        <div>
+          <span class="data-label">Live-Anbindung &amp; Wallet-Verwaltung</span>
+          <h2 class="panel-title">ZSC Mainnet Abfrage, Einzel-Wallet &amp; JSON/Adress-Import</h2>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="toggleDrawer('drawer-zsc')">Schließen</button>
+      </div>
+
+      <div class="two-col-form">
+        <!-- Left: Add / Update Single Wallet -->
+        <div class="well">
+          <h3 class="panel-title text-gold" style="font-size: var(--subhead-size); margin-bottom: var(--space-sm);">Einzelne Wallet prüfen / hinzufügen</h3>
+          <p class="text-muted" style="margin-top: 0; font-size: 0.85rem;">
+            Trage eine Wallet-Adresse samt On-Chain-Werten ein. Bei verbundenem Web3-Provider (<span class="mono-val">window.ethereum</span> auf Chain-ID 38341) werden <span class="mono-val">ZENIQ</span>, <span class="mono-val">$WWW</span>, <span class="mono-val">$KYC</span> und <span class="mono-val">©️ScanMe.NFT</span> automatisch abgefragt.
+          </p>
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="add-wallet-addr">Wallet-Adresse (0x…)</label>
+              <input id="add-wallet-addr" class="input-control mono-val" type="text" placeholder="0x1234…abcd">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="add-wallet-sesid">10-stellige SeSID</label>
+              <input id="add-wallet-sesid" class="input-control mono-val" type="text" maxlength="10" placeholder="z. B. 2464012987">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="add-wallet-sbt-domains">.SBT-Wunschdomains (Komma-getrennt)</label>
+              <input id="add-wallet-sbt-domains" class="input-control mono-val" type="text" placeholder="SeSID.Wunschname.SBT">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="add-wallet-root-domains">SeROOT .sbt Domains (Komma-getrennt)</label>
+              <input id="add-wallet-root-domains" class="input-control mono-val" type="text" placeholder="wunsch.sbt">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="add-wallet-zeniq">ZENIQ (Nativ)</label>
+              <input id="add-wallet-zeniq" class="input-control mono-val" type="number" min="0" step="0.01" value="25">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="add-wallet-www">$WWW Bestand</label>
+              <input id="add-wallet-www" class="input-control mono-val" type="number" min="0" step="0.01" value="120">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="add-wallet-rwa">$RWA / ©️ScanMe.NFT</label>
+              <input id="add-wallet-rwa" class="input-control mono-val" type="number" min="0" step="1" value="0">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="add-wallet-kyc">$KYC-Zündschlüssel</label>
+              <select id="add-wallet-kyc" class="select-control">
+                <option value="1">Vorhanden (1)</option>
+                <option value="0">Fehlt (0 — Vorstufe)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="add-wallet-soulbound">©️MySoulbound.NFT</label>
+              <select id="add-wallet-soulbound" class="select-control">
+                <option value="1">Besiegelt (1)</option>
+                <option value="0">Fehlt (0 — Vorstufe)</option>
+              </select>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" onclick="addOrUpdateWalletFromForm()">Wallet ins Cockpit übernehmen</button>
+            <button type="button" class="btn btn-blue" onclick="probeSingleAddressLive()">Live-Abfrage über Web3-Provider</button>
+          </div>
+        </div>
+
+        <!-- Right: Live RPC / Web3 & Batch JSON Import -->
+        <div class="well">
+          <h3 class="panel-title text-blue" style="font-size: var(--subhead-size); margin-bottom: var(--space-sm);">ZSC Web3-Scan &amp; Batch-Snapshot-Import</h3>
+          <p class="text-muted" style="margin-top: 0; font-size: 0.85rem;">
+            In NomoApp oder MetaMask (<span class="mono-val">Chain-ID 38341</span>) liest der Web3-Scan die Bestände direkt über <span class="mono-val">eth_call</span> aus. In eingeschränkten Browser-Umgebungen kannst du alternativ eine JSON-Snapshot-Liste oder Adressliste einfügen.
+          </p>
+          <div class="field-group" style="margin-bottom: var(--space-sm);">
+            <label class="field-label" for="batch-import-input">JSON-Array oder 0x-Adressliste (eine pro Zeile)</label>
+            <textarea id="batch-import-input" class="textarea-control" placeholder='[{"address":"0x...","sesid":"1234567890","zeniq":30,"www":210,"rwa":1,"scanMeNfts":1,"kyc":1,"soulbound":1,"sbtDomains":["1234567890.Familie.SBT"],"rootDomains":[]}]'></textarea>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-green" onclick="importBatchData()">Daten importieren &amp; analysieren</button>
+            <button type="button" class="btn btn-blue" onclick="runWeb3PortfolioScan()">Alle Wallets via Web3 scannen</button>
+            <button type="button" class="btn" id="btn-reset-dataset" onclick="resetToReferenceData(this)">Referenzdaten wiederherstellen</button>
+          </div>
+          <div id="web3-scan-status" class="text-muted" style="margin-top: var(--space-sm); font-family: var(--font-label); font-size: var(--label-size);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TOP-LINE KPI STRIP -->
+    <section class="kpi-grid" aria-label="Kennzahlen des Familienrats-Cockpits">
+      <article class="kpi-card">
+        <span class="data-label">Überwachte Wallets</span>
+        <div class="kpi-value" id="kpi-total-wallets">0</div>
+        <div class="kpi-sub" id="kpi-wallets-sub">—</div>
+      </article>
+      <article class="kpi-card kpi-warn">
+        <span class="data-label text-gold">Ungesicherte SeSID (ohne .SBT)</span>
+        <div class="kpi-value text-gold" id="kpi-unsecured-sesid">0</div>
+        <div class="kpi-sub" id="kpi-unsecured-sub">—</div>
+      </article>
+      <article class="kpi-card">
+        <span class="data-label text-blue">Sofort prägbare ©️ScanMe.NFT / $RWA</span>
+        <div class="kpi-value text-blue" id="kpi-mintable-rwa">0</div>
+        <div class="kpi-sub" id="kpi-mintable-sub">—</div>
+      </article>
+      <article class="kpi-card">
+        <span class="data-label text-green">Bereits verbriefte $RWA / ©️ScanMe.NFT</span>
+        <div class="kpi-value text-green" id="kpi-active-rwa">0</div>
+        <div class="kpi-sub" id="kpi-active-sub">—</div>
+      </article>
+      <article class="kpi-card">
+        <span class="data-label">Vorstufen ohne $KYC</span>
+        <div class="kpi-value text-error" id="kpi-missing-kyc">0</div>
+        <div class="kpi-sub" id="kpi-missing-kyc-sub">—</div>
+      </article>
+    </section>
+
+    <!-- 5. MENTORING PIPELINE & QUINTIGA CALCULATOR -->
+    <section class="analytics-grid" aria-label="Mentoring-Status und Quintiga-Rechner">
+      <article class="panel">
+        <div class="panel-header">
+          <div>
+            <span class="data-label">Klickbare Mentoring-Verteilung</span>
+            <h2 class="panel-title">Status-Pyramide &amp; Handlungsbedarf</h2>
+          </div>
+          <span class="badge badge-blue">Klick filtert Tabelle</span>
+        </div>
+        <div class="pipeline-list" id="pipeline-container"></div>
+      </article>
+
+      <article class="panel panel-gold">
+        <div class="panel-header">
+          <div>
+            <span class="data-label text-gold">100 : 10 : 1 : 0,1 Norm-Simulator</span>
+            <h2 class="panel-title">Quintiga-Potenzial-Rechner</h2>
+          </div>
+          <span class="badge badge-gold">100 $WWW = 1 $RWA</span>
+        </div>
+        <div class="well">
+          <div class="calc-controls">
+            <div class="field-group">
+              <label class="field-label" for="quintiga-www-input">$WWW-Bestand zum Prüfen</label>
+              <input id="quintiga-www-input" class="input-control mono-val" type="number" min="0" step="1" value="245" oninput="updateQuintigaCalculator(this.value)">
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" onclick="updateQuintigaCalculator(100)">100er Norm</button>
+          </div>
+          <div id="quintiga-summary-line" class="mono-val" style="margin-bottom: var(--space-sm); font-size: 0.85rem;"></div>
+          <div class="quintiga-grid" id="quintiga-output-grid"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 6. SEARCH & MENTORING QUICK FILTERS -->
+    <section class="panel toolbar-panel" aria-label="Suche und Mentoring-Schnellfilter">
+      <div class="toolbar-row">
+        <div class="field-group">
+          <label class="field-label" for="search-input">Suche nach Wallet (0x…), SeSID (10-stellig), .SBT-Domain oder SeROOT</label>
+          <input id="search-input" class="input-control mono-val" type="text" placeholder="z. B. 7212697214, MyQR.SBT, dirk.sbt oder 0x7E28…" oninput="setSearchQuery(this.value)">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="sort-select">Sortierung</label>
+          <select id="sort-select" class="select-control" onchange="setSortMode(this.value)">
+            <option value="priority">Mentoring-Priorität (Dringend zuerst)</option>
+            <option value="www_desc">$WWW-Bestand (absteigend)</option>
+            <option value="mintable_desc">Sofort prägbare $RWA (absteigend)</option>
+            <option value="zeniq_desc">ZENIQ-Bestand (absteigend)</option>
+            <option value="rwa_desc">Aktive $RWA / ©️ScanMe.NFT (absteigend)</option>
+            <option value="sesid_asc">SeSID (aufsteigend)</option>
+          </select>
+        </div>
+        <button type="button" class="btn" onclick="resetAllFilters()">Filter zurücksetzen</button>
+        <button type="button" class="btn btn-primary" onclick="exportFilteredCsv()">CSV exportieren</button>
+      </div>
+
+      <div>
+        <span class="data-label" style="margin-bottom: var(--space-xs);">Mentoring-Schnellfilter</span>
+        <div class="chip-row" id="quick-filter-chips"></div>
+      </div>
+    </section>
+
+    <!-- 7. MAIN WORKSPACE: TABLE + DETAIL INSPECTOR -->
+    <section id="workspace-split" class="workspace-split" aria-label="Wallet-Analyse-Tabelle und Detail-Inspektor">
+      <div>
+        <!-- Desktop Table -->
+        <div class="table-wrap" id="desktop-table-wrap">
+          <table class="cockpit-table">
+            <thead>
+              <tr>
+                <th>Wallet &amp; SeSID / SeFID</th>
+                <th>.SBT-Wunschdomains &amp; SeROOT</th>
+                <th>Ist-Bestände (ZSC 38341)</th>
+                <th>Potenzial- &amp; Mentoring-Analyse (Automatisch)</th>
+                <th>Mentoring-Aktion</th>
+              </tr>
+            </thead>
+            <tbody id="wallet-table-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Card List -->
+        <div class="mobile-cards" id="mobile-cards-list"></div>
+
+        <!-- Empty State -->
+        <div id="empty-filter-state" class="empty-state" style="display: none;">
+          <strong style="font-size: var(--subhead-size);">Keine Wallets entsprechen den aktuellen Filterkriterien</strong>
+          <p class="text-muted" style="margin: 0; max-width: 55ch;">
+            Passe den Suchbegriff (Wallet, <span class="mono-val">SeSID</span> oder Domain-Name) an oder setze den aktiven Mentoring-Schnellfilter zurück.
+          </p>
+          <button type="button" class="btn btn-primary" onclick="resetAllFilters()">Alle Wallets anzeigen</button>
+        </div>
+      </div>
+
+      <!-- Detail & Message Inspector Drawer -->
+      <aside id="inspector-panel" class="inspector-panel" aria-label="Wallet-Detail-Inspektor und SeChat-Vorlage">
+        <div class="panel-header" style="margin-bottom: 0;">
+          <div>
+            <span class="data-label text-blue">Wallet-Inspektor &amp; SeChat-Vorschau</span>
+            <h2 class="panel-title" id="inspector-title">Wallet auswählen</h2>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="closeInspector()">Schließen</button>
+        </div>
+        <div id="inspector-content"></div>
+      </aside>
+    </section>
+
+    <footer class="cockpit-footer">
+      <span><span class="brand-se">Se</span><span class="brand-www">WWW</span><span class="brand-es">eS</span><span class="brand-net">.NET</span> • Internes Familienrats-Kontroll-Cockpit • Getrennt vom öffentlichen Welt-Kassenbuch</span>
+      <span>ZENIQ Smart Chain (ZSC Mainnet • Chain-ID 38341) • SmartEarthFamily</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const CONTRACTS = {
+      chainIdDec: 38341,
+      chainIdHex: `0x95c5`,
+      rpcHost: `api.zeniq.network`,
+      sednsV21: `0x05e7155473660ee3518Cd9E8001bF6a90d61Ac02`,
+      wwwToken: `0xD979C1DA93EA9013a010CAA31C71D7f04FfA0497`,
+      kycToken: `0xeeE15e47440A0Ed4bdC21a0988f2120923718192`,
+      scanMeNft: `0xf0c50Be74969E6c07b5C5D5AE31294e6a4a14881`,
+      landRwaMinter: `0xF1A5D0bAd2375d202A1BDCE4505dBceD929F7c22`,
+      soulboundSbt: `0x27eF0A7C00000000000000000000000000006a34`,
+      treasuryVault: `0x3e39dbD7EE545904E428E6f624d9FFEA507Ae11E`,
+      familyVault: `0xa6a19eA8a2cFf2e8740981AfA3BbCd7E0D9342Fd`
+    };
+
+    const REFERENCE_WALLETS = [
+      {
+        id: `w1`,
+        address: `0x7E28CAb3978Baf2F5d3C5d5b58f0Bf1e979f707E`,
+        label: `Master-Verifizierungs-Wallet (DI / Genesis)`,
+        sesid: `7212697214`,
+        sefid: `9999999999`,
+        sbtDomains: [`7212697214.SeWWWeS.SBT`, `7212697214.ScanToPay.SBT`],
+        rootDomains: [`dirk.sbt`, `sewwwes.sbt`],
+        zeniq: 1450.50,
+        www: 420.00,
+        rwa: 12.00,
+        scanMeNfts: 12,
+        kyc: 1,
+        soulbound: 1,
+        contacted: false,
+        note: `Genesis-Referenzkonto (Schöpfer-SeSID 7212697214)`,
+        sourceTag: `Referenz`
+      },
+      {
+        id: `w2`,
+        address: `0x3ba96a7F5532B9cfdf5483774F7Cbc96d80F22a3`,
+        label: `Deployer- & Subdomain-Testwallet`,
+        sesid: `6384531622`,
+        sefid: `9999999999`,
+        sbtDomains: [`6384531622.MyQR.SBT`, `6384531622.DirkGampe.SBT`, `6384531622.ScanToPay.SBT`],
+        rootDomains: [`cake.sbt`],
+        zeniq: 380.00,
+        www: 345.00,
+        rwa: 5.00,
+        scanMeNfts: 5,
+        kyc: 1,
+        soulbound: 1,
+        contacted: false,
+        note: `Mehrfach-Subdomains auf ZSC V21 aktiv`,
+        sourceTag: `Referenz`
+      },
+      {
+        id: `w3`,
+        address: `0x8F41c2B9a74E1190D4b2F83a5E10C99b31A74e12`,
+        label: `Familien-Partner #3 (Ungesicherte SeSID + Potenzial)`,
+        sesid: `2464012987`,
+        sefid: `9999999999`,
+        sbtDomains: [],
+        rootDomains: [],
+        zeniq: 42.50,
+        www: 215.00,
+        rwa: 1.00,
+        scanMeNfts: 1,
+        kyc: 1,
+        soulbound: 1,
+        contacted: false,
+        note: `MySoulbound & 42,50 ZENIQ vorhanden, .SBT-Sicherung fehlt`,
+        sourceTag: `Referenz`
+      },
+      {
+        id: `w4`,
+        address: `0x4C19dE82F7A031b5cE61294aB88F01c2E492d7B5`,
+        label: `Familien-Partner #4 (Fast am Ziel + ohne .SBT)`,
+        sesid: `5190843721`,
+        sefid: `9999999999`,
+        sbtDomains: [],
+        rootDomains: [],
+        zeniq: 14.20,
+        www: 84.50,
+        rwa: 0.00,
+        scanMeNfts: 0,
+        kyc: 1,
+        soulbound: 1,
+        contacted: false,
+        note: `Fehlen noch 15,50 $WWW bis 100 & 5,80 ZENIQ bis 20`,
+        sourceTag: `Referenz`
+      },
+      {
+        id: `w5`,
+        address: `0x9A72bC15E38d04F61280B77c4E91aD305F6b82C9`,
+        label: `Vorstufen-Konto #5 (Ohne $KYC, Fast am Ziel)`,
+        sesid: `8034176590`,
+        sefid: `9999999999`,
+        sbtDomains: [],
+        rootDomains: [],
+        zeniq: 25.00,
+        www: 68.00,
+        rwa: 0.00,
+        scanMeNfts: 0,
+        kyc: 0,
+        soulbound: 0,
+        contacted: false,
+        note: `Vorstufe: SeBDR.Proof Eigenspende über SeVaultDistributor nötig`,
+        sourceTag: `Referenz`
+      },
+      {
+        id: `w6`,
+        address: `0x6E31fA09C24b78D1E5509A3b12c8F47e01D9a344`,
+        label: `Vorstufen-Konto #6 (Weg-A-Spender ohne $KYC)`,
+        sesid: `3917264508`,
+        sefid: `9999999999`,
+        sbtDomains: [],
+        rootDomains: [],
+        zeniq: 8.40,
+        www: 155.00,
+        rwa: 0.00,
+        scanMeNfts: 0,
+        kyc: 0,
+        soulbound: 0,
+        contacted: false,
+        note: `Hat 155 $WWW aus Weg A, benötigt SeBDR.Proof für $KYC`,
+        sourceTag: `Referenz`
+      },
+      {
+        id: `w7`,
+        address: `0x2D88aB40F17c69E3B2041D8e5A63f91b74C0e519`,
+        label: `Familien-Partner #7 (SeSID-Sicherung dringend)`,
+        sesid: `4729105836`,
+        sefid: `9999999999`,
+        sbtDomains: [],
+        rootDomains: [],
+        zeniq: 62.00,
+        www: 24.00,
+        rwa: 2.00,
+        scanMeNfts: 2,
+        kyc: 1,
+        soulbound: 1,
+        contacted: false,
+        note: `2x ©️ScanMe.NFT & 62 ZENIQ vorhanden, .SBT-Domain offen`,
+        sourceTag: `Referenz`
+      },
+      {
+        id: `w8`,
+        address: `0x5B14eC73A89d20F4C1162E7b9D45a80c32F1b688`,
+        label: `Familien-Partner #8 (Gesichert & Fast am Ziel)`,
+        sesid: `1948273650`,
+        sefid: `9999999999`,
+        sbtDomains: [`1948273650.Sonnenhof.SBT`],
+        rootDomains: [],
+        zeniq: 19.50,
+        www: 92.00,
+        rwa: 3.00,
+        scanMeNfts: 3,
+        kyc: 1,
+        soulbound: 1,
+        contacted: false,
+        note: `Nur 8,00 $WWW bis zum 4. ©️ScanMe.NFT`,
+        sourceTag: `Referenz`
+      }
+    ];
+
+    let appState = {
+      wallets: JSON.parse(JSON.stringify(REFERENCE_WALLETS)),
+      searchQuery: ``,
+      quickFilter: `all`,
+      sortMode: `priority`,
+      selectedWalletId: null,
+      dataMode: `Referenz- & Prüfszenarien`,
+      lastSync: `Initial-Stand`
+    };
+
+    function formatDe(num, decimals) {
+      const d = typeof decimals === `number` ? decimals : 2;
+      const safe = Number.isFinite(Number(num)) ? Number(num) : 0;
+      return safe.toLocaleString(`de-DE`, {
+        minimumFractionDigits: d,
+        maximumFractionDigits: d
+      });
+    }
+
+    function shortAddr(addr) {
+      if (!addr || addr.length < 12) return addr || `—`;
+      return `${addr.slice(0, 6)}…${addr.slice(-4)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function deriveDeterministicSesid(address) {
+      const clean = String(address || ``).toLowerCase().replace(/^0x/, ``);
+      let hash = 2166136261;
+      for (let i = 0; i < clean.length; i++) {
+        hash ^= clean.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const positive = Math.abs(hash >>> 0);
+      const tenDigit = 1000000000 + (positive % 8999999999);
+      return String(tenDigit);
+    }
+
+    function analyzeWallet(w) {
+      const zeniq = Math.max(0, Number(w.zeniq) || 0);
+      const www = Math.max(0, Number(w.www) || 0);
+      const rwa = Math.max(0, Number(w.rwa) || 0);
+      const scanMeNfts = Math.max(0, Number(w.scanMeNfts) || 0);
+      const kyc = Number(w.kyc) > 0 ? 1 : 0;
+      const soulbound = Number(w.soulbound) > 0 ? 1 : 0;
+      const sbtDomains = Array.isArray(w.sbtDomains) ? w.sbtDomains.filter(Boolean) : [];
+      const rootDomains = Array.isArray(w.rootDomains) ? w.rootDomains.filter(Boolean) : [];
+      const hasAnySbtDomain = sbtDomains.length > 0 || rootDomains.length > 0;
+
+      // Rule (1): Missing $KYC
+      const missingKyc = kyc === 0;
+
+      // Rule (2): Quintiga 100:10:1:0.1 calculation
+      const mintableCount = Math.floor(www / 100);
+      const remainderWww = Math.max(0, www - mintableCount * 100);
+      const missingToNext100 = www < 100 ? (100 - www) : (remainderWww === 0 ? 100 : 100 - remainderWww);
+      const missingToFirst100 = www < 100 ? (100 - www) : 0;
+      const potentialLand = mintableCount * 10;
+      const potentialTrees = mintableCount * 1;
+      const potentialGold = mintableCount * 0.1;
+      const potentialNodes = mintableCount * 0.1;
+
+      // Rule (3): MySoulbound + >= 20 ZENIQ + no .SBT domain warning
+      const urgentSbtLockWarning = soulbound === 1 && zeniq >= 20 && !hasAnySbtDomain;
+      const needsZeniqForSbtLock = soulbound === 1 && zeniq < 20 && !hasAnySbtDomain;
+      const missingZeniqForSbt = needsZeniqForSbtLock ? Math.max(0, 20 - zeniq) : 0;
+
+      // Rule (4): Already used values
+      const activeAssetUnits = Math.max(rwa, scanMeNfts);
+      const usedLand = activeAssetUnits * 10;
+      const usedTrees = activeAssetUnits * 1;
+      const usedGold = activeAssetUnits * 0.1;
+      const usedNodes = activeAssetUnits * 0.1;
+
+      // Quick filter flags
+      const hasUnused100Www = www >= 100;
+      const unsecuredNoSbt = !hasAnySbtDomain;
+      const almostThere50to99 = www >= 50 && www < 100;
+
+      // Priority scoring for sorting
+      let priorityScore = 10;
+      if (missingKyc) priorityScore += 45;
+      if (urgentSbtLockWarning) priorityScore += 40;
+      if (hasUnused100Www) priorityScore += 30 + Math.min(20, mintableCount * 2);
+      if (almostThere50to99) priorityScore += 18;
+      if (needsZeniqForSbtLock) priorityScore += 12;
+
+      let statusLabel = `Voll-Souverän`;
+      let statusTone = `green`;
+      if (missingKyc) {
+        statusLabel = `Vorstufe (ohne $KYC)`;
+        statusTone = `error`;
+      } else if (urgentSbtLockWarning) {
+        statusLabel = `SeSID ungesichert (.SBT fehlt)`;
+        statusTone = `gold`;
+      } else if (unsecuredNoSbt) {
+        statusLabel = `Ohne .SBT-Domain`;
+        statusTone = `gold`;
+      } else if (hasUnused100Www) {
+        statusLabel = `Freies $WWW-Potenzial`;
+        statusTone = `blue`;
+      } else if (almostThere50to99) {
+        statusLabel = `Fast am Ziel (50–99 $WWW)`;
+        statusTone = `blue`;
+      }
+
+      return {
+        zeniq,
+        www,
+        rwa,
+        scanMeNfts,
+        kyc,
+        soulbound,
+        sbtDomains,
+        rootDomains,
+        hasAnySbtDomain,
+        missingKyc,
+        mintableCount,
+        remainderWww,
+        missingToNext100,
+        missingToFirst100,
+        potentialLand,
+        potentialTrees,
+        potentialGold,
+        potentialNodes,
+        urgentSbtLockWarning,
+        needsZeniqForSbtLock,
+        missingZeniqForSbt,
+        activeAssetUnits,
+        usedLand,
+        usedTrees,
+        usedGold,
+        usedNodes,
+        hasUnused100Www,
+        unsecuredNoSbt,
+        almostThere50to99,
+        priorityScore,
+        statusLabel,
+        statusTone
+      };
+    }
+
+    function buildMentoringMessage(w, a) {
+      const sesidText = w.sesid ? `SeSID ${w.sesid}` : `deine Wallet`;
+      const lines = [];
+      lines.push(`Hallo lieber SmartEarthFamily-Partner (${sesidText} • Wallet ${shortAddr(w.address)}),`);
+      lines.push(``);
+      lines.push(`hier ist ein kurzes Update aus unserem SeWWWeS.NET Familienrats-Check auf der ZENIQ Smart Chain (ZSC Mainnet):`);
+      lines.push(``);
+
+      // Used values overview
+      const usedParts = [];
+      if (a.soulbound) usedParts.push(`©️MySoulbound.NFT (besiegelt)`);
+      if (a.kyc) usedParts.push(`$KYC-Zündschlüssel (aktiv)`);
+      if (a.sbtDomains.length > 0) usedParts.push(`.SBT-Domains: ${a.sbtDomains.join(`, `)}`);
+      if (a.rootDomains.length > 0) usedParts.push(`SeROOT: ${a.rootDomains.join(`, `)}`);
+      if (a.activeAssetUnits > 0) {
+        usedParts.push(`${formatDe(a.rwa, 2)} $RWA / ${a.scanMeNfts} ©️ScanMe.NFT (${formatDe(a.usedLand, 0)} m² SmartEarthLand, ${formatDe(a.usedTrees, 0)} DiGaBodhiTrees, ${formatDe(a.usedGold, 2)} g SmartEarthGold, ${formatDe(a.usedNodes, 2)} DigaMbase)`);
+      }
+
+      if (usedParts.length > 0) {
+        lines.push(`• Bereits genutzt & gesichert: ${usedParts.join(` • `)}.`);
+      } else {
+        lines.push(`• Aktueller Stand: Deine Wallet befindet sich noch im Vorstufen-Status (${formatDe(a.zeniq, 2)} ZENIQ, ${formatDe(a.www, 2)} $WWW — noch ohne $KYC, ©️MySoulbound.NFT und .SBT-Domain).`);
+      }
+
+      // (1) Missing $KYC
+      if (a.missingKyc) {
+        lines.push(`• Nächster Schritt ($KYC & SeBDR.Proof): Dein $KYC-Zündschlüssel fehlt noch. Bitte führe eine Eigenspende ab 0,01 USD mit SeBDR.Proof (3D-Biometrie) über den SeVaultDistributor (Weg B) durch — damit wird dein $KYC-Zündschlüssel auf Lebenszeit freigeschaltet.`);
+      }
+
+      // (3) Urgent .SBT lock warning
+      if (a.urgentSbtLockWarning) {
+        lines.push(`• Wichtige Empfehlung zur SeSID-Sicherung: Dein ©️MySoulbound.NFT und ${formatDe(a.zeniq, 2)} ZENIQ sind vorhanden, aber es ist noch keine .SBT-Domain geprägt. Bitte sichere deine 10-stellige SeSID jetzt dauerhaft über [${w.sesid || `SeSID`}].[Wunschname].SBT für einmalig 20 ZENIQ im SeWWWeSSovereignDomainRegistryV21.`);
+      } else if (a.needsZeniqForSbtLock) {
+        lines.push(`• Hinweis zur SeSID-Sicherung: Dein ©️MySoulbound.NFT ist aktiv, für die dauerhafte Festschreibung als [${w.sesid || `SeSID`}].[Wunschname].SBT (20 ZENIQ) fehlen noch ${formatDe(a.missingZeniqForSbt, 2)} ZENIQ.`);
+      } else if (!a.hasAnySbtDomain && a.missingKyc) {
+        lines.push(`• Ausblick .SBT-Domain: Nach Freischaltung von ©️MySoulbound.NFT kannst du deine SeSID dauerhaft als [${w.sesid || `SeSID`}].[Wunschname].SBT für 20 ZENIQ prägen.`);
+      }
+
+      // (2) $WWW Potential
+      if (a.mintableCount >= 1) {
+        lines.push(`• Freies Quintiga-Potenzial (100:10:1:0,1): Mit deinen ${formatDe(a.www, 2)} $WWW kannst du sofort ${a.mintableCount}x ©️ScanMe.NFT / $RWA prägen (= +${formatDe(a.potentialLand, 0)} m² Mutterboden, +${a.potentialTrees} DiGaBodhiTrees, +${formatDe(a.potentialGold, 2)} g Feingold, +${formatDe(a.potentialNodes, 2)} DigaMbase AX1/NX1; Rest danach: ${formatDe(a.remainderWww, 2)} $WWW).`);
+      } else if (a.www < 100) {
+        const prefixHint = !a.soulbound ? ` (aktuell ohne ©️MySoulbound.NFT)` : ``;
+        lines.push(`• Weg zur 100-$WWW-Schwelle: Bei ${formatDe(a.www, 2)} $WWW${prefixHint} fehlen dir nur noch exakt ${formatDe(a.missingToFirst100, 2)} $WWW bis zur nächsten vollen ©️ScanMe.NFT / $RWA-Prägung (100 $WWW = 10 m² Land + 1 Baum + 0,1 g Gold + 0,1 DigaMbase).`);
+      }
+
+      lines.push(``);
+      lines.push(`Bei Fragen stehen wir dir jederzeit hier in SeChat oder per SeMail zur Seite. Herzliche Grüße vom SeWWWeS.NET Familienrat!`);
+      return lines.join(`\n`);
+    }
+
+    function getFilteredAndSortedWallets() {
+      const q = (appState.searchQuery || ``).trim().toLowerCase();
+      const items = appState.wallets.map((w) => {
+        return { wallet: w, analysis: analyzeWallet(w) };
+      });
+
+      const filtered = items.filter((entry) => {
+        const w = entry.wallet;
+        const a = entry.analysis;
+
+        if (appState.quickFilter === `potential100` && !a.hasUnused100Www) return false;
+        if (appState.quickFilter === `unsecuredSbt` && !a.unsecuredNoSbt) return false;
+        if (appState.quickFilter === `urgentSbt` && !a.urgentSbtLockWarning) return false;
+        if (appState.quickFilter === `almost50to99` && !a.almostThere50to99) return false;
+        if (appState.quickFilter === `missingKyc` && !a.missingKyc) return false;
+
+        if (!q) return true;
+        const haystack = [
+          w.address,
+          w.label,
+          w.sesid,
+          w.sefid,
+          ...(a.sbtDomains || []),
+          ...(a.rootDomains || [])
+        ].join(` `).toLowerCase();
+        return haystack.includes(q);
+      });
+
+      filtered.sort((a, b) => {
+        const wa = a.wallet;
+        const wb = b.wallet;
+        const aa = a.analysis;
+        const ab = b.analysis;
+        switch (appState.sortMode) {
+          case `www_desc`: return ab.www - aa.www;
+          case `mintable_desc`: return ab.mintableCount - aa.mintableCount || ab.www - aa.www;
+          case `zeniq_desc`: return ab.zeniq - aa.zeniq;
+          case `rwa_desc`: return ab.activeAssetUnits - aa.activeAssetUnits;
+          case `sesid_asc`: return String(wa.sesid || ``).localeCompare(String(wb.sesid || ``));
+          case `priority`:
+          default:
+            return ab.priorityScore - aa.priorityScore || ab.www - aa.www;
+        }
+      });
+
+      return filtered;
+    }
+
+    function renderKpis(allAnalyzed) {
+      const total = allAnalyzed.length;
+      const urgentSbtCount = allAnalyzed.filter((x) => x.analysis.urgentSbtLockWarning).length;
+      const anyNoSbtCount = allAnalyzed.filter((x) => x.analysis.unsecuredNoSbt).length;
+      const totalMintable = allAnalyzed.reduce((sum, x) => sum + x.analysis.mintableCount, 0);
+      const totalWww = allAnalyzed.reduce((sum, x) => sum + x.analysis.www, 0);
+      const totalRwa = allAnalyzed.reduce((sum, x) => sum + x.analysis.activeAssetUnits, 0);
+      const totalZeniq = allAnalyzed.reduce((sum, x) => sum + x.analysis.zeniq, 0);
+      const missingKycCount = allAnalyzed.filter((x) => x.analysis.missingKyc).length;
+      const missingSoulboundCount = allAnalyzed.filter((x) => x.analysis.soulbound === 0).length;
+
+      const elTotal = document.getElementById(`kpi-total-wallets`);
+      if (elTotal) elTotal.textContent = String(total);
+      const elSub = document.getElementById(`kpi-wallets-sub`);
+      if (elSub) elSub.textContent = `${formatDe(totalZeniq, 2)} ZENIQ • ${formatDe(totalWww, 2)} $WWW gesamt`;
+
+      const elUnsec = document.getElementById(`kpi-unsecured-sesid`);
+      if (elUnsec) elUnsec.textContent = String(anyNoSbtCount);
+      const elUnsecSub = document.getElementById(`kpi-unsecured-sub`);
+      if (elUnsecSub) elUnsecSub.textContent = `${urgentSbtCount} akut (MySoulbound + >= 20 ZENIQ)`;
+
+      const elMint = document.getElementById(`kpi-mintable-rwa`);
+      if (elMint) elMint.textContent = String(totalMintable);
+      const elMintSub = document.getElementById(`kpi-mintable-sub`);
+      if (elMintSub) elMintSub.textContent = `+${formatDe(totalMintable * 10, 0)} m² Land • +${formatDe(totalMintable * 0.1, 1)} g Gold`;
+
+      const elActive = document.getElementById(`kpi-active-rwa`);
+      if (elActive) elActive.textContent = String(totalRwa);
+      const elActiveSub = document.getElementById(`kpi-active-sub`);
+      if (elActiveSub) elActiveSub.textContent = `${formatDe(totalRwa * 100, 0)} USD Sachwert (Quintiga-Norm)`;
+
+      const elKyc = document.getElementById(`kpi-missing-kyc`);
+      if (elKyc) elKyc.textContent = String(missingKycCount);
+      const elKycSub = document.getElementById(`kpi-missing-kyc-sub`);
+      if (elKycSub) elKycSub.textContent = `${missingSoulboundCount} ohne ©️MySoulbound.NFT`;
+    }
+
+    function renderPipeline(allAnalyzed) {
+      const container = document.getElementById(`pipeline-container`);
+      if (!container) return;
+      const total = Math.max(1, allAnalyzed.length);
+
+      const stages = [
+        {
+          filterKey: `missingKyc`,
+          label: `1. Vorstufe: Fehlt $KYC (SeBDR.Proof)`,
+          count: allAnalyzed.filter((x) => x.analysis.missingKyc).length,
+          fillClass: `fill-error`
+        },
+        {
+          filterKey: `urgentSbt`,
+          label: `2. Akut: MySoulbound + >= 20 ZENIQ ohne .SBT`,
+          count: allAnalyzed.filter((x) => x.analysis.urgentSbtLockWarning).length,
+          fillClass: `fill-gold`
+        },
+        {
+          filterKey: `potential100`,
+          label: `3. Sofort prägbar: >= 100 $WWW Potenzial`,
+          count: allAnalyzed.filter((x) => x.analysis.hasUnused100Www).length,
+          fillClass: `fill-blue`
+        },
+        {
+          filterKey: `almost50to99`,
+          label: `4. Fast am Ziel: 50–99 $WWW`,
+          count: allAnalyzed.filter((x) => x.analysis.almostThere50to99).length,
+          fillClass: `fill-blue`
+        },
+        {
+          filterKey: `all`,
+          label: `5. Gesamt-Bestand (Alle überwachten Wallets)`,
+          count: allAnalyzed.length,
+          fillClass: `fill-green`
+        }
+      ];
+
+      container.innerHTML = stages.map((st) => {
+        const pct = Math.round((st.count / total) * 100);
+        const activeClass = appState.quickFilter === st.filterKey ? ` is-active` : ``;
+        return `
+          <button type="button" class="pipeline-row${activeClass}" onclick="setQuickFilter('${st.filterKey}')">
+            <span style="font-size: 0.85rem; font-weight: 500;">${escapeHtml(st.label)}</span>
+            <div class="pipeline-track" aria-hidden="true">
+              <div class="pipeline-fill ${st.fillClass}" style="width: ${pct}%;"></div>
+            </div>
+            <span class="mono-val" style="font-size: var(--label-size); font-weight: 600;">${st.count} (${pct}%)</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderQuickFilterChips(allAnalyzed) {
+      const container = document.getElementById(`quick-filter-chips`);
+      if (!container) return;
+
+      const defs = [
+        { key: `all`, label: `Alle Wallets`, count: allAnalyzed.length, activeCls: `is-active` },
+        { key: `potential100`, label: `Ungenutztes $WWW-Potenzial >= 100 $WWW`, count: allAnalyzed.filter((x) => x.analysis.hasUnused100Www).length, activeCls: `is-active` },
+        { key: `unsecuredSbt`, label: `SeSID noch ungesichert ohne .SBT-Domain`, count: allAnalyzed.filter((x) => x.analysis.unsecuredNoSbt).length, activeCls: `is-active-gold` },
+        { key: `almost50to99`, label: `Fast am Ziel 50–99 $WWW`, count: allAnalyzed.filter((x) => x.analysis.almostThere50to99).length, activeCls: `is-active` },
+        { key: `missingKyc`, label: `Vorstufe: Fehlt $KYC`, count: allAnalyzed.filter((x) => x.analysis.missingKyc).length, activeCls: `is-active-gold` },
+        { key: `urgentSbt`, label: `Akut: MySoulbound + >= 20 ZENIQ ohne .SBT`, count: allAnalyzed.filter((x) => x.analysis.urgentSbtLockWarning).length, activeCls: `is-active-gold` }
+      ];
+
+      container.innerHTML = defs.map((d) => {
+        const cls = appState.quickFilter === d.key ? ` ${d.activeCls}` : ``;
+        return `
+          <button type="button" class="filter-chip${cls}" onclick="setQuickFilter('${d.key}')">
+            <span>${escapeHtml(d.label)}</span>
+            <span class="chip-count">${d.count}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderMentoringHtml(w, a) {
+      const blocks = [];
+
+      // (1) Fehlt $KYC
+      if (a.missingKyc) {
+        blocks.push(`
+          <div class="mentoring-box box-kyc">
+            <strong class="text-error">1. Fehlt $KYC-Zündschlüssel:</strong>
+            Eigenspende ab <span class="mono-val">0,01 USD</span> mit <span class="text-green">SeBDR.Proof</span> (3D-Biometrie) über <span class="text-blue">SeVaultDistributor</span> (Weg B) → schaltet <span class="mono-val">$KYC</span> lebenslang frei.
+          </div>
+        `);
+      }
+
+      // (3) Warnung SeSID-Festschreibung
+      if (a.urgentSbtLockWarning) {
+        blocks.push(`
+          <div class="mentoring-box box-warn">
+            <strong class="text-gold">3. Warnung SeSID-Sicherung:</strong>
+            <span class="text-green">©️MySoulbound.NFT</span> &amp; <span class="mono-val">${formatDe(a.zeniq, 2)} ZENIQ</span> vorhanden, aber keine <span class="mono-val">.SBT</span>-Domain! Jetzt <span class="mono-val text-gold">[${escapeHtml(w.sesid || `SeSID`)}].[Wunschname].SBT</span> für <span class="mono-val">20 ZENIQ</span> dauerhaft festschreiben.
+          </div>
+        `);
+      } else if (a.needsZeniqForSbtLock) {
+        blocks.push(`
+          <div class="mentoring-box box-warn">
+            <strong class="text-gold">3. .SBT-Sicherung vorbereitet:</strong>
+            <span class="text-green">©️MySoulbound.NFT</span> aktiv; es fehlen noch <span class="mono-val">${formatDe(a.missingZeniqForSbt, 2)} ZENIQ</span> bis zur <span class="mono-val">20-ZENIQ</span>-Prägegebühr für <span class="mono-val">.SBT</span>.
+          </div>
+        `);
+      }
+
+      // (2) Quintiga $WWW Potenzial
+      if (a.mintableCount >= 1) {
+        blocks.push(`
+          <div class="mentoring-box box-potential">
+            <strong class="text-blue">2. Sofort-Potenzial (${a.mintableCount}× ©️ScanMe.NFT / $RWA):</strong>
+            Aus <span class="mono-val">${formatDe(a.www, 2)} $WWW</span> (<span class="mono-val">÷ 100</span>):
+            <span class="mono-val">+${formatDe(a.potentialLand, 0)} m²</span> Mutterboden,
+            <span class="mono-val">+${a.potentialTrees}</span> DiGaBodhiTrees,
+            <span class="mono-val">+${formatDe(a.potentialGold, 2)} g</span> Gold,
+            <span class="mono-val">+${formatDe(a.potentialNodes, 2)}</span> DigaMbase.
+            Rest: <span class="mono-val">${formatDe(a.remainderWww, 2)} $WWW</span> (noch <span class="mono-val">${formatDe(a.missingToNext100, 2)} $WWW</span> bis nächstes Paket).
+          </div>
+        `);
+      } else {
+        const noSbtHint = !a.soulbound ? ` (ohne ©️MySoulbound.NFT)` : ``;
+        blocks.push(`
+          <div class="mentoring-box box-potential">
+            <strong class="text-blue">2. Schwelle bis 100 $WWW${noSbtHint}:</strong>
+            Es fehlen exakt <span class="mono-val text-gold">${formatDe(a.missingToFirst100, 2)} $WWW</span> (aktuell <span class="mono-val">${formatDe(a.www, 2)} $WWW</span>) bis zur 1. <span class="text-gold">©️ScanMe.NFT</span> / <span class="text-gold">$RWA</span>-Prägung.
+          </div>
+        `);
+      }
+
+      // (4) Bereits genutzte Werte
+      const usedItems = [];
+      if (a.soulbound) usedItems.push(`©️MySoulbound.NFT`);
+      if (a.kyc) usedItems.push(`$KYC`);
+      if (a.sbtDomains.length > 0) usedItems.push(`${a.sbtDomains.length}× .SBT`);
+      if (a.rootDomains.length > 0) usedItems.push(`${a.rootDomains.length}× SeROOT`);
+      if (a.activeAssetUnits > 0) {
+        usedItems.push(`${formatDe(a.rwa, 2)} $RWA / ${a.scanMeNfts} ©️ScanMe.NFT (${formatDe(a.usedLand, 0)} m² • ${a.usedTrees} Bäume • ${formatDe(a.usedGold, 2)} g Gold • ${formatDe(a.usedNodes, 2)} AX1)`);
+      }
+
+      blocks.push(`
+        <div class="mentoring-box box-used">
+          <strong class="text-green">4. Bereits genutzt:</strong>
+          ${usedItems.length > 0 ? escapeHtml(usedItems.join(` • `)) : `Noch keine aktivierten On-Chain-Siegel oder Realgüter (Vorstufe).`}
+        </div>
+      `);
+
+      return `<div class="mentoring-stack">${blocks.join(``)}</div>`;
+    }
+
+    function renderDomainBadgesHtml(w, a) {
+      const sbtPart = a.sbtDomains.length > 0
+        ? a.sbtDomains.map((d) => `<span class="badge badge-blue">${escapeHtml(d)}</span>`).join(``)
+        : `<span class="badge badge-neutral">Keine .SBT-Wunschdomain</span>`;
+      const rootPart = a.rootDomains.length > 0
+        ? a.rootDomains.map((d) => `<span class="badge badge-gold">${escapeHtml(d)}</span>`).join(``)
+        : `<span class="text-muted" style="font-size: 0.78rem;">Keine SeROOT</span>`;
+
+      return `
+        <div class="domain-stack">
+          <span class="domain-group-label">SeWWWeSSovereignDomainRegistryV21</span>
+          <div style="display:flex; flex-wrap:wrap; gap: 4px;">${sbtPart}</div>
+          <span class="domain-group-label" style="margin-top: 4px;">SeDNSRootRegistryV3 (SeROOT)</span>
+          <div style="display:flex; flex-wrap:wrap; gap: 4px;">${rootPart}</div>
+        </div>
+      `;
+    }
+
+    function renderHoldingsHtml(a) {
+      const kycBadge = a.kyc
+        ? `<span class="text-green">Aktiv (1)</span>`
+        : `<span class="text-error">Fehlt (0)</span>`;
+      const sbtBadge = a.soulbound
+        ? `<span class="text-green">Besiegelt (1)</span>`
+        : `<span class="text-error">Fehlt (0)</span>`;
+
+      return `
+        <div class="holdings-grid">
+          <span class="text-muted">ZENIQ (Nativ)</span>
+          <span class="holdings-val text-gold">${formatDe(a.zeniq, 2)}</span>
+          <span class="text-muted">$WWW Rewards</span>
+          <span class="holdings-val text-blue">${formatDe(a.www, 2)}</span>
+          <span class="text-muted">$RWA / ©️ScanMe</span>
+          <span class="holdings-val text-green">${formatDe(a.rwa, 2)} (${a.scanMeNfts})</span>
+          <span class="text-muted">$KYC Zündschlüssel</span>
+          <span class="holdings-val">${kycBadge}</span>
+          <span class="text-muted">©️MySoulbound.NFT</span>
+          <span class="holdings-val">${sbtBadge}</span>
+        </div>
+      `;
+    }
+
+    function renderTableAndMobileCards() {
+      const allAnalyzed = appState.wallets.map((w) => ({ wallet: w, analysis: analyzeWallet(w) }));
+      renderKpis(allAnalyzed);
+      renderPipeline(allAnalyzed);
+      renderQuickFilterChips(allAnalyzed);
+
+      const rows = getFilteredAndSortedWallets();
+      const tbody = document.getElementById(`wallet-table-body`);
+      const mobileList = document.getElementById(`mobile-cards-list`);
+      const emptyBox = document.getElementById(`empty-filter-state`);
+      const tableWrap = document.getElementById(`desktop-table-wrap`);
+
+      if (!tbody || !mobileList || !emptyBox || !tableWrap) return;
+
+      if (rows.length === 0) {
+        tbody.innerHTML = ``;
+        mobileList.innerHTML = ``;
+        emptyBox.style.display = `flex`;
+        return;
+      }
+
+      emptyBox.style.display = `none`;
+
+      tbody.innerHTML = rows.map(({ wallet: w, analysis: a }) => {
+        const selectedCls = appState.selectedWalletId === w.id ? ` is-selected` : ``;
+        const statusBadgeCls = a.statusTone === `error`
+          ? `badge-error`
+          : a.statusTone === `gold`
+            ? `badge-gold`
+            : a.statusTone === `blue`
+              ? `badge-blue`
+              : `badge-green`;
+        const contactedTag = w.contacted ? `<span class="badge badge-green">Kontaktiert</span>` : ``;
+        const sesidLabel = w.sesid ? `${escapeHtml(w.sesid)}` : `—`;
+        const sefidLabel = w.sefid ? `${escapeHtml(w.sefid)}` : `9999999999`;
+
+        return `
+          <tr class="${selectedCls}">
+            <td>
+              <div class="identity-stack">
+                <div class="wallet-addr-line">
+                  <strong title="${escapeHtml(w.address)}">${shortAddr(w.address)}</strong>
+                  <button type="button" class="btn btn-sm" style="min-height: 28px; padding: 2px 6px;" onclick="copyWalletAddress('${escapeHtml(w.id)}')" title="Vollständige Wallet-Adresse kopieren">Kopieren</button>
+                </div>
+                <span class="text-muted" style="font-size: 0.82rem;">${escapeHtml(w.label || `Familien-Wallet`)}</span>
+                <div style="display:flex; flex-wrap:wrap; gap: 4px;">
+                  <span class="badge badge-blue">SeSID: ${sesidLabel}</span>
+                  <span class="badge badge-gold">SeFID: ${sefidLabel}</span>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap: 4px; margin-top: 2px;">
+                  <span class="badge ${statusBadgeCls}">${escapeHtml(a.statusLabel)}</span>
+                  ${contactedTag}
+                </div>
+              </div>
+            </td>
+            <td>${renderDomainBadgesHtml(w, a)}</td>
+            <td>${renderHoldingsHtml(a)}</td>
+            <td>${renderMentoringHtml(w, a)}</td>
+            <td>
+              <div class="row-actions">
+                <button type="button" class="btn btn-primary btn-compact-touch" id="copy-msg-btn-${escapeHtml(w.id)}" onclick="copyMentoringMessage('${escapeHtml(w.id)}', this)">
+                  SeChat / SeMail kopieren
+                </button>
+                <button type="button" class="btn btn-compact-touch" onclick="openInspector('${escapeHtml(w.id)}')">
+                  Inspektor &amp; Bearbeiten
+                </button>
+                <button type="button" class="btn btn-sm" onclick="toggleContacted('${escapeHtml(w.id)}')">
+                  ${w.contacted ? `Als offen markieren` : `Als kontaktiert markieren`}
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+
+      mobileList.innerHTML = rows.map(({ wallet: w, analysis: a }) => {
+        const statusBadgeCls = a.statusTone === `error`
+          ? `badge-error`
+          : a.statusTone === `gold`
+            ? `badge-gold`
+            : a.statusTone === `blue`
+              ? `badge-blue`
+              : `badge-green`;
+
+        return `
+          <article class="mobile-wallet-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap: var(--space-sm); flex-wrap:wrap;">
+              <div>
+                <div class="mono-val" style="font-weight:600;">${shortAddr(w.address)}</div>
+                <div class="text-muted" style="font-size:0.84rem;">${escapeHtml(w.label || `Familien-Wallet`)}</div>
+              </div>
+              <span class="badge ${statusBadgeCls}">${escapeHtml(a.statusLabel)}</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap: 4px;">
+              <span class="badge badge-blue">SeSID: ${escapeHtml(w.sesid || `—`)}</span>
+              <span class="badge badge-gold">SeFID: ${escapeHtml(w.sefid || `9999999999`)}</span>
+              ${w.contacted ? `<span class="badge badge-green">Kontaktiert</span>` : ``}
+            </div>
+            ${renderDomainBadgesHtml(w, a)}
+            ${renderHoldingsHtml(a)}
+            ${renderMentoringHtml(w, a)}
+            <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary" style="flex:1 1 180px;" onclick="copyMentoringMessage('${escapeHtml(w.id)}', this)">SeChat / SeMail kopieren</button>
+              <button type="button" class="btn" style="flex:1 1 140px;" onclick="openInspector('${escapeHtml(w.id)}')">Inspektor</button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      if (appState.selectedWalletId) {
+        renderInspectorContent(appState.selectedWalletId);
+      }
+    }
+
+    function openInspector(walletId) {
+      appState.selectedWalletId = walletId;
+      const split = document.getElementById(`workspace-split`);
+      const panel = document.getElementById(`inspector-panel`);
+      if (split) split.classList.add(`has-inspector`);
+      if (panel) panel.classList.add(`is-open`);
+      renderTableAndMobileCards();
+      renderInspectorContent(walletId);
+    }
+
+    function closeInspector() {
+      appState.selectedWalletId = null;
+      const split = document.getElementById(`workspace-split`);
+      const panel = document.getElementById(`inspector-panel`);
+      if (split) split.classList.remove(`has-inspector`);
+      if (panel) panel.classList.remove(`is-open`);
+      renderTableAndMobileCards();
+    }
+
+    function renderInspectorContent(walletId) {
+      const w = appState.wallets.find((item) => item.id === walletId);
+      const titleEl = document.getElementById(`inspector-title`);
+      const contentEl = document.getElementById(`inspector-content`);
+      if (!w || !titleEl || !contentEl) return;
+
+      const a = analyzeWallet(w);
+      const msg = buildMentoringMessage(w, a);
+      titleEl.textContent = `${shortAddr(w.address)} • SeSID ${w.sesid || `—`}`;
+
+      contentEl.innerHTML = `
+        <div class="well" style="display:flex; flex-direction:column; gap: var(--space-xs);">
+          <span class="data-label">Vollständige Wallet-Adresse</span>
+          <span class="mono-val text-blue" style="font-size: var(--label-size); word-break: break-all;">${escapeHtml(w.address)}</span>
+          <span class="text-muted" style="font-size: 0.82rem;">Quelle: ${escapeHtml(w.sourceTag || `Manuell`)} • Notiz: ${escapeHtml(w.note || `—`)}</span>
+        </div>
+
+        <div class="well" style="display:flex; flex-direction:column; gap: var(--space-sm);">
+          <span class="data-label text-gold">Werte direkt anpassen / prüfen</span>
+          <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: var(--space-sm);">
+            <div class="field-group">
+              <label class="field-label" for="insp-zeniq">ZENIQ</label>
+              <input id="insp-zeniq" class="input-control mono-val" type="number" min="0" step="0.01" value="${a.zeniq}">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="insp-www">$WWW</label>
+              <input id="insp-www" class="input-control mono-val" type="number" min="0" step="0.01" value="${a.www}">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="insp-rwa">$RWA / ScanMe</label>
+              <input id="insp-rwa" class="input-control mono-val" type="number" min="0" step="1" value="${a.rwa}">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="insp-kyc">$KYC</label>
+              <select id="insp-kyc" class="select-control">
+                <option value="1"${a.kyc === 1 ? ` selected` : ``}>Aktiv (1)</option>
+                <option value="0"${a.kyc === 0 ? ` selected` : ``}>Fehlt (0)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="insp-sbt">MySoulbound</label>
+              <select id="insp-sbt" class="select-control">
+                <option value="1"${a.soulbound === 1 ? ` selected` : ``}>Besiegelt (1)</option>
+                <option value="0"${a.soulbound === 0 ? ` selected` : ``}>Fehlt (0)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="insp-sesid">SeSID</label>
+              <input id="insp-sesid" class="input-control mono-val" type="text" maxlength="10" value="${escapeHtml(w.sesid || ``)}">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="insp-sbt-domains">.SBT-Domains (Komma-getrennt)</label>
+            <input id="insp-sbt-domains" class="input-control mono-val" type="text" value="${escapeHtml(a.sbtDomains.join(`, `))}">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="insp-root-domains">SeROOT .sbt Domains (Komma-getrennt)</label>
+            <input id="insp-root-domains" class="input-control mono-val" type="text" value="${escapeHtml(a.rootDomains.join(`, `))}">
+          </div>
+          <div style="display:flex; gap: var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-green" style="flex:1;" onclick="saveInspectorEdits('${escapeHtml(w.id)}')">Änderungen übernehmen</button>
+            <button type="button" class="btn" onclick="removeWallet('${escapeHtml(w.id)}', this)">Entfernen</button>
+          </div>
+        </div>
+
+        <div class="well" style="display:flex; flex-direction:column; gap: var(--space-sm);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap: var(--space-sm);">
+            <span class="data-label text-blue">Mentoring-Text für SeChat / SeMail</span>
+            <button type="button" class="btn btn-sm btn-primary" onclick="copyMentoringMessage('${escapeHtml(w.id)}', this)">Text kopieren</button>
+          </div>
+          <textarea id="inspector-message-box" class="textarea-control" style="min-height: 210px;" readonly>${escapeHtml(msg)}</textarea>
+        </div>
+      `;
+    }
+
+    async function saveInspectorEdits(walletId) {
+      const w = appState.wallets.find((item) => item.id === walletId);
+      if (!w) return;
+      const elZ = document.getElementById(`insp-zeniq`);
+      const elW = document.getElementById(`insp-www`);
+      const elR = document.getElementById(`insp-rwa`);
+      const elK = document.getElementById(`insp-kyc`);
+      const elS = document.getElementById(`insp-sbt`);
+      const elSid = document.getElementById(`insp-sesid`);
+      const elSbtDom = document.getElementById(`insp-sbt-domains`);
+      const elRootDom = document.getElementById(`insp-root-domains`);
+
+      w.zeniq = Math.max(0, Number(elZ ? elZ.value : w.zeniq) || 0);
+      w.www = Math.max(0, Number(elW ? elW.value : w.www) || 0);
+      const rwaVal = Math.max(0, Number(elR ? elR.value : w.rwa) || 0);
+      w.rwa = rwaVal;
+      w.scanMeNfts = Math.floor(rwaVal);
+      w.kyc = elK ? Number(elK.value) : w.kyc;
+      w.soulbound = elS ? Number(elS.value) : w.soulbound;
+      if (elSid) w.sesid = elSid.value.trim();
+      if (elSbtDom) {
+        w.sbtDomains = elSbtDom.value.split(`,`).map((s) => s.trim()).filter(Boolean);
+      }
+      if (elRootDom) {
+        w.rootDomains = elRootDom.value.split(`,`).map((s) => s.trim()).filter(Boolean);
+      }
+      w.sourceTag = `Bearbeitet`;
+      await persistAppState();
+      renderTableAndMobileCards();
+      showGlobalStatus(`Wallet ${shortAddr(w.address)} aktualisiert und Potenzial neu berechnet.`, `success`);
+    }
+
+    async function removeWallet(walletId, btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Nochmal klicken: Löschen`;
+        return;
+      }
+      appState.wallets = appState.wallets.filter((item) => item.id !== walletId);
+      if (appState.selectedWalletId === walletId) closeInspector();
+      await persistAppState();
+      renderTableAndMobileCards();
+      showGlobalStatus(`Wallet aus der aktuellen Cockpit-Liste entfernt.`, `warn`);
+    }
+
+    function updateQuintigaCalculator(rawVal) {
+      const val = Math.max(0, Number(rawVal) || 0);
+      const inputEl = document.getElementById(`quintiga-www-input`);
+      if (inputEl && Number(inputEl.value) !== val && rawVal === 100) {
+        inputEl.value = `100`;
+      }
+      const mintable = Math.floor(val / 100);
+      const remainder = Math.max(0, val - mintable * 100);
+      const missingNext = val < 100 ? (100 - val) : (remainder === 0 ? 100 : 100 - remainder);
+
+      const summaryEl = document.getElementById(`quintiga-summary-line`);
+      if (summaryEl) {
+        summaryEl.innerHTML = mintable >= 1
+          ? `<span class="text-green">${mintable}× ©️ScanMe.NFT / $RWA sofort prägbar</span> • Rest: <span class="text-blue">${formatDe(remainder, 2)} $WWW</span> (noch <span class="text-gold">${formatDe(missingNext, 2)} $WWW</span> bis ${mintable + 1}. Paket)`
+          : `<span class="text-gold">Noch ${formatDe(100 - val, 2)} $WWW bis zur 100-$WWW-Schwelle</span> (aktuell ${formatDe(val, 2)} $WWW)`;
+      }
+
+      const gridEl = document.getElementById(`quintiga-output-grid`);
+      if (gridEl) {
+        gridEl.innerHTML = `
+          <div class="quintiga-cell">
+            <span class="data-label text-green">SmartEarthLand</span>
+            <div class="mono-val text-green" style="font-size: 1.05rem; font-weight: 600;">${formatDe(mintable * 10, 0)} m²</div>
+          </div>
+          <div class="quintiga-cell">
+            <span class="data-label text-green">DiGaBodhiTree</span>
+            <div class="mono-val text-green" style="font-size: 1.05rem; font-weight: 600;">${mintable} Bäume</div>
+          </div>
+          <div class="quintiga-cell">
+            <span class="data-label text-gold">SmartEarthGold</span>
+            <div class="mono-val text-gold" style="font-size: 1.05rem; font-weight: 600;">${formatDe(mintable * 0.1, 2)} g (999.9)</div>
+          </div>
+          <div class="quintiga-cell">
+            <span class="data-label text-copper">DigaMbase Nodes</span>
+            <div class="mono-val text-copper" style="font-size: 1.05rem; font-weight: 600;">${formatDe(mintable * 0.1, 2)} AX1/NX1</div>
+          </div>
+        `;
+      }
+    }
+
+    function toggleDrawer(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle(`is-open`);
+    }
+
+    function setSearchQuery(val) {
+      appState.searchQuery = val || ``;
+      renderTableAndMobileCards();
+    }
+
+    function setSortMode(val) {
+      appState.sortMode = val || `priority`;
+      renderTableAndMobileCards();
+    }
+
+    function setQuickFilter(filterKey) {
+      appState.quickFilter = filterKey || `all`;
+      renderTableAndMobileCards();
+    }
+
+    function resetAllFilters() {
+      appState.searchQuery = ``;
+      appState.quickFilter = `all`;
+      appState.sortMode = `priority`;
+      const sInput = document.getElementById(`search-input`);
+      if (sInput) sInput.value = ``;
+      const sortEl = document.getElementById(`sort-select`);
+      if (sortEl) sortEl.value = `priority`;
+      renderTableAndMobileCards();
+    }
+
+    async function toggleContacted(walletId) {
+      const w = appState.wallets.find((item) => item.id === walletId);
+      if (!w) return;
+      w.contacted = !w.contacted;
+      await persistAppState();
+      renderTableAndMobileCards();
+    }
+
+    async function copyTextSafe(text) {
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (err) {
+        // Fallback below
+      }
+      try {
+        const ta = document.createElement(`textarea`);
+        ta.value = text;
+        ta.setAttribute(`readonly`, ``);
+        ta.style.position = `fixed`;
+        ta.style.opacity = `0`;
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand(`copy`);
+        document.body.removeChild(ta);
+        return ok;
+      } catch (err2) {
+        return false;
+      }
+    }
+
+    async function copyWalletAddress(walletId) {
+      const w = appState.wallets.find((item) => item.id === walletId);
+      if (!w) return;
+      const ok = await copyTextSafe(w.address);
+      if (ok) {
+        showGlobalStatus(`Wallet-Adresse ${w.address} kopiert.`, `success`);
+      } else {
+        openInspector(walletId);
+        showGlobalStatus(`Zwischenablage blockiert — Adresse ist im Inspektor markierbar.`, `warn`);
+      }
+    }
+
+    async function copyMentoringMessage(walletId, btnEl) {
+      const w = appState.wallets.find((item) => item.id === walletId);
+      if (!w) return;
+      const a = analyzeWallet(w);
+      const msg = buildMentoringMessage(w, a);
+      const ok = await copyTextSafe(msg);
+
+      if (btnEl) {
+        const orig = btnEl.textContent;
+        btnEl.textContent = ok ? `Kopiert!` : `Im Inspektor geöffnet`;
+        setTimeout(() => {
+          btnEl.textContent = orig;
+        }, 1800);
+      }
+
+      if (ok) {
+        showGlobalStatus(`Mentoring-Nachricht für ${shortAddr(w.address)} (SeChat / SeMail) in Zwischenablage kopiert.`, `success`);
+      } else {
+        openInspector(walletId);
+        showGlobalStatus(`Zwischenablage blockiert — Mentoring-Text wurde im Inspektor rechts zum Kopieren geöffnet.`, `warn`);
+      }
+    }
+
+    function csvEscape(val) {
+      const s = String(val === null || val === undefined ? `` : val);
+      return `"${s.replace(/"/g, `""`)}"`;
+    }
+
+    function exportFilteredCsv() {
+      const rows = getFilteredAndSortedWallets();
+      const headers = [
+        `Wallet`,
+        `Bezeichnung`,
+        `SeSID`,
+        `SeFID`,
+        `Status`,
+        `MySoulbound_NFT`,
+        `KYC_Zuendschluessel`,
+        `ZENIQ_Nativ`,
+        `WWW_Bestand`,
+        `RWA_Bestand`,
+        `ScanMe_NFT_Anzahl`,
+        `SBT_Wunschdomains_V21`,
+        `SeROOT_Domains_V3`,
+        `Sofort_praegbare_ScanMe_RWA`,
+        `Fehlende_WWW_bis_100`,
+        `Warnung_SeSID_ungesichert`,
+        `Bereits_genutzte_Realsachwerte`,
+        `Naechster_Mentoring_Schritt`,
+        `Kontaktiert`
+      ];
+
+      const lines = [headers.map(csvEscape).join(`;`)];
+
+      rows.forEach(({ wallet: w, analysis: a }) => {
+        const nextSteps = [];
+        if (a.missingKyc) nextSteps.push(`Fehlt $KYC: Eigenspende ab 0,01 USD mit SeBDR.Proof über SeVaultDistributor (Weg B)`);
+        if (a.urgentSbtLockWarning) nextSteps.push(`WARNUNG SeSID-Sicherung: [${w.sesid || `SeSID`}].[Wunschname].SBT für 20 ZENIQ prägen`);
+        if (a.mintableCount >= 1) {
+          nextSteps.push(`${a.mintableCount}x ©️ScanMe.NFT / $RWA sofort prägbar (Rest ${formatDe(a.remainderWww, 2)} $WWW)`);
+        } else {
+          nextSteps.push(`Fehlen ${formatDe(a.missingToFirst100, 2)} $WWW bis zur 100-$WWW-Schwelle`);
+        }
+
+        const usedSummary = a.activeAssetUnits > 0
+          ? `${formatDe(a.usedLand, 0)} m² Land; ${a.usedTrees} Bäume; ${formatDe(a.usedGold, 2)} g Gold; ${formatDe(a.usedNodes, 2)} DigaMbase`
+          : `Noch keine $RWA / ©️ScanMe.NFT`;
+
+        const rowCols = [
+          w.address,
+          w.label || ``,
+          w.sesid || ``,
+          w.sefid || `9999999999`,
+          a.statusLabel,
+          a.soulbound,
+          a.kyc,
+          formatDe(a.zeniq, 2),
+          formatDe(a.www, 2),
+          formatDe(a.rwa, 2),
+          a.scanMeNfts,
+          a.sbtDomains.join(` | `),
+          a.rootDomains.join(` | `),
+          a.mintableCount,
+          formatDe(a.www < 100 ? a.missingToFirst100 : a.missingToNext100, 2),
+          a.urgentSbtLockWarning ? `JA` : `NEIN`,
+          usedSummary,
+          nextSteps.join(` | `),
+          w.contacted ? `JA` : `NEIN`
+        ];
+        lines.push(rowCols.map(csvEscape).join(`;`));
+      });
+
+      const csvContent = `\uFEFF` + lines.join(`\r\n`);
+      const filename = `SeWWWeS_Familienrat_ZSC38341_${new Date().toISOString().slice(0, 10)}.csv`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        showGlobalStatus(`CSV-Export (${rows.length} Wallets) gestartet: ${filename}`, `success`);
+        return;
+      }
+
+      const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showGlobalStatus(`CSV-Export (${rows.length} Wallets) heruntergeladen: ${filename}`, `success`);
+    }
+
+    async function addOrUpdateWalletFromForm() {
+      const addrEl = document.getElementById(`add-wallet-addr`);
+      const sesidEl = document.getElementById(`add-wallet-sesid`);
+      const sbtDomEl = document.getElementById(`add-wallet-sbt-domains`);
+      const rootDomEl = document.getElementById(`add-wallet-root-domains`);
+      const zeniqEl = document.getElementById(`add-wallet-zeniq`);
+      const wwwEl = document.getElementById(`add-wallet-www`);
+      const rwaEl = document.getElementById(`add-wallet-rwa`);
+      const kycEl = document.getElementById(`add-wallet-kyc`);
+      const soulEl = document.getElementById(`add-wallet-soulbound`);
+
+      const address = addrEl ? addrEl.value.trim() : ``;
+      if (!/^0x[a-fA-F0-9]{40}$/.test(address)) {
+        showGlobalStatus(`Bitte eine gültige 42-stellige 0x-Wallet-Adresse eingeben.`, `warn`);
+        return;
+      }
+
+      const sesidInput = sesidEl ? sesidEl.value.trim() : ``;
+      const sesid = /^\d{10}$/.test(sesidInput) ? sesidInput : deriveDeterministicSesid(address);
+      const sbtDomains = sbtDomEl ? sbtDomEl.value.split(`,`).map((s) => s.trim()).filter(Boolean) : [];
+      const rootDomains = rootDomEl ? rootDomEl.value.split(`,`).map((s) => s.trim()).filter(Boolean) : [];
+      const zeniq = Math.max(0, Number(zeniqEl ? zeniqEl.value : 0) || 0);
+      const www = Math.max(0, Number(wwwEl ? wwwEl.value : 0) || 0);
+      const rwa = Math.max(0, Number(rwaEl ? rwaEl.value : 0) || 0);
+      const kyc = kycEl ? Number(kycEl.value) : 0;
+      const soulbound = soulEl ? Number(soulEl.value) : 0;
+
+      const existing = appState.wallets.find((item) => item.address.toLowerCase() === address.toLowerCase());
+      if (existing) {
+        existing.sesid = sesid;
+        existing.sbtDomains = sbtDomains;
+        existing.rootDomains = rootDomains;
+        existing.zeniq = zeniq;
+        existing.www = www;
+        existing.rwa = rwa;
+        existing.scanMeNfts = Math.floor(rwa);
+        existing.kyc = kyc;
+        existing.soulbound = soulbound;
+        existing.sourceTag = `Manuell aktualisiert`;
+      } else {
+        appState.wallets.unshift({
+          id: `w_${Date.now()}`,
+          address,
+          label: `Geprüfte Familien-Wallet`,
+          sesid,
+          sefid: `9999999999`,
+          sbtDomains,
+          rootDomains,
+          zeniq,
+          www,
+          rwa,
+          scanMeNfts: Math.floor(rwa),
+          kyc,
+          soulbound,
+          contacted: false,
+          note: `Im Cockpit hinzugefügt`,
+          sourceTag: `Manuell`
+        });
+      }
+
+      appState.dataMode = `Eigene + Referenz-Daten`;
+      appState.lastSync = new Date().toLocaleTimeString(`de-DE`);
+      updateMetaLabels();
+      await persistAppState();
+      renderTableAndMobileCards();
+      showGlobalStatus(`Wallet ${shortAddr(address)} (SeSID ${sesid}) übernommen.`, `success`);
+    }
+
+    async function importBatchData() {
+      const ta = document.getElementById(`batch-import-input`);
+      const raw = ta ? ta.value.trim() : ``;
+      if (!raw) {
+        showGlobalStatus(`Bitte füge ein JSON-Array oder eine Liste von 0x-Adressen ein.`, `warn`);
+        return;
+      }
+
+      let added = 0;
+      if (raw.startsWith(`[`)) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) throw new Error(`Kein JSON-Array`);
+          parsed.forEach((item, idx) => {
+            const addr = String(item.address || ``).trim();
+            if (!/^0x[a-fA-F0-9]{40}$/.test(addr)) return;
+            const sesid = /^\d{10}$/.test(String(item.sesid || ``)) ? String(item.sesid) : deriveDeterministicSesid(addr);
+            const rwaVal = Math.max(0, Number(item.rwa) || 0);
+            const scanMeVal = item.scanMeNfts !== undefined ? Math.max(0, Number(item.scanMeNfts) || 0) : Math.floor(rwaVal);
+            const record = {
+              id: `imp_${Date.now()}_${idx}`,
+              address: addr,
+              label: item.label ? String(item.label) : `Importierte Wallet`,
+              sesid,
+              sefid: item.sefid ? String(item.sefid) : `9999999999`,
+              sbtDomains: Array.isArray(item.sbtDomains) ? item.sbtDomains.map(String) : [],
+              rootDomains: Array.isArray(item.rootDomains) ? item.rootDomains.map(String) : [],
+              zeniq: Math.max(0, Number(item.zeniq) || 0),
+              www: Math.max(0, Number(item.www) || 0),
+              rwa: rwaVal,
+              scanMeNfts: scanMeVal,
+              kyc: Number(item.kyc) > 0 ? 1 : 0,
+              soulbound: Number(item.soulbound) > 0 ? 1 : 0,
+              contacted: Boolean(item.contacted),
+              note: item.note ? String(item.note) : `Per JSON-Snapshot importiert`,
+              sourceTag: `JSON-Import`
+            };
+            const existingIdx = appState.wallets.findIndex((w) => w.address.toLowerCase() === addr.toLowerCase());
+            if (existingIdx >= 0) {
+              appState.wallets[existingIdx] = record;
+            } else {
+              appState.wallets.unshift(record);
+            }
+            added += 1;
+          });
+        } catch (err) {
+          showGlobalStatus(`JSON-Format ungültig: ${err.message}`, `warn`);
+          return;
+        }
+      } else {
+        const lines = raw.split(/[\r\n,;]+/).map((s) => s.trim()).filter(Boolean);
+        lines.forEach((line, idx) => {
+          if (!/^0x[a-fA-F0-9]{40}$/.test(line)) return;
+          const exists = appState.wallets.some((w) => w.address.toLowerCase() === line.toLowerCase());
+          if (exists) return;
+          appState.wallets.unshift({
+            id: `addr_${Date.now()}_${idx}`,
+            address: line,
+            label: `Neu importierte Adresse`,
+            sesid: deriveDeterministicSesid(line),
+            sefid: `9999999999`,
+            sbtDomains: [],
+            rootDomains: [],
+            zeniq: 0,
+            www: 0,
+            rwa: 0,
+            scanMeNfts: 0,
+            kyc: 0,
+            soulbound: 0,
+            contacted: false,
+            note: `Bereit für Web3-Scan oder manuelle Prüfung`,
+            sourceTag: `Adress-Import`
+          });
+          added += 1;
+        });
+      }
+
+      if (added === 0) {
+        showGlobalStatus(`Keine neuen gültigen 0x-Wallet-Adressen im Eingabetext gefunden.`, `warn`);
+        return;
+      }
+
+      appState.dataMode = `Importierte + Referenz-Daten`;
+      appState.lastSync = new Date().toLocaleTimeString(`de-DE`);
+      updateMetaLabels();
+      await persistAppState();
+      renderTableAndMobileCards();
+      showGlobalStatus(`${added} Wallet(s) erfolgreich importiert und analysiert.`, `success`);
+    }
+
+    function encodeBalanceOfCall(address) {
+      const clean = address.toLowerCase().replace(/^0x/, ``).padStart(64, `0`);
+      return `0x70a08231${clean}`;
+    }
+
+    function hexToFloatTokens(hexStr, decimals) {
+      if (!hexStr || hexStr === `0x`) return 0;
+      try {
+        const val = BigInt(hexStr);
+        const factor = BigInt(10) ** BigInt(decimals);
+        const whole = val / factor;
+        const frac = val % factor;
+        return Number(whole) + Number(frac) / Number(factor);
+      } catch (err) {
+        return 0;
+      }
+    }
+
+    function hexToInt(hexStr) {
+      if (!hexStr || hexStr === `0x`) return 0;
+      try {
+        return Number(BigInt(hexStr));
+      } catch (err) {
+        return 0;
+      }
+    }
+
+    async function queryWalletViaProvider(provider, address) {
+      const balHex = await provider.request({ method: `eth_getBalance`, params: [address, `latest`] });
+      const wwwHex = await provider.request({
+        method: `eth_call`,
+        params: [{ to: CONTRACTS.wwwToken, data: encodeBalanceOfCall(address) }, `latest`]
+      });
+      const kycHex = await provider.request({
+        method: `eth_call`,
+        params: [{ to: CONTRACTS.kycToken, data: encodeBalanceOfCall(address) }, `latest`]
+      });
+      const scanMeHex = await provider.request({
+        method: `eth_call`,
+        params: [{ to: CONTRACTS.scanMeNft, data: encodeBalanceOfCall(address) }, `latest`]
+      });
+      const rwaHex = await provider.request({
+        method: `eth_call`,
+        params: [{ to: CONTRACTS.landRwaMinter, data: encodeBalanceOfCall(address) }, `latest`]
+      });
+
+      return {
+        zeniq: hexToFloatTokens(balHex, 18),
+        www: hexToFloatTokens(wwwHex, 18),
+        kyc: hexToInt(kycHex) > 0 ? 1 : 0,
+        scanMeNfts: hexToInt(scanMeHex),
+        rwa: hexToFloatTokens(rwaHex, 18)
+      };
+    }
+
+    async function probeSingleAddressLive() {
+      const addrEl = document.getElementById(`add-wallet-addr`);
+      const address = addrEl ? addrEl.value.trim() : ``;
+      const statusEl = document.getElementById(`web3-scan-status`);
+      if (!/^0x[a-fA-F0-9]{40}$/.test(address)) {
+        showGlobalStatus(`Bitte zuerst eine gültige 0x-Wallet-Adresse eingeben.`, `warn`);
+        return;
+      }
+      if (!window.ethereum || typeof window.ethereum.request !== `function`) {
+        if (statusEl) {
+          statusEl.textContent = `Kein Web3-Provider (window.ethereum / NomoApp) aktiv. In der Sandbox bitte die Werte manuell eintragen oder als JSON-Snapshot importieren.`;
+        }
+        showGlobalStatus(`Kein Web3-Provider im Browser aktiv — Offline-/Snapshot-Modus wird verwendet.`, `warn`);
+        return;
+      }
+      try {
+        const chainHex = await window.ethereum.request({ method: `eth_chainId` });
+        if (parseInt(chainHex, 16) !== CONTRACTS.chainIdDec) {
+          showGlobalStatus(`Verbundenes Netzwerk hat Chain-ID ${parseInt(chainHex, 16)} statt ZSC Mainnet (38341).`, `warn`);
+          return;
+        }
+        const live = await queryWalletViaProvider(window.ethereum, address);
+        const elZ = document.getElementById(`add-wallet-zeniq`);
+        const elW = document.getElementById(`add-wallet-www`);
+        const elR = document.getElementById(`add-wallet-rwa`);
+        const elK = document.getElementById(`add-wallet-kyc`);
+        if (elZ) elZ.value = live.zeniq.toFixed(2);
+        if (elW) elW.value = live.www.toFixed(2);
+        if (elR) elR.value = String(Math.max(live.scanMeNfts, Math.floor(live.rwa)));
+        if (elK) elK.value = String(live.kyc);
+        showGlobalStatus(`Live-Bestände von ZSC Mainnet (38341) für ${shortAddr(address)} ausgelesen.`, `success`);
+      } catch (err) {
+        showGlobalStatus(`Web3-Abfrage fehlgeschlagen: ${err.message}`, `warn`);
+      }
+    }
+
+    async function runWeb3PortfolioScan() {
+      const statusEl = document.getElementById(`web3-scan-status`);
+      if (!window.ethereum || typeof window.ethereum.request !== `function`) {
+        if (statusEl) {
+          statusEl.textContent = `Kein injizierter ZSC Web3-Provider (window.ethereum / NomoApp) erkannt. Für Live-eth_call-Abfragen bitte in NomoApp oder MetaMask (Chain-ID 38341) öffnen oder JSON-Snapshots importieren.`;
+        }
+        showGlobalStatus(`Kein ZSC Web3-Provider erkannt — nutze JSON-Import oder manuelle Prüfung.`, `warn`);
+        return;
+      }
+
+      try {
+        const chainHex = await window.ethereum.request({ method: `eth_chainId` });
+        if (parseInt(chainHex, 16) !== CONTRACTS.chainIdDec) {
+          showGlobalStatus(`Bitte Wallet auf ZENIQ Smart Chain (Chain-ID 38341) umschalten.`, `warn`);
+          return;
+        }
+        let updated = 0;
+        for (let i = 0; i < appState.wallets.length; i++) {
+          const w = appState.wallets[i];
+          const live = await queryWalletViaProvider(window.ethereum, w.address);
+          w.zeniq = live.zeniq;
+          w.www = live.www;
+          w.kyc = live.kyc;
+          w.scanMeNfts = live.scanMeNfts;
+          w.rwa = live.rwa > 0 ? live.rwa : live.scanMeNfts;
+          w.sourceTag = `ZSC Live (38341)`;
+          updated += 1;
+        }
+        appState.dataMode = `Live ZSC Mainnet (38341)`;
+        appState.lastSync = new Date().toLocaleTimeString(`de-DE`);
+        updateMetaLabels();
+        await persistAppState();
+        renderTableAndMobileCards();
+        showGlobalStatus(`${updated} Wallets live auf der ZENIQ Smart Chain (38341) aktualisiert.`, `success`);
+      } catch (err) {
+        showGlobalStatus(`ZSC-Scan abgebrochen: ${err.message}`, `warn`);
+      }
+    }
+
+    async function resetToReferenceData(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Nochmal klicken: Zurücksetzen`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Referenzdaten wiederherstellen`;
+      }
+      appState.wallets = JSON.parse(JSON.stringify(REFERENCE_WALLETS));
+      appState.dataMode = `Referenz- & Prüfszenarien`;
+      appState.lastSync = `Initial-Stand`;
+      appState.selectedWalletId = null;
+      closeInspector();
+      updateMetaLabels();
+      await persistAppState();
+      renderTableAndMobileCards();
+      showGlobalStatus(`Referenz- & Prüfszenarien (8 Wallets) wiederhergestellt.`, `success`);
+    }
+
+    function updateMetaLabels() {
+      const modeEl = document.getElementById(`data-mode-badge`);
+      if (modeEl) modeEl.textContent = `${appState.dataMode} (${appState.wallets.length} Wallets)`;
+      const syncEl = document.getElementById(`last-sync-label`);
+      if (syncEl) syncEl.textContent = appState.lastSync;
+    }
+
+    function showGlobalStatus(message, tone) {
+      const bar = document.getElementById(`global-status-bar`);
+      const textEl = document.getElementById(`global-status-text`);
+      if (!bar || !textEl) return;
+      textEl.textContent = message;
+      bar.classList.remove(`status-success`, `status-warn`);
+      if (tone === `success`) bar.classList.add(`status-success`);
+      if (tone === `warn`) bar.classList.add(`status-warn`);
+      bar.classList.add(`is-visible`);
+    }
+
+    function hideGlobalStatus() {
+      const bar = document.getElementById(`global-status-bar`);
+      if (bar) bar.classList.remove(`is-visible`);
+    }
+
+    async function persistAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          wallets: appState.wallets,
+          dataMode: appState.dataMode,
+          lastSync: appState.lastSync
+        });
+      } catch (err) {
+        // Silent in standalone preview
+      }
+    }
+
+    async function initCockpit() {
+      try {
+        const saved = (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) ? await window.notebookAppApi.getAppState() : null;
+        if (saved && Array.isArray(saved.wallets) && saved.wallets.length > 0) {
+          appState.wallets = saved.wallets;
+          if (saved.dataMode) appState.dataMode = saved.dataMode;
+          if (saved.lastSync) appState.lastSync = saved.lastSync;
+        }
+      } catch (err) {
+        // Fall back to reference dataset
+      }
+
+      updateMetaLabels();
+      updateQuintigaCalculator(245);
+      renderTableAndMobileCards();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+
+    // === 🛡️ FAMILIENRAT SELOGIN GATE ENGINE ===
+    const AUTHORIZED_MENTORS = {
+      "9999999999": { name: "Dirk (DI)", role: "Schöpfer & Mentor", knownWallet: "0x367ec2bb42b203bbb9cc63f70f88f12fda431626" },
+      "4668757040": { name: "Nisarat (SA)", role: "Mutter Sa & Familienrat", knownWallet: "" },
+      "8888888888": { name: "Andrea", role: "Mentorin & Familienrat", knownWallet: "" },
+      "1419071026": { name: "Mama Ute", role: "Familienrat", knownWallet: "" }
+    };
+    const SEDNS_REGISTRAR_ADDR = "0x05e7155473660ee3518Cd9E8001bF6a90d61Ac02";
+    const ZSC_RPCS = ["https://api.zeniq.network", "https://smart2.zeniq.network:8545"];
+    let activeMentorSession = null;
+
+    function setMentorGateStatus(msg, mode) {
+      const el = document.getElementById("mentor-gate-status");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("is-error", "is-ok");
+      if (mode === "error") el.classList.add("is-error");
+      if (mode === "ok") el.classList.add("is-ok");
+      el.classList.add("is-visible");
+    }
+
+    async function resolveSesidOwnerOnZsc(sid) {
+      const cleanSid = String(sid || "").replace(/[^0-9]/g, "");
+      if (cleanSid.length !== 10) return "";
+      if (AUTHORIZED_MENTORS[cleanSid] && AUTHORIZED_MENTORS[cleanSid].knownWallet) {
+        return AUTHORIZED_MENTORS[cleanSid].knownWallet.toLowerCase();
+      }
+      let hex = "";
+      for (let i = 0; i < cleanSid.length; i++) {
+        hex += cleanSid.charCodeAt(i).toString(16).padStart(2, "0");
+      }
+      const padLen = 64 - (hex.length % 64);
+      const padded = hex + (padLen === 64 ? "" : "0".repeat(padLen));
+      const calldata = "0x960836d9" +
+        "0000000000000000000000000000000000000000000000000000000000000020" +
+        cleanSid.length.toString(16).padStart(64, "0") +
+        padded;
+
+      for (const rpc of ZSC_RPCS) {
+        try {
+          const res = await fetch(rpc, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: SEDNS_REGISTRAR_ADDR, data: calldata }, "latest"] })
+          });
+          if (res.ok) {
+            const json = await res.json();
+            if (json && json.result && json.result.length >= 66) {
+              const addr = "0x" + json.result.slice(-40).toLowerCase();
+              if (addr !== "0x0000000000000000000000000000000000000000") {
+                if (AUTHORIZED_MENTORS[cleanSid]) AUTHORIZED_MENTORS[cleanSid].knownWallet = addr;
+                return addr;
+              }
+            }
+          }
+        } catch (e) {}
+      }
+      return "";
+    }
+
+    async function findAuthorizedMentorForWallet(walletAddr) {
+      const target = String(walletAddr || "").trim().toLowerCase();
+      if (!target.startsWith("0x") || target.length !== 42 || target.startsWith("0x000000")) return null;
+      const entries = Object.entries(AUTHORIZED_MENTORS);
+      for (const [sid, meta] of entries) {
+        const owner = await resolveSesidOwnerOnZsc(sid);
+        if (owner && owner === target) {
+          return { sid, name: meta.name, role: meta.role, wallet: target };
+        }
+      }
+      return null;
+    }
+
+    function unlockMentorCockpit(mentorInfo) {
+      activeMentorSession = mentorInfo;
+      try { sessionStorage.setItem("sewwwes_familienrat_mentor", JSON.stringify(mentorInfo)); } catch (e) {}
+      const gate = document.getElementById("mentor-auth-gate");
+      const mainGrid = document.getElementById("cockpit-main-grid");
+      const pill = document.getElementById("active-mentor-pill");
+      const lockBtn = document.getElementById("btn-mentor-lock");
+      if (gate) gate.classList.add("is-unlocked");
+      if (mainGrid) mainGrid.classList.remove("is-locked");
+      if (pill) {
+        pill.textContent = "👑 Mentor: " + mentorInfo.name + " (" + mentorInfo.sid + ")";
+        pill.style.display = "inline-flex";
+      }
+      if (lockBtn) lockBtn.style.display = "inline-flex";
+      showGlobalStatus("🛡️ Familienrat-Zugang verifiziert: " + mentorInfo.name + " (SeSID " + mentorInfo.sid + ")", "success");
+    }
+
+    function lockMentorCockpit() {
+      activeMentorSession = null;
+      try { sessionStorage.removeItem("sewwwes_familienrat_mentor"); } catch (e) {}
+      const gate = document.getElementById("mentor-auth-gate");
+      const mainGrid = document.getElementById("cockpit-main-grid");
+      const pill = document.getElementById("active-mentor-pill");
+      const lockBtn = document.getElementById("btn-mentor-lock");
+      if (gate) gate.classList.remove("is-unlocked");
+      if (mainGrid) mainGrid.classList.add("is-locked");
+      if (pill) pill.style.display = "none";
+      if (lockBtn) lockBtn.style.display = "none";
+      setMentorGateStatus("🔒 Sitzung gesperrt. Bitte erneut per SeLogin anmelden.", "");
+    }
+
+    async function authenticateMentorStandalone() {
+      setMentorGateStatus("⏳ Verbinde Wallet & prüfe ZSC On-Chain-Berechtigung...", "");
+      let connectedAddr = "";
+      try {
+        if (window.nomo && !window.nomo.isPolyfill && typeof window.nomo.getEvmAddress === "function") {
+          connectedAddr = await window.nomo.getEvmAddress();
+        } else if (window.ethereum && typeof window.ethereum.request === "function") {
+          const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+          if (accounts && accounts[0]) connectedAddr = accounts[0];
+        }
+      } catch (err) {
+        setMentorGateStatus("⚠️ Wallet-Verbindung abgebrochen: " + (err && err.message ? err.message : err), "error");
+        return;
+      }
+      if (!connectedAddr) {
+        setMentorGateStatus("⚠️ Keine Web3-Wallet im Browser gefunden. Bitte öffne das Cockpit über SeWWWeS.NET (SeLogin / ScanToLogin) oder aktiviere MetaMask / NomoApp.", "error");
+        return;
+      }
+
+      const mentor = await findAuthorizedMentorForWallet(connectedAddr);
+      if (!mentor) {
+        const shortW = connectedAddr.slice(0, 6) + "..." + connectedAddr.slice(-4);
+        setMentorGateStatus("⛔ Zugriff verweigert: Wallet " + shortW + " gehört zu keiner der 4 autorisierten Familienrats-SeSIDs (9999999999, 4668757040, 8888888888, 1419071026).", "error");
+        return;
+      }
+
+      // Cryptographic signature challenge
+      const challenge = "SeWWWeS.NET Familienrat-Mentoring Freischaltung\nMentor: " + mentor.name + " (SeSID " + mentor.sid + ")\nWallet: " + mentor.wallet + "\nZeitstempel: " + new Date().toISOString();
+      try {
+        if (window.nomo && !window.nomo.isPolyfill && typeof window.nomo.signEvmMessage === "function") {
+          await window.nomo.signEvmMessage({ message: challenge });
+        } else if (window.ethereum && typeof window.ethereum.request === "function") {
+          await window.ethereum.request({ method: "personal_sign", params: [challenge, mentor.wallet] });
+        }
+      } catch (signErr) {
+        setMentorGateStatus("⚠️ Signatur-Freigabe abgebrochen — das Cockpit bleibt geschützt.", "error");
+        return;
+      }
+
+      setMentorGateStatus("✅ Verifiziert als " + mentor.name + " (" + mentor.sid + ").", "ok");
+      unlockMentorCockpit(mentor);
+    }
+
+    window.addEventListener("message", async function(ev) {
+      const data = ev && ev.data;
+      if (!data || data.type !== "SEWWWES_MENTOR_AUTH") return;
+      const sid = String(data.mentorSid || "").trim();
+      const wallet = String(data.mentorWallet || "").trim().toLowerCase();
+      if (!AUTHORIZED_MENTORS[sid] || !wallet) return;
+      const onChainOwner = await resolveSesidOwnerOnZsc(sid);
+      if (onChainOwner && onChainOwner === wallet) {
+        unlockMentorCockpit({ sid, name: AUTHORIZED_MENTORS[sid].name, role: AUTHORIZED_MENTORS[sid].role, wallet });
+      } else {
+        setMentorGateStatus("⛔ On-Chain-Prüfung fehlgeschlagen: Wallet passt nicht zu SeSID " + sid + ".", "error");
+      }
+    });
+
+    async function checkInitialMentorSession() {
+      try {
+        const cached = sessionStorage.getItem("sewwwes_familienrat_mentor");
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && parsed.sid && parsed.wallet && AUTHORIZED_MENTORS[parsed.sid]) {
+            const owner = await resolveSesidOwnerOnZsc(parsed.sid);
+            if (owner && owner === String(parsed.wallet).toLowerCase()) {
+              unlockMentorCockpit(parsed);
+              return;
+            }
+          }
+        }
+      } catch (e) {}
+      if (window.parent && window.parent !== window) {
+        try { window.parent.postMessage({ type: "SEWWWES_MENTOR_REQUEST_AUTH" }, "*"); } catch (e) {}
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() { initCockpit(); checkInitialMentorSession(); });
+  </script>
+</body>
+</html>
