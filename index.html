@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1141 WELTRUM (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1142 WELTRUM (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -3969,6 +3969,14 @@ function updateWalletUI(addr, logLabel) {
     if (typeof updateFlankCardsInventoryUI === "function") updateFlankCardsInventoryUI();
     if (typeof updateSpclCenterSidAndBalancesUI === "function") {
       updateSpclCenterSidAndBalancesUI(cleanAddr, ownSid);
+    }
+    if (window.pendingPostLoginAction === "mentoring_raum") {
+      window.pendingPostLoginAction = null;
+      setTimeout(function() {
+        if (typeof window.openMentoringRaumInStage === "function") {
+          window.openMentoringRaumInStage();
+        }
+      }, 450);
     }
   }
   window.updateWalletUI = updateWalletUI;
@@ -19039,6 +19047,7 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
     </div>
 
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+      <button type="button" onclick="if(typeof openMentoringRaumFromAnchor==='function') openMentoringRaumFromAnchor();" style="flex:1; min-width:180px; background:linear-gradient(135deg,#FFD700,#00BFFF); color:#000; border:none; border-radius:10px; padding:10px 14px; font-weight:950; font-size:0.76rem; cursor:pointer; font-family:'Roboto Mono',monospace;">🎓 1:1 Mentoring-Raum</button>
       <button type="button" onclick="closeStammAnchorModal(); if(typeof openSeRefQrModal==='function') openSeRefQrModal();" style="flex:1; min-width:180px; background:linear-gradient(135deg,#00FF66,#00BFFF); color:#000; border:none; border-radius:10px; padding:10px 14px; font-weight:950; font-size:0.76rem; cursor:pointer; font-family:'Roboto Mono',monospace;">🤝 Mein eigenes SeREF öffnen</button>
       <button type="button" onclick="closeStammAnchorModal()" class="se-btn-close">✕ Schließen</button>
     </div>
@@ -19988,6 +19997,7 @@ window.openFrequencyVaultDrawer = function() {
 // 🛡️ v1.3.1140: Familienrat-Mentoring SeLogin Gate (4 autorisierte SeSIDs auf ZSC 38341)
 window.FAMILIENRAT_MENTORS = {
   "9999999999": { name: "Dirk (DI)", role: "Schöpfer & Mentor", knownWallet: "0x367ec2bb42b203bbb9cc63f70f88f12fda431626" },
+  "2464012987": { name: "Dirk (DI)", role: "Schöpfer & Mentor", knownWallet: "0x7e28cab3978baf2f5d3c5d5b58f0bf1e979f707e" },
   "4668757040": { name: "Nisarat (SA)", role: "Mutter Sa & Familienrat", knownWallet: "" },
   "8888888888": { name: "Andrea", role: "Mentorin & Familienrat", knownWallet: "" },
   "1419071026": { name: "Mama Ute", role: "Familienrat", knownWallet: "" }
@@ -20169,7 +20179,7 @@ window.openMentoringRaumInStage = async function(optionalTraineeSid) {
   var activeSid = String(window.currentActiveSesid || window.userSID || "").replace(/[^0-9]/g, "");
   var targetSid = optionalTraineeSid
     ? String(optionalTraineeSid).replace(/[^0-9]/g, "")
-    : (mentorInfo ? (mentorInfo.sid === "9999999999" ? "8888888888" : mentorInfo.sid) : activeSid);
+    : (mentorInfo ? ((mentorInfo.sid === "9999999999" || mentorInfo.sid === "2464012987") ? "8888888888" : mentorInfo.sid) : activeSid);
 
   if (!targetSid || targetSid.length !== 10) {
     targetSid = "8888888888";
@@ -20242,6 +20252,22 @@ window.openMentoringRaumInStage = async function(optionalTraineeSid) {
     };
   }
   try { stage.scrollIntoView({ behavior: "smooth", block: "center" }); } catch(e) {}
+};
+
+window.openMentoringRaumFromAnchor = function() {
+  if (typeof closeStammAnchorModal === "function") closeStammAnchorModal();
+  var activeWallet = String(window.currentActiveWalletAddress || window.userAddress || "").trim();
+  if (activeWallet && activeWallet.startsWith("0x") && !activeWallet.toLowerCase().startsWith("0x000000")) {
+    if (typeof window.openMentoringRaumInStage === "function") {
+      window.openMentoringRaumInStage();
+    }
+    return;
+  }
+  window.pendingPostLoginAction = "mentoring_raum";
+  if (typeof sysLog === "function") sysLog("🎓 Bitte per SeLogin anmelden — danach öffnet sich dein 1:1 Mentoring-Raum automatisch.");
+  if (typeof openScanToLoginModal === "function") {
+    openScanToLoginModal();
+  }
 };
 
 window.addEventListener("message", function(ev) {
