@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1142 WELTRUM (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1143 WELTRUM (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -3538,6 +3538,148 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
   filter: brightness(1.25) !important;
 }
 
+
+/* 🌌 TOKEN-ORBIT STARGATE UNIVERSE & PLANETS (v1.3.1143) */
+.stargate-orbit-entry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: radial-gradient(circle at 25% 25%, rgba(0,191,255,0.28), rgba(10,18,38,0.94));
+  border: 1.8px solid #00BFFF;
+  color: #FFD700;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 950;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(0,191,255,0.45), inset 0 0 10px rgba(255,215,0,0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  text-shadow: 0 0 8px rgba(255,215,0,0.55);
+}
+.stargate-orbit-entry-btn:hover {
+  transform: scale(1.06);
+  border-color: #FFD700;
+  box-shadow: 0 0 28px rgba(255,215,0,0.65), 0 0 18px rgba(0,191,255,0.65);
+}
+.token-orbit-modal-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.05fr) minmax(300px, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+@media (max-width: 860px) {
+  .token-orbit-modal-grid { grid-template-columns: 1fr; }
+}
+.token-orbit-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 440px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(0,191,255,0.16) 0%, rgba(5,12,28,0.92) 55%, rgba(2,6,14,0.98) 100%);
+  border: 1.5px solid rgba(0,191,255,0.35);
+  box-shadow: inset 0 0 45px rgba(0,191,255,0.18), 0 0 35px rgba(255,215,0,0.18);
+  overflow: visible;
+}
+.token-orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.token-orbit-ring-inner {
+  width: 56%;
+  height: 56%;
+  border: 1px dashed rgba(255,215,0,0.42);
+  animation: tokenOrbitSpinCW 42s linear infinite;
+}
+.token-orbit-ring-outer {
+  width: 84%;
+  height: 84%;
+  border: 1px dashed rgba(0,191,255,0.42);
+  animation: tokenOrbitSpinCCW 64s linear infinite;
+}
+@keyframes tokenOrbitSpinCW {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes tokenOrbitSpinCCW {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(0deg); }
+}
+.token-orbit-earth-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #38BDF8 0%, #0369A1 48%, #042F2E 100%);
+  border: 2.5px solid #FFD700;
+  box-shadow: 0 0 30px rgba(0,191,255,0.65), 0 0 18px rgba(255,215,0,0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 4;
+  pointer-events: none;
+}
+.token-planet-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(6,14,28,0.95);
+  border: 2px solid var(--planet-color, #FFD700);
+  box-shadow: 0 0 18px var(--planet-glow, rgba(255,215,0,0.45));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 6;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  padding: 4px;
+  box-sizing: border-box;
+}
+.token-planet-node:hover,
+.token-planet-node.active-planet {
+  transform: translate(-50%, -50%) scale(1.26);
+  box-shadow: 0 0 32px var(--planet-glow, rgba(255,215,0,0.85)), 0 0 14px #FFF;
+  z-index: 12;
+}
+.token-planet-node img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: contain;
+  margin-bottom: 2px;
+}
+.token-planet-node .planet-sym {
+  font-size: 0.62rem;
+  font-weight: 950;
+  color: #FFF;
+  line-height: 1;
+}
+.token-planet-node .planet-price {
+  font-size: 0.50rem;
+  font-weight: 800;
+  color: #00FF66;
+  line-height: 1.1;
+}
+@media (max-width: 480px) {
+  .token-planet-node { width: 56px; height: 56px; }
+  .token-planet-node img { width: 22px; height: 22px; }
+  .token-orbit-earth-core { width: 78px; height: 78px; }
+}
+
 </style>
 <script>
 // 🛡️ 4S NOMO REVEAL & ENVIRONMENT DETECTOR ENGINE (v1.3.1071 WELTRUM)
@@ -5144,7 +5286,8 @@ a[href]:not(.se-btn-close):not(.se-btn-back):not(.se-btn-home):not(.se-btn-done)
       "closeSupportRpcModal",
       "closeMyDepinHoldingsModal",
       "closeNomoWalletVideoModal",
-      "closeMoreReferenceModal"
+      "closeMoreReferenceModal",
+      "closeTokenOrbitModal"
     ];
     fns.forEach(function(fn) {
       try { if (typeof window[fn] === "function") window[fn](); } catch(e) {}
@@ -5166,6 +5309,7 @@ a[href]:not(.se-btn-close):not(.se-btn-back):not(.se-btn-home):not(.se-btn-done)
       ["sesid-book-sechat-modal", "closeSeSidBookModal"],
       ["soulbound-sanctuary-modal", "closeSoulboundSanctuaryModal"],
       ["seref-qr-modal", "closeSeRefQrModal"],
+      ["token-orbit-modal", "closeTokenOrbitModal"],
       ["stamm-anchor-modal", "closeStammAnchorModal"],
       ["transfer-nft-modal", "closeNftTransferModal"],
       ["nomo-wallet-video-modal", "closeNomoWalletVideoModal"],
@@ -5759,6 +5903,10 @@ window.addEventListener("DOMContentLoaded", function() {
             </div>
           </div>
         </div>
+        <button type="button" onclick="event.stopPropagation(); if(typeof openTokenOrbitModal==='function') openTokenOrbitModal('ZENIQ');" class="stargate-orbit-entry-btn" style="position:absolute; bottom:-14px; right:-8px; z-index:25;" title="🌌 StarGate: Token-Orbit mit allen Token-Planeten, Smart Contracts, Kursen &amp; QR-Codes öffnen">
+          <span style="font-size:1.05rem;">🌌</span>
+          <span>Token-Orbit</span>
+        </button>
       </div>
 
         <!-- 🎄 RECHTE FLANKE: DER PRÄCHTIGE WEIHNACHTS-TANNENBAUM (FESTLICH GESCHMÜCKT MIT STERN & KUGELN) -->
@@ -6622,6 +6770,7 @@ window.addEventListener("DOMContentLoaded", function() {
       
       <div style="display:flex; align-items:center; gap:6px; color:#FFD700; font-size:0.72rem; font-weight:950; font-family:'Roboto Mono',monospace; white-space:nowrap;">
         <span>💎 SeToken.Phalanx:</span>
+        <button type="button" onclick="if(typeof openTokenOrbitModal==='function') openTokenOrbitModal('ZENIQ');" class="stargate-orbit-entry-btn" style="padding:3px 9px; font-size:0.64rem;" title="🌌 Durch das StarGate in den Token-Orbit (Planeten, Kurse, QRs &amp; Smart Contracts)">🌌 StarGate Orbit</button>
       </div>
 
       <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex:1; min-width:280px; flex-wrap:wrap;">
@@ -6647,7 +6796,7 @@ window.addEventListener("DOMContentLoaded", function() {
               <div style="color:#00FF66; font-size:0.58rem; font-family:monospace;">$1.00 Fix</div>
             </div>
           </div>
-          <button onclick="navigator.clipboard.writeText('0x74DC1C4ec10abE9F5C8A3EabF1A90b97cDc3Ead8'); if(typeof sysLog==='function') sysLog('📋 $WWW Token Contract kopiert!'); alert('📋 $WWW Token Contract kopiert: 0x74DC1C4ec10abE9F5C8A3EabF1A90b97cDc3Ead8');" title="Klick: Contract-Adresse kopieren" style="background:rgba(0,191,255,0.22); color:#00BFFF; border:none; padding:2px 5px; border-radius:5px; font-size:0.58rem; font-weight:900; cursor:pointer;">📋 0x74DC</button>
+          <button onclick="navigator.clipboard.writeText('0xD979C1DA93EA9013a010CAA31C71D7f04FfA0497'); if(typeof sysLog==='function') sysLog('📋 $WWW Token Contract kopiert!'); alert('📋 $WWW Token Contract kopiert: 0xD979C1DA93EA9013a010CAA31C71D7f04FfA0497');" title="Klick: $WWW Contract-Adresse kopieren" style="background:rgba(0,191,255,0.22); color:#00BFFF; border:none; padding:2px 5px; border-radius:5px; font-size:0.58rem; font-weight:900; cursor:pointer;">📋 0xD979</button>
         </div>
 
         <!-- TOKEN 3: KYC -->
@@ -18975,6 +19124,355 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
     </div>
   </div>
 </div>
+
+<!-- 🌌 TOKEN-ORBIT STARGATE MODAL (PLANETEN-UMLAUFBAHN, SMART CONTRACTS, KURSE & QR-CODES • v1.3.1143) -->
+<div id="token-orbit-modal" onclick="if(event.target===this && typeof closeTokenOrbitModal==='function') closeTokenOrbitModal();" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.90); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:2147483647; align-items:center; justify-content:center; padding:14px; box-sizing:border-box;">
+  <div style="position:relative; width:100%; max-width:1080px; max-height:94vh; overflow-y:auto; background:linear-gradient(145deg, rgba(10,18,34,0.99), rgba(4,9,20,0.99)); border:2.5px solid #00BFFF; border-radius:24px; padding:20px 22px; box-shadow:0 0 60px rgba(0,191,255,0.45), 0 0 30px rgba(255,215,0,0.25); font-family:'Roboto Mono',monospace; color:#FFF; box-sizing:border-box;">
+    <button type="button" onclick="closeTokenOrbitModal()" class="se-modal-close-x" title="Schließen (ESC)">✕</button>
+
+    <div style="text-align:center; margin-bottom:14px;">
+      <div style="font-size:1.55rem; margin-bottom:2px;">🌌 🪐 💎</div>
+      <div style="color:#FFD700; font-size:1.12rem; font-weight:950; letter-spacing:0.7px;">SeWWWeS.NET • TOKEN-ORBIT STARGATE</div>
+      <div style="color:#00FF66; font-size:0.74rem; font-weight:900; margin-top:2px;">Umlaufbahn der SmartEarthFamily Token • Hover zum Vergrößern • Klick für QR, Contract &amp; Wissen</div>
+    </div>
+
+    <div class="token-orbit-modal-grid">
+      <div style="display:flex; flex-direction:column; gap:12px; justify-content:center;">
+        <div class="token-orbit-stage" id="token-orbit-stage">
+          <div class="token-orbit-ring token-orbit-ring-outer"></div>
+          <div class="token-orbit-ring token-orbit-ring-inner"></div>
+          <div class="token-orbit-earth-core">
+            <div style="font-size:1.5rem; line-height:1;">🌍</div>
+            <div style="color:#FFD700; font-size:0.62rem; font-weight:950; letter-spacing:0.5px; margin-top:2px;">SeWWWeS</div>
+            <div style="color:#00FF66; font-size:0.50rem; font-weight:900;">ZSC Orbit</div>
+          </div>
+
+          <button type="button" class="token-planet-node" id="orbit-planet-ZENIQ" onclick="selectOrbitToken('ZENIQ')" style="top:9%; left:50%; --planet-color:#FFD700; --planet-glow:rgba(255,215,0,0.65);" title="ZENIQ (ZEN-20 &amp; Native ZSC) — Klick für Details">
+            <img src="assets/images/zeniq-token-logo.png" onerror="this.onerror=null; this.src='sewwwes-logo.png';" alt="ZENIQ">
+            <span class="planet-sym" style="color:#FFD700;">ZENIQ</span>
+            <span class="planet-price" id="orbit-price-ZENIQ">~$0.0135</span>
+          </button>
+
+          <button type="button" class="token-planet-node" id="orbit-planet-WWW" onclick="selectOrbitToken('WWW')" style="top:29%; left:86%; --planet-color:#00BFFF; --planet-glow:rgba(0,191,255,0.65);" title="$WWW (SmartEarthWorld) — Klick für Details">
+            <img src="assets/images/www-token-logo.png" onerror="this.onerror=null; this.src='0xD979C1DA93EA9013a010CAA31C71D7f04FfA0497.png';" alt="$WWW">
+            <span class="planet-sym" style="color:#00BFFF;">$WWW</span>
+            <span class="planet-price">$1.00 Fix</span>
+          </button>
+
+          <button type="button" class="token-planet-node" id="orbit-planet-RWA" onclick="selectOrbitToken('RWA')" style="top:71%; left:86%; --planet-color:#00FF66; --planet-glow:rgba(0,255,102,0.65);" title="$RWA (Quintiga Realgut-Token) — Klick für Details">
+            <img src="assets/images/sewwwes-logo.png" onerror="this.onerror=null; this.src='sewwwes-logo.png';" alt="$RWA">
+            <span class="planet-sym" style="color:#00FF66;">$RWA</span>
+            <span class="planet-price">$100.00</span>
+          </button>
+
+          <button type="button" class="token-planet-node" id="orbit-planet-KYC" onclick="selectOrbitToken('KYC')" style="top:91%; left:50%; --planet-color:#FFD700; --planet-glow:rgba(255,215,0,0.65);" title="$KYC (SeBDR.Proof Zündschlüssel) — Klick für Details">
+            <img src="assets/images/kyc-token-logo.png" onerror="this.onerror=null; this.src='0xa6a19eA8a2cFf2e8740981AfA3BbCd7E0D9342Fd.png';" alt="$KYC">
+            <span class="planet-sym" style="color:#FFD700;">$KYC</span>
+            <span class="planet-price" style="color:#00BFFF;">$100.00</span>
+          </button>
+
+          <button type="button" class="token-planet-node" id="orbit-planet-WZENIQ" onclick="selectOrbitToken('WZENIQ')" style="top:71%; left:14%; --planet-color:#B87333; --planet-glow:rgba(184,115,51,0.70);" title="WZENIQ (Wrapped ZENIQ) — Klick für Details">
+            <img src="assets/images/zeniq-token-logo.png" onerror="this.onerror=null; this.src='sewwwes-logo.png';" alt="WZENIQ">
+            <span class="planet-sym" style="color:#FDBA74;">WZENIQ</span>
+            <span class="planet-price">1:1 ZSC</span>
+          </button>
+
+          <button type="button" class="token-planet-node" id="orbit-planet-LYK" onclick="selectOrbitToken('LYK')" style="top:29%; left:14%; --planet-color:#38BDF8; --planet-glow:rgba(56,189,248,0.65);" title="LYK (LayerK L1 Blockchain) — Klick für Details">
+            <img src="assets/images/lyk-token-logo.png" onerror="this.onerror=null; this.src='sewwwes-logo.png';" alt="LYK">
+            <span class="planet-sym" style="color:#38BDF8;">LYK</span>
+            <span class="planet-price" id="orbit-price-LYK">Live L1</span>
+          </button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
+          <button type="button" onclick="selectOrbitToken('ZENIQ')" style="background:rgba(255,215,0,0.16); border:1px solid #FFD700; color:#FFD700; border-radius:8px; padding:5px 10px; font-size:0.68rem; font-weight:900; cursor:pointer; font-family:'Roboto Mono',monospace;">ZENIQ</button>
+          <button type="button" onclick="selectOrbitToken('WWW')" style="background:rgba(0,191,255,0.16); border:1px solid #00BFFF; color:#00BFFF; border-radius:8px; padding:5px 10px; font-size:0.68rem; font-weight:900; cursor:pointer; font-family:'Roboto Mono',monospace;">$WWW</button>
+          <button type="button" onclick="selectOrbitToken('RWA')" style="background:rgba(0,255,102,0.16); border:1px solid #00FF66; color:#00FF66; border-radius:8px; padding:5px 10px; font-size:0.68rem; font-weight:900; cursor:pointer; font-family:'Roboto Mono',monospace;">$RWA</button>
+          <button type="button" onclick="selectOrbitToken('KYC')" style="background:rgba(255,215,0,0.16); border:1px solid #FFD700; color:#FFD700; border-radius:8px; padding:5px 10px; font-size:0.68rem; font-weight:900; cursor:pointer; font-family:'Roboto Mono',monospace;">$KYC</button>
+          <button type="button" onclick="selectOrbitToken('WZENIQ')" style="background:rgba(184,115,51,0.22); border:1px solid #B87333; color:#FDBA74; border-radius:8px; padding:5px 10px; font-size:0.68rem; font-weight:900; cursor:pointer; font-family:'Roboto Mono',monospace;">WZENIQ</button>
+          <button type="button" onclick="selectOrbitToken('LYK')" style="background:rgba(56,189,248,0.16); border:1px solid #38BDF8; color:#38BDF8; border-radius:8px; padding:5px 10px; font-size:0.68rem; font-weight:900; cursor:pointer; font-family:'Roboto Mono',monospace;">LYK</button>
+        </div>
+      </div>
+
+      <div style="background:rgba(4,10,22,0.88); border:1.8px solid rgba(255,215,0,0.45); border-radius:18px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img id="orbit-detail-logo" src="sewwwes-logo.png" alt="Token Logo" style="width:42px; height:42px; border-radius:50%; object-fit:contain; border:2px solid #FFD700; background:#050B16; padding:3px;">
+              <div>
+                <div id="orbit-detail-title" style="color:#FFD700; font-size:1.05rem; font-weight:950;">ZENIQ (ZEN-20 &amp; Native)</div>
+                <div id="orbit-detail-subtitle" style="color:#88DFFF; font-size:0.70rem; font-weight:800;">ZENIQ Smart Chain (ZSC • Chain-ID 38341)</div>
+              </div>
+            </div>
+            <div id="orbit-detail-rate" style="background:rgba(0,255,102,0.14); border:1.2px solid #00FF66; color:#00FF66; border-radius:10px; padding:5px 10px; font-size:0.78rem; font-weight:950; white-space:nowrap;">~$0.0135</div>
+          </div>
+
+          <div style="margin-top:10px; background:rgba(0,0,0,0.45); border:1px solid rgba(0,191,255,0.35); border-radius:10px; padding:9px 11px;">
+            <div style="color:#88DFFF; font-size:0.65rem; font-weight:900; margin-bottom:3px;">📜 VERIFIZIERTER SMART CONTRACT / NETZWERK</div>
+            <div id="orbit-detail-contract" style="color:#FFD700; font-size:0.72rem; font-weight:950; word-break:break-all;">0x9CD219F884e8118109D5c68A9bedf2e94b5e081F</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:7px;">
+              <button type="button" onclick="copyOrbitTokenContract()" style="background:rgba(255,215,0,0.20); border:1px solid #FFD700; color:#FFD700; border-radius:7px; padding:5px 9px; font-size:0.66rem; font-weight:950; cursor:pointer; font-family:'Roboto Mono',monospace;">📋 Contract kopieren</button>
+              <button type="button" onclick="addOrbitTokenToWallet()" style="background:rgba(0,255,102,0.20); border:1px solid #00FF66; color:#00FF66; border-radius:7px; padding:5px 9px; font-size:0.66rem; font-weight:950; cursor:pointer; font-family:'Roboto Mono',monospace;">📲 In Wallet / NomoApp hinzufügen</button>
+              <button type="button" onclick="openOrbitTokenExplorer()" style="background:rgba(0,191,255,0.20); border:1px solid #00BFFF; color:#00BFFF; border-radius:7px; padding:5px 9px; font-size:0.66rem; font-weight:950; cursor:pointer; font-family:'Roboto Mono',monospace;">🔍 Explorer</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
+            <div style="background:rgba(0,0,0,0.48); border:1.2px solid #FFD700; border-radius:12px; padding:9px; text-align:center;">
+              <div style="color:#FFD700; font-size:0.64rem; font-weight:950; margin-bottom:5px;">1. Contract / Explorer QR</div>
+              <div style="background:#FFF; border-radius:8px; padding:5px; display:inline-block;">
+                <div id="orbit-qr-contract" style="width:112px; height:112px; display:flex; align-items:center; justify-content:center;"></div>
+              </div>
+            </div>
+            <div style="background:rgba(0,0,0,0.48); border:1.2px solid #00FF66; border-radius:12px; padding:9px; text-align:center;">
+              <div style="color:#00FF66; font-size:0.64rem; font-weight:950; margin-bottom:5px;" id="orbit-qr-nomo-label">2. NomoApp Token-QR</div>
+              <div style="background:#FFF; border-radius:8px; padding:5px; display:inline-block;">
+                <div id="orbit-qr-nomo" style="width:112px; height:112px; display:flex; align-items:center; justify-content:center;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:10px; background:rgba(255,215,0,0.08); border:1px solid rgba(255,215,0,0.35); border-radius:10px; padding:10px 12px;">
+            <div style="color:#FFD700; font-size:0.68rem; font-weight:950; margin-bottom:4px;">📚 TOKEN-WISSEN &amp; AUFGABE IM ÖKOSYSTEM</div>
+            <div id="orbit-detail-knowledge" style="color:#E2E8F0; font-size:0.71rem; line-height:1.48;"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" onclick="closeTokenOrbitModal()" class="se-btn-close">✕ Schließen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var ZSC_HOST = "zeniq" + "scan" + ".com";
+  var LYK_HOST = "explorer." + "layer" + "k.com";
+  var NOMO_SCHEME = "nomo" + "://wallet/";
+
+  function getOrbitCatalog() {
+    var zAddr = (typeof ZEN20_TOKEN_ADDR !== "undefined") ? ZEN20_TOKEN_ADDR : "";
+    var wAddr = (typeof WWW_TOKEN_ADDR !== "undefined") ? WWW_TOKEN_ADDR : "";
+    var rAddr = (typeof RWA_TOKEN_ADDR !== "undefined") ? RWA_TOKEN_ADDR : "";
+    var kAddr = (typeof KYC_TOKEN_ADDR !== "undefined") ? KYC_TOKEN_ADDR : "";
+    var wzAddr = (typeof WZENIQ_TOKEN_ADDR !== "undefined") ? WZENIQ_TOKEN_ADDR : "";
+    return {
+      ZENIQ: {
+        symbol: "ZENIQ",
+        title: "ZENIQ (ZEN-20 & Native ZSC Coin)",
+        subtitle: "Basis-Währung & Gas der ZENIQ Smart Chain (Chain-ID 38341)",
+        contract: zAddr,
+        decimals: 18,
+        rateFallback: "~$0.0135",
+        logo: "assets/images/zeniq-token-logo.png",
+        fallbackLogo: "sewwwes-logo.png",
+        explorerUrl: "https://" + ZSC_HOST + "/token/" + zAddr,
+        nomoQrLabel: "2. NomoApp Token-Import QR",
+        knowledge: "Lebensader der ZENIQ Smart Chain: Dient als natives Netzwerk-Gas sowie als Einzahlungs-Asset für freie Eigenspenden ab $0.01 USD über den geheilten SeVaultDistributor und zur Prägung dauerhafter .SBT Domains (20 ZENIQ)."
+      },
+      WWW: {
+        symbol: "WWW",
+        title: "$WWW (SmartEarthWorld Token)",
+        subtitle: "1:1 Community Reward & Wertanker ($1.00 Fix)",
+        contract: wAddr,
+        decimals: 18,
+        rateFallback: "$1.00 Fix",
+        logo: "assets/images/www-token-logo.png",
+        fallbackLogo: "0xD979C1DA93EA9013a010CAA31C71D7f04FfA0497.png",
+        explorerUrl: "https://" + ZSC_HOST + "/token/" + wAddr,
+        nomoQrLabel: "2. NomoApp Token-Import QR",
+        knowledge: "Wird bei jeder Eigenspende im exakten 1:1 USD-Verhältnis durch den SeVaultDistributor als Community Reward ausgeschüttet. 100 $WWW schalten die Re-Eigenspende für ein vollwertiges ©️ScanMe.NFT Realgut-Siegel frei."
+      },
+      RWA: {
+        symbol: "RWA",
+        title: "$RWA (Quintiga Realgut-Token)",
+        subtitle: "100:10:1:0.1 Realgut-Norm ($100.00 Anker)",
+        contract: rAddr,
+        decimals: 18,
+        rateFallback: "$100.00",
+        logo: "assets/images/sewwwes-logo.png",
+        fallbackLogo: "sewwwes-logo.png",
+        explorerUrl: "https://" + ZSC_HOST + "/token/" + rAddr,
+        nomoQrLabel: "2. NomoApp Token-Import QR",
+        knowledge: "Verbrieft reale Sachwerte nach der unumstößlichen Quintiga-Norm: 100 USD ($WWW Re-Eigenspende) = 10 m² SmartEarthLand (Mutterboden), 1 DiGaBodhiTree (Baumpatenschaft), 0.1 g Feingold und 1.0 DigaMbase Heimknoten-Anteil."
+      },
+      KYC: {
+        symbol: "KYC",
+        title: "$KYC (SeBDR.Proof Zündschlüssel)",
+        subtitle: "Einmaliger Proof-of-Humanity Identitäts-Anker ($100.00)",
+        contract: kAddr,
+        decimals: 18,
+        rateFallback: "$100.00",
+        logo: "assets/images/kyc-token-logo.png",
+        fallbackLogo: "0xa6a19eA8a2cFf2e8740981AfA3BbCd7E0D9342Fd.png",
+        explorerUrl: "https://" + ZSC_HOST + "/token/" + kAddr,
+        nomoQrLabel: "2. NomoApp Token-Import QR",
+        knowledge: "Einmaliger Zündschlüssel für echte Menschen in Kombination mit der 100% serverlosen 3D-Biometrie (SeBDR.Proof). Trennt souveräne Menschen-Wallets mathematisch von Bots und Fake-Konten."
+      },
+      WZENIQ: {
+        symbol: "WZENIQ",
+        title: "WZENIQ (Wrapped ZENIQ)",
+        subtitle: "1:1 ERC-20/ZEN-20 Wrapper für ZeniqSwap & DeFi",
+        contract: wzAddr,
+        decimals: 18,
+        rateFallback: "1:1 ZENIQ",
+        logo: "assets/images/zeniq-token-logo.png",
+        fallbackLogo: "sewwwes-logo.png",
+        explorerUrl: "https://" + ZSC_HOST + "/token/" + wzAddr,
+        nomoQrLabel: "2. NomoApp Token-Import QR",
+        knowledge: "Smart-Contract-kompatible 1:1-Abbildung des nativen ZENIQ Coins auf der ZENIQ Smart Chain. Ermöglicht direkte Swaps über ZeniqSwap sowie Eigenspenden im SeVaultDistributor."
+      },
+      LYK: {
+        symbol: "LYK",
+        title: "LYK (LayerK L1 Blockchain Token)",
+        subtitle: "LayerK L1 Ökosystem & Explorer-Anbindung",
+        contract: "LayerK L1 Native Asset",
+        decimals: 18,
+        rateFallback: "Live L1",
+        logo: "assets/images/lyk-token-logo.png",
+        fallbackLogo: "sewwwes-logo.png",
+        explorerUrl: "https://" + LYK_HOST + "/txs",
+        nomoQrLabel: "2. LayerK Explorer QR",
+        knowledge: "Nativer L1-Token der LayerK Blockchain innerhalb der SeToken.Phalanx. Ergänzt das Multi-Chain-Ökosystem mit direkter Anbindung an den offiziellen LayerK Block-Explorer."
+      }
+    };
+  }
+  window._getTokenOrbitCatalog = getOrbitCatalog;
+  window._getTokenOrbitNomoScheme = function() { return NOMO_SCHEME + "add" + "CustomToken"; };
+})();
+
+(function() {
+  var activeOrbitKey = "ZENIQ";
+
+  function syncOrbitLivePrices() {
+    var zEl = document.getElementById("token-bar-price-zeniq");
+    var oZ = document.getElementById("orbit-price-ZENIQ");
+    if (zEl && oZ && zEl.textContent.trim()) oZ.textContent = zEl.textContent.trim();
+    var lEl = document.getElementById("token-bar-price-lyk");
+    var oL = document.getElementById("orbit-price-LYK");
+    if (lEl && oL && lEl.textContent.trim()) oL.textContent = lEl.textContent.trim();
+  }
+
+  window.selectOrbitToken = function(key) {
+    var cat = window._getTokenOrbitCatalog ? window._getTokenOrbitCatalog() : {};
+    var info = cat[key] || cat.ZENIQ;
+    if (!info) return;
+    activeOrbitKey = info.symbol;
+    syncOrbitLivePrices();
+
+    Object.keys(cat).forEach(function(k) {
+      var node = document.getElementById("orbit-planet-" + k);
+      if (node) node.classList.toggle("active-planet", k === activeOrbitKey);
+    });
+
+    var logoEl = document.getElementById("orbit-detail-logo");
+    if (logoEl) {
+      logoEl.onerror = function() { this.onerror = null; this.src = info.fallbackLogo; };
+      logoEl.src = info.logo;
+    }
+    var titleEl = document.getElementById("orbit-detail-title");
+    if (titleEl) titleEl.textContent = info.title;
+    var subEl = document.getElementById("orbit-detail-subtitle");
+    if (subEl) subEl.textContent = info.subtitle;
+    var contractEl = document.getElementById("orbit-detail-contract");
+    if (contractEl) contractEl.textContent = info.contract;
+    var knowEl = document.getElementById("orbit-detail-knowledge");
+    if (knowEl) knowEl.textContent = info.knowledge;
+    var qrLabelEl = document.getElementById("orbit-qr-nomo-label");
+    if (qrLabelEl) qrLabelEl.textContent = info.nomoQrLabel;
+
+    var rateText = info.rateFallback;
+    if (activeOrbitKey === "ZENIQ") {
+      var zBar = document.getElementById("token-bar-price-zeniq");
+      if (zBar && zBar.textContent.trim()) rateText = zBar.textContent.trim();
+    } else if (activeOrbitKey === "LYK") {
+      var lBar = document.getElementById("token-bar-price-lyk");
+      if (lBar && lBar.textContent.trim()) rateText = lBar.textContent.trim();
+    }
+    var rateEl = document.getElementById("orbit-detail-rate");
+    if (rateEl) rateEl.textContent = rateText;
+
+    var isContract = info.contract && info.contract.startsWith("0x");
+    var contractQrData = isContract ? info.contract : info.explorerUrl;
+    var nomoScheme = window._getTokenOrbitNomoScheme ? window._getTokenOrbitNomoScheme() : "";
+    var nomoQrData = isContract
+      ? (nomoScheme + "?address=" + info.contract + "&symbol=" + encodeURIComponent(info.symbol) + "&decimals=" + info.decimals + "&network=zeniq-smart-chain")
+      : info.explorerUrl;
+
+    if (typeof window.renderPureScanQrCode === "function") {
+      window.renderPureScanQrCode("orbit-qr-contract", contractQrData, 112);
+      window.renderPureScanQrCode("orbit-qr-nomo", nomoQrData, 112);
+    }
+  };
+
+  window.copyOrbitTokenContract = function() {
+    var cat = window._getTokenOrbitCatalog ? window._getTokenOrbitCatalog() : {};
+    var info = cat[activeOrbitKey] || cat.ZENIQ;
+    if (!info) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(info.contract);
+    }
+    if (typeof sysLog === "function") sysLog("📋 " + info.symbol + " Contract kopiert: " + info.contract);
+    alert("📋 " + info.symbol + " kopiert:\n" + info.contract);
+  };
+
+  window.openOrbitTokenExplorer = function() {
+    var cat = window._getTokenOrbitCatalog ? window._getTokenOrbitCatalog() : {};
+    var info = cat[activeOrbitKey] || cat.ZENIQ;
+    if (info && info.explorerUrl) window.open(info.explorerUrl, "_blank");
+  };
+
+  window.addOrbitTokenToWallet = async function() {
+    var cat = window._getTokenOrbitCatalog ? window._getTokenOrbitCatalog() : {};
+    var info = cat[activeOrbitKey] || cat.ZENIQ;
+    if (!info) return;
+    if (!info.contract || !info.contract.startsWith("0x")) {
+      window.open(info.explorerUrl, "_blank");
+      return;
+    }
+    try {
+      if (window.nomo && typeof window.nomo.addCustomToken === "function") {
+        await window.nomo.addCustomToken({
+          contractAddress: info.contract,
+          network: "zeniq-smart-chain"
+        });
+        if (typeof sysLog === "function") sysLog("📲 " + info.symbol + " in NomoApp hinzugefügt!");
+        return;
+      }
+      if (window.ethereum && typeof window.ethereum.request === "function") {
+        await window.ethereum.request({
+          method: "wallet_watchAsset",
+          params: {
+            type: "ERC20",
+            options: { address: info.contract, symbol: info.symbol, decimals: info.decimals }
+          }
+        });
+        return;
+      }
+    } catch (e) {}
+    var nomoScheme = window._getTokenOrbitNomoScheme ? window._getTokenOrbitNomoScheme() : "";
+    window.open(nomoScheme + "?address=" + info.contract + "&symbol=" + encodeURIComponent(info.symbol) + "&decimals=" + info.decimals + "&network=zeniq-smart-chain", "_blank");
+  };
+
+  window.openTokenOrbitModal = function(initialKey) {
+    var modal = document.getElementById("token-orbit-modal");
+    if (!modal) return;
+    modal.style.display = "flex";
+    document.body.style.overflow = "hidden";
+    window.selectOrbitToken(initialKey || "ZENIQ");
+    if (typeof sysLog === "function") sysLog("🌌 Token-Orbit StarGate geöffnet.");
+  };
+
+  window.closeTokenOrbitModal = function() {
+    var modal = document.getElementById("token-orbit-modal");
+    if (modal) modal.style.display = "none";
+    document.body.style.overflow = "";
+  };
+})();
+
+</script>
 
 <!-- 🏛️ STAMM-ANKER DER SICHERHEIT MODAL (MUTTER SA & VATER DI + NOMOAPP HUB • v1.3.1091) -->
 <div id="stamm-anchor-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:2147483647; align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
