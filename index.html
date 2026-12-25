@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1143 WELTRUM (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1144 WELTRUM (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -3539,13 +3539,31 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
 }
 
 
-/* 🌌 TOKEN-ORBIT STARGATE UNIVERSE & PLANETS (v1.3.1143) */
+/* 🌌 TOKEN-ORBIT STARGATE UNIVERSE & PLANETS (v1.3.1144) */
+.smartearth-globe-stargate-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  z-index: 5;
+}
+.smartearth-globe-galactic-halo {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(0, 191, 255, 0.36);
+  box-shadow: 0 0 28px rgba(0, 191, 255, 0.16), inset 0 0 24px rgba(255, 215, 0, 0.10);
+  pointer-events: none;
+  animation: tokenOrbitSpinCW 55s linear infinite;
+  z-index: 1;
+}
 .stargate-orbit-entry-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  background: radial-gradient(circle at 25% 25%, rgba(0,191,255,0.28), rgba(10,18,38,0.94));
-  border: 1.8px solid #00BFFF;
+  gap: 8px;
+  background: radial-gradient(circle at 25% 25%, rgba(0, 191, 255, 0.34), rgba(8, 16, 36, 0.96));
+  border: 2px solid #00BFFF;
   color: #FFD700;
   border-radius: 999px;
   padding: 7px 14px;
@@ -3553,18 +3571,81 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
   font-size: 0.72rem;
   font-weight: 950;
   cursor: pointer;
-  box-shadow: 0 0 18px rgba(0,191,255,0.45), inset 0 0 10px rgba(255,215,0,0.2);
+  box-shadow: 0 0 22px rgba(0, 191, 255, 0.55), inset 0 0 12px rgba(255, 215, 0, 0.24);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-  text-shadow: 0 0 8px rgba(255,215,0,0.55);
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.65);
 }
 .stargate-orbit-entry-btn:hover {
-  transform: scale(1.06);
+  transform: scale(1.07);
   border-color: #FFD700;
-  box-shadow: 0 0 28px rgba(255,215,0,0.65), 0 0 18px rgba(0,191,255,0.65);
+  box-shadow: 0 0 32px rgba(255, 215, 0, 0.75), 0 0 20px rgba(0, 191, 255, 0.75);
+}
+.stargate-earth-portal-btn {
+  position: absolute;
+  bottom: -6px;
+  right: -20px;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px 7px 8px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 20% 50%, rgba(0, 191, 255, 0.36), rgba(6, 12, 28, 0.96) 70%);
+  border: 2px solid #00BFFF;
+  box-shadow: 0 0 26px rgba(0, 191, 255, 0.62), 0 0 14px rgba(255, 215, 0, 0.35), inset 0 0 14px rgba(0, 191, 255, 0.25);
+  cursor: pointer;
+  font-family: 'Roboto Mono', monospace;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.stargate-earth-portal-btn:hover {
+  transform: scale(1.08);
+  border-color: #FFD700;
+  box-shadow: 0 0 36px rgba(255, 215, 0, 0.78), 0 0 24px rgba(0, 191, 255, 0.85);
+}
+.stargate-portal-ring-icon {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(0, 191, 255, 0.55) 0%, rgba(12, 24, 52, 0.95) 68%);
+  border: 2px dashed #FFD700;
+  box-shadow: 0 0 14px rgba(255, 215, 0, 0.65), inset 0 0 10px rgba(0, 191, 255, 0.7);
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+.stargate-portal-ring-icon::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 255, 102, 0.65);
+  border-top-color: #FFD700;
+  border-bottom-color: #00BFFF;
+  animation: tokenOrbitRingSpin 8s linear infinite;
+  pointer-events: none;
+}
+@keyframes tokenOrbitRingSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@media (max-width: 640px) {
+  .stargate-earth-portal-btn {
+    bottom: -12px;
+    right: -4px;
+    padding: 5px 11px 5px 6px;
+  }
+  .stargate-portal-ring-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
+  }
 }
 .token-orbit-modal-grid {
   display: grid;
-  grid-template-columns: minmax(300px, 1.05fr) minmax(300px, 1fr);
+  grid-template-columns: minmax(300px, 1.08fr) minmax(300px, 1fr);
   gap: 18px;
   align-items: stretch;
 }
@@ -3575,12 +3656,12 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  max-width: 440px;
+  max-width: 450px;
   margin: 0 auto;
   border-radius: 50%;
-  background: radial-gradient(circle at center, rgba(0,191,255,0.16) 0%, rgba(5,12,28,0.92) 55%, rgba(2,6,14,0.98) 100%);
-  border: 1.5px solid rgba(0,191,255,0.35);
-  box-shadow: inset 0 0 45px rgba(0,191,255,0.18), 0 0 35px rgba(255,215,0,0.18);
+  background: radial-gradient(circle at center, rgba(255, 215, 0, 0.14) 0%, rgba(0, 191, 255, 0.11) 34%, rgba(5, 12, 28, 0.94) 68%, rgba(2, 6, 14, 0.99) 100%);
+  border: 1.5px solid rgba(0, 191, 255, 0.35);
+  box-shadow: inset 0 0 50px rgba(0, 191, 255, 0.18), 0 0 38px rgba(255, 215, 0, 0.18);
   overflow: visible;
 }
 .token-orbit-ring {
@@ -3592,16 +3673,22 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
   pointer-events: none;
 }
 .token-orbit-ring-inner {
-  width: 56%;
-  height: 56%;
-  border: 1px dashed rgba(255,215,0,0.42);
-  animation: tokenOrbitSpinCW 42s linear infinite;
+  width: 50%;
+  height: 50%;
+  border: 1.2px dashed rgba(0, 255, 102, 0.48);
+  box-shadow: 0 0 12px rgba(0, 255, 102, 0.12);
+}
+.token-orbit-ring-mid {
+  width: 70%;
+  height: 70%;
+  border: 1.2px dashed rgba(255, 215, 0, 0.46);
+  box-shadow: 0 0 14px rgba(255, 215, 0, 0.12);
 }
 .token-orbit-ring-outer {
-  width: 84%;
-  height: 84%;
-  border: 1px dashed rgba(0,191,255,0.42);
-  animation: tokenOrbitSpinCCW 64s linear infinite;
+  width: 90%;
+  height: 90%;
+  border: 1.2px dashed rgba(0, 191, 255, 0.46);
+  box-shadow: 0 0 16px rgba(0, 191, 255, 0.12);
 }
 @keyframes tokenOrbitSpinCW {
   from { transform: translate(-50%, -50%) rotate(0deg); }
@@ -3611,17 +3698,63 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
   from { transform: translate(-50%, -50%) rotate(360deg); }
   to { transform: translate(-50%, -50%) rotate(0deg); }
 }
+@keyframes orbitPlanetRevolutionCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes orbitPlanetRevolutionCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+.token-orbit-carrier {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.token-orbit-carrier.orbit-inner {
+  animation: orbitPlanetRevolutionCW 22s linear infinite;
+}
+.token-orbit-carrier.orbit-mid {
+  animation: orbitPlanetRevolutionCCW 32s linear infinite;
+}
+.token-orbit-carrier.orbit-outer {
+  animation: orbitPlanetRevolutionCW 44s linear infinite;
+}
+.token-orbit-carrier.orbit-inner .token-planet-upright {
+  animation: orbitPlanetRevolutionCCW 22s linear infinite;
+  animation-delay: inherit;
+}
+.token-orbit-carrier.orbit-mid .token-planet-upright {
+  animation: orbitPlanetRevolutionCW 32s linear infinite;
+  animation-delay: inherit;
+}
+.token-orbit-carrier.orbit-outer .token-planet-upright {
+  animation: orbitPlanetRevolutionCCW 44s linear infinite;
+  animation-delay: inherit;
+}
+.token-orbit-stage:hover .token-orbit-carrier,
+.token-orbit-stage:hover .token-planet-upright {
+  animation-play-state: paused;
+}
+.token-planet-upright {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
 .token-orbit-earth-core {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 96px;
-  height: 96px;
+  width: 92px;
+  height: 92px;
   border-radius: 50%;
   background: radial-gradient(circle at 32% 30%, #38BDF8 0%, #0369A1 48%, #042F2E 100%);
   border: 2.5px solid #FFD700;
-  box-shadow: 0 0 30px rgba(0,191,255,0.65), 0 0 18px rgba(255,215,0,0.45);
+  box-shadow: 0 0 36px rgba(255, 215, 0, 0.55), 0 0 28px rgba(0, 191, 255, 0.72);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3632,52 +3765,53 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
 }
 .token-planet-node {
   position: absolute;
+  left: 50%;
   transform: translate(-50%, -50%);
-  width: 68px;
-  height: 68px;
+  width: 66px;
+  height: 66px;
   border-radius: 50%;
-  background: rgba(6,14,28,0.95);
+  background: rgba(6, 14, 28, 0.96);
   border: 2px solid var(--planet-color, #FFD700);
-  box-shadow: 0 0 18px var(--planet-glow, rgba(255,215,0,0.45));
+  box-shadow: 0 0 18px var(--planet-glow, rgba(255, 215, 0, 0.45));
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  pointer-events: auto;
   z-index: 6;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-  padding: 4px;
+  padding: 3px;
   box-sizing: border-box;
 }
 .token-planet-node:hover,
 .token-planet-node.active-planet {
   transform: translate(-50%, -50%) scale(1.26);
-  box-shadow: 0 0 32px var(--planet-glow, rgba(255,215,0,0.85)), 0 0 14px #FFF;
-  z-index: 12;
+  box-shadow: 0 0 34px var(--planet-glow, rgba(255, 215, 0, 0.9)), 0 0 14px #FFF;
+  z-index: 14;
 }
 .token-planet-node img {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   object-fit: contain;
   margin-bottom: 2px;
 }
 .token-planet-node .planet-sym {
-  font-size: 0.62rem;
+  font-size: 0.60rem;
   font-weight: 950;
   color: #FFF;
   line-height: 1;
 }
 .token-planet-node .planet-price {
-  font-size: 0.50rem;
+  font-size: 0.48rem;
   font-weight: 800;
   color: #00FF66;
   line-height: 1.1;
 }
 @media (max-width: 480px) {
-  .token-planet-node { width: 56px; height: 56px; }
-  .token-planet-node img { width: 22px; height: 22px; }
-  .token-orbit-earth-core { width: 78px; height: 78px; }
+  .token-planet-node { width: 54px; height: 54px; }
+  .token-planet-node img { width: 20px; height: 20px; }
+  .token-orbit-earth-core { width: 74px; height: 74px; }
 }
 
 </style>
@@ -5864,7 +5998,9 @@ window.addEventListener("DOMContentLoaded", function() {
           </div>
         </div>
 
-        <!-- 🌍 DAS MAJESTÄTISCHE ZENTRUM: 3D ROTATING SMARTEARTH GLOBE SPHERE -->
+        <!-- 🌍 DAS MAJESTÄTISCHE ZENTRUM: 3D ROTATING SMARTEARTH GLOBE SPHERE + GALACTIC STARGATE PORTAL -->
+        <div class="smartearth-globe-stargate-wrapper">
+          <div class="smartearth-globe-galactic-halo"></div>
         <div class="smartearth-hero-globe-sphere" onclick="triggerBdrProofFromGlobe()" title="👑 SmartEarth 3D • Klick öffnet das SeBDR 3D-Scan &amp; TV Cockpit">
         <canvas id="smartearth-3d-globe-canvas" width="420" height="420"></canvas>
         <!-- 🛸 Orbitaler Scanner-Abtaststrahl -->
@@ -5903,11 +6039,15 @@ window.addEventListener("DOMContentLoaded", function() {
             </div>
           </div>
         </div>
-        <button type="button" onclick="event.stopPropagation(); if(typeof openTokenOrbitModal==='function') openTokenOrbitModal('ZENIQ');" class="stargate-orbit-entry-btn" style="position:absolute; bottom:-14px; right:-8px; z-index:25;" title="🌌 StarGate: Token-Orbit mit allen Token-Planeten, Smart Contracts, Kursen &amp; QR-Codes öffnen">
-          <span style="font-size:1.05rem;">🌌</span>
-          <span>Token-Orbit</span>
-        </button>
       </div>
+          <button type="button" onclick="event.stopPropagation(); if(typeof openTokenOrbitModal==='function') openTokenOrbitModal('ZENIQ');" class="stargate-earth-portal-btn" title="🌌 Galaktisches StarGate: Token-Orbit mit kreisenden Token-Planeten, Smart Contracts, Kursen &amp; QR-Codes öffnen">
+            <span class="stargate-portal-ring-icon">🌌</span>
+            <span style="display:flex; flex-direction:column; align-items:flex-start; line-height:1.1;">
+              <span style="font-size:0.54rem; color:#00FF66; font-weight:950; letter-spacing:0.9px;">STARGATE</span>
+              <span style="font-size:0.74rem; color:#FFD700; font-weight:950; letter-spacing:0.4px;">Token-Orbit</span>
+            </span>
+          </button>
+        </div>
 
         <!-- 🎄 RECHTE FLANKE: DER PRÄCHTIGE WEIHNACHTS-TANNENBAUM (FESTLICH GESCHMÜCKT MIT STERN & KUGELN) -->
         <div id="celestial-flank-christmastree" class="smartearth-celestial-ambient-flank right-ambient" onclick="showChristmasBlessingMessage()" title="🎄 SmartEarth Weihnachtsbaum: Klick für den Schöpfer-Weihnachtssegen">
@@ -19125,7 +19265,7 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
   </div>
 </div>
 
-<!-- 🌌 TOKEN-ORBIT STARGATE MODAL (PLANETEN-UMLAUFBAHN, SMART CONTRACTS, KURSE & QR-CODES • v1.3.1143) -->
+<!-- 🌌 TOKEN-ORBIT STARGATE MODAL (PLANETEN-UMLAUFBAHN, SMART CONTRACTS, KURSE & QR-CODES • v1.3.1144) -->
 <div id="token-orbit-modal" onclick="if(event.target===this && typeof closeTokenOrbitModal==='function') closeTokenOrbitModal();" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.90); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:2147483647; align-items:center; justify-content:center; padding:14px; box-sizing:border-box;">
   <div style="position:relative; width:100%; max-width:1080px; max-height:94vh; overflow-y:auto; background:linear-gradient(145deg, rgba(10,18,34,0.99), rgba(4,9,20,0.99)); border:2.5px solid #00BFFF; border-radius:24px; padding:20px 22px; box-shadow:0 0 60px rgba(0,191,255,0.45), 0 0 30px rgba(255,215,0,0.25); font-family:'Roboto Mono',monospace; color:#FFF; box-sizing:border-box;">
     <button type="button" onclick="closeTokenOrbitModal()" class="se-modal-close-x" title="Schließen (ESC)">✕</button>
@@ -19140,48 +19280,73 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
       <div style="display:flex; flex-direction:column; gap:12px; justify-content:center;">
         <div class="token-orbit-stage" id="token-orbit-stage">
           <div class="token-orbit-ring token-orbit-ring-outer"></div>
+          <div class="token-orbit-ring token-orbit-ring-mid"></div>
           <div class="token-orbit-ring token-orbit-ring-inner"></div>
           <div class="token-orbit-earth-core">
-            <div style="font-size:1.5rem; line-height:1;">🌍</div>
-            <div style="color:#FFD700; font-size:0.62rem; font-weight:950; letter-spacing:0.5px; margin-top:2px;">SeWWWeS</div>
-            <div style="color:#00FF66; font-size:0.50rem; font-weight:900;">ZSC Orbit</div>
+            <div style="font-size:1.45rem; line-height:1;">🌍</div>
+            <div style="color:#FFD700; font-size:0.60rem; font-weight:950; letter-spacing:0.5px; margin-top:2px;">SeWWWeS</div>
+            <div style="color:#00FF66; font-size:0.48rem; font-weight:900;">ZSC Orbit</div>
           </div>
 
-          <button type="button" class="token-planet-node" id="orbit-planet-ZENIQ" onclick="selectOrbitToken('ZENIQ')" style="top:9%; left:50%; --planet-color:#FFD700; --planet-glow:rgba(255,215,0,0.65);" title="ZENIQ (ZEN-20 &amp; Native ZSC) — Klick für Details">
-            <img src="assets/images/zeniq-token-logo.png" onerror="this.onerror=null; this.src='sewwwes-logo.png';" alt="ZENIQ">
-            <span class="planet-sym" style="color:#FFD700;">ZENIQ</span>
-            <span class="planet-price" id="orbit-price-ZENIQ">~$0.0135</span>
-          </button>
+          <!-- Innere Umlaufbahn (25% Radius = top: 25%, 22s CW) -->
+          <div class="token-orbit-carrier orbit-inner" style="animation-delay:0s;">
+            <button type="button" class="token-planet-node" id="orbit-planet-WWW" onclick="selectOrbitToken('WWW')" style="top:25%; --planet-color:#00BFFF; --planet-glow:rgba(0,191,255,0.70);" title="$WWW (SmartEarthWorld) — Klick für Details">
+              <div class="token-planet-upright">
+                <img src="assets/images/www-token-logo.png" onerror="this.onerror=null; this.src='0xD979C1DA93EA9013a010CAA31C71D7f04FfA0497.png';" alt="$WWW">
+                <span class="planet-sym" style="color:#00BFFF;">$WWW</span>
+                <span class="planet-price">$1.00 Fix</span>
+              </div>
+            </button>
+          </div>
+          <div class="token-orbit-carrier orbit-inner" style="animation-delay:-11s;">
+            <button type="button" class="token-planet-node" id="orbit-planet-RWA" onclick="selectOrbitToken('RWA')" style="top:25%; --planet-color:#00FF66; --planet-glow:rgba(0,255,102,0.70);" title="$RWA (Quintiga Realgut-Token) — Klick für Details">
+              <div class="token-planet-upright">
+                <img src="assets/images/sewwwes-logo.png" onerror="this.onerror=null; this.src='sewwwes-logo.png';" alt="$RWA">
+                <span class="planet-sym" style="color:#00FF66;">$RWA</span>
+                <span class="planet-price">$100.00</span>
+              </div>
+            </button>
+          </div>
 
-          <button type="button" class="token-planet-node" id="orbit-planet-WWW" onclick="selectOrbitToken('WWW')" style="top:29%; left:86%; --planet-color:#00BFFF; --planet-glow:rgba(0,191,255,0.65);" title="$WWW (SmartEarthWorld) — Klick für Details">
-            <img src="assets/images/www-token-logo.png" onerror="this.onerror=null; this.src='0xD979C1DA93EA9013a010CAA31C71D7f04FfA0497.png';" alt="$WWW">
-            <span class="planet-sym" style="color:#00BFFF;">$WWW</span>
-            <span class="planet-price">$1.00 Fix</span>
-          </button>
+          <!-- Mittlere Umlaufbahn (35% Radius = top: 15%, 32s CCW) -->
+          <div class="token-orbit-carrier orbit-mid" style="animation-delay:-4s;">
+            <button type="button" class="token-planet-node" id="orbit-planet-ZENIQ" onclick="selectOrbitToken('ZENIQ')" style="top:15%; --planet-color:#FFD700; --planet-glow:rgba(255,215,0,0.72);" title="ZENIQ (ZEN-20 &amp; Native ZSC) — Klick für Details">
+              <div class="token-planet-upright">
+                <img src="assets/images/zeniq-token-logo.png" onerror="this.onerror=null; this.src='sewwwes-logo.png';" alt="ZENIQ">
+                <span class="planet-sym" style="color:#FFD700;">ZENIQ</span>
+                <span class="planet-price" id="orbit-price-ZENIQ">~$0.0135</span>
+              </div>
+            </button>
+          </div>
+          <div class="token-orbit-carrier orbit-mid" style="animation-delay:-20s;">
+            <button type="button" class="token-planet-node" id="orbit-planet-KYC" onclick="selectOrbitToken('KYC')" style="top:15%; --planet-color:#FFD700; --planet-glow:rgba(255,215,0,0.72);" title="$KYC (SeBDR.Proof Zündschlüssel) — Klick für Details">
+              <div class="token-planet-upright">
+                <img src="assets/images/kyc-token-logo.png" onerror="this.onerror=null; this.src='0xa6a19eA8a2cFf2e8740981AfA3BbCd7E0D9342Fd.png';" alt="$KYC">
+                <span class="planet-sym" style="color:#FFD700;">$KYC</span>
+                <span class="planet-price" style="color:#00BFFF;">$100.00</span>
+              </div>
+            </button>
+          </div>
 
-          <button type="button" class="token-planet-node" id="orbit-planet-RWA" onclick="selectOrbitToken('RWA')" style="top:71%; left:86%; --planet-color:#00FF66; --planet-glow:rgba(0,255,102,0.65);" title="$RWA (Quintiga Realgut-Token) — Klick für Details">
-            <img src="assets/images/sewwwes-logo.png" onerror="this.onerror=null; this.src='sewwwes-logo.png';" alt="$RWA">
-            <span class="planet-sym" style="color:#00FF66;">$RWA</span>
-            <span class="planet-price">$100.00</span>
-          </button>
-
-          <button type="button" class="token-planet-node" id="orbit-planet-KYC" onclick="selectOrbitToken('KYC')" style="top:91%; left:50%; --planet-color:#FFD700; --planet-glow:rgba(255,215,0,0.65);" title="$KYC (SeBDR.Proof Zündschlüssel) — Klick für Details">
-            <img src="assets/images/kyc-token-logo.png" onerror="this.onerror=null; this.src='0xa6a19eA8a2cFf2e8740981AfA3BbCd7E0D9342Fd.png';" alt="$KYC">
-            <span class="planet-sym" style="color:#FFD700;">$KYC</span>
-            <span class="planet-price" style="color:#00BFFF;">$100.00</span>
-          </button>
-
-          <button type="button" class="token-planet-node" id="orbit-planet-WZENIQ" onclick="selectOrbitToken('WZENIQ')" style="top:71%; left:14%; --planet-color:#B87333; --planet-glow:rgba(184,115,51,0.70);" title="WZENIQ (Wrapped ZENIQ) — Klick für Details">
-            <img src="assets/images/zeniq-token-logo.png" onerror="this.onerror=null; this.src='sewwwes-logo.png';" alt="WZENIQ">
-            <span class="planet-sym" style="color:#FDBA74;">WZENIQ</span>
-            <span class="planet-price">1:1 ZSC</span>
-          </button>
-
-          <button type="button" class="token-planet-node" id="orbit-planet-LYK" onclick="selectOrbitToken('LYK')" style="top:29%; left:14%; --planet-color:#38BDF8; --planet-glow:rgba(56,189,248,0.65);" title="LYK (LayerK L1 Blockchain) — Klick für Details">
-            <img src="assets/images/lyk-token-logo.png" onerror="this.onerror=null; this.src='sewwwes-logo.png';" alt="LYK">
-            <span class="planet-sym" style="color:#38BDF8;">LYK</span>
-            <span class="planet-price" id="orbit-price-LYK">Live L1</span>
-          </button>
+          <!-- Äußere Umlaufbahn (45% Radius = top: 5%, 44s CW) -->
+          <div class="token-orbit-carrier orbit-outer" style="animation-delay:-14s;">
+            <button type="button" class="token-planet-node" id="orbit-planet-WZENIQ" onclick="selectOrbitToken('WZENIQ')" style="top:5%; --planet-color:#B87333; --planet-glow:rgba(184,115,51,0.75);" title="WZENIQ (Wrapped ZENIQ) — Klick für Details">
+              <div class="token-planet-upright">
+                <img src="assets/images/zeniq-token-logo.png" onerror="this.onerror=null; this.src='sewwwes-logo.png';" alt="WZENIQ">
+                <span class="planet-sym" style="color:#FDBA74;">WZENIQ</span>
+                <span class="planet-price">1:1 ZSC</span>
+              </div>
+            </button>
+          </div>
+          <div class="token-orbit-carrier orbit-outer" style="animation-delay:-36s;">
+            <button type="button" class="token-planet-node" id="orbit-planet-LYK" onclick="selectOrbitToken('LYK')" style="top:5%; --planet-color:#38BDF8; --planet-glow:rgba(56,189,248,0.72);" title="LYK (LayerK L1 Blockchain) — Klick für Details">
+              <div class="token-planet-upright">
+                <img src="assets/images/lyk-token-logo.png" onerror="this.onerror=null; this.src='sewwwes-logo.png';" alt="LYK">
+                <span class="planet-sym" style="color:#38BDF8;">LYK</span>
+                <span class="planet-price" id="orbit-price-LYK">Live L1</span>
+              </div>
+            </button>
+          </div>
         </div>
 
         <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
