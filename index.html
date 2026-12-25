@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1140 WELTRUM (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1141 WELTRUM (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -20022,19 +20022,26 @@ window.resolveFamilienratMentorForActiveWallet = async function() {
 
 window.buildDimension14StageBar = function(activeTab, mentorInfo) {
   var mentorBtnHtml = "";
+  var spaceBtnHtml = "";
+  var activeAddr = String(window.currentActiveWalletAddress || window.userAddress || "").toLowerCase();
+  var hasWallet = (activeAddr && activeAddr.startsWith("0x") && !activeAddr.startsWith("0x000000"));
+  var activeSid = String(window.currentActiveSesid || window.userSID || "").replace(/[^0-9]/g, "");
+
   if (mentorInfo) {
     mentorBtnHtml = '<button type="button" onclick="openFamilienratCockpitInStage()" style="background:' + (activeTab === "mentor" ? "linear-gradient(135deg,#00FF66,#00BFFF); color:#000;" : "rgba(0,255,102,0.14); color:#00FF66; border:1px solid rgba(0,255,102,0.55);") + ' padding:6px 12px; border-radius:8px; font-weight:900; font-size:0.74rem; cursor:pointer;">🛡️ Familienrat-Mentoring (' + mentorInfo.name + ')</button>';
+    spaceBtnHtml = '<button type="button" onclick="openMentoringRaumInStage()" style="background:' + (activeTab === "mentoring_raum" ? "linear-gradient(135deg,#00BFFF,#FFD700); color:#000;" : "rgba(0,191,255,0.14); color:#00BFFF; border:1px solid rgba(0,191,255,0.55);") + ' padding:6px 12px; border-radius:8px; font-weight:900; font-size:0.74rem; cursor:pointer;">🎓 Mein 1:1 Mentoring-Raum</button>';
   } else {
-    var activeAddr = String(window.currentActiveWalletAddress || window.userAddress || "").toLowerCase();
-    var hasWallet = (activeAddr && activeAddr.startsWith("0x") && !activeAddr.startsWith("0x000000"));
     if (!hasWallet) {
       mentorBtnHtml = '<button type="button" onclick="window.openScanToLoginModal && window.openScanToLoginModal();" style="background:rgba(255,215,0,0.12); color:#FFD700; border:1px solid rgba(255,215,0,0.45); padding:6px 12px; border-radius:8px; font-weight:800; font-size:0.74rem; cursor:pointer;">🔐 Familienrat-SeLogin</button>';
+    } else if (activeSid.length === 10) {
+      spaceBtnHtml = '<button type="button" onclick="openMentoringRaumInStage(\'' + activeSid + '\')" style="background:' + (activeTab === "mentoring_raum" ? "linear-gradient(135deg,#00BFFF,#FFD700); color:#000;" : "rgba(0,191,255,0.14); color:#00BFFF; border:1px solid rgba(0,191,255,0.55);") + ' padding:6px 12px; border-radius:8px; font-weight:900; font-size:0.74rem; cursor:pointer;">🎓 Mein 1:1 Mentoring-Raum</button>';
     }
   }
   return '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; padding:6px 10px; background:rgba(15,22,36,0.92); border:1px solid rgba(255,215,0,0.28); border-radius:10px;">' +
     '<div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">' +
       '<button type="button" onclick="openWeltKassenbuchInStage()" style="background:' + (activeTab === "kassenbuch" ? "linear-gradient(135deg,#FFD700,#D4AF37); color:#000;" : "rgba(255,215,0,0.12); color:#FFD700; border:1px solid rgba(255,215,0,0.4);") + ' padding:6px 12px; border-radius:8px; font-weight:900; font-size:0.74rem; cursor:pointer;">📖 Welt-Kassenbuch (Öffentlich)</button>' +
       mentorBtnHtml +
+      spaceBtnHtml +
     '</div>' +
     '<span style="font-size:0.68rem; color:#9EB3C9; font-family:monospace;">ZSC Mainnet 38341 • Dimension 14</span>' +
   '</div>';
@@ -20151,12 +20158,105 @@ window.openFamilienratCockpitInStage = async function() {
   try { stage.scrollIntoView({ behavior: "smooth", block: "center" }); } catch(e) {}
 };
 
-window.addEventListener("message", function(ev) {
-  if (ev && ev.data && ev.data.type === "SEWWWES_MENTOR_REQUEST_AUTH" && window.activeFamilienratAuthPayload) {
-    var frame = document.getElementById("familienrat-cockpit-frame");
-    if (frame && frame.contentWindow) {
-      try { frame.contentWindow.postMessage(window.activeFamilienratAuthPayload, "*"); } catch (e) {}
+window.openMentoringRaumInStage = async function(optionalTraineeSid) {
+  var activeWallet = String(window.currentActiveWalletAddress || window.userAddress || "").trim();
+  if (!activeWallet || !activeWallet.startsWith("0x") || activeWallet.toLowerCase().startsWith("0x000000")) {
+    if (typeof openScanToLoginModal === "function") openScanToLoginModal();
+    return;
+  }
+
+  var mentorInfo = await window.resolveFamilienratMentorForActiveWallet();
+  var activeSid = String(window.currentActiveSesid || window.userSID || "").replace(/[^0-9]/g, "");
+  var targetSid = optionalTraineeSid
+    ? String(optionalTraineeSid).replace(/[^0-9]/g, "")
+    : (mentorInfo ? (mentorInfo.sid === "9999999999" ? "8888888888" : mentorInfo.sid) : activeSid);
+
+  if (!targetSid || targetSid.length !== 10) {
+    targetSid = "8888888888";
+  }
+
+  var authSid = mentorInfo ? mentorInfo.sid : activeSid;
+  var authName = mentorInfo ? mentorInfo.name : ("SeSID " + authSid);
+  var authRole = mentorInfo ? mentorInfo.role : "Trainee";
+  var authWallet = (mentorInfo ? mentorInfo.wallet : activeWallet).toLowerCase();
+
+  var sessionKey = "sewwwes_mentor_sig_" + authWallet;
+  var sigToken = "";
+  try { sigToken = sessionStorage.getItem(sessionKey) || ""; } catch (e) {}
+
+  if (!sigToken) {
+    var challenge = "SeWWWeS.NET 1:1 Mentoring-Raum Freischaltung\nName: " + authName + " (SeSID " + authSid + ")\nWallet: " + authWallet + "\nZeitstempel: " + new Date().toISOString();
+    try {
+      if (typeof isNomoEnvironment === "function" && isNomoEnvironment() && window.nomo && typeof window.nomo.signEvmMessage === "function") {
+        var nRes = await window.nomo.signEvmMessage({ message: challenge });
+        sigToken = (nRes && (nRes.sigHex || nRes.signature)) || "nomo_verified";
+      } else if (window.ethereum && typeof window.ethereum.request === "function") {
+        sigToken = await window.ethereum.request({ method: "personal_sign", params: [challenge, authWallet] });
+      } else if (window.currentScanToLoginSessionId) {
+        sigToken = "scantologin_" + window.currentScanToLoginSessionId;
+      } else {
+        sigToken = "zsc_owner_verified_" + Date.now();
+      }
+      try { sessionStorage.setItem(sessionKey, sigToken); } catch (e) {}
+    } catch (signErr) {
+      alert("⚠️ Signatur-Freigabe für den 1:1 Mentoring-Raum abgebrochen.");
+      return;
     }
+  }
+
+  window.activeFamilienratAuthPayload = {
+    type: "SEWWWES_MENTOR_AUTH",
+    mentorSid: authSid,
+    mentorName: authName,
+    mentorRole: authRole,
+    mentorWallet: authWallet,
+    signature: sigToken,
+    timestamp: Date.now()
+  };
+
+  var stage = document.getElementById("sebdr-tv-digit-stage");
+  var content = document.getElementById("sebdr-tv-digit-content");
+  var badge = document.getElementById("sebdr-tv-stage-badge");
+  var placeholder = document.getElementById("bdr-camera-placeholder-box");
+  if (!stage || !content) return;
+
+  if (placeholder) placeholder.style.display = "none";
+  stage.style.display = "block";
+  stage.classList.add("tv-stage-large");
+
+  if (badge) {
+    badge.innerHTML = "<span>🎓</span> <span>1:1 SeSID-Mentoring-Raum (SeSID " + targetSid + ")</span>";
+  }
+
+  var srcUrl = "mentoring_raum.html?trainee=" + encodeURIComponent(targetSid);
+  content.innerHTML =
+    window.buildDimension14StageBar("mentoring_raum", mentorInfo) +
+    '<iframe id="mentoring-raum-frame" src="' + srcUrl + '" ' +
+    'style="width:100%; height:76vh; min-height:580px; border:1.5px solid rgba(0,191,255,0.55); border-radius:12px; background:#0A0E17;" ' +
+    'loading="lazy" allow="clipboard-write"></iframe>';
+
+  var frame = document.getElementById("mentoring-raum-frame");
+  if (frame) {
+    frame.onload = function() {
+      try { frame.contentWindow.postMessage(window.activeFamilienratAuthPayload, "*"); } catch (e) {}
+    };
+  }
+  try { stage.scrollIntoView({ behavior: "smooth", block: "center" }); } catch(e) {}
+};
+
+window.addEventListener("message", function(ev) {
+  if (!ev || !ev.data) return;
+  if (ev.data.type === "SEWWWES_MENTOR_REQUEST_AUTH" && window.activeFamilienratAuthPayload) {
+    var f1 = document.getElementById("familienrat-cockpit-frame");
+    var f2 = document.getElementById("mentoring-raum-frame");
+    if (f1 && f1.contentWindow) {
+      try { f1.contentWindow.postMessage(window.activeFamilienratAuthPayload, "*"); } catch (e) {}
+    }
+    if (f2 && f2.contentWindow) {
+      try { f2.contentWindow.postMessage(window.activeFamilienratAuthPayload, "*"); } catch (e) {}
+    }
+  } else if (ev.data.type === "SEWWWES_OPEN_MENTORING_SPACE") {
+    window.openMentoringRaumInStage(ev.data.traineeSid || "");
   }
 });
 
