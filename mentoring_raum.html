@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeWWWeS.NET — Persönlicher 1:1 SeSID-Mentoring-Raum</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0A0E17;
+      --surface-1: #0F1624;
+      --surface-2: #141E30;
+      --surface-3: #1B2840;
+      --text: #EDF3F5;
+      --muted: #9EB3C9;
+      --border: #263959;
+      --gold: #FFD700;
+      --gold-dark: #D4AF37;
+      --green: #00FF66;
+      --blue: #00BFFF;
+      --copper: #D98B48;
+      --error: #FF6B6B;
+      --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Geist Mono', 'Roboto Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, rgba(0, 191, 255, 0.09), transparent 45%),
+                  radial-gradient(circle at top left, rgba(255, 215, 0, 0.08), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .mono { font-family: var(--font-mono); }
+    .text-gold { color: var(--gold); }
+    .text-green { color: var(--green); }
+    .text-blue { color: var(--blue); }
+    .text-muted { color: var(--muted); }
+
+    /* === 2-KEY SELOGIN GATE === */
+    #mentoring-auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: radial-gradient(circle at top, rgba(255, 215, 0, 0.14), rgba(10, 14, 23, 0.98) 62%);
+      backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #mentoring-auth-gate.is-unlocked { display: none !important; }
+
+    .gate-card {
+      width: 100%;
+      max-width: 580px;
+      background: var(--surface-1);
+      border: 1.5px solid rgba(255, 215, 0, 0.48);
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.14);
+      text-align: center;
+    }
+    .gate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .pair-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0 20px;
+      text-align: left;
+    }
+    @media (max-width: 540px) { .pair-grid { grid-template-columns: 1fr; } }
+
+    .pair-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .pair-card .role-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .pair-card strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--gold);
+    }
+    .pair-card .sid-tag {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--blue);
+    }
+
+    .gate-status {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      background: rgba(0, 191, 255, 0.09);
+      border: 1px solid rgba(0, 191, 255, 0.35);
+      color: #DCE9F5;
+      display: none;
+      text-align: left;
+    }
+    .gate-status.is-visible { display: block; }
+    .gate-status.is-error {
+      background: rgba(255, 107, 107, 0.12);
+      border-color: rgba(255, 107, 107, 0.45);
+      color: #FFB8B8;
+    }
+    .gate-status.is-ok {
+      background: rgba(0, 255, 102, 0.10);
+      border-color: rgba(0, 255, 102, 0.45);
+      color: #B4FFD4;
+    }
+
+    /* === MAIN APP === */
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 56px;
+      transition: filter 0.25s ease;
+    }
+    .app-shell.is-locked {
+      filter: blur(14px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .brand-se { color: var(--gold); }
+    .brand-www { color: var(--blue); }
+    .brand-es { color: var(--green); }
+    .brand-net { color: var(--text); }
+
+    .header-sub {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      background: rgba(0, 255, 102, 0.12);
+      border: 1px solid rgba(0, 255, 102, 0.45);
+      color: var(--green);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { border-color: var(--blue); transform: translateY(-1px); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #090C12;
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+    .btn-green {
+      background: rgba(0, 255, 102, 0.14);
+      border-color: rgba(0, 255, 102, 0.5);
+      color: var(--green);
+    }
+    .btn-blue {
+      background: rgba(0, 191, 255, 0.14);
+      border-color: rgba(0, 191, 255, 0.5);
+      color: var(--blue);
+    }
+    .btn-danger {
+      background: rgba(255, 107, 107, 0.12);
+      border-color: rgba(255, 107, 107, 0.45);
+      color: #FFB3B3;
+    }
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; }
+
+    /* === MENTOR TRAINEE SWITCHER BAR === */
+    .mentor-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 215, 0, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.28);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .trainee-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .trainee-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .trainee-chip.active {
+      background: rgba(0, 191, 255, 0.16);
+      border-color: var(--blue);
+      color: var(--text);
+    }
+
+    /* === STATUS BANNER === */
+    .inline-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      background: rgba(0, 191, 255, 0.10);
+      border: 1px solid rgba(0, 191, 255, 0.4);
+    }
+    .inline-banner.is-visible { display: flex; }
+    .inline-banner.tone-success { background: rgba(0, 255, 102, 0.10); border-color: rgba(0, 255, 102, 0.45); color: #B8FFD6; }
+    .inline-banner.tone-warn { background: rgba(255, 215, 0, 0.10); border-color: rgba(255, 215, 0, 0.45); color: #FFF1AA; }
+
+    /* === KPI STRIP === */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 860px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+    }
+    .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+
+    /* === NAVIGATION TABS === */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.16), rgba(0, 191, 255, 0.14));
+      border-color: var(--gold);
+      color: var(--text);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* === PANELS & FORMS === */
+    .panel-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .panel-title {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-3);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--green), var(--gold));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .lesson-list {
+      display: grid;
+      gap: 10px;
+    }
+    .lesson-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .lesson-item.is-done {
+      border-color: rgba(0, 255, 102, 0.4);
+      background: rgba(0, 255, 102, 0.05);
+    }
+    .lesson-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+    }
+    .lesson-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+    .lesson-title { font-weight: 700; font-size: 0.94rem; }
+    .lesson-desc { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 720px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .textarea { min-height: 92px; resize: vertical; }
+    .input:focus, .textarea:focus, .select:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    .entry-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .entry-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .entry-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+    .badge-gold { background: rgba(255, 215, 0, 0.14); color: var(--gold); border: 1px solid rgba(255, 215, 0, 0.35); }
+    .badge-blue { background: rgba(0, 191, 255, 0.14); color: var(--blue); border: 1px solid rgba(0, 191, 255, 0.35); }
+    .badge-green { background: rgba(0, 255, 102, 0.14); color: var(--green); border: 1px solid rgba(0, 255, 102, 0.35); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <!-- 🛡️ 2-SCHLÜSSEL SELOGIN GATE -->
+  <div id="mentoring-auth-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <div class="gate-badge">🛡️ SeLogin • 1:1 Mentoring-Schutzschild (ZSC 38341)</div>
+      <h2 id="gate-title" style="margin:0 0 8px; font-size:1.38rem;">
+        Persönlicher 1:1 SeSID-Mentoring-Raum
+      </h2>
+      <p style="margin:0; font-size:0.88rem; color:var(--muted);">
+        Dieser geschützte Lern-, Wissens- &amp; Notizraum ist ausschließlich für genau dieses <strong class="text-gold">Mentor-Trainee-Paar</strong> auf der ZENIQ Smart Chain freigeschaltet:
+      </p>
+
+      <div class="pair-grid">
+        <div class="pair-card">
+          <span class="role-label">👑 Mentor (Lehrer)</span>
+          <strong id="gate-mentor-name">Vater DI (Dirk)</strong>
+          <span class="sid-tag">SeSID: <span id="gate-mentor-sid">9999999999</span></span>
+        </div>
+        <div class="pair-card">
+          <span class="role-label">🎓 Trainee (Persönliche Schülerin)</span>
+          <strong id="gate-trainee-name">Andrea</strong>
+          <span class="sid-tag">SeSID: <span id="gate-trainee-sid">8888888888</span></span>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <button type="button" class="btn btn-gold" onclick="authenticatePairSpace()">
+          🔐 Mit SeLogin / Wallet entsperren
+        </button>
+      </div>
+      <div id="gate-status" class="gate-status"></div>
+    </div>
+  </div>
+
+  <!-- === HAUPTANSICHT DES MENTORING-RAUMS === -->
+  <div class="app-shell is-locked" id="app-shell">
+    <header class="top-header">
+      <div>
+        <h1 class="brand-title">
+          <span class="brand-se">Se</span><span class="brand-www">WWW</span><span class="brand-es">eS</span><span class="brand-net">.NET</span>
+          — 1:1 Mentoring-Raum
+        </h1>
+        <p class="header-sub" id="room-pair-subtitle">
+          Geschützte SeSID-Schule zwischen Mentor <strong class="text-gold">Dirk (9999999999)</strong> &amp; Trainee <strong class="text-blue">Andrea (8888888888)</strong>
+        </p>
+      </div>
+      <div class="header-controls">
+        <span class="role-pill" id="active-role-pill">👑 Nicht angemeldet</span>
+        <button type="button" class="btn btn-blue btn-sm" onclick="openDirectSeCallInfo()">📞 SeCall-Draht</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="lockMentoringRoom()">🔒 Sperren</button>
+      </div>
+    </header>
+
+    <!-- Mentor-Trainee-Umschalter (nur sichtbar, wenn Mentor 9999999999 angemeldet ist) -->
+    <section class="mentor-bar" id="mentor-switcher-bar" style="display:none;">
+      <div class="trainee-chips" id="trainee-chips-container"></div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <input type="text" id="new-trainee-name" class="input" placeholder="Name (z. B. KEK)" style="width:140px; padding:6px 10px; font-size:0.8rem;">
+        <input type="text" id="new-trainee-sid" class="input mono" placeholder="10-Digit SeSID" maxlength="10" style="width:145px; padding:6px 10px; font-size:0.8rem;">
+        <button type="button" class="btn btn-gold btn-sm" onclick="addTraineeRoom()">+ Neuer Raum</button>
+      </div>
+    </section>
+
+    <div id="inline-banner" class="inline-banner" role="status">
+      <span id="inline-banner-text"></span>
+      <button type="button" class="btn btn-sm" onclick="hideBanner()">OK</button>
+    </div>
+
+    <!-- KPIs -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Lernpfad-Fortschritt</span>
+        <div class="kpi-value text-green" id="kpi-progress">0%</div>
+        <div class="kpi-sub" id="kpi-lessons-count">0 / 0 Lektionen gemeistert</div>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Offene Aufgaben</span>
+        <div class="kpi-value text-gold" id="kpi-tasks-open">0</div>
+        <div class="kpi-sub" id="kpi-tasks-done">0 erledigte Erfolge</div>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Gemeinsame Notizen</span>
+        <div class="kpi-value text-blue" id="kpi-notes-count">0</div>
+        <div class="kpi-sub">Gesprächs- &amp; Wissensprotokolle</div>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Aktive SeSID-Verbindung</span>
+        <div class="kpi-value text-gold" id="kpi-active-sid" style="font-size:1.22rem;">—</div>
+        <div class="kpi-sub" id="kpi-sync-time">Lokal gesichert</div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="tab-bar" aria-label="Mentoring-Bereiche">
+      <button type="button" class="tab-btn active" data-tab="curriculum" onclick="switchTab('curriculum')">📚 Festes Wissen &amp; Lernpfad</button>
+      <button type="button" class="tab-btn" data-tab="notes" onclick="switchTab('notes')">📝 Gemeinsames Notizbuch</button>
+      <button type="button" class="tab-btn" data-tab="tasks" onclick="switchTab('tasks')">🎯 Aufgaben &amp; Erfolge</button>
+      <button type="button" class="tab-btn" data-tab="sync" onclick="switchTab('sync')">🔄 P2P-Sync &amp; Paket-Austausch</button>
+    </nav>
+
+    <!-- TAB 1: LERNPFAD -->
+    <section id="tab-curriculum" class="tab-panel active">
+      <div class="panel-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <h2 class="panel-title">📚 Festes Wissen &amp; Persönlicher Lehrplan</h2>
+            <p class="text-muted" style="margin:0; font-size:0.84rem;">
+              Schritt für Schritt gemeinsam abhaken, was verstanden und in der Praxis gemeistert wurde.
+            </p>
+          </div>
+          <span class="badge badge-green" id="curriculum-badge">0% Abgeschlossen</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="curriculum-progress-bar"></div></div>
+        <div class="lesson-list" id="lesson-list"></div>
+      </div>
+
+      <div class="panel-card">
+        <h3 class="panel-title">➕ Eigenes Wissen / Lernmodul hinzufügen</h3>
+        <div class="form-grid" style="margin-top:10px;">
+          <div>
+            <label class="field-label" for="custom-lesson-title">Thema / Lektion</label>
+            <input type="text" id="custom-lesson-title" class="input" placeholder="z. B. Souveränes Mentoring-Gespräch führen">
+          </div>
+          <div>
+            <label class="field-label" for="custom-lesson-desc">Kurzbeschreibung / Kernziel</label>
+            <input type="text" id="custom-lesson-desc" class="input" placeholder="Worum geht es in diesem Schritt?">
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <button type="button" class="btn btn-gold" onclick="addCustomLesson()">Modul zum Lehrplan hinzufügen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: NOTIZBUCH -->
+    <section id="tab-notes" class="tab-panel">
+      <div class="panel-card">
+        <h2 class="panel-title">📝 Neues Gesprächs- &amp; Lernprotokoll</h2>
+        <div class="form-grid" style="margin-top:10px;">
+          <div>
+            <label class="field-label" for="note-title">Überschrift / Besprechungspunkt</label>
+            <input type="text" id="note-title" class="input" placeholder="z. B. Weihnachtssitzung: Erste Schritte mit SeLogin">
+          </div>
+          <div>
+            <label class="field-label" for="note-category">Kategorie</label>
+            <select id="note-category" class="select">
+              <option value="Besprechung">💬 Besprechung</option>
+              <option value="Erkenntnis">💡 Erkenntnis &amp; Wissen</option>
+              <option value="Frage">❓ Offene Frage</option>
+              <option value="Meilenstein">🏆 Meilenstein</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <label class="field-label" for="note-body">Notiz / Festgehaltenes Wissen</label>
+          <textarea id="note-body" class="textarea" placeholder="Was haben wir besprochen, gelernt oder vereinbart?"></textarea>
+        </div>
+        <div style="margin-top:12px;">
+          <button type="button" class="btn btn-gold" onclick="addNote()">Notiz speichern</button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h3 class="panel-title" style="margin:0;">📖 Chronik unseres Lern-Notizbuchs</h3>
+          <input type="text" id="note-search" class="input" placeholder="Notizen durchsuchen..." oninput="renderNotes()" style="max-width:240px; padding:7px 11px;">
+        </div>
+        <div class="entry-list" id="notes-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AUFGABEN & ERFOLGE -->
+    <section id="tab-tasks" class="tab-panel">
+      <div class="panel-card">
+        <h2 class="panel-title">🎯 Neue Aufgabe oder Ziel definieren</h2>
+        <div class="form-grid" style="margin-top:10px;">
+          <div>
+            <label class="field-label" for="task-title">Aufgabe / Ziel</label>
+            <input type="text" id="task-title" class="input" placeholder="z. B. Eigene .SBT Wunschdomain auf ZSC prüfen">
+          </div>
+          <div>
+            <label class="field-label" for="task-owner">Verantwortlich</label>
+            <select id="task-owner" class="select">
+              <option value="Trainee">🎓 Trainee</option>
+              <option value="Mentor">👑 Mentor</option>
+              <option value="Gemeinsam">🤝 Gemeinsam</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid" style="margin-top:10px;">
+          <div>
+            <label class="field-label" for="task-due">Zieldatum (optional)</label>
+            <input type="date" id="task-due" class="input">
+          </div>
+          <div>
+            <label class="field-label" for="task-note">Hinweis / Erfolgskriterium</label>
+            <input type="text" id="task-note" class="input" placeholder="Woran erkennen wir den Erfolg?">
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <button type="button" class="btn btn-gold" onclick="addTask()">Aufgabe anlegen</button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel-card">
+          <h3 class="panel-title text-gold">⏳ Aktuelle Aufgaben</h3>
+          <div class="entry-list" id="tasks-open-list"></div>
+        </div>
+        <div class="panel-card">
+          <h3 class="panel-title text-green">🏆 Erreichte Erfolge</h3>
+          <div class="entry-list" id="tasks-done-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SYNC & AUSTAUSCH -->
+    <section id="tab-sync" class="tab-panel">
+      <div class="panel-card">
+        <h2 class="panel-title">🔄 Zero-Server Lernstand-Abgleich (Mentor ⇋ Trainee)</h2>
+        <p class="text-muted" style="font-size:0.86rem; margin-top:4px;">
+          Da SeWWWeS.NET ohne zentrale Cloud-Server arbeitet, bleiben eure Notizen und Fortschritte sicher auf euren Geräten. Um euren Stand zwischen Mentor (<strong class="text-gold" id="sync-mentor-sid">9999999999</strong>) und Trainee (<strong class="text-blue" id="sync-trainee-sid">8888888888</strong>) abzugleichen, könnt ihr jederzeit ein signiertes Lern-Paket exportieren und per <strong>SeChat</strong> oder <strong>SeMail</strong> senden.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+          <button type="button" class="btn btn-gold" onclick="exportSyncPackage()">📦 Lern-Paket exportieren (.json)</button>
+          <button type="button" class="btn btn-blue" onclick="copySyncCode()">📋 Lern-Paket in Zwischenablage kopieren</button>
+          <label class="btn btn-green" style="cursor:pointer;">
+            📥 Lern-Paket importieren (.json)
+            <input type="file" accept=".json,application/json" style="display:none;" onchange="importSyncFile(event)">
+          </label>
+        </div>
+        <div style="margin-top:14px;">
+          <label class="field-label" for="sync-paste-box">Oder empfangenen Paket-Code hier einfügen &amp; zusammenführen:</label>
+          <textarea id="sync-paste-box" class="textarea mono" style="font-size:0.78rem;" placeholder='{"pair":"9999999999_8888888888", ...}'></textarea>
+          <div style="margin-top:8px;">
+            <button type="button" class="btn btn-blue btn-sm" onclick="importSyncFromText()">🔗 Aus Textfeld zusammenführen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // === 1. KONFIGURATION & 2-SCHLÜSSEL-GATE ===
+    const SEDNS_REGISTRAR_ADDR = "0x05e7155473660ee3518Cd9E8001bF6a90d61Ac02";
+    const ZSC_RPCS = ["https://api.zeniq.network", "https://smart2.zeniq.network:8545"];
+
+    const MENTOR_PROFILE = {
+      sid: "9999999999",
+      name: "Vater DI (Dirk)",
+      knownWallet: "0x367ec2bb42b203bbb9cc63f70f88f12fda431626"
+    };
+
+    const DEFAULT_TRAINEES = [
+      { sid: "8888888888", name: "Andrea", note: "Mentorin & persönliche Schülerin", knownWallet: "" },
+      { sid: "4668757040", name: "Nisarat (SA)", note: "Mutter Sa & Familienrat", knownWallet: "" },
+      { sid: "1419071026", name: "Mama Ute", note: "Familienrat", knownWallet: "" }
+    ];
+
+    const DEFAULT_LESSONS = [
+      { id: "l1", title: "1. Souveräne Identität & SeLogin", desc: "10-stellige SeSID verstehen, 12-Digit-Krone bedienen und sicher per NomoApp / MetaMask anmelden.", done: false },
+      { id: "l2", title: "2. SeBDR 3D-Biometrie (Proof-of-Humanity)", desc: "Serverlose Gesichtserkennung direkt auf dem eigenen Gerät durchführen — 0% Cloud-Speicherung.", done: false },
+      { id: "l3", title: "3. Eigenspende & $WWW Community Rewards", desc: "Eigenspende ab 0,01 USD in ZENIQ über den SeVaultDistributor auslösen und $KYC-Zündschlüssel aktivieren.", done: false },
+      { id: "l4", title: "4. Quintiga-Norm (100:10:1:0.1) & ©️ScanMe.NFT", desc: "100 $WWW Re-Eigenspende verstehen: 10 m² SmartEarthLand, 1 DiGaBodhiTree, 0,1 g Feingold, 0,1 DigaMbase.", done: false },
+      { id: "l5", title: "5. ©️MySoulbound.NFT & eigene .SBT Wunschdomain", desc: "Unübertragbaren Seelen-Anker prägen und [SeSID].[Wunschname].SBT für 20 ZENIQ dauerhaft sichern.", done: false },
+      { id: "l6", title: "6. Abhörsichere Kommunikation (SeCall, SeChat, SeMail)", desc: "P2P-Telefonie, verschlüsselten Chat und signierte SeMail-Postfächer im Alltag sicher nutzen.", done: false }
+    ];
+
+    let activeAuth = null; // { role: 'mentor' | 'trainee', sid, name, wallet }
+    let currentTraineeSid = "8888888888";
+    let traineeDirectory = [];
+    let roomData = { lessons: [], notes: [], tasks: [], updatedAt: null };
+
+    function getQueryParam(name) {
+      try {
+        return new URLSearchParams(window.location.search).get(name) || "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function loadTraineeDirectory() {
+      try {
+        const raw = localStorage.getItem("sewwwes_mentoring_trainees_v1");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            traineeDirectory = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+      traineeDirectory = JSON.parse(JSON.stringify(DEFAULT_TRAINEES));
+    }
+
+    function saveTraineeDirectory() {
+      try { localStorage.setItem("sewwwes_mentoring_trainees_v1", JSON.stringify(traineeDirectory)); } catch (e) {}
+    }
+
+    function getActiveTraineeMeta() {
+      const found = traineeDirectory.find(t => t.sid === currentTraineeSid);
+      if (found) return found;
+      return { sid: currentTraineeSid, name: "SeSID " + currentTraineeSid, note: "Persönlicher Trainee", knownWallet: "" };
+    }
+
+    function getRoomStorageKey() {
+      return "sewwwes_mentoring_room_" + MENTOR_PROFILE.sid + "_" + currentTraineeSid;
+    }
+
+    function loadRoomData() {
+      try {
+        const raw = localStorage.getItem(getRoomStorageKey());
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          roomData = {
+            lessons: Array.isArray(parsed.lessons) && parsed.lessons.length ? parsed.lessons : JSON.parse(JSON.stringify(DEFAULT_LESSONS)),
+            notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+            tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+            updatedAt: parsed.updatedAt || null
+          };
+          return;
+        }
+      } catch (e) {}
+
+      const tMeta = getActiveTraineeMeta();
+      roomData = {
+        lessons: JSON.parse(JSON.stringify(DEFAULT_LESSONS)),
+        notes: [
+          {
+            id: "n_init_" + Date.now(),
+            date: new Date().toISOString().slice(0, 10),
+            author: MENTOR_PROFILE.name,
+            category: "Besprechung",
+            title: "Willkommen im persönlichen 1:1 Mentoring-Raum",
+            body: "Liebe(r) " + tMeta.name + ", dies ist unser geschützter SeSID-Lernraum (" + currentTraineeSid + "). Hier halten wir gemeinsam festes Wissen, Gesprächsnotizen, Aufgaben und deine Meilensteine fest."
+          }
+        ],
+        tasks: [
+          {
+            id: "t_init_" + Date.now(),
+            title: "Ersten gemeinsamen Lern-Check im SeLogin durchführen",
+            owner: "Gemeinsam",
+            due: "",
+            note: "Prüfen, ob beide Seiten per SeLogin in diesen Raum gelangen.",
+            done: false,
+            createdAt: new Date().toISOString().slice(0, 10)
+          }
+        ],
+        updatedAt: new Date().toISOString()
+      };
+      saveRoomData();
+    }
+
+    function saveRoomData() {
+      roomData.updatedAt = new Date().toISOString();
+      try { localStorage.setItem(getRoomStorageKey(), JSON.stringify(roomData)); } catch (e) {}
+      updateKpis();
+    }
+
+    function setGateStatus(msg, tone) {
+      const el = document.getElementById("gate-status");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("is-error", "is-ok");
+      if (tone === "error") el.classList.add("is-error");
+      if (tone === "ok") el.classList.add("is-ok");
+      el.classList.add("is-visible");
+    }
+
+    async function resolveSesidOwnerOnZsc(sid) {
+      const cleanSid = String(sid || "").replace(/[^0-9]/g, "");
+      if (cleanSid.length !== 10) return "";
+      if (cleanSid === MENTOR_PROFILE.sid && MENTOR_PROFILE.knownWallet) {
+        return MENTOR_PROFILE.knownWallet.toLowerCase();
+      }
+      const tMeta = traineeDirectory.find(t => t.sid === cleanSid);
+      if (tMeta && tMeta.knownWallet) return tMeta.knownWallet.toLowerCase();
+
+      let hex = "";
+      for (let i = 0; i < cleanSid.length; i++) {
+        hex += cleanSid.charCodeAt(i).toString(16).padStart(2, "0");
+      }
+      const padLen = 64 - (hex.length % 64);
+      const padded = hex + (padLen === 64 ? "" : "0".repeat(padLen));
+      const calldata = "0x960836d9" +
+        "0000000000000000000000000000000000000000000000000000000000000020" +
+        cleanSid.length.toString(16).padStart(64, "0") +
+        padded;
+
+      for (const rpc of ZSC_RPCS) {
+        try {
+          const res = await fetch(rpc, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: SEDNS_REGISTRAR_ADDR, data: calldata }, "latest"] })
+          });
+          if (res.ok) {
+            const json = await res.json();
+            if (json && json.result && json.result.length >= 66) {
+              const addr = "0x" + json.result.slice(-40).toLowerCase();
+              if (addr !== "0x0000000000000000000000000000000000000000") {
+                if (tMeta) { tMeta.knownWallet = addr; saveTraineeDirectory(); }
+                return addr;
+              }
+            }
+          }
+        } catch (e) {}
+      }
+      return "";
+    }
+
+    async function verifyWalletForPair(walletAddr) {
+      const target = String(walletAddr || "").trim().toLowerCase();
+      if (!target.startsWith("0x") || target.length !== 42 || target.startsWith("0x000000")) return null;
+
+      const mentorOwner = await resolveSesidOwnerOnZsc(MENTOR_PROFILE.sid);
+      if (mentorOwner && mentorOwner === target) {
+        return { role: "mentor", sid: MENTOR_PROFILE.sid, name: MENTOR_PROFILE.name, wallet: target };
+      }
+
+      const traineeOwner = await resolveSesidOwnerOnZsc(currentTraineeSid);
+      const tMeta = getActiveTraineeMeta();
+      if (traineeOwner && traineeOwner === target) {
+        return { role: "trainee", sid: currentTraineeSid, name: tMeta.name, wallet: target };
+      }
+      return null;
+    }
+
+    async function authenticatePairSpace() {
+      setGateStatus("⏳ Verbinde Wallet & prüfe 2-Schlüssel-Berechtigung auf ZSC Mainnet...", "");
+      let connectedAddr = "";
+      try {
+        if (window.nomo && !window.nomo.isPolyfill && typeof window.nomo.getEvmAddress === "function") {
+          connectedAddr = await window.nomo.getEvmAddress();
+        } else if (window.ethereum && typeof window.ethereum.request === "function") {
+          const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+          if (accounts && accounts[0]) connectedAddr = accounts[0];
+        }
+      } catch (err) {
+        setGateStatus("⚠️ Wallet-Verbindung abgebrochen: " + (err && err.message ? err.message : err), "error");
+        return;
+      }
+
+      if (!connectedAddr) {
+        setGateStatus("⚠️ Keine Web3-Wallet gefunden. Bitte öffne den Raum über SeWWWeS.NET (SeLogin) oder verbinde MetaMask / NomoApp.", "error");
+        return;
+      }
+
+      const verified = await verifyWalletForPair(connectedAddr);
+      if (!verified) {
+        const shortW = connectedAddr.slice(0, 6) + "..." + connectedAddr.slice(-4);
+        setGateStatus("⛔ Zugriff verweigert: Wallet " + shortW + " gehört weder zu Mentor " + MENTOR_PROFILE.sid + " noch zu Trainee " + currentTraineeSid + ".", "error");
+        return;
+      }
+
+      const challenge = "SeWWWeS.NET 1:1 Mentoring-Raum Freischaltung\\nRolle: " + verified.name + " (SeSID " + verified.sid + ")\\nRaum: " + MENTOR_PROFILE.sid + " <-> " + currentTraineeSid + "\\nZeitstempel: " + new Date().toISOString();
+      try {
+        if (window.nomo && !window.nomo.isPolyfill && typeof window.nomo.signEvmMessage === "function") {
+          await window.nomo.signEvmMessage({ message: challenge });
+        } else if (window.ethereum && typeof window.ethereum.request === "function") {
+          await window.ethereum.request({ method: "personal_sign", params: [challenge, verified.wallet] });
+        }
+      } catch (signErr) {
+        setGateStatus("⚠️ Signatur-Freigabe abgebrochen — der Raum bleibt geschützt.", "error");
+        return;
+      }
+
+      setGateStatus("✅ Verifiziert als " + verified.name + " (" + verified.sid + ").", "ok");
+      unlockMentoringRoom(verified);
+    }
+
+    function unlockMentoringRoom(authObj) {
+      activeAuth = authObj;
+      try { sessionStorage.setItem("sewwwes_mentoring_auth", JSON.stringify(authObj)); } catch (e) {}
+
+      document.getElementById("mentoring-auth-gate").classList.add("is-unlocked");
+      document.getElementById("app-shell").classList.remove("is-locked");
+
+      const pill = document.getElementById("active-role-pill");
+      if (pill) {
+        pill.textContent = (authObj.role === "mentor" ? "👑 Mentor: " : "🎓 Trainee: ") + authObj.name + " (" + authObj.sid + ")";
+      }
+
+      const switcher = document.getElementById("mentor-switcher-bar");
+      if (switcher) {
+        switcher.style.display = authObj.role === "mentor" ? "flex" : "none";
+      }
+
+      loadRoomData();
+      renderAll();
+      showBanner("🛡️ Geschützter 1:1 Mentoring-Raum geöffnet als " + authObj.name + " (SeSID " + authObj.sid + ").", "success");
+    }
+
+    function lockMentoringRoom() {
+      activeAuth = null;
+      try { sessionStorage.removeItem("sewwwes_mentoring_auth"); } catch (e) {}
+      document.getElementById("mentoring-auth-gate").classList.remove("is-unlocked");
+      document.getElementById("app-shell").classList.add("is-locked");
+      setGateStatus("🔒 Sitzung gesperrt. Bitte erneut per SeLogin anmelden.", "");
+    }
+
+    // === 2. RAUM-UI & RENDERING ===
+    function updateHeaderAndGateLabels() {
+      const tMeta = getActiveTraineeMeta();
+      const gateTName = document.getElementById("gate-trainee-name");
+      const gateTSid = document.getElementById("gate-trainee-sid");
+      if (gateTName) gateTName.textContent = tMeta.name;
+      if (gateTSid) gateTSid.textContent = tMeta.sid;
+
+      const sub = document.getElementById("room-pair-subtitle");
+      if (sub) {
+        sub.innerHTML = 'Geschützte SeSID-Schule zwischen Mentor <strong class="text-gold">' +
+          escapeHtml(MENTOR_PROFILE.name) + ' (' + MENTOR_PROFILE.sid + ')</strong> &amp; Trainee <strong class="text-blue">' +
+          escapeHtml(tMeta.name) + ' (' + tMeta.sid + ')</strong>';
+      }
+      const sm = document.getElementById("sync-mentor-sid");
+      const st = document.getElementById("sync-trainee-sid");
+      if (sm) sm.textContent = MENTOR_PROFILE.sid;
+      if (st) st.textContent = tMeta.sid;
+    }
+
+    function renderTraineeChips() {
+      const container = document.getElementById("trainee-chips-container");
+      if (!container) return;
+      container.innerHTML = '<span style="font-size:0.78rem; color:var(--gold); font-weight:700; margin-right:4px;">🎓 Trainee-Räume:</span>' +
+        traineeDirectory.map(t => {
+          const isActive = t.sid === currentTraineeSid;
+          return '<button type="button" class="trainee-chip ' + (isActive ? 'active' : '') + '" onclick="switchTraineeRoom(\'' + t.sid + '\')">' +
+            escapeHtml(t.name) + ' (' + t.sid + ')</button>';
+        }).join("");
+    }
+
+    function switchTraineeRoom(sid) {
+      if (!activeAuth || activeAuth.role !== "mentor") return;
+      currentTraineeSid = sid;
+      loadRoomData();
+      renderAll();
+      showBanner("🔄 Gewechselt zum 1:1 Mentoring-Raum von " + getActiveTraineeMeta().name + " (" + sid + ").", "success");
+    }
+
+    function addTraineeRoom() {
+      if (!activeAuth || activeAuth.role !== "mentor") return;
+      const nameInput = document.getElementById("new-trainee-name");
+      const sidInput = document.getElementById("new-trainee-sid");
+      const name = (nameInput.value || "").trim();
+      const sid = (sidInput.value || "").replace(/[^0-9]/g, "");
+      if (sid.length !== 10) {
+        showBanner("⚠️ Bitte eine gültige 10-stellige SeSID eingeben.", "warn");
+        return;
+      }
+      if (!traineeDirectory.some(t => t.sid === sid)) {
+        traineeDirectory.push({ sid, name: name || ("SeSID " + sid), note: "Persönlicher Trainee", knownWallet: "" });
+        saveTraineeDirectory();
+      }
+      nameInput.value = "";
+      sidInput.value = "";
+      switchTraineeRoom(sid);
+    }
+
+    function updateKpis() {
+      const totalL = roomData.lessons.length;
+      const doneL = roomData.lessons.filter(l => l.done).length;
+      const pct = totalL ? Math.round((doneL / totalL) * 100) : 0;
+
+      document.getElementById("kpi-progress").textContent = pct + "%";
+      document.getElementById("kpi-lessons-count").textContent = doneL + " / " + totalL + " Lektionen gemeistert";
+      document.getElementById("curriculum-badge").textContent = pct + "% Abgeschlossen";
+      document.getElementById("curriculum-progress-bar").style.width = pct + "%";
+
+      const openT = roomData.tasks.filter(t => !t.done).length;
+      const doneT = roomData.tasks.filter(t => t.done).length;
+      document.getElementById("kpi-tasks-open").textContent = String(openT);
+      document.getElementById("kpi-tasks-done").textContent = doneT + " erledigte Erfolge";
+
+      document.getElementById("kpi-notes-count").textContent = String(roomData.notes.length);
+      document.getElementById("kpi-active-sid").textContent = currentTraineeSid;
+      document.getElementById("kpi-sync-time").textContent = roomData.updatedAt
+        ? ("Stand: " + new Date(roomData.updatedAt).toLocaleString("de-DE"))
+        : "Lokal gesichert";
+    }
+
+    function renderLessons() {
+      const list = document.getElementById("lesson-list");
+      if (!list) return;
+      list.innerHTML = roomData.lessons.map(l => (
+        '<div class="lesson-item ' + (l.done ? 'is-done' : '') + '">' +
+          '<div class="lesson-left">' +
+            '<input type="checkbox" class="lesson-check" ' + (l.done ? 'checked' : '') + ' onchange="toggleLesson(\'' + l.id + '\')">' +
+            '<div>' +
+              '<div class="lesson-title">' + escapeHtml(l.title) + '</div>' +
+              '<div class="lesson-desc">' + escapeHtml(l.desc) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<span class="badge ' + (l.done ? 'badge-green' : 'badge-blue') + '">' + (l.done ? '✓ Gemeistert' : 'Offen') + '</span>' +
+        '</div>'
+      )).join("");
+    }
+
+    function toggleLesson(id) {
+      const item = roomData.lessons.find(l => l.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      saveRoomData();
+      renderLessons();
+    }
+
+    function addCustomLesson() {
+      const titleEl = document.getElementById("custom-lesson-title");
+      const descEl = document.getElementById("custom-lesson-desc");
+      const title = (titleEl.value || "").trim();
+      const desc = (descEl.value || "").trim();
+      if (!title) {
+        showBanner("⚠️ Bitte einen Titel für das Lernmodul eingeben.", "warn");
+        return;
+      }
+      roomData.lessons.push({ id: "lc_" + Date.now(), title, desc: desc || "Individuelles Mentoring-Thema", done: false });
+      titleEl.value = "";
+      descEl.value = "";
+      saveRoomData();
+      renderLessons();
+      showBanner("✅ Lernmodul hinzugefügt.", "success");
+    }
+
+    function renderNotes() {
+      const list = document.getElementById("notes-list");
+      if (!list) return;
+      const q = ((document.getElementById("note-search") && document.getElementById("note-search").value) || "").trim().toLowerCase();
+      const filtered = roomData.notes.filter(n =>
+        !q || (n.title + " " + n.body + " " + n.category + " " + n.author).toLowerCase().includes(q)
+      );
+      if (!filtered.length) {
+        list.innerHTML = '<p class="text-muted" style="margin:6px 0 0;">Noch keine passenden Notizen vorhanden.</p>';
+        return;
+      }
+      list.innerHTML = filtered.slice().reverse().map(n => (
+        '<article class="entry-card">' +
+          '<div class="entry-head">' +
+            '<div><span class="badge badge-gold">' + escapeHtml(n.category) + '</span> <strong style="margin-left:6px;">' + escapeHtml(n.title) + '</strong></div>' +
+            '<span class="mono text-muted" style="font-size:0.75rem;">' + escapeHtml(n.date) + ' • ' + escapeHtml(n.author) + '</span>' +
+          '</div>' +
+          '<p style="margin:6px 0 0; font-size:0.88rem; white-space:pre-wrap;">' + escapeHtml(n.body) + '</p>' +
+        '</article>'
+      )).join("");
+    }
+
+    function addNote() {
+      const titleEl = document.getElementById("note-title");
+      const catEl = document.getElementById("note-category");
+      const bodyEl = document.getElementById("note-body");
+      const title = (titleEl.value || "").trim();
+      const body = (bodyEl.value || "").trim();
+      if (!title || !body) {
+        showBanner("⚠️ Bitte Überschrift und Notiztext ausfüllen.", "warn");
+        return;
+      }
+      roomData.notes.push({
+        id: "n_" + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        author: activeAuth ? activeAuth.name : "Teilnehmer",
+        category: catEl.value,
+        title,
+        body
+      });
+      titleEl.value = "";
+      bodyEl.value = "";
+      saveRoomData();
+      renderNotes();
+      showBanner("📝 Notiz im gemeinsamen Protokoll gespeichert.", "success");
+    }
+
+    function renderTasks() {
+      const openList = document.getElementById("tasks-open-list");
+      const doneList = document.getElementById("tasks-done-list");
+      if (!openList || !doneList) return;
+
+      const openTasks = roomData.tasks.filter(t => !t.done);
+      const doneTasks = roomData.tasks.filter(t => t.done);
+
+      openList.innerHTML = openTasks.length ? openTasks.map(t => (
+        '<div class="entry-card">' +
+          '<div class="entry-head">' +
+            '<strong>' + escapeHtml(t.title) + '</strong>' +
+            '<span class="badge badge-blue">' + escapeHtml(t.owner) + '</span>' +
+          '</div>' +
+          (t.note ? '<p class="text-muted" style="margin:4px 0 8px; font-size:0.82rem;">' + escapeHtml(t.note) + '</p>' : '') +
+          '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">' +
+            '<span class="mono text-muted" style="font-size:0.74rem;">' + (t.due ? ('Ziel: ' + escapeHtml(t.due)) : 'Ohne Frist') + '</span>' +
+            '<button type="button" class="btn btn-green btn-sm" onclick="toggleTask(\'' + t.id + '\')">✓ Als Erfolg abschließen</button>' +
+          '</div>' +
+        '</div>'
+      )).join("") : '<p class="text-muted">Alle aktuellen Aufgaben sind erledigt.</p>';
+
+      doneList.innerHTML = doneTasks.length ? doneTasks.map(t => (
+        '<div class="entry-card" style="border-color:rgba(0,255,102,0.35);">' +
+          '<div class="entry-head">' +
+            '<strong>🏆 ' + escapeHtml(t.title) + '</strong>' +
+            '<span class="badge badge-green">Erledigt</span>' +
+          '</div>' +
+          (t.note ? '<p class="text-muted" style="margin:4px 0 8px; font-size:0.82rem;">' + escapeHtml(t.note) + '</p>' : '') +
+          '<button type="button" class="btn btn-sm" onclick="toggleTask(\'' + t.id + '\')">Wieder öffnen</button>' +
+        '</div>'
+      )).join("") : '<p class="text-muted">Noch keine abgeschlossenen Erfolge.</p>';
+    }
+
+    function addTask() {
+      const titleEl = document.getElementById("task-title");
+      const ownerEl = document.getElementById("task-owner");
+      const dueEl = document.getElementById("task-due");
+      const noteEl = document.getElementById("task-note");
+      const title = (titleEl.value || "").trim();
+      if (!title) {
+        showBanner("⚠️ Bitte eine Aufgabe eingeben.", "warn");
+        return;
+      }
+      roomData.tasks.push({
+        id: "t_" + Date.now(),
+        title,
+        owner: ownerEl.value,
+        due: dueEl.value || "",
+        note: (noteEl.value || "").trim(),
+        done: false,
+        createdAt: new Date().toISOString().slice(0, 10)
+      });
+      titleEl.value = "";
+      dueEl.value = "";
+      noteEl.value = "";
+      saveRoomData();
+      renderTasks();
+      showBanner("🎯 Aufgabe zum Mentoring-Plan hinzugefügt.", "success");
+    }
+
+    function toggleTask(id) {
+      const t = roomData.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.done = !t.done;
+      saveRoomData();
+      renderTasks();
+    }
+
+    // === 3. SYNC EXPORT / IMPORT ===
+    function buildSyncPayload() {
+      return {
+        format: "SEWWWES_MENTORING_SYNC_V1",
+        mentorSid: MENTOR_PROFILE.sid,
+        traineeSid: currentTraineeSid,
+        traineeName: getActiveTraineeMeta().name,
+        exportedBy: activeAuth ? activeAuth.sid : "",
+        exportedAt: new Date().toISOString(),
+        data: roomData
+      };
+    }
+
+    function exportSyncPackage() {
+      const payload = JSON.stringify(buildSyncPayload(), null, 2);
+      const blob = new Blob([payload], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sewwwes_mentoring_" + MENTOR_PROFILE.sid + "_" + currentTraineeSid + ".json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showBanner("📦 Lern-Paket exportiert — jetzt einfach über SeChat oder SeMail teilen.", "success");
+    }
+
+    async function copySyncCode() {
+      const payload = JSON.stringify(buildSyncPayload());
+      try {
+        await navigator.clipboard.writeText(payload);
+        showBanner("📋 Lern-Paket in die Zwischenablage kopiert.", "success");
+      } catch (e) {
+        document.getElementById("sync-paste-box").value = payload;
+        showBanner("ℹ️ Paket im Textfeld unten angezeigt (bitte manuell kopieren).", "warn");
+      }
+    }
+
+    function mergeImportedPackage(pkg) {
+      if (!pkg || pkg.format !== "SEWWWES_MENTORING_SYNC_V1" || !pkg.data) {
+        showBanner("⚠️ Ungültiges Mentoring-Paket.", "warn");
+        return;
+      }
+      if (pkg.traineeSid !== currentTraineeSid) {
+        showBanner("⚠️ Dieses Paket gehört zu SeSID " + pkg.traineeSid + " (aktuell geöffnet: " + currentTraineeSid + ").", "warn");
+        return;
+      }
+      const inc = pkg.data;
+      if (Array.isArray(inc.lessons)) {
+        inc.lessons.forEach(il => {
+          const local = roomData.lessons.find(l => l.id === il.id || l.title === il.title);
+          if (local) {
+            if (il.done) local.done = true;
+          } else {
+            roomData.lessons.push(il);
+          }
+        });
+      }
+      if (Array.isArray(inc.notes)) {
+        inc.notes.forEach(inote => {
+          if (!roomData.notes.some(n => n.id === inote.id)) roomData.notes.push(inote);
+        });
+      }
+      if (Array.isArray(inc.tasks)) {
+        inc.tasks.forEach(itask => {
+          const local = roomData.tasks.find(t => t.id === itask.id);
+          if (local) {
+            if (itask.done) local.done = true;
+          } else {
+            roomData.tasks.push(itask);
+          }
+        });
+      }
+      saveRoomData();
+      renderAll();
+      showBanner("🔗 Lern-Paket erfolgreich zusammengeführt!", "success");
+    }
+
+    function importSyncFile(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          mergeImportedPackage(JSON.parse(String(e.target.result || "")));
+        } catch (err) {
+          showBanner("⚠️ Datei konnte nicht als JSON gelesen werden.", "warn");
+        }
+      };
+      reader.readAsText(file);
+      ev.target.value = "";
+    }
+
+    function importSyncFromText() {
+      const raw = (document.getElementById("sync-paste-box").value || "").trim();
+      if (!raw) {
+        showBanner("⚠️ Bitte zuerst einen Paket-Code einfügen.", "warn");
+        return;
+      }
+      try {
+        mergeImportedPackage(JSON.parse(raw));
+        document.getElementById("sync-paste-box").value = "";
+      } catch (e) {
+        showBanner("⚠️ Text ist kein gültiges JSON-Lernpaket.", "warn");
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        p.classList.toggle("active", p.id === "tab-" + tabName);
+      });
+    }
+
+    function openDirectSeCallInfo() {
+      const tMeta = getActiveTraineeMeta();
+      showBanner("📞 Direkter SeCall-Draht: Starte auf SeWWWeS.NET über Digit 9 (SeCall) oder SeSPCL die Ziel-SeSID " +
+        (activeAuth && activeAuth.role === "mentor" ? tMeta.sid + " (" + tMeta.name + ")" : MENTOR_PROFILE.sid + " (" + MENTOR_PROFILE.name + ")") + ".", "success");
+    }
+
+    function showBanner(msg, tone) {
+      const bar = document.getElementById("inline-banner");
+      const txt = document.getElementById("inline-banner-text");
+      if (!bar || !txt) return;
+      txt.textContent = msg;
+      bar.classList.remove("tone-success", "tone-warn");
+      if (tone === "success") bar.classList.add("tone-success");
+      if (tone === "warn") bar.classList.add("tone-warn");
+      bar.classList.add("is-visible");
+    }
+
+    function hideBanner() {
+      const bar = document.getElementById("inline-banner");
+      if (bar) bar.classList.remove("is-visible");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderAll() {
+      updateHeaderAndGateLabels();
+      renderTraineeChips();
+      updateKpis();
+      renderLessons();
+      renderNotes();
+      renderTasks();
+    }
+
+    // === 4. INITIALISIERUNG & POSTMESSAGE HANDOFF ===
+    window.addEventListener("message", async function(ev) {
+      const data = ev && ev.data;
+      if (!data || data.type !== "SEWWWES_MENTOR_AUTH") return;
+      const sid = String(data.mentorSid || "").trim();
+      const wallet = String(data.mentorWallet || "").trim().toLowerCase();
+      if (!sid || !wallet) return;
+      const verified = await verifyWalletForPair(wallet);
+      if (verified && verified.sid === sid) {
+        unlockMentoringRoom(verified);
+      }
+    });
+
+    async function initMentoringRoom() {
+      loadTraineeDirectory();
+      const qTrainee = getQueryParam("trainee").replace(/[^0-9]/g, "");
+      if (qTrainee.length === 10) {
+        currentTraineeSid = qTrainee;
+      }
+      updateHeaderAndGateLabels();
+
+      try {
+        const cached = sessionStorage.getItem("sewwwes_mentoring_auth");
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (parsed && parsed.wallet) {
+            const verified = await verifyWalletForPair(parsed.wallet);
+            if (verified) {
+              unlockMentoringRoom(verified);
+              return;
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (window.parent && window.parent !== window) {
+        try { window.parent.postMessage({ type: "SEWWWES_MENTOR_REQUEST_AUTH" }, "*"); } catch (e) {}
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", initMentoringRoom);
+  </script>
+</body>
+</html>
