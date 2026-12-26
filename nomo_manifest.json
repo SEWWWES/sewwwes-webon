@@ -2,9 +2,9 @@
   "nomo_manifest_version": "1.2.0",
   "webon_id": "sewwwes.net",
   "webon_name": "👑 ©️SeWWWeS.NET MyDePIN",
-  "webon_version": "1.3.1151",
+  "webon_version": "1.3.1152",
   "webon_url": "https://sewwwes.net",
-  "webon_description": "MyQR ©️ ScanMe.NFT – Souveränes Web3-Portal der SmartEarthFamily (v1.3.1151): StarGate-Portal auf 10%-Kreisbahn im Uhrzeigersinn um die Erde (aufrechte Schrift, Hover-Pause, zuschaltbarer Orbit), kompakte SeSPCL-Spiegelleiste unter den 7 Schritten & Einsteiger/Profi-Modus.",
+  "webon_description": "MyQR ©️ ScanMe.NFT – Souveränes Web3-Portal der SmartEarthFamily (v1.3.1152): Realgüter-Zentrum 1–6 Bugfix (Sticky-Tabs & Auto-Sprung), 6-Punkte-Direktverknüpfung im Hero (Profi-Direktstart & Einsteiger SeBDR-TV) sowie StarGate + 🪐 Tokenomics & QR.",
   "tar_gz_url": "https://sewwwes.net/nomo.tar.gz",
   "webon_icon": "assets/images/sewwwes-logo.png",
   "webon_card": "assets/images/sewwwes-logo.png",
@@ -24,5 +24,5 @@
     "nomo.permission.SIGN_EVM_MESSAGE",
     "nomo.permission.GET_INSTALLED_WEBONS"
   ],
-  "version": "1.3.1151"
+  "version": "1.3.1152"
 }
