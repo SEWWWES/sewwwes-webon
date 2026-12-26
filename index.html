@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1147 WELTRUM (Kompakte 7-Schritte-Schiene + 2-Schritt SeBDR-TV Vollbild-Erklärung) (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1148 WELTRUM (🌱 Einsteiger ⇋ ⚡ Profi Modus-Wähler im Header + 1-Klick Direkt-Modus) (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -5350,6 +5350,26 @@ html[dir="rtl"] .ltr-tech-value {
   color: #00FF66;
   box-shadow: 0 0 22px rgba(0,255,102,0.35);
 }
+/* ⚡ PROFI-MODUS (DIREKT & KOMPAKT • v1.3.1148) */
+body.sewwwes-profi-mode #searea-toggle-bar,
+body.sewwwes-profi-mode #searea-collapsible-panel {
+  display: none !important;
+}
+body.sewwwes-profi-mode #globe-caption-hint-text {
+  display: none !important;
+}
+body.sewwwes-profi-mode .sedisa-step-sub {
+  display: none !important;
+}
+body.sewwwes-profi-mode .sedisa-step-pill {
+  padding: 4px 6px;
+  border-color: rgba(0, 191, 255, 0.55);
+}
+body.sewwwes-profi-mode .sedisa-step-pill:hover {
+  border-color: #00E5FF;
+  box-shadow: 0 0 16px rgba(0, 229, 255, 0.45);
+}
+
 
 .sewwwes-3way-grid {
   display: grid;
@@ -5952,6 +5972,11 @@ window.addEventListener("DOMContentLoaded", function() {
         <!-- 🏢 SeTrustShield™ CORPORATE GATEWAY -->
         <button type="button" id="btn-hdr-trustshield" onclick="event.stopPropagation(); openTrustShieldModal();" title="🏢 SeTrustShield™ Corporate Gateway: Zero-Phishing, Zero-Bot &amp; Zero-Passwort Schutzschild für Unternehmen (BMW, Banken &amp; Web2)" style="background:linear-gradient(135deg, rgba(255,215,0,0.25), rgba(212,175,55,0.4)); color:#FFD700; border:1.4px solid #FFD700; border-radius:8px; padding:3px 10px; font-size:0.68rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 10px rgba(255,215,0,0.3); white-space:nowrap; transition:all 0.2s; display:inline-flex; align-items:center; gap:4px;" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 18px rgba(255,215,0,0.6)';" onmouseout="this.style.transform='scale(1.0)'; this.style.boxShadow='0 0 10px rgba(255,215,0,0.3)';">
           <span>🏢</span> <span>SeTrustShield™</span>
+        </button>
+        <!-- 🌱 EINSTEIGER ⇋ ⚡ PROFI MODUS-WÄHLER (v1.3.1148) -->
+        <button type="button" id="btn-hdr-ux-mode" onclick="event.stopPropagation(); if(typeof toggleSewwwesUxMode==='function') toggleSewwwesUxMode();" aria-pressed="false" title="🌱 Einsteiger-Modus (Geführt): 1. Klick erklärt im SeBDR-TV Großbild • Klick zum Umschalten auf ⚡ Profi (Direkt)" style="background:linear-gradient(135deg, rgba(0,255,102,0.16), rgba(255,215,0,0.18)); color:#00FF66; border:1.4px solid #00FF66; border-radius:8px; padding:3px 10px; font-size:0.68rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 10px rgba(0,255,102,0.25); white-space:nowrap; transition:all 0.2s; display:inline-flex; align-items:center; gap:5px;" onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1.0)';">
+          <span id="hdr-ux-mode-icon">🌱</span>
+          <span id="hdr-ux-mode-label">Einsteiger</span>
         </button>
         <!-- ⛶ VOLLBILD -->
         <button type="button" onclick="event.stopPropagation(); toggleBdrCardExpand();" id="btn-toggle-bdr-expand" title="👉 Klick: Vergrößern / Vollbild-Fokus umschalten" style="background:rgba(0,255,102,0.15); color:#00FF66; border:1.2px solid #00FF66; border-radius:8px; padding:3px 10px; font-size:0.68rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 10px rgba(0,255,102,0.25); white-space:nowrap; transition:all 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1.0)'">
@@ -27660,6 +27685,89 @@ window.handleCrownGateBadgeClick = function(digitIndex, event) {
   }
 };
 
+// 🌱 EINSTEIGER ⇋ ⚡ PROFI MODUS-ENGINE (v1.3.1148)
+window.executeCrownDigitDirectAction = function(digitIndex) {
+  var runFn = function() {
+    if (digitIndex === 0) {
+      if (typeof pushSesidToSpclSearch === 'function') pushSesidToSpclSearch();
+    } else if (digitIndex === 1) {
+      if (typeof openSovereignCameraScanner === 'function') openSovereignCameraScanner('biometric');
+    } else if (digitIndex === 2) {
+      if (typeof openSbtDomainMintModal === 'function') openSbtDomainMintModal();
+    } else if (digitIndex === 3 || digitIndex === 7) {
+      if (typeof openSeRefTreeModal === 'function') openSeRefTreeModal();
+    } else if (digitIndex === 4) {
+      if (typeof openSoulboundSanctuaryModal === 'function') openSoulboundSanctuaryModal();
+    } else if (digitIndex === 5) {
+      if (typeof openSpendenModal === 'function') openSpendenModal();
+    } else if (digitIndex === 6 || digitIndex === 11) {
+      if (typeof open13FieldMandalaModal === 'function') open13FieldMandalaModal(6);
+    } else if (digitIndex === 8) {
+      if (typeof openSeSidBookModal === 'function') openSeSidBookModal('call');
+    } else if (digitIndex === 9) {
+      if (typeof openTab === 'function') openTab('bazar');
+    } else {
+      if (typeof open13FieldMandalaModal === 'function') open13FieldMandalaModal(6);
+    }
+  };
+  if (typeof runSebdrTvAction === 'function') {
+    runSebdrTvAction(runFn);
+  } else {
+    runFn();
+  }
+};
+
+window.setSewwwesUxMode = function(mode, silent) {
+  var isProfi = (mode === 'profi');
+  window.isSewwwesExpertMode = isProfi;
+  try { localStorage.setItem('sewwwes_ux_mode', isProfi ? 'profi' : 'einsteiger'); } catch(e) {}
+
+  if (document.body) {
+    document.body.classList.toggle('sewwwes-profi-mode', isProfi);
+  }
+
+  var btn = document.getElementById('btn-hdr-ux-mode');
+  var iconEl = document.getElementById('hdr-ux-mode-icon');
+  var lblEl = document.getElementById('hdr-ux-mode-label');
+
+  if (btn) {
+    btn.setAttribute('aria-pressed', isProfi ? 'true' : 'false');
+    if (isProfi) {
+      btn.style.background = 'linear-gradient(135deg, rgba(0,191,255,0.24), rgba(255,215,0,0.22))';
+      btn.style.color = '#00E5FF';
+      btn.style.borderColor = '#00E5FF';
+      btn.style.boxShadow = '0 0 14px rgba(0,229,255,0.45)';
+      btn.title = '⚡ Profi-Modus (Direkt): 1-Klick Sofort-Start ohne TV-Erklärung + kompakte Ansicht • Klick für 🌱 Einsteiger';
+    } else {
+      btn.style.background = 'linear-gradient(135deg, rgba(0,255,102,0.16), rgba(255,215,0,0.18))';
+      btn.style.color = '#00FF66';
+      btn.style.borderColor = '#00FF66';
+      btn.style.boxShadow = '0 0 10px rgba(0,255,102,0.25)';
+      btn.title = '🌱 Einsteiger-Modus (Geführt): 1. Klick erklärt im SeBDR-TV Großbild • Klick zum Umschalten auf ⚡ Profi (Direkt)';
+    }
+  }
+  if (iconEl) iconEl.textContent = isProfi ? '⚡' : '🌱';
+  if (lblEl) lblEl.textContent = isProfi ? 'Profi' : 'Einsteiger';
+
+  if (!silent && typeof sysLog === 'function') {
+    sysLog(isProfi
+      ? '⚡ Profi-Modus (Direkt & Kompakt) aktiviert: 1-Klick Sofort-Start ohne TV-Zwischenschritt.'
+      : '🌱 Einsteiger-Modus (Geführt) aktiviert: 1. Klick erklärt im SeBDR-TV Großbild.');
+  }
+};
+
+window.toggleSewwwesUxMode = function() {
+  window.setSewwwesUxMode(window.isSewwwesExpertMode ? 'einsteiger' : 'profi', false);
+};
+
+window.addEventListener('DOMContentLoaded', function() {
+  var savedMode = 'einsteiger';
+  try {
+    if (localStorage.getItem('sewwwes_ux_mode') === 'profi') savedMode = 'profi';
+  } catch(e) {}
+  window.setSewwwesUxMode(savedMode, true);
+});
+
 window.handleCrownDigitClick = function(digitIndex, event) {
   window.__userInteractedWithCrown = true;
   if (window.isCrownDirectInputMode) {
@@ -27678,6 +27786,13 @@ window.handleCrownDigitClick = function(digitIndex, event) {
     el.classList.remove('digit-glow-burst');
     void el.offsetWidth;
     el.classList.add('digit-glow-burst');
+  }
+  // ⚡ PROFI-MODUS: 1-Klick Direkt-Start ohne TV-Erklärung (v1.3.1148)
+  if (window.isSewwwesExpertMode === true) {
+    if (typeof window.executeCrownDigitDirectAction === 'function') {
+      window.executeCrownDigitDirectAction(digitIndex);
+      return;
+    }
   }
   // 🎯 Exakte 14-Digit -> SeBDR-TV Zuordnung & direkter Vollbild-Start (v1.3.1129):
   // Digit 0..9 in der Krone entsprechen SEBDR_TV_DIGITS_META[1..10] (SeSPCL bis SeBAZAR)
