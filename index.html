@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1145 WELTRUM (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1146 WELTRUM (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -3539,7 +3539,7 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
 }
 
 
-/* 🌌 TOKEN-ORBIT STARGATE UNIVERSE & PLANETS (v1.3.1145) */
+/* 🌌 TOKEN-ORBIT STARGATE UNIVERSE & PLANETS (v1.3.1146) */
 .smartearth-globe-stargate-wrapper {
   position: relative;
   display: inline-flex;
@@ -5247,6 +5247,110 @@ html[dir="rtl"] .ltr-tech-value {
   border-color: #00FF66 !important;
   box-shadow: 0 0 20px rgba(0,255,102,0.45) !important;
 }
+/* 🧭 SeArea TOGGLE & 7-SCHRITTE-SCHIENE UNTER DEN 14 DIGITS (v1.3.1146) */
+.sedisa-7steps-rail {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  width: 100%;
+  margin-top: 8px;
+  box-sizing: border-box;
+}
+.sedisa-step-pill {
+  background: linear-gradient(145deg, rgba(12,20,38,0.96), rgba(5,10,22,0.98));
+  border: 1.5px solid rgba(255,215,0,0.48);
+  border-radius: 10px;
+  padding: 5px 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+  box-sizing: border-box;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.45);
+  color: #FFF;
+  font-family: 'Roboto Mono', monospace;
+}
+.sedisa-step-pill:hover {
+  transform: translateY(-2px) scale(1.02);
+  border-color: #FFD700;
+  box-shadow: 0 0 16px rgba(255,215,0,0.42);
+}
+.sedisa-step-pill.is-done {
+  border-color: #00FF66;
+  background: linear-gradient(145deg, rgba(0,45,24,0.92), rgba(5,14,24,0.98));
+  box-shadow: 0 0 12px rgba(0,255,102,0.28);
+}
+.sedisa-step-pill.is-next {
+  border-color: #FFD700;
+  box-shadow: 0 0 16px rgba(255,215,0,0.45);
+}
+.sedisa-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 0.56rem;
+  font-weight: 900;
+  color: #9BB8D3;
+  letter-spacing: 0.3px;
+}
+.sedisa-step-main {
+  font-size: clamp(0.60rem, 0.92vw, 0.71rem);
+  font-weight: 950;
+  color: #FFD700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.sedisa-step-pill.is-done .sedisa-step-main {
+  color: #00FF66;
+}
+.sedisa-step-sub {
+  font-size: 0.54rem;
+  color: #CBD5E1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+@media (max-width: 900px) {
+  .sedisa-7steps-rail {
+    grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+    gap: 5px;
+  }
+}
+.searea-toggle-btn {
+  background: linear-gradient(135deg, rgba(14,24,46,0.96), rgba(6,12,26,0.98));
+  border: 1.8px solid #FFD700;
+  color: #FFD700;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 950;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 18px rgba(255,215,0,0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.searea-toggle-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 26px rgba(255,215,0,0.52);
+}
+.searea-toggle-btn.is-open {
+  border-color: #00FF66;
+  color: #00FF66;
+  box-shadow: 0 0 22px rgba(0,255,102,0.35);
+}
+
 .sewwwes-3way-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -6008,6 +6112,45 @@ window.addEventListener("DOMContentLoaded", function() {
       </div>
     </div>
 
+    <!-- 🚀 7-SCHRITTE KAUSAL-SCHIENE DIREKT UNTER DEN 14 DIGITS (JE 2 DIGITS = 1 DIREKT-ZIEL • v1.3.1146) -->
+    <div id="sedisa-7steps-rail" class="sedisa-7steps-rail" aria-label="7 Schritte zur Wunsch-SeSID und .SBT Domain">
+      <button type="button" id="sedisa-step-btn-1" class="sedisa-step-pill is-next" onclick="if(typeof toggleCrownDirectInputMode==='function') toggleCrownDirectInputMode(true);" title="Digits 1–2 • Schritt 1: Wunsch-SeSID eingeben, SeBDR.Proof &amp; NomoApp koppeln">
+        <div class="sedisa-step-top"><span>D 1–2 • 1️⃣</span><span id="sedisa-step-state-1" style="color:#FFD700;">●</span></div>
+        <div class="sedisa-step-main">✍️ Identität</div>
+        <div class="sedisa-step-sub">SeSID &amp; SeBDR</div>
+      </button>
+      <button type="button" id="sedisa-step-btn-2" class="sedisa-step-pill" onclick="if(typeof openDonationModalWithTab==='function') openDonationModalWithTab('eigenspende');" title="Digits 3–4 • Schritt 2: 🌱 1. Eigenspende ab $0.01 USD (➔ $KYC + 1:1 $WWW)">
+        <div class="sedisa-step-top"><span>D 3–4 • 2️⃣</span><span id="sedisa-step-state-2" style="color:#9BB8D3;">○</span></div>
+        <div class="sedisa-step-main">🌱 Eigenspende</div>
+        <div class="sedisa-step-sub">Ab $0.01 ➔ $WWW</div>
+      </button>
+      <button type="button" id="sedisa-step-btn-3" class="sedisa-step-pill" onclick="if(typeof openDonationModalWithTab==='function') openDonationModalWithTab('reeigenspende');" title="Digits 5–6 • Schritt 3: 🔄 2. Re-Eigenspende (100 $WWW ➔ 1 $RWA Quintiga)">
+        <div class="sedisa-step-top"><span>D 5–6 • 3️⃣</span><span id="sedisa-step-state-3" style="color:#9BB8D3;">○</span></div>
+        <div class="sedisa-step-main">🔄 Re-Eigenspende</div>
+        <div class="sedisa-step-sub">100 $WWW ➔ $RWA</div>
+      </button>
+      <button type="button" id="sedisa-step-btn-4" class="sedisa-step-pill" onclick="if(typeof openDonationModalWithTab==='function') openDonationModalWithTab('scanme');" title="Digits 7–8 • Schritt 4: 🎴 ©️ScanMe.NFT Realgut-Eigensiegel prägen">
+        <div class="sedisa-step-top"><span>D 7–8 • 4️⃣</span><span id="sedisa-step-state-4" style="color:#9BB8D3;">○</span></div>
+        <div class="sedisa-step-main">🎴 ScanMe.NFT</div>
+        <div class="sedisa-step-sub">Realgut-Siegel</div>
+      </button>
+      <button type="button" id="sedisa-step-btn-5" class="sedisa-step-pill" onclick="if(typeof executeSoulboundRetroMint==='function') executeSoulboundRetroMint();" title="Digits 9–10 • Schritt 5: 💎 ©️MySoulbound.NFT SeSBT Seelenanker besiegeln">
+        <div class="sedisa-step-top"><span>D 9–10 • 5️⃣</span><span id="sedisa-step-state-5" style="color:#9BB8D3;">○</span></div>
+        <div class="sedisa-step-main">💎 MySoulbound</div>
+        <div class="sedisa-step-sub">SeSBT Anker</div>
+      </button>
+      <button type="button" id="sedisa-step-btn-6" class="sedisa-step-pill" onclick="if(typeof openDonationModalWithTab==='function') openDonationModalWithTab('sbtdomain');" title="Digits 11–12 • Schritt 6: 🌐 .SBT Wunschdomain (SeDNS) prägen (20 ZENIQ)">
+        <div class="sedisa-step-top"><span>D 11–12 • 6️⃣</span><span id="sedisa-step-state-6" style="color:#9BB8D3;">○</span></div>
+        <div class="sedisa-step-main">🌐 .SBT Domain</div>
+        <div class="sedisa-step-sub">[SeSID].[Name].sbt</div>
+      </button>
+      <button type="button" id="sedisa-step-btn-7" class="sedisa-step-pill" onclick="if(typeof openSeSidBookModal==='function') openSeSidBookModal('call');" title="Digits 13–14 • Schritt 7: 👑 Frei &amp; Besiegelt (SeCall, SePay &amp; SeICT)">
+        <div class="sedisa-step-top"><span>D 13–14 • 7️⃣</span><span id="sedisa-step-state-7" style="color:#00BFFF;">★</span></div>
+        <div class="sedisa-step-main" style="color:#00E5FF;">👑 Frei &amp; Aktiv</div>
+        <div class="sedisa-step-sub">SeCall &amp; SePay</div>
+      </button>
+    </div>
+
     </div>
 
     <!-- ✍️ 👑 WUNSCH-SeSID DIREKTEINGABE-LEISTE DIREKT UNTER DER 12-DIGIT-KRONE (v1.3.1105) -->
@@ -6694,6 +6837,15 @@ window.addEventListener("DOMContentLoaded", function() {
         <div style="font-size:0.60rem; color:#88DFFF; opacity:0.88; font-family:'Roboto Mono',monospace; letter-spacing:0.2px;">⚖️ Flächentreue Equal-Earth-Projektion • Echte 3D-Kugeldistanz (R = 6.371 km)</div>
       </div>
 
+      <!-- 🧭 SeArea BUTTON: KLAPPBARER BEREICH FÜR DIE 6 START-KARTEN (v1.3.1146) -->
+      <div id="searea-toggle-bar" style="display:flex; justify-content:center; align-items:center; margin:12px auto 6px auto;">
+        <button type="button" id="btn-toggle-searea" class="searea-toggle-btn" onclick="toggleSeArea()" aria-expanded="false" aria-controls="searea-collapsible-panel">
+          <span>🧭</span>
+          <span id="searea-btn-label">SeArea • 3 Start-Wege &amp; 3 Schöpfungs-Tore öffnen</span>
+          <span id="searea-btn-arrow" style="display:inline-block; transition:transform 0.25s ease;">▾</span>
+        </button>
+      </div>
+      <div id="searea-collapsible-panel" style="display:none; width:100%; max-width:1540px; margin:0 auto; box-sizing:border-box;">
       <!-- 🧭 🌟 DIE 3 KLAREN START-WEGE: MEIN KONTO (SePay) vs. SCHÖPFUNG vs. FÜR ANDERE (v1.3.1085) -->
       <div id="sewwwes-start-3way-guide" class="sewwwes-3way-grid">
         <!-- WEG 1: FÜR MICH SELBST -->
@@ -6789,6 +6941,7 @@ window.addEventListener("DOMContentLoaded", function() {
         </div>
 
       </div>
+      </div><!-- /#searea-collapsible-panel -->
 
     </div>
 
@@ -17159,6 +17312,31 @@ window.buildGrandSuccessCertificateHtml = function() {
     </div>
   
 
+<script>
+// 🧭 SeArea Collapsible Toggle & 7-Step Rail Live Status (v1.3.1146)
+window.toggleSeArea = function(forceOpen) {
+  const panel = document.getElementById('searea-collapsible-panel');
+  const btn = document.getElementById('btn-toggle-searea');
+  const label = document.getElementById('searea-btn-label');
+  const arrow = document.getElementById('searea-btn-arrow');
+  if (!panel) return;
+  const currentlyOpen = panel.style.display !== 'none';
+  const nextOpen = (typeof forceOpen === 'boolean') ? forceOpen : !currentlyOpen;
+  panel.style.display = nextOpen ? 'block' : 'none';
+  if (btn) {
+    btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    btn.classList.toggle('is-open', nextOpen);
+  }
+  if (label) {
+    label.textContent = nextOpen
+      ? 'SeArea • 3 Start-Wege & 3 Schöpfungs-Tore schließen'
+      : 'SeArea • 3 Start-Wege & 3 Schöpfungs-Tore öffnen';
+  }
+  if (arrow) {
+    arrow.style.transform = nextOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+  }
+};
+</script>
 </body></html>`;
 };
 window.printGrandSuccessCertificate = function() {
@@ -19656,7 +19834,7 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
   </div>
 </div>
 
-<!-- 🌌 TOKEN-ORBIT STARGATE MODAL (PLANETEN-UMLAUFBAHN, SMART CONTRACTS, KURSE & QR-CODES • v1.3.1145) -->
+<!-- 🌌 TOKEN-ORBIT STARGATE MODAL (PLANETEN-UMLAUFBAHN, SMART CONTRACTS, KURSE & QR-CODES • v1.3.1146) -->
 <div id="token-orbit-modal" onclick="if(event.target===this && typeof closeTokenOrbitModal==='function') closeTokenOrbitModal();" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.90); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:2147483647; align-items:center; justify-content:center; padding:14px; box-sizing:border-box;">
   <div style="position:relative; width:100%; max-width:1080px; max-height:94vh; overflow-y:auto; background:linear-gradient(145deg, rgba(10,18,34,0.99), rgba(4,9,20,0.99)); border:2.5px solid #00BFFF; border-radius:24px; padding:20px 22px; box-shadow:0 0 60px rgba(0,191,255,0.45), 0 0 30px rgba(255,215,0,0.25); font-family:'Roboto Mono',monospace; color:#FFF; box-sizing:border-box;">
     <button type="button" onclick="closeTokenOrbitModal()" class="se-modal-close-x" title="Schließen (ESC)">✕</button>
