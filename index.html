@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1152 WELTRUM (🏛️ Realgüter 1–6 Fix + Sticky-Tabs & Direkt-Sprung, ⚡ Profi/🌱 Einsteiger 6-Punkte-Schnellleiste, 🌀 STARGATE + 🪐 Tokenomics & QR) (🌀 StarGate 10%-Kreisbahn im Uhrzeigersinn um die Erde mit aufrechter Schrift, Hover-Pause & Orbit-Schalter) (🌱 Einsteiger ⇋ ⚡ Profi Modus-Wähler im Header + 1-Klick Direkt-Modus) (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1153 WELTRUM (SeICT Subdomain- & Deep-Link-Router) (🏛️ Realgüter 1–6 Fix + Sticky-Tabs & Direkt-Sprung, ⚡ Profi/🌱 Einsteiger 6-Punkte-Schnellleiste, 🌀 STARGATE + 🪐 Tokenomics & QR) (🌀 StarGate 10%-Kreisbahn im Uhrzeigersinn um die Erde mit aufrechter Schrift, Hover-Pause & Orbit-Schalter) (🌱 Einsteiger ⇋ ⚡ Profi Modus-Wähler im Header + 1-Klick Direkt-Modus) (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -16712,6 +16712,10 @@ document.addEventListener("DOMContentLoaded", function() {
       <div style="color:#00BFFF; font-size:0.68rem; font-weight:900; margin-bottom:2px;">👑 SeWWWeS.NET • MyDePIN SeICT Center • 📞 SeCall • 💬 SeChat • ✉️ SeMail • 📖 SeSID.Book</div>
       <div style="color:#00FF66; font-size:0.68rem; font-weight:900;">100% Dezentral • SeCall Telefonie • SeConference PBX • SeChat Messenger • SeMail Postfach • Zero Server • 100% Abhörsicher &amp; Verschlüsselt auf ZSC Mainnet</div>
     </div>
+    <div id="seict-direct-entry-banner" style="display:none; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:linear-gradient(135deg, rgba(0,255,102,0.12), rgba(0,191,255,0.14)); border:1.5px solid #00E5FF; border-radius:12px; padding:6px 12px; margin:0 auto 8px auto; box-shadow:0 0 16px rgba(0,229,255,0.22);">
+      <span id="seict-direct-entry-tagline" style="color:#00FF66; font-size:0.74rem; font-weight:950; text-align:left;">📞 SeCall — Abhörsicher telefonieren &amp; Video-Calls im Browser</span>
+      <button type="button" onclick="closeSeSidBookModal();" style="background:linear-gradient(135deg, #FFD700, #B8860B); color:#000; border:none; border-radius:9px; padding:5px 12px; font-size:0.70rem; font-weight:950; cursor:pointer; font-family:'Roboto Mono',monospace; white-space:nowrap;">🏛️ Alle SeWWWeS.NET Welten öffnen</button>
+    </div>
 
     <!-- 6-TAB NAVIGATION: MyDePIN SeICT Center (kompakt) -->
     <div style="display:flex; gap:5px; margin-bottom:8px; width:100%; flex-wrap:wrap;">
@@ -29209,6 +29213,65 @@ window.handle7StepClick = function(stepNum, event) {
       window.secallEndCall();
     }
   };
+
+  // 🌐 SeICT SUBDOMAIN & DEEP-LINK AUTO-ROUTER (call / chat / mail • v1.3.1153)
+  window.SEICT_DIRECT_TAGLINES = {
+    call: "📞 SeCall — Abhörsicher telefonieren &amp; Video-Calls im Browser (WebRTC 256-Bit P2P)",
+    chat: "💬 SeChat — Serverloser P2P-Messenger ohne App-Store-Zwang",
+    mail: "✉️ SeMail — Signiertes Web3-Postfach ohne Absender-Fälschung"
+  };
+
+  window.resolveSeictDirectTarget = function() {
+    try {
+      var host = (window.location && window.location.hostname) ? window.location.hostname.toLowerCase() : "";
+      var params = new URLSearchParams((window.location && window.location.search) ? window.location.search : "");
+      var seictParam = (params.get("seict") || params.get("tab") || "").toLowerCase();
+      var targetTab = null;
+
+      if (host.indexOf("call.") === 0) targetTab = "call";
+      else if (host.indexOf("chat.") === 0) targetTab = "chat";
+      else if (host.indexOf("mail.") === 0) targetTab = "mail";
+
+      if (params.get("call") === "1" || params.get("call") === "true" || seictParam === "call") targetTab = "call";
+      else if (params.get("chat") === "1" || params.get("chat") === "true" || seictParam === "chat") targetTab = "chat";
+      else if (params.get("mail") === "1" || params.get("mail") === "true" || seictParam === "mail") targetTab = "mail";
+      else if (seictParam === "book" || seictParam === "global" || seictParam === "help") targetTab = seictParam;
+
+      var targetSid = (params.get("sid") || params.get("to") || "").replace(/[^0-9]/g, "").slice(0, 10);
+      return { tab: targetTab, sid: targetSid };
+    } catch(e) {
+      return { tab: null, sid: "" };
+    }
+  };
+
+  window.initSeictDirectEntry = function() {
+    var info = window.resolveSeictDirectTarget();
+    if (!info || !info.tab) return;
+
+    var banner = document.getElementById("seict-direct-entry-banner");
+    var tagline = document.getElementById("seict-direct-entry-tagline");
+    if (banner) banner.style.display = "flex";
+    if (tagline && window.SEICT_DIRECT_TAGLINES[info.tab]) {
+      tagline.innerHTML = window.SEICT_DIRECT_TAGLINES[info.tab];
+    }
+
+    var attempts = 0;
+    var tryOpen = function() {
+      attempts++;
+      if (typeof window.openSeSidBookModal === "function") {
+        window.openSeSidBookModal(info.tab, info.sid || undefined);
+      } else if (attempts < 25) {
+        setTimeout(tryOpen, 120);
+      }
+    };
+    setTimeout(tryOpen, 180);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", window.initSeictDirectEntry);
+  } else {
+    window.initSeictDirectEntry();
+  }
 
   window.openSeCallMyQrModal = function() {
   if (typeof open13FieldMandalaModal === 'function') {
