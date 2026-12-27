@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1155 WELTRUM (✨ 7-Schritte & Realgüter-Chips in 14-Digit-Überschrift + 🌌 96%-Cockpit-Overlay-Modal + 🌀 StarGate Hover-Info) • (SeICT Subdomain- & Deep-Link-Router) (🏛️ Realgüter 1–6 Fix + Sticky-Tabs & Direkt-Sprung, ⚡ Profi/🌱 Einsteiger 6-Punkte-Schnellleiste, 🌀 STARGATE + 🪐 Tokenomics & QR) (🌀 StarGate 10%-Kreisbahn im Uhrzeigersinn um die Erde mit aufrechter Schrift, Hover-Pause & Orbit-Schalter) (🌱 Einsteiger ⇋ ⚡ Profi Modus-Wähler im Header + 1-Klick Direkt-Modus) (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1156 WELTRUM (🎬 SeBDR-TV KINO Auto-Hide + ⚡ StarGate Menü-Toggle + 📱 9:16 Short-Video Support) (✨ 7-Schritte & Realgüter-Chips in 14-Digit-Überschrift + 🌌 96%-Cockpit-Overlay-Modal + 🌀 StarGate Hover-Info) • (SeICT Subdomain- & Deep-Link-Router) (🏛️ Realgüter 1–6 Fix + Sticky-Tabs & Direkt-Sprung, ⚡ Profi/🌱 Einsteiger 6-Punkte-Schnellleiste, 🌀 STARGATE + 🪐 Tokenomics & QR) (🌀 StarGate 10%-Kreisbahn im Uhrzeigersinn um die Erde mit aufrechter Schrift, Hover-Pause & Orbit-Schalter) (🌱 Einsteiger ⇋ ⚡ Profi Modus-Wähler im Header + 1-Klick Direkt-Modus) (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -2797,6 +2797,37 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
 .bdr-camera-view:-webkit-full-screen .bdr-floating-saddle-dock,
 .bdr-camera-view.has-digit-stage-active .bdr-floating-saddle-dock {
   display: none !important;
+}
+
+/* 🎬 v1.3.1156: StarGate-Dock im TV-Großbild oder manuell eingeklappt sanft verbergen */
+.bdr-camera-view.tv-stage-large .bdr-floating-saddle-dock,
+.bdr-camera-view.stargate-dock-collapsed .bdr-floating-saddle-dock {
+  opacity: 0 !important;
+  transform: translateY(-14px) !important;
+  pointer-events: none !important;
+}
+.bdr-camera-view.tv-stage-large #bdr-tv-cinema-bar,
+.bdr-camera-view.stargate-dock-collapsed #bdr-tv-cinema-bar,
+.bdr-camera-view:fullscreen #bdr-tv-cinema-bar,
+.bdr-camera-view:-webkit-full-screen #bdr-tv-cinema-bar {
+  top: 8px !important;
+}
+
+/* 🎥 v1.3.1156: Sanftes 3s Kino-Auto-Hide für Leiste & Titel-Banner */
+#bdr-tv-cinema-bar,
+#bdr-promo-bottom-banner {
+  transition: opacity 0.35s ease, top 0.25s ease !important;
+}
+.bdr-camera-view.tv-cinema-idle #bdr-tv-cinema-bar,
+.bdr-camera-view.tv-cinema-idle #bdr-promo-bottom-banner {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* 📱 v1.3.1156: Hochformat Short-Videos (9:16) verlustfrei ohne Beschnitt darstellen */
+#bdr-promo-placeholder-video.is-portrait-short {
+  object-fit: contain !important;
+  background: radial-gradient(circle at center, rgba(212,175,55,0.14), #000 72%) !important;
 }
 
 /* 🌟 50/50 FLOATING SADDLE DOCK REITER (v1.3.1071 WELTRUM SUPREME) */
@@ -7589,6 +7620,7 @@ window.addEventListener("DOMContentLoaded", function() {
           <!-- 🎬 FLOATING TOP TV KINO-CONTROLS & SPRACH-PLAYLIST BAR -->
           <div id="bdr-tv-cinema-bar" onclick="event.stopPropagation();" style="position:absolute; top:32px; left:8px; right:8px; z-index:15; display:flex; justify-content:space-between; align-items:center; background:rgba(3,10,24,0.90); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1.5px solid #FFD700; border-radius:10px; padding:4px 8px; box-shadow:0 0 15px rgba(255,215,0,0.35); flex-wrap:wrap; gap:4px; pointer-events:auto;">
             <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+              <button type="button" id="bdr-stargate-toggle-btn" onclick="toggleStargateSaddleDock()" style="background:rgba(212,175,55,0.22); border:1px solid #D4AF37; color:#FFD700; border-radius:6px; padding:2px 7px; font-size:0.62rem; font-weight:950; font-family:monospace; cursor:pointer;" title="StarGate-Menü ein-/ausblenden">⚡ Menü ▴</button>
               <span style="color:#FFD700; font-family:'Roboto Mono',monospace; font-size:0.68rem; font-weight:950; display:flex; align-items:center; gap:4px;">
                 <span>🎬</span> <span>SeBDR-TV KINO:</span>
               </span>
@@ -7597,6 +7629,16 @@ window.addEventListener("DOMContentLoaded", function() {
               <button type="button" class="bdr-tv-video-btn" data-vlang="en" onclick="switchSebdrTvVideoLanguage('en', true)" style="background:rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.25); color:#AAA; border-radius:6px; padding:2px 7px; font-size:0.64rem; font-weight:950; font-family:monospace; cursor:pointer;" title="🇬🇧 English: The Awakening">🇬🇧 EN</button>
               <button type="button" class="bdr-tv-video-btn" data-vlang="fr" onclick="switchSebdrTvVideoLanguage('fr', true)" style="background:rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.25); color:#AAA; border-radius:6px; padding:2px 7px; font-size:0.64rem; font-weight:950; font-family:monospace; cursor:pointer;" title="🇫🇷 Français: L'Éveil du SmartEarthInternet">🇫🇷 FR</button>
               <button type="button" class="bdr-tv-video-btn" data-vlang="nomo" onclick="switchSebdrTvVideoLanguage('nomo', true)" style="background:rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.25); color:#AAA; border-radius:6px; padding:2px 7px; font-size:0.64rem; font-weight:950; font-family:monospace; cursor:pointer;" title="📱 NomoApp &amp; SeWWWeS MyDePIN">📱 Nomo</button>
+              <select id="bdr-tv-short-select" onchange="if(this.value) switchSebdrTvVideoLanguage(this.value, true);" style="background:rgba(10,20,36,0.92); border:1px solid #00BFFF; color:#00BFFF; border-radius:6px; padding:2px 6px; font-size:0.62rem; font-weight:950; font-family:monospace; cursor:pointer;" title="📱 Social-Media Short-Videos (9:16) direkt im TV abspielen">
+                <option value="">📱 Shorts (9:16) ▾</option>
+                <option value="short-secall">📞 Short: SeCall &amp; SeSID</option>
+                <option value="short-sechat">💬 Short: SeChat P2P</option>
+                <option value="short-semail">✉️ Short: SeMail</option>
+                <option value="short-verwandlung">⚡ Short: 1-Klick-Verwandlung</option>
+                <option value="short-depin-de">🌐 Short: DePIN (DE)</option>
+                <option value="short-cta-en">🇬🇧 Short: CTA (EN)</option>
+                <option value="short-cta-th">🇹🇭 Short: CTA (TH)</option>
+              </select>
             </div>
             <div style="display:flex; align-items:center; gap:5px;">
               <button type="button" class="bdr-tv-stage-switch-btn" onclick="toggleSebdrTvStageSize()" style="background:linear-gradient(135deg, rgba(0,255,102,0.25), rgba(0,191,255,0.25)); border:1.2px solid #00FF66; color:#00FF66; border-radius:6px; padding:2px 8px; font-size:0.64rem; font-weight:950; font-family:monospace; cursor:pointer; box-shadow:0 0 10px rgba(0,255,102,0.35);" title="Bühnen-Switch: Großbild ⇋ Kompakt">🗖 TV-Großbild</button>
@@ -7605,14 +7647,14 @@ window.addEventListener("DOMContentLoaded", function() {
             </div>
           </div>
 
-          <video id="bdr-promo-placeholder-video" autoplay muted playsinline controls style="width:100%; height:100%; object-fit:cover; opacity:0.95;">
+          <video id="bdr-promo-placeholder-video" autoplay muted playsinline controls style="width:100%; height:100%; object-fit:contain; background:#000; opacity:0.98;">
             <source id="bdr-promo-src-primary" src="assets/videos/sewwwes_explainer_de.mp4" type="video/mp4">
             <source id="bdr-promo-src-fallback" src="assets/images/sewwwes_explainer_de.mp4" type="video/mp4">
             <source src="assets/images/nomo_app_video_1.mp4" type="video/mp4">
           </video>
           
           <!-- 📺 DYNAMISCHER TITEL & SUBTITLE BANNER -->
-          <div style="position:absolute; bottom:0; left:0; width:100%; background:linear-gradient(0deg, rgba(5,8,15,0.98) 0%, rgba(5,8,15,0.7) 70%, transparent 100%); padding:8px 12px; box-sizing:border-box; text-align:center; pointer-events:auto; z-index:10;">
+          <div id="bdr-promo-bottom-banner" style="position:absolute; bottom:0; left:0; width:100%; background:linear-gradient(0deg, rgba(5,8,15,0.98) 0%, rgba(5,8,15,0.7) 70%, transparent 100%); padding:8px 12px; box-sizing:border-box; text-align:center; pointer-events:auto; z-index:10;">
             <div id="bdr-promo-video-title-label" style="color:#FFD700; font-family:'Roboto Mono',monospace; font-size:clamp(0.72rem, 1.1vw, 0.88rem); font-weight:950; letter-spacing:0.8px; text-shadow:0 0 10px rgba(212,175,55,0.8); margin-bottom:2px;">
               🇩🇪 SeWWWeS.NET — Das 15-Minuten Meisterwerk (Mutter Sa)
             </div>
@@ -20341,7 +20383,7 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
   </div>
 </div>
 
-<!-- 🧭🏛️ 7-SCHRITTE & REALGÜTER 1–6 COCKPIT-OVERLAY MODAL (96% ANSICHT WIE STARGATE • v1.3.1155) -->
+<!-- 🧭🏛️ 7-SCHRITTE & REALGÜTER 1–6 COCKPIT-OVERLAY MODAL (96% ANSICHT WIE STARGATE • v1.3.1156) -->
 <div id="quick-cockpit-portal-modal" onclick="if(event.target===this && typeof closeQuickCockpitPortalModal==='function') closeQuickCockpitPortalModal();" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.90); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:2147483647; align-items:center; justify-content:center; padding:14px; box-sizing:border-box;">
   <div style="position:relative; width:96vw; max-width:1320px; max-height:94vh; overflow-y:auto; background:linear-gradient(145deg, rgba(10,18,34,0.99), rgba(4,9,20,0.99)); border:2.5px solid #00BFFF; border-radius:24px; padding:20px 22px; box-shadow:0 0 60px rgba(0,191,255,0.45), 0 0 30px rgba(255,215,0,0.25); font-family:'Roboto Mono',monospace; color:#FFF; box-sizing:border-box;">
     <button type="button" onclick="closeQuickCockpitPortalModal()" class="se-modal-close-x" title="Schließen (ESC)">✕</button>
@@ -28004,6 +28046,90 @@ window.secallStartCall = async function(mode) {
         'assets/images/nomo_app_video_1.mp4',
         'assets/immages/nomo_app_video_1.mp4'
       ]
+    },
+    'short-secall': {
+      langCode: 'short-secall',
+      flag: '📞',
+      isShort: true,
+      title: '📞 Short (9:16): SeCall & 10-Digit SeSID',
+      subtitle: '👑 Abhörsicheres 1:1 P2P-Telefonieren per WebRTC ohne Server',
+      sources: [
+        'assets/videos/sewwwes_short_secall_sesid.mp4',
+        'assets/images/sewwwes_short_secall_sesid.mp4',
+        'assets/videos/sewwwes_explainer_de.mp4'
+      ]
+    },
+    'short-sechat': {
+      langCode: 'short-sechat',
+      flag: '💬',
+      isShort: true,
+      title: '💬 Short (9:16): SeChat P2P-Messenger',
+      subtitle: '👑 100 % serverloser Messenger ohne Handynummer & ohne 10-MB-Limit',
+      sources: [
+        'assets/videos/sewwwes_short_sechat.mp4',
+        'assets/images/sewwwes_short_sechat.mp4',
+        'assets/videos/sewwwes_explainer_de.mp4'
+      ]
+    },
+    'short-semail': {
+      langCode: 'short-semail',
+      flag: '✉️',
+      isShort: true,
+      title: '✉️ Short (9:16): Fälschungssichere SeMail',
+      subtitle: '👑 [Wunschname]@[SeSID].sbt mit EIP-712/EIP-191 Signatur • 0 % Phishing',
+      sources: [
+        'assets/videos/sewwwes_short_semail.mp4',
+        'assets/images/sewwwes_short_semail.mp4',
+        'assets/videos/sewwwes_explainer_de.mp4'
+      ]
+    },
+    'short-verwandlung': {
+      langCode: 'short-verwandlung',
+      flag: '⚡',
+      isShort: true,
+      title: '⚡ Short (9:16): 1-Klick-Simulator Die Verwandlung',
+      subtitle: '👑 Von der Welt-Seelen-Uhr zur persönlichen 10-Digit SeSID',
+      sources: [
+        'assets/videos/sewwwes_short_verwandlung.mp4',
+        'assets/images/sewwwes_short_verwandlung.mp4',
+        'assets/videos/sewwwes_explainer_de.mp4'
+      ]
+    },
+    'short-depin-de': {
+      langCode: 'short-depin-de',
+      flag: '🌐',
+      isShort: true,
+      title: '🌐 Short (9:16): Human-Centric DePIN (DE)',
+      subtitle: '👑 SeBDR.Proof, ©️ScanMe.NFT & Quintiga Realgut-Norm',
+      sources: [
+        'assets/videos/sewwwes_short_depin_de.mp4',
+        'assets/images/sewwwes_short_depin_de.mp4',
+        'assets/videos/sewwwes_explainer_de.mp4'
+      ]
+    },
+    'short-cta-en': {
+      langCode: 'short-cta-en',
+      flag: '🇬🇧',
+      isShort: true,
+      title: '🇬🇧 Short (9:16): Call to Action (English)',
+      subtitle: '👑 Sovereign MyDePIN SID starting at $0.01 USD on SeWWWeS.NET',
+      sources: [
+        'assets/videos/sewwwes_short_cta_en.mp4',
+        'assets/images/sewwwes_short_cta_en.mp4',
+        'assets/videos/sewwwes_explainer_en.mp4'
+      ]
+    },
+    'short-cta-th': {
+      langCode: 'short-cta-th',
+      flag: '🇹🇭',
+      isShort: true,
+      title: '🇹🇭 Short (9:16): Call to Action (Thai)',
+      subtitle: '👑 SeWWWeS.NET โดย SmartEarthFamily • SeBDR & ©️ScanMe.NFT',
+      sources: [
+        'assets/videos/sewwwes_short_cta_th.mp4',
+        'assets/images/sewwwes_short_cta_th.mp4',
+        'assets/videos/sewwwes_explainer_th.mp4'
+      ]
     }
   };
 
@@ -28040,6 +28166,11 @@ window.secallStartCall = async function(mode) {
       }
     });
 
+    var shortSel = document.getElementById('bdr-tv-short-select');
+    if (shortSel) {
+      shortSel.value = videoData.isShort ? videoData.langCode : '';
+    }
+
     // Update labels
     var titleEl = document.getElementById('bdr-promo-video-title-label');
     var subEl = document.getElementById('bdr-promo-video-subtitle-label');
@@ -28049,6 +28180,7 @@ window.secallStartCall = async function(mode) {
     // Update video element source & play
     var vidEl = document.getElementById('bdr-promo-placeholder-video');
     if (vidEl) {
+      vidEl.classList.toggle('is-portrait-short', !!videoData.isShort);
       if (window.secallIsDockedToSebdr || (window.videoStream && window.videoStream.active)) {
         return;
       }
@@ -28669,6 +28801,56 @@ window.handleCrownDigitClick = function(digitIndex, event) {
   }
 };
 
+
+// ⚡ v1.3.1156: STARGATE SADDLE-DOCK MANUELL EIN-/AUSBLENDEN + 3s KINO AUTO-HIDE
+window.toggleStargateSaddleDock = function(forceCollapse) {
+  var view = document.getElementById('bdr-camera-view');
+  var btn = document.getElementById('bdr-stargate-toggle-btn');
+  if (!view) return;
+  var collapsed = (typeof forceCollapse === 'boolean')
+    ? forceCollapse
+    : !view.classList.contains('stargate-dock-collapsed');
+  view.classList.toggle('stargate-dock-collapsed', collapsed);
+  if (btn) btn.textContent = collapsed ? '⚡ Menü ▾' : '⚡ Menü ▴';
+};
+
+(function initSebdrCinemaAutoHide() {
+  function attachHandlers() {
+    var view = document.getElementById('bdr-camera-view');
+    var video = document.getElementById('bdr-promo-placeholder-video');
+    if (!view) return;
+    var idleTimer = null;
+
+    function wakeCinemaControls() {
+      view.classList.remove('tv-cinema-idle');
+      if (idleTimer) clearTimeout(idleTimer);
+      var isFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
+      var isKinoActive = view.classList.contains('tv-stage-large') || isFs || (video && !video.muted && !video.paused);
+      if (isKinoActive) {
+        idleTimer = setTimeout(function() {
+          view.classList.add('tv-cinema-idle');
+        }, 3000);
+      }
+    }
+
+    ['mousemove', 'touchstart', 'click'].forEach(function(evt) {
+      view.addEventListener(evt, wakeCinemaControls, { passive: true });
+    });
+    if (video) {
+      video.addEventListener('loadedmetadata', function() {
+        var isPortrait = (video.videoHeight > 0 && video.videoWidth > 0 && video.videoHeight > video.videoWidth);
+        if (isPortrait) video.classList.add('is-portrait-short');
+      });
+      video.addEventListener('play', wakeCinemaControls);
+      video.addEventListener('volumechange', wakeCinemaControls);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attachHandlers);
+  } else {
+    attachHandlers();
+  }
+})();
 
 // 📺 BÜHNEN-SWITCH: GROSSBILD ⇋ KOMPAKT (v1.3.1071 WELTRUM)
 window.toggleSebdrTvStageSize = function(forceState) {
@@ -33636,6 +33818,18 @@ window.filterFrequencyRegisterCards = function(val) {
         <button type="button" class="tv-kino-chip" id="tv-kino-chip-5" onclick="switchTvKinoVideo(5)" style="background:rgba(0,255,102,0.15); border:1.5px solid #00FF66; color:#00FF66; padding:6px 12px; border-radius:10px; font-weight:950; font-size:0.74rem; font-family:'Roboto Mono',monospace; cursor:pointer; transition:all 0.2s;">
           📞 6. SeCall &amp; SeICT Center
         </button>
+        <button type="button" class="tv-kino-chip" id="tv-kino-chip-6" onclick="switchTvKinoVideo(6)" style="background:rgba(0,191,255,0.15); border:1.5px solid #00BFFF; color:#00BFFF; padding:6px 12px; border-radius:10px; font-weight:950; font-size:0.74rem; font-family:'Roboto Mono',monospace; cursor:pointer; transition:all 0.2s;">
+          📱 7. Short: SeCall &amp; SeSID
+        </button>
+        <button type="button" class="tv-kino-chip" id="tv-kino-chip-7" onclick="switchTvKinoVideo(7)" style="background:rgba(0,255,102,0.15); border:1.5px solid #00FF66; color:#00FF66; padding:6px 12px; border-radius:10px; font-weight:950; font-size:0.74rem; font-family:'Roboto Mono',monospace; cursor:pointer; transition:all 0.2s;">
+          💬 8. Short: SeChat P2P
+        </button>
+        <button type="button" class="tv-kino-chip" id="tv-kino-chip-8" onclick="switchTvKinoVideo(8)" style="background:rgba(255,215,0,0.15); border:1.5px solid #FFD700; color:#FFD700; padding:6px 12px; border-radius:10px; font-weight:950; font-size:0.74rem; font-family:'Roboto Mono',monospace; cursor:pointer; transition:all 0.2s;">
+          ✉️ 9. Short: SeMail
+        </button>
+        <button type="button" class="tv-kino-chip" id="tv-kino-chip-9" onclick="switchTvKinoVideo(9)" style="background:rgba(0,191,255,0.15); border:1.5px solid #00BFFF; color:#00BFFF; padding:6px 12px; border-radius:10px; font-weight:950; font-size:0.74rem; font-family:'Roboto Mono',monospace; cursor:pointer; transition:all 0.2s;">
+          ⚡ 10. Short: 1-Klick-Verwandlung
+        </button>
       </div>
     </div>
 
@@ -33732,6 +33926,34 @@ window.TV_KINO_PROGRAMS = [
     desc: "100% dezentral, serverlos, 256-Bit DTLS-SRTP verschlüsselt. Direkte Mensch-zu-Mensch-Verbindung über SeCall, SeChat, SeMail und SeConference Sippenrat auf der ZENIQ Smart Chain.",
     videoSrc: "assets/videos/sewwwes_explainer_de.mp4",
     fallbackSrc: "assets/images/sewwwes_explainer_de.mp4"
+  },
+  {
+    idx: 6,
+    title: "📱 Short 7 (9:16): SeCall & 10-Digit SeSID — Abhörsicheres Telefonieren",
+    desc: "Social-Media Short im Hochformat: Kostenloses 1:1 P2P-Telefonieren per WebRTC (256-Bit DTLS-SRTP) direkt im Browser ohne Server und ohne Telefonnummer.",
+    videoSrc: "assets/videos/sewwwes_short_secall_sesid.mp4",
+    fallbackSrc: "assets/videos/sewwwes_explainer_de.mp4"
+  },
+  {
+    idx: 7,
+    title: "💬 Short 8 (9:16): SeChat P2P-Messenger ohne Server",
+    desc: "Social-Media Short im Hochformat: 100 % serverloser P2P-Messenger (WebRTC/MQTT Direct Channel) ohne Handynummer und ohne 10-MB-Limit beim Datei- und PDF-Versand.",
+    videoSrc: "assets/videos/sewwwes_short_sechat.mp4",
+    fallbackSrc: "assets/videos/sewwwes_explainer_de.mp4"
+  },
+  {
+    idx: 8,
+    title: "✉️ Short 9 (9:16): Fälschungssichere SeMail mit Wallet-Signatur",
+    desc: "Social-Media Short im Hochformat: Lebenslang mietfreies Postfach ([Wunschname]@[SeSID].sbt) mit EIP-712/EIP-191 Signatur und 0 % Phishing.",
+    videoSrc: "assets/videos/sewwwes_short_semail.mp4",
+    fallbackSrc: "assets/videos/sewwwes_explainer_de.mp4"
+  },
+  {
+    idx: 9,
+    title: "⚡ Short 10 (9:16): 1-Klick-Simulator Die Verwandlung",
+    desc: "45-Sekunden-Spot: Von der Welt-Seelen-Uhr (8,25 Mrd. Seelen im Gast-Modus) per 1-Klick zur persönlichen smaragdgrünen 10-Digit SeSID.",
+    videoSrc: "assets/videos/sewwwes_short_verwandlung.mp4",
+    fallbackSrc: "assets/videos/sewwwes_explainer_de.mp4"
   }
 ];
 
@@ -33890,16 +34112,18 @@ window.switchTvKinoVideo = function(idx) {
   if (descEl) descEl.innerText = p.desc;
 
   const video = document.getElementById("sewwwes-tv-kino-main-video");
-  const srcMp4 = document.getElementById("tv-kino-vid-src-mp4");
-  if (video && srcMp4) {
-    srcMp4.src = p.videoSrc;
-    try { video.load(); } catch(e){}
-    var playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(function(err){
-        // Autoplay may be restricted by browser until user gesture
-      });
+  if (video) {
+    var modalCandidates = [p.videoSrc, p.fallbackSrc, "assets/videos/sewwwes_explainer_de.mp4", "assets/images/nomo_app_video_1.mp4"].filter(Boolean);
+    var mIdx = 0;
+    function loadNextModalSource() {
+      if (mIdx >= modalCandidates.length) return;
+      video.src = modalCandidates[mIdx++];
+      try { video.load(); } catch(e){}
+      var pp = video.play();
+      if (pp !== undefined) { pp.catch(function(){}); }
     }
+    video.onerror = function() { loadNextModalSource(); };
+    loadNextModalSource();
   }
 
   // Update button active styles
