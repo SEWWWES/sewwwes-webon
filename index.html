@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1161 WELTRUM (🗺️📍 Hintergrund-Weltkarte & 3D-Erde: Karten-Marker Standard AUS + Menü-Schutz) (🆔 Redundante SeSID-Studio-Buttons im Header, Krone & SeSPCL-Leisten • 🗺️ Freie Erd-Sicht & z-index Fix gegen Überdeckung) (🆔 sid./sesid./id. Subdomain-Router + SeSID-Studio-Modal • 📷 Smart-MyQR-Scan ins Zielfeld • ✍️ Auto-Fokus Feld 1) (🌐 SeICT Subdomain-Router Fix: ict./seict./call./chat./mail./book./global. für .net & .eth.limo) (🎬 SeBDR-TV KINO Auto-Hide + ⚡ StarGate Menü-Toggle + 📱 9:16 Short-Video Support) (✨ 7-Schritte & Realgüter-Chips in 14-Digit-Überschrift + 🌌 96%-Cockpit-Overlay-Modal + 🌀 StarGate Hover-Info) • (SeICT Subdomain- & Deep-Link-Router) (🏛️ Realgüter 1–6 Fix + Sticky-Tabs & Direkt-Sprung, ⚡ Profi/🌱 Einsteiger 6-Punkte-Schnellleiste, 🌀 STARGATE + 🪐 Tokenomics & QR) (🌀 StarGate 10%-Kreisbahn im Uhrzeigersinn um die Erde mit aufrechter Schrift, Hover-Pause & Orbit-Schalter) (🌱 Einsteiger ⇋ ⚡ Profi Modus-Wähler im Header + 1-Klick Direkt-Modus) (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1162 WELTRUM (🌐 Multi-.SBT-Domain-Fix für alle SeSIDs inkl. 9999999999 • 🔄 On-Chain Sync & SeSPCL .SBT-Abfrage) (🗺️📍 Hintergrund-Weltkarte & 3D-Erde: Karten-Marker Standard AUS + Menü-Schutz) (🆔 Redundante SeSID-Studio-Buttons im Header, Krone & SeSPCL-Leisten • 🗺️ Freie Erd-Sicht & z-index Fix gegen Überdeckung) (🆔 sid./sesid./id. Subdomain-Router + SeSID-Studio-Modal • 📷 Smart-MyQR-Scan ins Zielfeld • ✍️ Auto-Fokus Feld 1) (🌐 SeICT Subdomain-Router Fix: ict./seict./call./chat./mail./book./global. für .net & .eth.limo) (🎬 SeBDR-TV KINO Auto-Hide + ⚡ StarGate Menü-Toggle + 📱 9:16 Short-Video Support) (✨ 7-Schritte & Realgüter-Chips in 14-Digit-Überschrift + 🌌 96%-Cockpit-Overlay-Modal + 🌀 StarGate Hover-Info) • (SeICT Subdomain- & Deep-Link-Router) (🏛️ Realgüter 1–6 Fix + Sticky-Tabs & Direkt-Sprung, ⚡ Profi/🌱 Einsteiger 6-Punkte-Schnellleiste, 🌀 STARGATE + 🪐 Tokenomics & QR) (🌀 StarGate 10%-Kreisbahn im Uhrzeigersinn um die Erde mit aufrechter Schrift, Hover-Pause & Orbit-Schalter) (🌱 Einsteiger ⇋ ⚡ Profi Modus-Wähler im Header + 1-Klick Direkt-Modus) (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -18113,6 +18113,7 @@ window.toggleSeArea = function(forceOpen) {
       var d = String(list[i] || "").trim();
       if (!d) continue;
       var low = d.toLowerCase();
+      if (/^\d{10}\./.test(low) && low.indexOf(sid + ".") !== 0) continue;
       if (low.indexOf(sid) !== 0 && low.indexOf(".sbt") === -1) continue;
       if (!seen[low]) {
         seen[low] = true;
@@ -18313,48 +18314,67 @@ window.toggleSeArea = function(forceOpen) {
     }
   };
 
+  window.fetchAllSbtDomainsForSid = async function(rawSid, rawWallet) {
+    var sid = cleanSidStr(rawSid);
+    if (!sid) return [];
+    var walletLow = String(rawWallet || "").trim().toLowerCase();
+    var totalHex = await zscEthCall(SEDNS_REGISTRY_ADDR, "0x18160ddd");
+    var total = totalHex ? parseInt(totalHex, 16) : 0;
+    if (!total || isNaN(total) || total > 50000) total = 0;
+
+    var found = getCachedDomainsForSid(sid);
+    var seen = {};
+    for (var k = 0; k < found.length; k++) seen[found[k].toLowerCase()] = true;
+
+    var BATCH = 10;
+    for (var start = 1; start <= total; start += BATCH) {
+      var jobs = [];
+      for (var id = start; id < start + BATCH && id <= total; id++) {
+        var idHex = id.toString(16).padStart(64, "0");
+        jobs.push(zscEthCall(SEDNS_REGISTRY_ADDR, "0xa031cfdc" + idHex));
+      }
+      var results = await Promise.all(jobs);
+      for (var r = 0; r < results.length; r++) {
+        if (!results[r]) continue;
+        var parsed = parseSubdomainStructResult(results[r]);
+        if (!parsed || !parsed.fullDomain) continue;
+        var matchSid = (parsed.sesid === sid);
+        var matchWallet = (walletLow && parsed.ownerAddress === walletLow);
+        if (matchSid || matchWallet) {
+          var domLow = parsed.fullDomain.toLowerCase();
+          if (!seen[domLow]) {
+            seen[domLow] = true;
+            found.push(parsed.fullDomain);
+          }
+        }
+      }
+    }
+    return found;
+  };
+
+  window.refreshUserSbtDomains = function() {
+    if (typeof getSeRefIdentityState !== "function") return;
+    var st = getSeRefIdentityState();
+    if (st.isGuest || !st.sid) return;
+    delete window._seRefSbtLoadedBySid[st.sid];
+    window.ensureUserSbtDomainsLoaded(st.sid, window.currentActiveWalletAddress || window.userAddress || "", false);
+  };
+
   window.ensureUserSbtDomainsLoaded = async function(rawSid, rawWallet, quietMode) {
     var sid = cleanSidStr(rawSid);
-    if (!sid || sid === "9999999999") return;
+    if (!sid) return;
+    var hasWalletArg = !!(rawWallet && !String(rawWallet).toLowerCase().startsWith("0x000000"));
+    var isGuestState = (typeof getSeRefIdentityState === "function") ? getSeRefIdentityState().isGuest : (!hasWalletArg && sid === "9999999999");
+    if (sid === "9999999999" && isGuestState && !hasWalletArg) return;
     if (window._seRefSbtLoadingBySid[sid] || window._seRefSbtLoadedBySid[sid]) return;
 
     window._seRefSbtLoadingBySid[sid] = true;
     if (!quietMode) window.renderSeRefSbtSwitcher();
 
-    var walletLow = String(rawWallet || "").trim().toLowerCase();
     try {
-      // totalSupply() -> 0x18160ddd
-      var totalHex = await zscEthCall(SEDNS_REGISTRY_ADDR, "0x18160ddd");
-      var total = totalHex ? parseInt(totalHex, 16) : 0;
-      if (!total || isNaN(total) || total > 5000) total = 0;
+      var found = await window.fetchAllSbtDomainsForSid(sid, rawWallet);
 
-      var found = getCachedDomainsForSid(sid);
-      var seen = {};
-      for (var k = 0; k < found.length; k++) seen[found[k].toLowerCase()] = true;
 
-      var BATCH = 10;
-      for (var start = 1; start <= total; start += BATCH) {
-        var jobs = [];
-        for (var id = start; id < start + BATCH && id <= total; id++) {
-          var idHex = id.toString(16).padStart(64, "0");
-          jobs.push(zscEthCall(SEDNS_REGISTRY_ADDR, "0xa031cfdc" + idHex));
-        }
-        var results = await Promise.all(jobs);
-        for (var r = 0; r < results.length; r++) {
-          if (!results[r]) continue;
-          var parsed = parseSubdomainStructResult(results[r]);
-          if (!parsed || !parsed.fullDomain) continue;
-          var matchSid = (parsed.sesid === sid);
-          var matchWallet = (walletLow && parsed.ownerAddress === walletLow);
-          if (matchSid || matchWallet) {
-            var domLow = parsed.fullDomain.toLowerCase();
-            if (!seen[domLow]) {
-              seen[domLow] = true;
-              found.push(parsed.fullDomain);
-            }
-          }
-        }
-      }
 
       saveDomainsForSid(sid, found);
       window._seRefSbtLoadedBySid[sid] = true;
@@ -21341,7 +21361,7 @@ window.toggleBdrCardExpand = toggleBdrCardExpand;
         <div id="seref-sbt-switcher-wrap" style="display:none; background:rgba(212,175,55,0.10); border:1.5px solid rgba(255,215,0,0.48); border-radius:10px; padding:8px 10px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px; flex-wrap:wrap;">
             <label for="seref-sbt-domain-select" style="color:#FFD700; font-size:0.69rem; font-weight:950;">🌐 Aktive .SBT-Wunschdomain für SeREF &amp; Webseite wählen:</label>
-            <span id="seref-sbt-sync-status" style="color:#00BFFF; font-size:0.62rem; font-weight:900;"></span>
+            <div style="display:flex; align-items:center; gap:6px;"><span id="seref-sbt-sync-status" style="color:#00BFFF; font-size:0.62rem; font-weight:900;"></span><button type="button" onclick="if(typeof window.refreshUserSbtDomains==='function') window.refreshUserSbtDomains();" title="Alle .SBT-Wunschdomains frisch von der ZENIQ Smart Chain laden" style="background:rgba(0,191,255,0.16); border:1px solid #00BFFF; color:#00BFFF; border-radius:6px; padding:2px 6px; font-size:0.62rem; font-weight:900; cursor:pointer;">🔄</button></div>
           </div>
           <select id="seref-sbt-domain-select" onchange="if(typeof window.switchActiveSbtDomain==='function') window.switchActiveSbtDomain(this.value);" style="width:100%; background:#050a14; border:1.5px solid #00FF66; color:#00FF66; border-radius:8px; padding:7px 9px; font-size:0.76rem; font-weight:900; font-family:'Roboto Mono',monospace; cursor:pointer;"></select>
           <div style="color:#9FB3C8; font-size:0.62rem; margin-top:4px; line-height:1.35;">Alle deine geprägten .SBT-Wunschdomains gehören fest zu deiner SeSID – wähle per Klick deinen passenden Ref-Link (z. B. Klarname, Verein, Projekt).</div>
@@ -31085,6 +31105,27 @@ window.openNomoMessengerForActivePartner = function() {
         allMinted.push(domainRecord);
         localStorage.setItem("sewwwes_minted_domains_all", JSON.stringify(allMinted));
         localStorage.setItem("sewwwes_sedns_minted_" + activeSid, fullMintedDomain);
+        try {
+          var existingArr = [];
+          var rawArr = localStorage.getItem("sewwwes_sedns_all_" + activeSid);
+          if (rawArr) { var parsedArr = JSON.parse(rawArr); if (Array.isArray(parsedArr)) existingArr = parsedArr; }
+          if (!existingArr.some(function(d) { return String(d || "").toLowerCase() === fullMintedDomain.toLowerCase(); })) {
+            existingArr.push(fullMintedDomain);
+          }
+          localStorage.setItem("sewwwes_sedns_all_" + activeSid, JSON.stringify(existingArr));
+        } catch(eAll){}
+        if (window.userMintedSbtDomainsBySid) {
+          var memArr = Array.isArray(window.userMintedSbtDomainsBySid[activeSid]) ? window.userMintedSbtDomainsBySid[activeSid].slice() : [];
+          if (!memArr.some(function(d) { return String(d || "").toLowerCase() === fullMintedDomain.toLowerCase(); })) {
+            memArr.push(fullMintedDomain);
+          }
+          window.userMintedSbtDomainsBySid[activeSid] = memArr;
+        }
+        window.userPrimarySbtDomain = fullMintedDomain;
+        window.connectedSbtDomain = fullMintedDomain;
+        if (window._seRefSbtLoadedBySid) delete window._seRefSbtLoadedBySid[activeSid];
+        if (typeof window.renderSeRefSbtSwitcher === "function") window.renderSeRefSbtSwitcher();
+        if (typeof window.ensureUserSbtDomainsLoaded === "function") window.ensureUserSbtDomainsLoaded(activeSid, activeAddr, true);
         if (window.KNOWN_REGISTERED_SEDNS_DOMAINS) {
           window.KNOWN_REGISTERED_SEDNS_DOMAINS[cleanName.toLowerCase()] = domainRecord;
         }
@@ -38853,6 +38894,40 @@ window.askMoschuInSespcl = function(rawQuery, forcedTopicId) {
 
       var looksLikeQuestion = /\?|\b(wie|was|warum|wo|wer|wann|kann|muss|kostet|hilf|moschu|schuwiwuuuu|ablauf|nomo|metamask|bazar|eigenspende|quintiga)\b/i.test(String(rawVal || ""));
       grid.innerHTML = looksLikeQuestion ? (moschuBtn + grid.innerHTML) : (grid.innerHTML + moschuBtn);
+    }
+
+    if (type === "sesid" && /^\d{10}$/.test(String(clean || ""))) {
+      var gridSid = document.getElementById("sespcl-matrix-buttons-grid");
+      if (gridSid && gridSid.parentElement) {
+        var box = document.getElementById("sespcl-sesid-sbt-list");
+        if (!box) {
+          box = document.createElement("div");
+          box.id = "sespcl-sesid-sbt-list";
+          box.style.cssText = "margin-top:10px; padding:10px 12px; border-radius:12px; background:rgba(0,191,255,0.08); border:1.2px solid rgba(0,191,255,0.4); font-family:'Roboto Mono',monospace; font-size:0.74rem;";
+          gridSid.parentElement.appendChild(box);
+        }
+        box.innerHTML = '<span style="color:#00BFFF; font-weight:900;">⏳ Lade alle geprägten .SBT-Wunschdomains für SeSID ' + clean + ' von ZSC...</span>';
+        if (typeof window.fetchAllSbtDomainsForSid === "function") {
+          window.fetchAllSbtDomainsForSid(clean, (extra && extra.wallet) ? extra.wallet : "").then(function(domains) {
+            var targetBox = document.getElementById("sespcl-sesid-sbt-list");
+            if (!targetBox) return;
+            if (!domains || domains.length === 0) {
+              targetBox.innerHTML = '<span style="color:#9FB3C8;">🌐 Für SeSID <b>' + clean + '</b> wurden bisher noch keine .SBT-Wunschdomains auf ZSC gefunden.</span>';
+              return;
+            }
+            var chips = domains.map(function(d) {
+              return '<span onclick="if(navigator.clipboard)navigator.clipboard.writeText(\'' + d + '\');" title="Klicken zum Kopieren" style="display:inline-block; margin:3px 6px 3px 0; padding:4px 9px; border-radius:8px; background:rgba(0,255,102,0.14); border:1px solid #00FF66; color:#00FF66; font-weight:900; cursor:pointer;">🌐 ' + d + '</span>';
+            }).join("");
+            targetBox.innerHTML = '<div style="color:#FFD700; font-weight:950; margin-bottom:5px;">🌐 Geprägte .SBT-Wunschdomains auf SeSID ' + clean + ' (' + domains.length + ' gefunden):</div><div>' + chips + '</div>';
+          }).catch(function() {
+            var targetBox = document.getElementById("sespcl-sesid-sbt-list");
+            if (targetBox) targetBox.innerHTML = '<span style="color:#FF8888;">⚠️ On-Chain Abfrage der .SBT-Domains momentan nicht erreichbar.</span>';
+          });
+        }
+      }
+    } else {
+      var oldBox = document.getElementById("sespcl-sesid-sbt-list");
+      if (oldBox) oldBox.remove();
     }
   };
 })();
