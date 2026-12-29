@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- VERSION: 1.3.1106 | STAND / DATUM: 16.12.2026 | DETERMINISTISCHE 5-STUFEN-KAUSALKETTE OMNIBAR + SE-ROOT GUARD -->
-<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1158 WELTRUM (🆔 sid./sesid./id. Subdomain-Router + SeSID-Studio-Modal • 📷 Smart-MyQR-Scan ins Zielfeld • ✍️ Auto-Fokus Feld 1) (🌐 SeICT Subdomain-Router Fix: ict./seict./call./chat./mail./book./global. für .net & .eth.limo) (🎬 SeBDR-TV KINO Auto-Hide + ⚡ StarGate Menü-Toggle + 📱 9:16 Short-Video Support) (✨ 7-Schritte & Realgüter-Chips in 14-Digit-Überschrift + 🌌 96%-Cockpit-Overlay-Modal + 🌀 StarGate Hover-Info) • (SeICT Subdomain- & Deep-Link-Router) (🏛️ Realgüter 1–6 Fix + Sticky-Tabs & Direkt-Sprung, ⚡ Profi/🌱 Einsteiger 6-Punkte-Schnellleiste, 🌀 STARGATE + 🪐 Tokenomics & QR) (🌀 StarGate 10%-Kreisbahn im Uhrzeigersinn um die Erde mit aufrechter Schrift, Hover-Pause & Orbit-Schalter) (🌱 Einsteiger ⇋ ⚡ Profi Modus-Wähler im Header + 1-Klick Direkt-Modus) (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
+<!-- 👑 ©️ SeWWWeS.NET System Gateway v1.3.1159 WELTRUM (🆔 Redundante SeSID-Studio-Buttons im Header, Krone & SeSPCL-Leisten • 🗺️ Freie Erd-Sicht & z-index Fix gegen Überdeckung) (🆔 sid./sesid./id. Subdomain-Router + SeSID-Studio-Modal • 📷 Smart-MyQR-Scan ins Zielfeld • ✍️ Auto-Fokus Feld 1) (🌐 SeICT Subdomain-Router Fix: ict./seict./call./chat./mail./book./global. für .net & .eth.limo) (🎬 SeBDR-TV KINO Auto-Hide + ⚡ StarGate Menü-Toggle + 📱 9:16 Short-Video Support) (✨ 7-Schritte & Realgüter-Chips in 14-Digit-Überschrift + 🌌 96%-Cockpit-Overlay-Modal + 🌀 StarGate Hover-Info) • (SeICT Subdomain- & Deep-Link-Router) (🏛️ Realgüter 1–6 Fix + Sticky-Tabs & Direkt-Sprung, ⚡ Profi/🌱 Einsteiger 6-Punkte-Schnellleiste, 🌀 STARGATE + 🪐 Tokenomics & QR) (🌀 StarGate 10%-Kreisbahn im Uhrzeigersinn um die Erde mit aufrechter Schrift, Hover-Pause & Orbit-Schalter) (🌱 Einsteiger ⇋ ⚡ Profi Modus-Wähler im Header + 1-Klick Direkt-Modus) (🛡️ Familienrat-Mentoring SeLogin Gate + Dimension 14 Kassenbuch + SeChat/SeMail PDF) (Web3 Multi-Domain sewwwes.eth.limo + IPFS + SEO/GEO Head + Satellite Fallback) (Seite-in-Seite Portal + Dimension 14 Welt-Kassenbuch + MetaMask ZSC Fix) (Mein Konto vs. Ziel-SeSID UX • 3 Geräte-Wege • $1.00 USD .SBT & ZENIQ Klarheit) -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 12:30:00 CET | FULL BALANCE & MULTI-TAB ON-CHAIN INTEGRATION RELEASE -->
 <!-- VERSION: 1.3.925 | STAND / DATUM: 05.11.2026 - 04:00:00 CET | OFFICIAL API CLUSTER & NOMO-AUTH RELEASE -->
 
@@ -3189,6 +3189,26 @@ body { min-height: 100vh; overflow-y: auto !important; margin: 0; padding: 0; ba
   pointer-events: none;
   animation: globeScanSweep 4s ease-in-out infinite;
   z-index: 5;
+}
+
+/* 🗺️ v1.3.1159: FREIE ERD-SICHT & ÜBERDECKUNGS-SCHUTZ (GLOBUS-SCHRIFT AUSBLENDEN / Z-INDEX FIX) */
+.smartearth-hero-globe-sphere.globe-clean-view .smartearth-globe-brand-aura,
+.smartearth-globe-stargate-wrapper.globe-clean-view .smartearth-globe-brand-aura,
+body.sesid-menu-open .smartearth-globe-brand-aura {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translate(-50%, -50%) scale(0.94) !important;
+}
+.smartearth-hero-globe-sphere .smartearth-globe-brand-aura {
+  transition: opacity 0.28s ease, transform 0.28s ease !important;
+}
+#crown-direct-input-bar {
+  position: relative !important;
+  z-index: 65 !important;
+}
+#sesid-frequency-vault-drawer {
+  position: relative !important;
+  z-index: 62 !important;
 }
 
 /* ✨ DIE MAJESTÄTISCHE SeWWWeS.NET MARKEN-AURA AUF DEM GLOBUS */
@@ -6407,6 +6427,10 @@ window.addEventListener("DOMContentLoaded", function() {
         <button type="button" id="btn-hdr-trustshield" onclick="event.stopPropagation(); openTrustShieldModal();" title="🏢 SeTrustShield™ Corporate Gateway: Zero-Phishing, Zero-Bot &amp; Zero-Passwort Schutzschild für Unternehmen (BMW, Banken &amp; Web2)" style="background:linear-gradient(135deg, rgba(255,215,0,0.25), rgba(212,175,55,0.4)); color:#FFD700; border:1.4px solid #FFD700; border-radius:8px; padding:3px 10px; font-size:0.68rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 10px rgba(255,215,0,0.3); white-space:nowrap; transition:all 0.2s; display:inline-flex; align-items:center; gap:4px;" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 18px rgba(255,215,0,0.6)';" onmouseout="this.style.transform='scale(1.0)'; this.style.boxShadow='0 0 10px rgba(255,215,0,0.3)';">
           <span>🏢</span> <span>SeTrustShield™</span>
         </button>
+        <!-- 🆔 DAUERHAFTER SeSID STUDIO SCHNELL-ZUGANG IM HEADER (v1.3.1159) -->
+        <button type="button" id="btn-hdr-sesid-studio" onclick="event.stopPropagation(); if(typeof openSesidStudioModal==='function') openSesidStudioModal();" title="🆔 SeSID STUDIO öffnen: 10-stellige Wunsch-SeSID oder Ziel-SeSID bequem eingeben &amp; prüfen" style="background:linear-gradient(135deg, rgba(255,215,0,0.28), rgba(0,255,102,0.22)); color:#FFD700; border:1.5px solid #FFD700; border-radius:8px; padding:3px 10px; font-size:0.68rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 12px rgba(255,215,0,0.35); white-space:nowrap; transition:all 0.2s; display:inline-flex; align-items:center; gap:5px;" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 18px rgba(255,215,0,0.65)';" onmouseout="this.style.transform='scale(1.0)'; this.style.boxShadow='0 0 12px rgba(255,215,0,0.35)';">
+          <span>🆔</span><span>SeSID STUDIO</span>
+        </button>
         <!-- 🌱 EINSTEIGER ⇋ ⚡ PROFI MODUS-WÄHLER (v1.3.1148) -->
         <button type="button" id="btn-hdr-ux-mode" onclick="event.stopPropagation(); if(typeof toggleSewwwesUxMode==='function') toggleSewwwesUxMode();" aria-pressed="false" title="🌱 Einsteiger-Modus (Geführt): 1. Klick erklärt im SeBDR-TV Großbild • Klick zum Umschalten auf ⚡ Profi (Direkt)" style="background:linear-gradient(135deg, rgba(0,255,102,0.16), rgba(255,215,0,0.18)); color:#00FF66; border:1.4px solid #00FF66; border-radius:8px; padding:3px 10px; font-size:0.68rem; font-weight:950; font-family:'Roboto Mono',monospace; cursor:pointer; box-shadow:0 0 10px rgba(0,255,102,0.25); white-space:nowrap; transition:all 0.2s; display:inline-flex; align-items:center; gap:5px;" onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1.0)';">
           <span id="hdr-ux-mode-icon">🌱</span>
@@ -6435,6 +6459,9 @@ window.addEventListener("DOMContentLoaded", function() {
           <span style="color:#B8D4E8;">Serverlos</span>
         </span>
         <span class="crown-header-portal-chips">
+          <button type="button" id="btn-crown-hdr-sesid-studio" class="crown-header-portal-chip" onclick="event.stopPropagation(); if(typeof openSesidStudioModal==='function') openSesidStudioModal();" title="🆔 SeSID STUDIO öffnen: Wunsch-SeSID wählen &amp; mit Krone koppeln" style="border-color:rgba(255,215,0,0.75); color:#FFD700; background:rgba(255,215,0,0.16);">
+            <span>🆔</span><span>SeSID Studio</span>
+          </button>
           <button type="button" id="btn-toggle-7steps-rail" class="crown-header-portal-chip" onclick="event.stopPropagation(); if(typeof openQuickCockpitPortalModal==='function') openQuickCockpitPortalModal('7steps');" title="🧭 7-Schritte-Wegweiser (Identität bis Frei &amp; Aktiv) im Vollbild-Cockpit öffnen">
             <span>🧭</span><span>7 Schritte</span>
           </button>
@@ -6621,6 +6648,7 @@ window.addEventListener("DOMContentLoaded", function() {
         </span>
         <input type="text" id="sespcl-top-mirror-input" class="sespcl-top-mirror-input" placeholder="🔍 Website, .sbt-Name, 10-Digit SeSID oder Frage eingeben &amp; sicher prüfen..." oninput="if(typeof syncTopMirrorToOmnibar==='function') syncTopMirrorToOmnibar(this.value);" onkeydown="if(event.key==='Enter'){ event.preventDefault(); if(typeof triggerTopMirrorSearchAndLand==='function') triggerTopMirrorSearchAndLand(); }" autocomplete="off" spellcheck="false">
         <button type="button" class="sespcl-top-mirror-icon-btn" onclick="if(typeof triggerOmnibarCameraScan==='function') triggerOmnibarCameraScan(event);" title="📸 SeScan: QR-Code, SeSID, .sbt Domain oder Wallet scannen" style="background:rgba(0,255,102,0.16); border:1.2px solid #00FF66; color:#00FF66;">📸</button>
+        <button type="button" id="btn-top-mirror-sesid-studio" class="sespcl-top-mirror-icon-btn" onclick="if(typeof openSesidStudioModal==='function') openSesidStudioModal();" title="🆔 SeSID STUDIO öffnen (Wunsch-SeSID wählen &amp; prüfen)" style="background:rgba(255,215,0,0.18); border:1.2px solid #FFD700; color:#FFD700;">🆔</button>
         <button type="button" id="btn-top-mirror-secall" class="sespcl-top-mirror-icon-btn" onclick="if(typeof triggerOmnibarSeCall==='function') triggerOmnibarSeCall(event);" title="📞 SmartEarthPhone (SeCall) direkt öffnen" style="background:rgba(0,191,255,0.16); border:1.2px solid #00BFFF; color:#00E5FF;">📞</button>
         <button type="button" class="sespcl-top-mirror-go-btn" onclick="if(typeof triggerTopMirrorSearchAndLand==='function') triggerTopMirrorSearchAndLand();" title="SeSPCL Prüfung starten und direkt zum Ergebnis unter der Erde gleiten">
           <span class="sespcl-top-mirror-go-text-full">🔍 PRÜFEN ➔</span>
@@ -6895,6 +6923,10 @@ window.addEventListener("DOMContentLoaded", function() {
         <button type="button" id="daily-theme-toggle-btn" class="daily-theme-pill-btn is-active" onclick="toggleDailyThemeFlanks()" title="🕯️ Tagesmotiv / Weihnachtliches Bild links &amp; rechts der Erde ein- oder ausblenden (schließt nach 10s automatisch für ruhige Sicht)">
           <span>🕯️</span>
           <span id="daily-theme-toggle-label">Tagesmotiv: Weihnachten • 10s</span>
+        </button>
+        <button type="button" id="globe-clean-view-toggle-btn" class="daily-theme-pill-btn" onclick="if(typeof toggleGlobeCleanView==='function') toggleGlobeCleanView();" title="🗺️ Große Schriften auf der Erde ausblenden, um Bäume, Node-Standorte &amp; Kontinente frei zu sehen">
+          <span>🗺️</span>
+          <span id="globe-clean-view-toggle-label">Freie Erd-Sicht: AUS</span>
         </button>
         <button type="button" id="stargate-orbit-toggle-btn" class="daily-theme-pill-btn is-active" onclick="if(typeof toggleStargateOrbitMotion==='function') toggleStargateOrbitMotion();" title="🌀 StarGate 10%-Kreisbahn im Uhrzeigersinn um die Erde ein- oder ausschalten (pausiert automatisch bei Mauskontakt)">
           <span>🌀</span>
@@ -7319,6 +7351,7 @@ window.addEventListener("DOMContentLoaded", function() {
             <span id="omnibar-scan-icon">📸</span>
           </button>
           <!-- 📞 SeCall DIREKT-TELEFONHÖRER AN SeSPCL (OHNE UMWEGE TELEFONIEREN / GEPRÜFTES ZIEL ANRUFEN) -->
+          <button type="button" id="btn-omnibar-sesid-studio" onclick="if(typeof openSesidStudioModal==='function') openSesidStudioModal();" title="🆔 SeSID STUDIO öffnen (Wunsch-SeSID wählen &amp; prüfen)" style="background:rgba(255,215,0,0.20); border:1.4px solid #FFD700; color:#FFD700; border-radius:50%; width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-size:0.95rem; margin:0 2px; transition:all 0.22s ease; box-shadow:0 0 12px rgba(255,215,0,0.40); flex-shrink:0;" onmouseover="this.style.transform='scale(1.1)';" onmouseout="this.style.transform='scale(1.0)';"><span>🆔</span></button>
           <button type="button" id="btn-omnibar-secall" onclick="triggerOmnibarSeCall(event)" title="📞 SmartEarthPhone (SeCall) direkt öffnen &amp; sofort telefonieren" style="background:rgba(0,191,255,0.20); border:1.4px solid #00BFFF; color:#00E5FF; border-radius:50%; width:32px; height:32px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-size:0.95rem; margin:0 2px; transition:all 0.22s ease; box-shadow:0 0 12px rgba(0,191,255,0.42); flex-shrink:0;" onmouseover="this.style.transform='scale(1.1)';" onmouseout="this.style.transform='scale(1.0)';">
             <span id="omnibar-secall-icon">📞</span>
           </button>
@@ -20217,6 +20250,7 @@ function openNomoWalletVideoModal() {
   const m = document.getElementById("nomo-wallet-video-modal");
   if (m) {
     m.style.display = "flex";
+    if (document.body) document.body.classList.add("sesid-menu-open");
     const v = document.getElementById("nomo-wallet-presentation-video");
     if (v) {
       try { v.currentTime = 0; v.play(); } catch(e){}
@@ -39090,6 +39124,18 @@ window.askMoschuInSespcl = function(rawQuery, forcedTopicId) {
     }
   };
 
+  window.toggleGlobeCleanView = function(forceState) {
+    var sphere = document.querySelector(".smartearth-hero-globe-sphere");
+    var wrapper = document.getElementById("smartearth-globe-stargate-wrapper");
+    var btn = document.getElementById("globe-clean-view-toggle-btn");
+    var lbl = document.getElementById("globe-clean-view-toggle-label");
+    var next = (typeof forceState === "boolean") ? forceState : !(sphere && sphere.classList.contains("globe-clean-view"));
+    if (sphere) sphere.classList.toggle("globe-clean-view", next);
+    if (wrapper) wrapper.classList.toggle("globe-clean-view", next);
+    if (btn) btn.classList.toggle("is-active", next);
+    if (lbl) lbl.textContent = next ? "Freie Erd-Sicht: AN" : "Freie Erd-Sicht: AUS";
+  };
+
   window.openSesidStudioModal = function(initialMode, prefillSid) {
     var m = document.getElementById("sesid-studio-modal");
     if (!m) return;
@@ -39107,6 +39153,7 @@ window.askMoschuInSespcl = function(rawQuery, forcedTopicId) {
   window.closeSesidStudioModal = function() {
     var m = document.getElementById("sesid-studio-modal");
     if (m) m.style.display = "none";
+    if (document.body) document.body.classList.remove("sesid-menu-open");
   };
 
   window.initSesidStudioDirectEntry = function() {
